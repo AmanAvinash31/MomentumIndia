@@ -1,0 +1,2277 @@
+/**
+ * Events Hub page styles (v1.4.128).
+ *
+ * Scoped to the /events hub page only (.eh-page and its descendants, plus
+ * the page-scoped body class). Dark theme, gold accent #e8a83e, green
+ * #38bd91 — ported from the approved redesign preview
+ * (~/workspace/events-hub-preview-redesign.html). No other page is
+ * restyled by this file.
+ */
+
+/* White-stripe rule: the hub is a dark page, so the body behind it must
+ * be the hub's own dark tone (#0a0f1e — distinct from /next-major's
+ * #04091a and /legacy's #070b17). The page adds this class on mount and
+ * removes it on unmount. */
+body.events-hub-page {
+  background: #0a0f1e;
+}
+
+.eh-page {
+  --eh-bg: #0b1019;
+  --eh-panel: #121b29;
+  --eh-card: #172334;
+  --eh-card2: #1b2a41;
+  --eh-line: #29384b;
+  --eh-line2: #3a4f6b;
+  --eh-text: #f4f7fb;
+  --eh-muted: #9aaabd;
+  --eh-muted2: #7d8ea3;
+  --eh-accent: #e8a83e;
+  --eh-accent-soft: #ffd38a;
+  --eh-accent-dim: #49371e;
+  --eh-green: #38bd91;
+  --eh-green-soft: #7fe3bb;
+  /* Lane colours (v1.4.159): the Follow vs Participate preview's own
+     tokens — gold #e8a33d, green #22c55e — kept separate from the
+     site's accent/green so the lanes read exactly as approved. */
+  --eh-lane-gold: #e8a33d;
+  --eh-lane-gold-soft: rgba(232, 163, 61, 0.14);
+  --eh-lane-green: #22c55e;
+  --eh-lane-green-soft: rgba(34, 197, 94, 0.14);
+  --eh-lane-grey: #8b93a7;
+  min-height: 100vh;
+  color: var(--eh-text);
+  background:
+    radial-gradient(900px 420px at 50% -140px, rgba(232, 168, 62, 0.12), transparent 62%),
+    radial-gradient(700px 380px at 92% 0%, rgba(56, 189, 145, 0.06), transparent 60%),
+    var(--eh-bg);
+  font-family: Inter, Arial, sans-serif;
+  overflow-x: clip;
+}
+
+.eh-page button {
+  cursor: pointer;
+  font: inherit;
+}
+
+.eh-wrap {
+  max-width: 1180px;
+  margin: auto;
+  padding: 32px 22px 40px;
+}
+
+/* ---------- hero ---------- */
+.eh-hero {
+  padding: 16px 0 6px;
+}
+
+.eh-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--eh-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.eh-hero-eyebrow .eh-dash {
+  width: 26px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--eh-accent), transparent);
+  border-radius: 2px;
+}
+
+.eh-hero h1 {
+  font-size: clamp(34px, 5.4vw, 54px);
+  line-height: 1.06;
+  margin: 12px 0 10px;
+  letter-spacing: -0.5px;
+  font-weight: 900;
+  color: var(--eh-text);
+}
+
+.eh-hero h1 .eh-grad {
+  background: linear-gradient(92deg, #f6c86a, #e8a83e 55%, #c98a1e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eh-sub {
+  color: var(--eh-muted);
+  line-height: 1.6;
+  margin: 0 0 10px;
+  max-width: 640px;
+}
+
+.eh-hero-meta {
+  color: var(--eh-muted2);
+  font-size: 13px;
+  letter-spacing: 0.4px;
+}
+
+.eh-hero-meta b {
+  color: var(--eh-text);
+  font-weight: 800;
+}
+
+/* v1.4.144: crawlable major-events links under the hero meta. */
+.eh-majors {
+  margin: 10px 0 0;
+  color: var(--eh-muted2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.eh-majors span {
+  font-weight: 800;
+  color: var(--eh-text);
+}
+
+.eh-majors a {
+  font-weight: 700;
+  color: var(--eh-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.eh-majors a:hover {
+  color: var(--eh-accent);
+}
+
+/* ---------- AI search ---------- */
+.eh-searchbox {
+  margin: 24px 0 18px;
+  background: linear-gradient(180deg, #142034, #121b29);
+  border: 1px solid var(--eh-line);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+.eh-searchbox:focus-within {
+  border-color: rgba(232, 168, 62, 0.55);
+  box-shadow: 0 0 0 3px rgba(232, 168, 62, 0.16), 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+.eh-searchlabel {
+  font-weight: 800;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--eh-text);
+}
+
+.eh-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--eh-green);
+  animation: eh-pulse 2.2s infinite;
+}
+
+@keyframes eh-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(56, 189, 145, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(56, 189, 145, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(56, 189, 145, 0); }
+}
+
+.eh-searchrow {
+  display: flex;
+  gap: 10px;
+}
+
+.eh-searchrow input {
+  flex: 1;
+  min-width: 0;
+  background: #0b1421;
+  border: 1px solid var(--eh-line);
+  border-radius: 12px;
+  padding: 15px 16px;
+  color: #fff;
+  outline: none;
+  font: inherit;
+}
+
+.eh-searchrow input:focus {
+  border-color: rgba(232, 168, 62, 0.6);
+}
+
+.eh-searchrow input::placeholder {
+  color: var(--eh-muted2);
+}
+
+.eh-searchrow button,
+.eh-primary {
+  background: linear-gradient(180deg, #f2bd5c, #e8a83e);
+  color: #171717;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-weight: 800;
+}
+
+/* ---------- voice search (v1.4.145) ---------- */
+/* Glass icon button in the search row — NOT the gold submit style.
+   Hidden entirely where the browser has no speech recognition. */
+.eh-searchrow button.eh-micbtn {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  border: 1px solid var(--eh-line);
+  border-radius: 12px;
+  padding: 13px 14px;
+  min-width: 48px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eh-searchrow button.eh-micbtn:hover {
+  border-color: rgba(232, 168, 62, 0.6);
+}
+
+.eh-searchrow button.eh-micbtn-listening {
+  background: rgba(232, 168, 62, 0.18);
+  border-color: #e8a83e;
+  color: #f2bd5c;
+  animation: eh-mic-pulse 1.4s infinite;
+}
+
+@keyframes eh-mic-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(232, 168, 62, 0.45); }
+  70% { box-shadow: 0 0 0 8px rgba(232, 168, 62, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(232, 168, 62, 0); }
+}
+
+.eh-voice-status {
+  margin: 10px 2px 0;
+  font-size: 13px;
+  color: var(--eh-accent);
+}
+
+.eh-examples {
+  font-size: 12px;
+  color: var(--eh-muted);
+  margin-top: 12px;
+}
+
+.eh-example-btn {
+  background: none;
+  border: 0;
+  color: var(--eh-accent);
+  padding: 0;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.eh-example-btn:hover {
+  color: var(--eh-accent-soft);
+}
+
+/* ---------- toolbar / views / chips / sort ---------- */
+.eh-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.eh-filterbtn {
+  background: var(--eh-card);
+  border: 1px solid var(--eh-line);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.eh-filterbtn:hover {
+  border-color: var(--eh-line2);
+}
+
+.eh-count {
+  background: var(--eh-accent);
+  color: #171717;
+  border-radius: 20px;
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.eh-views {
+  display: flex;
+  gap: 5px;
+  background: var(--eh-panel);
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid var(--eh-line);
+}
+
+.eh-views button {
+  border: 0;
+  background: transparent;
+  color: var(--eh-muted);
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.eh-views button.eh-active {
+  background: #3a2f18;
+  color: var(--eh-accent-soft);
+  box-shadow: inset 0 0 0 1px rgba(232, 168, 62, 0.35);
+}
+
+.eh-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 22px;
+}
+
+.eh-chips:empty {
+  display: none;
+}
+
+.eh-chip {
+  background: #1c2c3e;
+  border: 1px solid #334960;
+  color: #dce9f7;
+  border-radius: 30px;
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.eh-chip button {
+  border: 0;
+  background: none;
+  color: var(--eh-accent);
+  margin-left: 6px;
+  padding: 0;
+}
+
+/* v1.4.159: the lane filter chips (the preview's chips). Active All =
+   white on navy; active Follow = gold; active Participate = green.
+   Counts ride in .eh-lane-n at reduced opacity. Scoped under
+   .eh-page like the tags and the Follow button (same light-mode
+   border rule). */
+.eh-lane-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+
+.eh-page .eh-lane-chip {
+  cursor: pointer;
+  border: 1px solid var(--eh-line);
+  background: var(--eh-panel);
+  color: var(--eh-text);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+}
+
+.eh-lane-chip .eh-lane-n {
+  opacity: 0.65;
+  font-weight: 500;
+}
+
+.eh-page .eh-lane-chip[aria-pressed="true"] {
+  background: var(--eh-text);
+  color: var(--eh-bg);
+  border-color: var(--eh-text);
+}
+
+.eh-page .eh-lane-chip.eh-lane-follow-on[aria-pressed="true"] {
+  background: var(--eh-lane-gold);
+  border-color: var(--eh-lane-gold);
+  color: #1a1206;
+}
+
+.eh-page .eh-lane-chip.eh-lane-participate-on[aria-pressed="true"] {
+  background: var(--eh-lane-green);
+  border-color: var(--eh-lane-green);
+  color: #04160a;
+}
+
+.eh-sectionhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 25px 0 14px;
+}
+
+.eh-sectionhead h2 {
+  font-size: 20px;
+  margin: 0;
+  color: var(--eh-text);
+}
+
+.eh-muted {
+  color: var(--eh-muted);
+  font-size: 13px;
+}
+
+.eh-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--eh-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.eh-sort select {
+  background: #19283a;
+  color: #fff;
+  border: 1px solid #304157;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- pagination (v1.4.132): 20 events per page ----------
+ * The bar spans the full card-grid width (grid-column 1 / -1 — a
+ * no-op when it sits under the calendar list, outside the grid).
+ * Buttons are 40px minimum so they stay tappable on a phone; the
+ * current page is the gold accent with dark text, matching the year
+ * toggles. */
+.eh-pagination {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.eh-page-info {
+  color: var(--eh-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.eh-page-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.eh-page-btn {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--eh-line);
+  background: var(--eh-card2);
+  color: var(--eh-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.eh-page-btn:hover:not(:disabled) {
+  border-color: var(--eh-accent);
+}
+
+.eh-page-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.eh-page-current {
+  background: var(--eh-accent);
+  border-color: var(--eh-accent);
+  color: #171717;
+}
+
+.eh-page-gap {
+  color: var(--eh-muted);
+  padding: 0 2px;
+}
+
+/* ---------- reference event cards ---------- */
+.eh-events {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.eh-event {
+  background: linear-gradient(180deg, var(--eh-card2), var(--eh-panel));
+  border: 1px solid var(--eh-line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+  padding: 15px 18px 16px;
+  text-align: left;
+  width: 100%;
+  color: var(--eh-text);
+  font: inherit;
+}
+
+.eh-event:hover {
+  transform: translateY(-2px);
+  border-color: var(--eh-line2);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4);
+}
+
+.eh-event:focus-visible {
+  outline: 2px solid var(--eh-accent);
+  outline-offset: 2px;
+}
+
+/* v1.4.159: the lane edge. Gold = Follow, green = Participate, both =
+   gold left + green bottom (inset shadow, so it never fights the
+   border), grey + dimmed = completed / dateless. The hover overrides
+   keep the edge: the hover rule's border-color would otherwise wash
+   the left edge out. */
+.eh-event.eh-lane-follow {
+  border-left: 5px solid var(--eh-lane-gold);
+}
+
+.eh-event.eh-lane-participate {
+  border-left: 5px solid var(--eh-lane-green);
+}
+
+.eh-event.eh-lane-both {
+  border-left: 5px solid var(--eh-lane-gold);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.28),
+    inset 0 -5px 0 var(--eh-lane-green);
+}
+
+.eh-event.eh-lane-none {
+  border-left: 5px solid var(--eh-lane-grey);
+  opacity: 0.75;
+}
+
+.eh-event.eh-lane-follow:hover {
+  border-color: var(--eh-line2);
+  border-left-color: var(--eh-lane-gold);
+}
+
+.eh-event.eh-lane-participate:hover {
+  border-color: var(--eh-line2);
+  border-left-color: var(--eh-lane-green);
+}
+
+.eh-event.eh-lane-both:hover {
+  border-color: var(--eh-line2);
+  border-left-color: var(--eh-lane-gold);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.4),
+    inset 0 -5px 0 var(--eh-lane-green);
+}
+
+.eh-event.eh-lane-none:hover {
+  border-color: var(--eh-line2);
+  border-left-color: var(--eh-lane-grey);
+}
+
+.eh-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+/* v1.4.138: the top pill is the EVENT STATUS (not registration). */
+.eh-status-pill {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.eh-status-pill.eh-tone-live {
+  color: #38bd91;
+  background: rgba(56, 189, 145, 0.16);
+}
+
+.eh-status-pill.eh-tone-upcoming {
+  color: #e8c87a;
+  background: #2b2110;
+}
+
+.eh-status-pill.eh-tone-completed {
+  color: #8b9bb0;
+  background: #1c2c3e;
+}
+
+.eh-status-pill.eh-tone-none {
+  color: #8b9bb0;
+  background: #1c2c3e;
+}
+
+/* v1.4.159: the status pill is NEUTRAL on directory cards — plain
+   text, no fill — so gold/green belong to the lane alone (the old
+   tones reused gold for Upcoming and green for Ongoing). The tone
+   rules above stay for reference; the card no longer uses them. */
+.eh-status-pill.eh-status-neutral {
+  background: transparent;
+  color: var(--eh-muted);
+  border: 1px solid transparent;
+  padding: 6px 2px;
+  letter-spacing: 0.2px;
+}
+
+.eh-card-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--eh-muted);
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.eh-card-main {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.eh-visual {
+  flex: 0 0 168px;
+  width: 168px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  min-height: 168px;
+  background: #0e1826;
+}
+
+.eh-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eh-visual-graphic {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.eh-visual-graphic .eh-visual-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: #0b1019;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.eh-visual-graphic .eh-visual-sport {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.eh-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.eh-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--eh-muted);
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eh-event h3 {
+  margin: 8px 0 10px;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.eh-meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--eh-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.eh-meta-row svg {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  color: var(--eh-accent);
+}
+
+.eh-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.eh-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.eh-pill-level {
+  color: #fff;
+  background: #26364b;
+}
+
+/* v1.4.159: lane tags (the preview's tags). v1.4.160 removed the
+   Follow/Participate tags — the tag duplicated the button below it —
+   so only the neutral Completed tag remains. Scoped under .eh-page on
+   purpose: the site-wide light-mode rule
+   `html[data-theme="light"] * { border-color: transparent }` beats a
+   single class, so the tag border needs the extra class to render
+   (removing that rule is out of scope — it is site-wide). */
+.eh-tag {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border-radius: 999px;
+  padding: 4px 10px;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.eh-page .eh-tag-neutral {
+  background: transparent;
+  color: var(--eh-lane-grey);
+  border-color: var(--eh-line);
+}
+
+.eh-divider {
+  border-top: 1px solid var(--eh-line);
+  margin-top: 14px;
+  padding-top: 13px;
+}
+
+.eh-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.eh-organiser {
+  color: var(--eh-muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.eh-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* v1.4.159: the Follow button is the preview's gold outline; the
+   followed state is solid gold. Scoped under .eh-page — see the tag
+   note above: the site-wide light-mode border rule beats a single
+   class, and a borderless Follow button would read as plain text. */
+.eh-page .eh-follow {
+  background: transparent;
+  border: 1px solid var(--eh-lane-gold);
+  color: var(--eh-lane-gold);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.eh-page .eh-follow:hover {
+  background: var(--eh-lane-gold-soft);
+  border-color: var(--eh-lane-gold);
+  color: var(--eh-lane-gold);
+}
+
+.eh-page .eh-follow.eh-following {
+  background: var(--eh-lane-gold);
+  border-color: var(--eh-lane-gold);
+  color: #1a1206;
+}
+
+/* v1.4.159: the Register button — solid green, preview's token. Works
+   as a link (registration URL on file) or a button (opens the detail
+   view, where the fee and deadline live). */
+.eh-register {
+  display: inline-block;
+  background: var(--eh-lane-green);
+  color: #04160a;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.eh-register:hover {
+  filter: brightness(0.92);
+  color: #04160a;
+}
+
+.eh-details {
+  background: none;
+  border: 0;
+  color: var(--eh-muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.eh-details:hover {
+  color: var(--eh-accent-soft);
+}
+
+.eh-empty {
+  padding: 35px;
+  text-align: center;
+  color: var(--eh-muted);
+  grid-column: 1 / -1;
+  background: linear-gradient(180deg, var(--eh-card2), var(--eh-panel));
+  border: 1px solid var(--eh-line);
+  border-radius: 16px;
+}
+
+/* ---------- insights strip (below the grid) ---------- */
+.eh-insights-section {
+  margin: 30px 0 10px;
+}
+
+.eh-insights-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.eh-insights-head h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--eh-text);
+}
+
+.eh-insights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.eh-insight {
+  background: linear-gradient(180deg, #16233a, #121b29);
+  border: 1px solid var(--eh-line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+
+.eh-insight .eh-ilab {
+  color: var(--eh-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.eh-insight .eh-inum {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 900;
+  margin: 7px 0 3px;
+  letter-spacing: -0.5px;
+}
+
+.eh-insight .eh-isub {
+  color: var(--eh-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.eh-insight .eh-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--eh-green);
+  display: inline-block;
+  animation: eh-pulse 2.2s infinite;
+}
+
+.eh-insight .eh-live-num {
+  color: var(--eh-green-soft);
+}
+
+.eh-insight .eh-gold {
+  color: var(--eh-accent);
+}
+
+/* ---------- filter drawer ---------- */
+.eh-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  /* v1.4.128 rendered-check fix: the site header is sticky z-50, so the
+   * overlay (10) and drawer (11) rendered UNDER it — the drawer's header
+   * and its ✕ close button were hidden behind the header and unclickable.
+   * Both must sit above the header (overlay 60, drawer 61). The detail
+   * modal (Radix, z-50) can never be open at the same time — the overlay
+   * blocks card clicks while the drawer is open — so this cannot cover it. */
+  z-index: 60;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.25s;
+  border: 0;
+  padding: 0;
+}
+
+.eh-overlay.eh-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.eh-drawer {
+  position: fixed;
+  z-index: 61;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: min(480px, 100%);
+  /* v1.4.140 glass theme (approved preview
+     ~/workspace/filter-glass-preview.html): frosted glass — the real
+     /events page behind the drawer shows through the blur. */
+  background: rgba(13, 20, 38, 0.55);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    -24px 0 64px rgba(0, 0, 0, 0.5),
+    inset 1px 0 0 rgba(255, 255, 255, 0.1);
+  transform: translateX(105%);
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  color: var(--eh-text);
+}
+
+.eh-drawer.eh-open {
+  transform: translateX(0);
+}
+
+.eh-drawerhead {
+  padding: 23px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eh-drawerhead h2 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--eh-text);
+}
+
+.eh-drawer-eyebrow {
+  color: var(--eh-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.eh-close {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border-radius: 9px;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+}
+
+.eh-drawerbody {
+  padding: 20px 24px;
+  overflow: auto;
+  flex: 1;
+}
+
+.eh-filtergroup {
+  margin-bottom: 23px;
+}
+
+.eh-filtergroup > label {
+  display: block;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 10px;
+}
+
+.eh-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.eh-opt {
+  box-sizing: border-box;
+  /* v1.4.140 glass chip (approved preview): frosted translucent fill,
+     light border, inset top highlight. */
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-radius: 9px;
+  padding: 13px 14px;
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.eh-opt:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.eh-opt.eh-selected {
+  background: rgba(232, 168, 62, 0.18);
+  border-color: var(--eh-accent);
+  color: var(--eh-accent-soft);
+}
+
+.eh-drawer select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px;
+  font: inherit;
+}
+
+.eh-drawerfoot {
+  padding: 18px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  gap: 10px;
+}
+
+.eh-drawerfoot .eh-primary {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  /* v1.4.140 glossy gold Apply (approved preview): gold gradient +
+     top sheen (see the v1.4.140 sheen rules at the end of this file).
+     Scoped to the drawer footer only — the global .eh-primary (hero
+     search, empty state, discard dialog) keeps its flat gold. */
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f6c453 0%, #e8a83e 45%, #d18f1f 100%);
+  color: #171717;
+  box-shadow:
+    0 6px 18px rgba(232, 168, 62, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Clear-all is a text link, not a button (v1.4.135): a secondary
+   action that must not compete with Apply. */
+.eh-clear {
+  flex: 0 0 auto;
+  align-self: center;
+  background: transparent;
+  border: 0;
+  color: var(--eh-accent-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 12px 4px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.eh-clear:hover {
+  color: #fff;
+}
+
+/* ---------- sports filter (v1.4.133): scannable row list, not chips ---------- */
+.eh-sport-search {
+  width: 100%;
+  box-sizing: border-box;
+  /* v1.4.140 glass search (approved preview). */
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.eh-sport-search::placeholder {
+  color: #a8b7c8;
+}
+
+.eh-sport-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* v1.4.140 glossy gold "N selected" bar (approved preview): gold
+     gradient + top sheen (see the v1.4.140 sheen rules at the end of
+     this file), dark text. */
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(246, 196, 83, 0.92), rgba(232, 168, 62, 0.82));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 4px 14px rgba(232, 168, 62, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #171717;
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.eh-sport-clear {
+  background: transparent;
+  border: 0;
+  color: #171717;
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 6px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 6px;
+}
+
+.eh-sport-subhead {
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin: 12px 0 8px;
+}
+
+.eh-sport-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.eh-sport-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 9px;
+  /* v1.4.140 glass row (approved preview): frosted translucent fill,
+     light border, inset top highlight. */
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.eh-sport-row:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.eh-sport-row:focus-within {
+  outline: 2px solid var(--eh-accent);
+  outline-offset: 1px;
+}
+
+.eh-sport-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.eh-sport-box {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid #5b6b80;
+  background: #0f1826;
+  color: transparent;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eh-sport-row.eh-sport-selected {
+  /* v1.4.140 glossy gold selected row (approved preview): gold
+     gradient + top sheen (see the v1.4.140 sheen rules at the end of
+     this file). overflow clips the sheen to the rounded corners. */
+  overflow: hidden;
+  background: linear-gradient(180deg, #f6c453 0%, #e8a83e 45%, #d18f1f 100%);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 4px 14px rgba(232, 168, 62, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #171717;
+}
+
+.eh-sport-row.eh-sport-selected .eh-sport-box {
+  background: #171717;
+  border-color: #171717;
+  color: var(--eh-accent);
+}
+
+.eh-sport-row.eh-sport-selected .eh-sport-count {
+  color: #3d2c05;
+}
+
+/* Sport icon (v1.4.137): between the checkbox box and the name.
+   currentColor via the svg — white on the dark row, dark on the
+   gold selected row; fixed size so rows stay aligned. */
+.eh-sport-icon {
+  flex: 0 0 auto;
+  width: 19px;
+  height: 19px;
+}
+
+.eh-sport-name {
+  font-weight: 700;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eh-sport-count {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: #d5dee9;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.eh-sport-row.eh-sport-zero {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.eh-sport-row.eh-sport-zero:hover {
+  border-color: #304157;
+}
+
+.eh-sport-list {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.eh-sport-empty {
+  color: #a8b7c8;
+  font-size: 13px;
+  padding: 12px 4px;
+}
+
+.eh-opt.eh-st-live {
+  border-color: #1f6f52;
+  color: #5fd3a5;
+}
+
+.eh-opt.eh-st-live.eh-selected {
+  background: rgba(56, 189, 145, 0.16);
+  border-color: var(--eh-green);
+  color: var(--eh-green-soft);
+}
+
+.eh-opt.eh-st-upcoming {
+  border-color: #6b5220;
+  color: #e8c87a;
+}
+
+.eh-opt.eh-st-upcoming.eh-selected {
+  background: rgba(232, 168, 62, 0.18);
+  border-color: var(--eh-accent);
+  color: var(--eh-accent-soft);
+}
+
+.eh-opt.eh-st-completed,
+.eh-opt.eh-st-np {
+  color: #a8b7c8;
+}
+
+.eh-opt.eh-st-completed.eh-selected,
+.eh-opt.eh-st-np.eh-selected {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #5b6b80;
+  color: #dce9f7;
+}
+
+.eh-month-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  flex-wrap: nowrap;
+}
+
+.eh-month-strip .eh-opt {
+  flex: 0 0 auto;
+}
+
+/* ---------- year toggle for CALENDAR MONTH (v1.4.136) ---------- */
+
+/* Segmented [2026 | 2027] control under the CALENDAR MONTH label.
+   Same drawer palette as the other options: dark field, white labels,
+   gold when selected, 2px gold focus ring from the page rule. */
+.eh-month-year {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.eh-month-year-btn {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* v1.4.140 glass year toggle (approved preview). */
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-radius: 9px;
+  padding: 13px 14px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.eh-month-year-btn:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.eh-month-year-btn.eh-selected {
+  background: #e8a83e;
+  border-color: #e8a83e;
+  color: #171717;
+}
+
+.eh-month-year-count {
+  color: #d5dee9;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.eh-month-year-btn.eh-selected .eh-month-year-count {
+  color: #3d2c05;
+}
+
+/* Zero-count month chip (v1.4.136): same treatment as the sports
+   rows (.eh-sport-zero) — greyed out, not hidden. */
+.eh-opt.eh-zero {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.eh-opt.eh-zero:hover {
+  border-color: #304157;
+}
+
+/* ---------- calendar view ---------- */
+.eh-cal-wrap,
+.eh-map-wrap {
+  grid-column: 1 / -1;
+  background: linear-gradient(180deg, #142034, #121b29);
+  border: 1px solid var(--eh-line);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.eh-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.eh-cal-head h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--eh-text);
+}
+
+.eh-cal-nav {
+  background: var(--eh-card);
+  border: 1px solid var(--eh-line);
+  color: var(--eh-text);
+  border-radius: 9px;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.eh-cal-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.eh-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.eh-cal-dow {
+  color: var(--eh-muted);
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  padding: 6px 0;
+  letter-spacing: 1px;
+}
+
+.eh-cal-day {
+  background: #0e1826;
+  border: 1px solid var(--eh-line);
+  border-radius: 10px;
+  min-height: 56px;
+  padding: 7px 6px;
+  color: var(--eh-text);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eh-cal-day .eh-dnum {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.eh-cal-day .eh-dcnt {
+  font-size: 11px;
+  color: var(--eh-accent);
+  font-weight: 800;
+  min-height: 14px;
+}
+
+.eh-cal-day.eh-has-events {
+  border-color: #3a4f6b;
+}
+
+.eh-cal-day.eh-today {
+  box-shadow: inset 0 0 0 2px var(--eh-accent);
+}
+
+.eh-cal-day.eh-selected {
+  background: #3a2f18;
+  border-color: var(--eh-accent);
+}
+
+.eh-cal-blank {
+  background: transparent;
+  border: 0;
+}
+
+.eh-cal-list-head {
+  margin: 18px 0 12px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--eh-text);
+}
+
+.eh-cal-list-head span {
+  color: var(--eh-muted);
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.eh-cal-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* ---------- map view: real India map (v1.4.129) ---------- */
+.eh-map-wrap h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: var(--eh-text);
+}
+
+.eh-map-sub {
+  color: var(--eh-muted);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+/* Leaflet container: dark so a slow tile load never flashes white, and
+ * the whole-India view the old map used (540px desktop / 380px narrow). */
+.ehm-map {
+  height: 540px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0a0f1e;
+  border: 1px solid var(--eh-line);
+  z-index: 0;
+}
+
+.ehm-map .leaflet-container {
+  background: #0a0f1e;
+  font: inherit;
+}
+
+.ehm-map .leaflet-control-zoom a {
+  background: #142034;
+  color: var(--eh-text);
+  border-color: var(--eh-line);
+}
+
+.ehm-map .leaflet-control-attribution {
+  background: rgba(10, 15, 30, 0.8);
+  color: var(--eh-muted);
+  font-size: 10px;
+}
+
+.ehm-map .leaflet-control-attribution a {
+  color: var(--eh-accent);
+}
+
+/* Dark tooltip: event name + date range on hover. */
+.ehm-map .leaflet-tooltip.ehm-tooltip {
+  background: #142034;
+  border: 1px solid var(--eh-accent);
+  color: var(--eh-text);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+  line-height: 1.35;
+  padding: 6px 9px;
+}
+
+.ehm-map .leaflet-tooltip.ehm-tooltip::before {
+  display: none;
+}
+
+/* Pins: 18px dots, white ring, status colour. Live is the only pin
+ * that pulses — and only when the event is actually under way. */
+.ehm-marker {
+  background: transparent;
+  border: 0;
+}
+
+.ehm-pin {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  box-sizing: border-box;
+  position: relative;
+}
+
+.ehm-pin--live {
+  background: #2ecc71;
+}
+
+.ehm-pin--live::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid rgba(46, 204, 113, 0.7);
+  animation: ehm-pulse 1.6s ease-out infinite;
+}
+
+@keyframes ehm-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.ehm-pin--upcoming {
+  background: var(--eh-accent);
+}
+
+.ehm-pin--muted {
+  background: #8a97a8;
+}
+
+/* Cluster bubbles (v1.4.132): dark/gold to match the page, event count
+ * in bold, colour = the most urgent status inside (Live green,
+ * Upcoming gold, Completed grey). The bubble fills the whole divIcon
+ * box (40 / 46 / 52px by count); the legend sample is a fixed 22px. */
+.ehm-cluster-marker {
+  background: transparent;
+  border: 0;
+}
+
+.ehm-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-sizing: border-box;
+  font-size: 14px;
+  font-weight: 800;
+  color: #171717;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.ehm-cluster--live {
+  background: #2ecc71;
+}
+
+.ehm-cluster--upcoming {
+  background: #e8a83e;
+}
+
+.ehm-cluster--muted {
+  background: #8a97a8;
+}
+
+.ehm-cluster--legend {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  font-size: 10px;
+}
+
+.ehm-note {
+  margin: 12px 0 0;
+  color: var(--eh-muted);
+  font-size: 13px;
+}
+
+.ehm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--eh-line);
+  color: var(--eh-muted);
+  font-size: 12px;
+}
+
+.ehm-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--eh-text);
+  font-weight: 700;
+}
+
+.ehm-legend-item .ehm-pin {
+  width: 12px;
+  height: 12px;
+  border-width: 1px;
+  flex: 0 0 auto;
+}
+
+.ehm-legend-item .ehm-pin--live::after {
+  display: none;
+}
+
+.ehm-legend-note {
+  margin-left: auto;
+}
+
+@media (max-width: 900px) {
+  .ehm-map {
+    height: 380px;
+  }
+
+  .ehm-legend-note {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}
+
+/* ---------- footer note ---------- */
+.eh-foot {
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid var(--eh-line);
+  color: var(--eh-muted2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 680px) {
+  .eh-wrap {
+    padding: 22px 15px 32px;
+  }
+
+  .eh-events,
+  .eh-cal-list {
+    grid-template-columns: 1fr;
+  }
+
+  .eh-searchrow {
+    flex-wrap: wrap;
+  }
+
+  .eh-searchrow input {
+    flex-basis: 100%;
+  }
+
+  .eh-drawer {
+    width: 100%;
+    border: 0;
+  }
+
+  .eh-insights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .eh-insight .eh-inum {
+    font-size: 24px;
+  }
+
+  .eh-cal-day {
+    min-height: 46px;
+  }
+
+  .eh-hero h1 {
+    font-size: 34px;
+  }
+
+  .eh-visual {
+    flex-basis: 120px;
+    width: 120px;
+    min-height: 132px;
+  }
+
+  .eh-event h3 {
+    font-size: 17px;
+  }
+}
+
+/* ---------- v1.4.135: filter-system patch ---------- */
+
+/* Visible focus ring on every interactive element in the drawer and
+   on the results page (2px gold accent, offset 2px). */
+.eh-page :focus-visible {
+  outline: 2px solid var(--eh-accent);
+  outline-offset: 2px;
+}
+
+/* Drag handle for swipe-down-to-dismiss (mobile only). */
+.eh-drawer-handle {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .eh-drawer-handle {
+    display: block;
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.35);
+    margin: 10px auto 0;
+    flex: 0 0 auto;
+  }
+}
+
+/* Sports carousel: 8 sports per page, sliding sideways. The grid is
+   keyed by page so a page change replays the slide-in animation. */
+.eh-sport-pagewrap {
+  overflow: hidden;
+}
+
+.eh-sport-slide.eh-slide-next {
+  animation: eh-slide-in-right 0.25s ease;
+}
+
+.eh-sport-slide.eh-slide-prev {
+  animation: eh-slide-in-left 0.25s ease;
+}
+
+@keyframes eh-slide-in-right {
+  from {
+    transform: translateX(48px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes eh-slide-in-left {
+  from {
+    transform: translateX(-48px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.eh-sport-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.eh-sport-pager-btn {
+  /* v1.4.140 glossy dark More/Back (approved preview): pale gradient
+     + top sheen (see the v1.4.140 sheen rules at the end of this file). */
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 9px;
+  padding: 12px 14px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.eh-sport-pager-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.eh-sport-page-indicator {
+  color: #d5dee9;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Collapsible drawer sections: header button, count badge, chevron. */
+.eh-collapse-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 6px 0;
+  text-align: left;
+}
+
+.eh-collapse-title {
+  flex: 0 0 auto;
+}
+
+.eh-collapse-badge {
+  background: var(--eh-accent);
+  color: #171717;
+  border-radius: 20px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.eh-collapse-chevron {
+  margin-left: auto;
+  color: #a8b7c8;
+  font-size: 13px;
+}
+
+.eh-collapse-body {
+  padding-top: 2px;
+}
+
+/* Custom date range (two date inputs). */
+.eh-date-range {
+  margin-top: 12px;
+}
+
+.eh-date-label,
+.eh-select-label {
+  display: block;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+}
+
+.eh-date-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eh-date-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  background: #19283a;
+  color: #fff;
+  border: 1px solid #42566e;
+  border-radius: 10px;
+  padding: 12px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.eh-date-sep {
+  color: #a8b7c8;
+}
+
+.eh-date-hint {
+  color: #d5dee9;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+/* Near me + cost note. */
+.eh-near-me {
+  width: 100%;
+  background: #19283a;
+  border: 1px solid #42566e;
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.eh-near-me:disabled {
+  opacity: 0.6;
+}
+
+.eh-near-me-note {
+  color: #a8b7c8;
+  font-size: 12px;
+  margin: -6px 0 12px;
+}
+
+.eh-cost-note {
+  color: #a8b7c8;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
+.eh-collapsible select {
+  margin-bottom: 12px;
+}
+
+.eh-collapsible select:last-child {
+  margin-bottom: 0;
+}
+
+/* Empty state (never a blank grid). */
+.eh-empty-title {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 14px;
+}
+
+.eh-empty-suggestion {
+  margin-bottom: 6px;
+}
+
+.eh-empty-clear {
+  background: transparent;
+  border: 0;
+  color: var(--eh-accent-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 12px 4px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+/* Discard-changes confirm (mobile draft only). */
+.eh-discard {
+  border-top: 1px solid var(--eh-line);
+  padding: 16px 24px;
+  background: #101a28;
+}
+
+.eh-discard p {
+  margin: 0 0 12px;
+  color: #fff;
+  font-weight: 800;
+}
+
+.eh-discard-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.eh-discard-actions button {
+  flex: 1;
+  padding: 12px 14px;
+  min-height: 44px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+.eh-discard-btn {
+  background: transparent;
+  border: 1px solid #42566e;
+  color: #fff;
+}
+
+/* International option (v1.4.135): a clearly separated row at the top
+   of the State/City section, styled like a sport row so it reads as a
+   selectable filter, not a state. */
+.eh-intl-row {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 9px;
+  background: #19283a;
+  border: 1px solid #42566e;
+  border-radius: 9px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  margin-bottom: 6px;
+}
+
+.eh-intl-row:hover {
+  border-color: var(--eh-line2);
+}
+
+.eh-intl-box {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid #5b6b80;
+  background: #0f1826;
+  color: transparent;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eh-intl-row.eh-intl-selected {
+  background: var(--eh-accent);
+  border-color: var(--eh-accent);
+  color: #171717;
+}
+
+.eh-intl-row.eh-intl-selected .eh-intl-box {
+  background: #171717;
+  border-color: #171717;
+  color: var(--eh-accent);
+}
+
+.eh-intl-row.eh-intl-selected .eh-intl-count {
+  color: #171717;
+}
+
+.eh-intl-name {
+  font-weight: 700;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eh-intl-count {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: #d5dee9;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.eh-intl-note {
+  color: #a8b7c8;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+/* ---------- v1.4.140: glass + glossy filter theme ---------- */
+
+/* Design authority: the approved preview
+   ~/workspace/filter-glass-preview.html (Aman, 27 Nov 2026 ~22:09
+   SGT, "Loved it..Go for it"). The preview's Current/Glass toggle is
+   preview chrome and was NOT ported — the drawer is glass
+   permanently. Style-only: no counting, filter, icon or data change;
+   the facet counts are exactly as the live drawer shows them.
+
+   Tokens (from the preview):
+   - drawer: rgba(13,20,38,0.55) + blur(20px) saturate(1.5),
+     1px rgba(255,255,255,0.16) border, inset 1px top highlight.
+   - chips / rows / search / year toggle: rgba(255,255,255,0.07)
+     (+0.08 for the search) + blur(12px) saturate(1.3),
+     1px rgba(255,255,255,0.14) border, inset 1px top highlight.
+   - glossy gold (Apply, selected sport row, "N selected" bar):
+     linear-gradient(180deg, #f6c453 0%, #e8a83e 45%, #d18f1f 100%)
+     (the bar uses the same gold at 0.92/0.82 alpha).
+   - glossy dark (More/Back): linear-gradient(180deg,
+     rgba(255,255,255,0.14), rgba(255,255,255,0.04)).
+   - sheen: a white gradient fading out at ~55%, painted by ::before
+     over the glossy elements; their children sit above it (z-index 1).
+   Text colours are unchanged from the live drawer: labels #ffffff,
+   counts #d5dee9, accent #e8a83e. */
+
+/* Desktop: the drawer keeps the preview's rounded left corners so the
+   page shows through at the edges. Mobile stays full-screen (no
+   radius, no left border — see the max-width:1023px rule above). */
+@media (min-width: 1024px) {
+  .eh-drawer {
+    border-radius: 16px 0 0 16px;
+  }
+}
+
+/* Glossy sheen: white gradient fading down ~55%, over the glossy
+   gold and glossy dark elements. pointer-events:none so it never
+   blocks a tap; the element's own overflow clips it to the radius. */
+.eh-drawerfoot .eh-primary::before,
+.eh-sport-pager-btn::before,
+.eh-sport-row.eh-sport-selected::before,
+.eh-sport-summary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.14) 55%,
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+
+/* Keep the content above the sheen. The hidden checkbox input inside
+   a selected sport row is excluded — it must stay absolutely
+   positioned and 1px, not become a relative flex item. */
+.eh-drawerfoot .eh-primary > span,
+.eh-sport-pager-btn > span,
+.eh-sport-row.eh-sport-selected > *:not(.eh-sport-input),
+.eh-sport-summary > * {
+  position: relative;
+  z-index: 1;
+}

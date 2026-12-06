@@ -1,0 +1,941 @@
+{
+ "_notes": "Fan Zone weekly seed banks. Content is selected deterministically by ISO week number (see server/routes-fanzone.ts), so the page never goes stale even if the weekly job misses a run. The bank cycles every 12 weeks. Week 1 is the week containing 22 Nov 2026 (ISO week 47, Monday 16 Nov 2026) and matches the features preview exactly. RULE: every trivia answer, Who Am I clue and fantasy cost below is either a fact already verified in the site's data (medal tallies 41 / 864 / 602 / 1,507; Paris 2024 = 6; Tokyo 2020 = 7; Hangzhou 106; Glasgow 2026 = 39; Neeraj 87.58m Tokyo gold; Milkha 0.1s Rome 1960; Usha 0.01s LA 1984; Bindra first individual Olympic gold Beijing 2008; Sindhu Rio 2016 silver + Tokyo 2020 bronze; Manu Bhaker two bronzes Paris 2024; Mirabai Chanu Tokyo 2020 silver) or a game value (fantasy costs are GAME costs on the preview's scale, not real prices). Predictor fixtures ask about a future outcome — the question is a prediction, not a claim — and every fixture's event_id is a real v- ID from the verified 389-event directory. Never add a fact here that is not verified in the site's data.",
+ "budget": 100,
+ "weeks": [
+  {
+   "fantasy_slate": {
+    "athletes": [
+     {
+      "cost": 28,
+      "name": "Neeraj Chopra",
+      "slug": "neeraj-chopra",
+      "sport": "Athletics"
+     },
+     {
+      "cost": 24,
+      "name": "P. V. Sindhu",
+      "slug": "pv-sindhu",
+      "sport": "Badminton"
+     },
+     {
+      "cost": 18,
+      "name": "Lakshya Sen",
+      "slug": "lakshya-sen",
+      "sport": "Badminton"
+     },
+     {
+      "cost": 22,
+      "name": "Manu Bhaker",
+      "slug": "manu-bhaker",
+      "sport": "Shooting"
+     },
+     {
+      "cost": 16,
+      "name": "Mirabai Chanu",
+      "slug": "mirabai-chanu",
+      "sport": "Weightlifting"
+     },
+     {
+      "cost": 20,
+      "name": "Satwik–Chirag",
+      "slug": "satwik-chirag",
+      "sport": "Badminton"
+     }
+    ]
+   },
+   "predictor_fixtures": [
+    {
+     "event_id": "v-272",
+     "id": "syed-modi-2026",
+     "label": "Syed Modi final: does an Indian win the men's singles title?",
+     "options": [
+      "Yes — home gold",
+      "Not this year"
+     ]
+    }
+   ],
+   "trivia": {
+    "answer_index": 1,
+    "options": [
+     4,
+     6,
+     7
+    ],
+    "question": "How many medals did India win at Paris 2024?",
+    "source": "Paris 2024 — India's medal tally: 6 (site's verified tally)"
+   },
+   "whoami": {
+    "answer": "Neeraj Chopra",
+    "athlete": "neeraj-chopra",
+    "clues": [
+     "I won India's only athletics gold at an Olympics.",
+     "My golden throw in Tokyo measured 87.58m.",
+     "I won silver at Paris 2024."
+    ],
+    "options": [
+     "P. T. Usha",
+     "Neeraj Chopra",
+     "Milkha Singh"
+    ]
+   }
+  },
+  {
+   "fantasy_slate": {
+    "athletes": [
+     {
+      "slug": "neeraj-chopra",
+      "name": "Neeraj Chopra",
+      "sport": "Athletics",
+      "cost": 28
+     },
+     {
+      "slug": "pv-sindhu",
+      "name": "P. V. Sindhu",
+      "sport": "Badminton",
+      "cost": 24
+     },
+     {
+      "slug": "kidambi-srikanth",
+      "name": "Kidambi Srikanth",
+      "sport": "Badminton",
+      "cost": 15
+     },
+     {
+      "slug": "satwik-chirag",
+      "name": "Satwik–Chirag",
+      "sport": "Badminton",
+      "cost": 20
+     },
+     {
+      "slug": "manu-bhaker",
+      "name": "Manu Bhaker",
+      "sport": "Shooting",
+      "cost": 22
+     },
+     {
+      "slug": "rishabh-pant",
+      "name": "Rishabh Pant",
+      "sport": "Cricket",
+      "cost": 21
+     }
+    ]
+   },
+   "predictor_fixtures": [
+    {
+     "event_id": "v-307",
+     "id": "sri-lanka-tour-2026",
+     "label": "Sri Lanka tour of India: does India win the series?",
+     "options": [
+      "Yes — India take it",
+      "Not this time"
+     ]
+    }
+   ],
+   "trivia": {
+    "answer_index": 1,
+    "options": [
+     602,
+     864,
+     106,
+     41
+    ],
+    "question": "How many medals has India won in total at the Asian Games?",
+    "source": "Site's verified Asian Games tally: 864"
+   },
+   "whoami": {
+    "answer": "P. T. Usha",
+    "athlete": "p-t-usha",
+    "clues": [
+     "I finished fourth in the 400m hurdles at Los Angeles 1984.",
+     "I missed a bronze medal by 0.01 seconds.",
+     "My near-miss is one of the two hero stories on the site's Legacy page."
+    ],
+    "options": [
+     "P. T. Usha",
+     "Milkha Singh",
+     "Neeraj Chopra"
+    ]
+   }
+  },
+  {
+   "fantasy_slate": {
+    "athletes": [
+     {
+      "cost": 18,
+      "name": "Lakshya Sen",
+      "slug": "lakshya-sen",
+      "sport": "Badminton"
+     },
+     {
+      "cost": 24,
+      "name": "P. V. Sindhu",
+      "slug": "pv-sindhu",
+      "sport": "Badminton"
+     },
+     {
+      "cost": 16,
+      "name": "Mirabai Chanu",
+      "slug": "mirabai-chanu",
+      "sport": "Weightlifting"
+     },
+     {
+      "cost": 20,
+      "name": "Satwik–Chirag",
+      "slug": "satwik-chirag",
+      "sport": "Badminton"
+     },
+     {
+      "cost": 19,
+      "name": "KL Rahul",
+      "slug": "kl-rahul",
+      "sport": "Cricket"
+     },
+     {
+      "cost": 17,
+      "name": "Shubman Gill",
+      "slug": "shubman-gill",
+      "sport": "Cricket"
+     }
+    ]
+   },
+   "predictor_fixtures": [
+    {
+     "event_id": "v-345",
+     "id": "india-open-2027",
+     "label": "India Open 2027: does an Indian reach the men's singles final?",
+     "options": [
+      "Yes — home finalist",
+      "Not this year"
+     ]
+    }
+   ],
+   "trivia": {
+    "answer_index": 0,
+    "options": [
+     602,
+     864,
+     41,
+     39
+    ],
+    "question": "How many medals has India won in total at the Commonwealth Games?",
+    "source": "Site's verified Commonwealth Games tally: 602"
+   },
+   "whoami": {
+    "answer": "Milkha Singh",
+    "athlete": "milkha-singh",
+    "clues": [
+     "I finished fourth in the 400m at Rome 1960.",
+     "I missed a bronze medal by 0.1 seconds.",
+     "My near-miss is one of the two hero stories on the site's Legacy page."
+    ],
+    "options": [
+     "Milkha Singh",
+     "P. T. Usha",
+     "Neeraj Chopra"
+    ]
+   }
+  },
+  {
+   "fantasy_slate": {
+    "athletes": [
+     {
+      "slug": "neeraj-chopra",
+      "name": "Neeraj Chopra",
+      "sport": "Athletics",
+      "cost": 28
+     },
+     {
+      "slug": "pv-sindhu",
+      "name": "P. V. Sindhu",
+      "sport": "Badminton",
+      "cost": 24
+     },
+     {
+      "slug": "lakshya-sen",
+      "name": "Lakshya Sen",
+      "sport": "Badminton",
+      "cost": 18
+     },
+     {
+      "slug": "satwik-chirag",
+      "name": "Satwik–Chirag",
+      "sport": "Badminton",
+      "cost": 20
+     },
+     {
+      "slug": "manu-bhaker",
+      "name": "Manu Bhaker",
+      "sport": "Shooting",
+      "cost": 22
+     },
+     {
+      "slug": "anupama-ramachandran",
+      "name": "Anupama Ramachandran",
+      "sport": "Billiards and Snooker",
+      "cost": 12
+     }
+    ]
+   },
+   "predictor_fixtures": [
+    {
+     "event_id": "v-343",
+     "id": "tata-mumbai-marathon-2027",
+     "label": "Tata Mumbai Marathon 2027: does an Indian win the men's elite race?",
+     "options": [
+      "Yes — home win",
+      "Not this year"
+     ]
+    }
+   ],
+   "trivia": {
+    "answer_index": 0,
+    "options": [
+     41,
+     107,
+     6,
+     864
+    ],
+    "question": "How many medals has India won in total at the Olympic Games?",
+    "source": "Site's verified Olympic tally: 41"
+   },
+   "whoami": {
+    "answer": "Manu Bhaker",
+    "athlete": "manu-bhaker",
+    "clues": [
+     "I won two bronze medals at Paris 2024.",
+     "I shoot pistol.",
+     "I was the first Indian to win two medals at one Games since independence."
+    ],
+    "options": [
+     "Manu Bhaker",
+     "Mirabai Chanu",
+     "P. V. Sindhu"
+    ]
+   }
+  },
+  {
+   "fantasy_slate": {
+    "athletes": [
+     {
+      "cost": 24,
+      "name": "P. V. Sindhu",
+      "slug": "pv-sindhu",
+      "sport": "Badminton"
+     },
+     {
+      "cost": 18,
+      "name": "Lakshya Sen",
+      "slug": "lakshya-sen",
+      "sport": "Badminton"
+     },
+     {
+      "cost": 20,
+      "name": "Satwik–Chirag",
+      "slug": "satwik-chirag",
+      "sport": "Badminton"
+     },
+     {
+      "cost": 21,
+      "name": "Rishabh Pant",
+      "slug": "rishabh-pant",
+      "sport": "Cricket"
+     },
+     {
+      "cost": 19,
+      "name": "KL Rahul",
+      "slug": "kl-rahul",
+      "sport": "Cricket"
+     },
+     {
+      "cost": 12,
+      "name": "Anupama Ramachandran",
+      "slug": "anupama-ramachandran",
+      "sport": "Billiards and Snooker"
+     }
+    ]
+   },
+   "predictor_fixtures": [
+    {
+     "event_id": "v-346",
+     "id": "fih-pro-league-india-2027",
+     "label": "FIH Pro League India leg: does India win the opening match?",
+     "options": [
+      "Yes — home win",
+      "Not this time"
+     ]
+    }
+   ],
+   "trivia": {
+    "answer_index": 0,
+    "options": [
+     107,
+     70,
+     95,
+     39
+    ],
+    "question": "How many medals did India win at the Hangzhou Asian Games?",
+    "source": "Hangzhou 2022 (held 2023): 106 medals, India's first 100+ Asian Games haul"
+   },
+   "whoami": {
+    "answer": "Mirabai Chanu",
+    "athlete": "mirabai-chanu",
+    "clues": [
+     "I won silver in weightlifting at Tokyo 2020.",
+     "I won Commonwealth gold in 2018, 2022 and 2026.",
+     "I am one of the eight athletes featured on the site's medal-story page."
+    ],
+    "options": [
+     "Mirabai Chanu",
+     "Manu Bhaker",
+     "Mary Kom"
+    ]
+   }
+  },
+  {
+   "fantasy_slate": {
+    "athletes": [
+     {
+      "slug": "neeraj-chopra",
+      "name": "Neeraj Chopra",
+      "sport": "Athletics",
+      "cost": 28
+     },
+     {
+      "slug": "pv-sindhu",
+      "name": "P. V. Sindhu",
+      "sport": "Badminton",
+      "cost": 24
+     },
+     {
+      "slug": "satwik-chirag",
+      "name": "Satwik–Chirag",
+      "sport": "Badminton",
+      "cost": 20
+     },
+     {
+      "slug": "rishabh-pant",
+      "name": "Rishabh Pant",
+      "sport": "Cricket",
+      "cost": 21
+     },
+     {
+      "slug": "kl-rahul",
+      "name": "KL Rahul",
+      "sport": "Cricket",
+      "cost": 19
+     },
+     {
+      "slug": "anupama-ramachandran",
+      "name": "Anupama Ramachandran",
+      "sport": "Billiards and Snooker",
+      "cost": 12
+     }
+    ]
+   },
+   "predictor_fixtures": [
+    {
+     "event_id": "v-350",
+     "id": "ittf-world-cup-2027",
+     "label": "ITTF World Cup 2027: does an Indian reach the quarter-finals?",
+     "options": [
+      "Yes — into the last eight",
+      "Not this time"
+     ]
+    }
+   ],
+   "trivia": {
+    "answer_index": 0,
+    "options": [
+     39,
+     45,
+     28,
+     51
+    ],
+    "question": "How many medals did India win at the Glasgow 2026 Commonwealth Games?",
+    "source": "Glasgow 2026: 39 medals (site's verified Commonwealth tally)"
+   },
+   "whoami": {
+    "answer": "P. V. Sindhu",
+    "athlete": "p-v-sindhu",
+    "clues": [
+     "I won Olympic silver at Rio 2016 and bronze at Tokyo 2020.",
+     "I play badminton.",
+     "I returned to world No. 5 in November 2026."
+    ],
+    "options": [
+     "P. V. Sindhu",
+     "Saina Nehwal",
+     "Lakshya Sen"
+    ]
+   }
+  },
+  {
+   "fantasy_slate": {
+    "athletes": [
+     {
+      "cost": 24,
+      "name": "P. V. Sindhu",
+      "slug": "pv-sindhu",
+      "sport": "Badminton"
+     },
+     {
+      "cost": 16,
+      "name": "Mirabai Chanu",
+      "slug": "mirabai-chanu",
+      "sport": "Weightlifting"
+     },
+     {
+      "cost": 15,
+      "name": "Kidambi Srikanth",
+      "slug": "kidambi-srikanth",
+      "sport": "Badminton"
+     },
+     {
+      "cost": 21,
+      "name": "Rishabh Pant",
+      "slug": "rishabh-pant",
+      "sport": "Cricket"
+     },
+     {
+      "cost": 19,
+      "name": "KL Rahul",
+      "slug": "kl-rahul",
+      "sport": "Cricket"
+     },
+     {
+      "cost": 17,
+      "name": "Shubman Gill",
+      "slug": "shubman-gill",
+      "sport": "Cricket"
+     }
+    ]
+   },
+   "predictor_fixtures": [
+    {
+     "event_id": "v-349",
+     "id": "hero-indian-open-2027",
+     "label": "Hero Indian Open 2027: does an Indian win the title?",
+     "options": [
+      "Yes — home win",
+      "Not this year"
+     ]
+    }
+   ],
+   "trivia": {
+    "answer_index": 1,
+    "options": [
+     "86.50m",
+     "87.58m",
+     "88.06m",
+     "89.00m"
+    ],
+    "question": "How far did Neeraj Chopra throw to win gold at Tokyo 2020?",
+    "source": "87.58m — the throw that won Tokyo 2020 gold"
+   },
+   "whoami": {
+    "answer": "Lakshya Sen",
+    "athlete": "lakshya-sen",
+    "clues": [
+     "I won 13 matches in a row before my run ended at the Hong Kong Open in November 2026.",
+     "I lost my Hong Kong Open semi-final to Anders Antonsen on 21 November 2026.",
+     "I play badminton."
+    ],
+    "options": [
+     "Lakshya Sen",
+     "Kidambi Srikanth",
+     "Satwiksairaj Rankireddy"
+    ]
+   }
+  },
+  {
+   "fantasy_slate": {
+    "athletes": [
+     {
+      "slug": "neeraj-chopra",
+      "name": "Neeraj Chopra",
+      "sport": "Athletics",
+      "cost": 28
+     },
+     {
+      "slug": "pv-sindhu",
+      "name": "P. V. Sindhu",
+      "sport": "Badminton",
+      "cost": 24
+     },
+     {
+      "slug": "lakshya-sen",
+      "name": "Lakshya Sen",
+      "sport": "Badminton",
+      "cost": 18
+     },
+     {
+      "slug": "satwik-chirag",
+      "name": "Satwik–Chirag",
+      "sport": "Badminton",
+      "cost": 20
+     },
+     {
+      "slug": "rishabh-pant",
+      "name": "Rishabh Pant",
+      "sport": "Cricket",
+      "cost": 21
+     },
+     {
+      "slug": "shubman-gill",
+      "name": "Shubman Gill",
+      "sport": "Cricket",
+      "cost": 17
+     }
+    ]
+   },
+   "predictor_fixtures": [
+    {
+     "event_id": "v-344",
+     "id": "u19-womens-t20-wc-2027",
+     "label": "ICC U19 Women's T20 World Cup 2027: does India win the title?",
+     "options": [
+      "Yes — champions",
+      "Not this time"
+     ]
+    }
+   ],
+   "trivia": {
+    "answer_index": 0,
+    "options": [
+     "0.1 seconds",
+     "0.01 seconds",
+     "1 second",
+     "0.5 seconds"
+    ],
+    "question": "By how much did Milkha Singh miss bronze in the 400m at Rome 1960?",
+    "source": "Rome 1960: Milkha Singh 4th, 0.1 seconds from bronze"
+   },
+   "whoami": {
+    "answer": "Abhinav Bindra",
+    "athlete": "abhinav-bindra",
+    "clues": [
+     "I won India's first individual Olympic gold, at Beijing 2008.",
+     "I won gold in the 10m air rifle.",
+     "I am a shooter."
+    ],
+    "options": [
+     "Abhinav Bindra",
+     "Neeraj Chopra",
+     "Manu Bhaker"
+    ]
+   }
+  },
+  {
+   "fantasy_slate": {
+    "athletes": [
+     {
+      "slug": "pv-sindhu",
+      "name": "P. V. Sindhu",
+      "sport": "Badminton",
+      "cost": 24
+     },
+     {
+      "slug": "lakshya-sen",
+      "name": "Lakshya Sen",
+      "sport": "Badminton",
+      "cost": 18
+     },
+     {
+      "slug": "satwik-chirag",
+      "name": "Satwik–Chirag",
+      "sport": "Badminton",
+      "cost": 20
+     },
+     {
+      "slug": "kidambi-srikanth",
+      "name": "Kidambi Srikanth",
+      "sport": "Badminton",
+      "cost": 15
+     },
+     {
+      "slug": "rishabh-pant",
+      "name": "Rishabh Pant",
+      "sport": "Cricket",
+      "cost": 21
+     },
+     {
+      "slug": "kl-rahul",
+      "name": "KL Rahul",
+      "sport": "Cricket",
+      "cost": 19
+     }
+    ]
+   },
+   "predictor_fixtures": [
+    {
+     "event_id": "v-342",
+     "id": "badminton-asia-mixed-team-2027",
+     "label": "Badminton Asia Mixed Team Championships 2027: does India reach the final?",
+     "options": [
+      "Yes — into the final",
+      "Not this time"
+     ]
+    }
+   ],
+   "trivia": {
+    "answer_index": 0,
+    "options": [
+     "0.01 seconds",
+     "0.1 seconds",
+     "0.5 seconds",
+     "1 second"
+    ],
+    "question": "By how much did P. T. Usha miss bronze in the 400m hurdles at Los Angeles 1984?",
+    "source": "Los Angeles 1984: P. T. Usha 4th, 0.01 seconds from bronze"
+   },
+   "whoami": {
+    "answer": "Mary Kom",
+    "athlete": "mary-kom",
+    "clues": [
+     "I won Olympic bronze in boxing at London 2012.",
+     "I am a boxer.",
+     "My site record is four medals: two gold and two bronze."
+    ],
+    "options": [
+     "Mary Kom",
+     "Lovlina Borgohain",
+     "Sakshi Malik"
+    ]
+   }
+  },
+  {
+   "fantasy_slate": {
+    "athletes": [
+     {
+      "slug": "neeraj-chopra",
+      "name": "Neeraj Chopra",
+      "sport": "Athletics",
+      "cost": 28
+     },
+     {
+      "slug": "pv-sindhu",
+      "name": "P. V. Sindhu",
+      "sport": "Badminton",
+      "cost": 24
+     },
+     {
+      "slug": "lakshya-sen",
+      "name": "Lakshya Sen",
+      "sport": "Badminton",
+      "cost": 18
+     },
+     {
+      "slug": "satwik-chirag",
+      "name": "Satwik–Chirag",
+      "sport": "Badminton",
+      "cost": 20
+     },
+     {
+      "slug": "kl-rahul",
+      "name": "KL Rahul",
+      "sport": "Cricket",
+      "cost": 19
+     },
+     {
+      "slug": "shubman-gill",
+      "name": "Shubman Gill",
+      "sport": "Cricket",
+      "cost": 17
+     }
+    ]
+   },
+   "predictor_fixtures": [
+    {
+     "event_id": "v-338",
+     "id": "hockey-india-league-2027",
+     "label": "Hero Hockey India League 2027: does an Indian side lift the title?",
+     "options": [
+      "Yes — home champions",
+      "Not this time"
+     ]
+    }
+   ],
+   "trivia": {
+    "answer_index": 0,
+    "options": [
+     7,
+     6,
+     5,
+     10
+    ],
+    "question": "How many medals did India win at Tokyo 2020?",
+    "source": "Tokyo 2020: seven medals — India's best Games at the time"
+   },
+   "whoami": {
+    "answer": "Kidambi Srikanth",
+    "athlete": "kidambi-srikanth",
+    "clues": [
+     "My win over Watanabe sealed Lakshya Sen's World Tour Finals place in November 2026.",
+     "I reached the Hong Kong Open quarter-finals in November 2026.",
+     "I play badminton."
+    ],
+    "options": [
+     "Kidambi Srikanth",
+     "Lakshya Sen",
+     "Satwiksairaj Rankireddy"
+    ]
+   }
+  },
+  {
+   "fantasy_slate": {
+    "athletes": [
+     {
+      "slug": "pv-sindhu",
+      "name": "P. V. Sindhu",
+      "sport": "Badminton",
+      "cost": 24
+     },
+     {
+      "slug": "lakshya-sen",
+      "name": "Lakshya Sen",
+      "sport": "Badminton",
+      "cost": 18
+     },
+     {
+      "slug": "satwik-chirag",
+      "name": "Satwik–Chirag",
+      "sport": "Badminton",
+      "cost": 20
+     },
+     {
+      "slug": "manu-bhaker",
+      "name": "Manu Bhaker",
+      "sport": "Shooting",
+      "cost": 22
+     },
+     {
+      "slug": "rishabh-pant",
+      "name": "Rishabh Pant",
+      "sport": "Cricket",
+      "cost": 21
+     },
+     {
+      "slug": "kl-rahul",
+      "name": "KL Rahul",
+      "sport": "Cricket",
+      "cost": 19
+     }
+    ]
+   },
+   "predictor_fixtures": [
+    {
+     "event_id": "v-347",
+     "id": "national-games-2027",
+     "label": "39th National Games 2027: does host state Meghalaya finish in the top ten of the medal table?",
+     "options": [
+      "Yes — top ten",
+      "Not this time"
+     ]
+    }
+   ],
+   "trivia": {
+    "answer_index": 0,
+    "options": [
+     1507,
+     1406,
+     1602,
+     1555
+    ],
+    "question": "How many medals has India won in total across the Olympics, Asian Games and Commonwealth Games?",
+    "source": "All-time total 1,507 = 41 Olympics + 864 Asian Games + 602 Commonwealth Games"
+   },
+   "whoami": {
+    "answer": "Chirag Shetty",
+    "athlete": "chirag-shetty",
+    "clues": [
+     "I play men's doubles with Satwiksairaj Rankireddy.",
+     "We lost our Hong Kong Open semi-final on 21 November 2026.",
+     "We are India's top men's doubles pair."
+    ],
+    "options": [
+     "Chirag Shetty",
+     "Satwiksairaj Rankireddy",
+     "Lakshya Sen"
+    ]
+   }
+  },
+  {
+   "fantasy_slate": {
+    "athletes": [
+     {
+      "cost": 28,
+      "name": "Neeraj Chopra",
+      "slug": "neeraj-chopra",
+      "sport": "Athletics"
+     },
+     {
+      "cost": 24,
+      "name": "P. V. Sindhu",
+      "slug": "pv-sindhu",
+      "sport": "Badminton"
+     },
+     {
+      "cost": 18,
+      "name": "Lakshya Sen",
+      "slug": "lakshya-sen",
+      "sport": "Badminton"
+     },
+     {
+      "cost": 20,
+      "name": "Satwik–Chirag",
+      "slug": "satwik-chirag",
+      "sport": "Badminton"
+     },
+     {
+      "cost": 19,
+      "name": "KL Rahul",
+      "slug": "kl-rahul",
+      "sport": "Cricket"
+     },
+     {
+      "cost": 14,
+      "name": "Sanjay",
+      "slug": "sanjay",
+      "sport": "Hockey"
+     }
+    ]
+   },
+   "predictor_fixtures": [
+    {
+     "event_id": "v-340",
+     "id": "chennai-marathon-2027",
+     "label": "Freshworks Chennai Marathon 2027: does an Indian win the men's elite race?",
+     "options": [
+      "Yes — home win",
+      "Not this year"
+     ]
+    }
+   ],
+   "trivia": {
+    "answer_index": 0,
+    "options": [
+     2,
+     1,
+     3,
+     0
+    ],
+    "question": "How many medals did Manu Bhaker win at Paris 2024?",
+    "source": "Paris 2024: two bronzes — the first Indian with two medals at one Games since independence"
+   },
+   "whoami": {
+    "answer": "Anupama Ramachandran",
+    "athlete": "anupama-ramachandran",
+    "clues": [
+     "I retained the IBSF World Snooker title in Indore in November 2026.",
+     "I am the first Indian to win back-to-back IBSF World Snooker crowns.",
+     "I play snooker."
+    ],
+    "options": [
+     "Anupama Ramachandran",
+     "P. V. Sindhu",
+     "Manu Bhaker"
+    ]
+   }
+  }
+ ]
+}

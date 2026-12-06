@@ -1,0 +1,488 @@
+/* Ported verbatim from the approved Redesign 1 revised preview
+   (entry-i-redesign-1-revised.html, 17 Nov 2026 22:42 SGT — hexagon orbit hero
+   with real flag/photo backgrounds, defining moments, 138 champions, sport-wise
+   medals, 155 near misses, "And the Quest Continues").
+   Only changes: every selector is scoped under .legacy-hub so the preview's
+   global rules (body, button, section, :root vars) cannot leak into the site
+   shell; keyframes are prefixed lh-; border declarations carry !important
+   (the site shell has a global `border-color: transparent !important` rule);
+   the hidden .orbit and its spin keyframes are dropped with the honeycomb.
+   Fonts: Barlow / Barlow Condensed are already self-hosted by the site
+   (client/src/fonts.css), so the preview's Google Fonts <link> is not needed.
+   The preview's italic 700 renders as the browser's synthesized oblique,
+   as the site's own italic logo already does.
+   v1.4.36: two shell-collision fixes (the preview has neither): the moments
+   dial's .ring gets box-shadow:none (Tailwind's .ring utility draws a blue
+   3px ring shadow), and h4/p get margin:revert (Tailwind's preflight zeroes
+   the browser-default margins the preview relies on for athlete names,
+   tournament names and bare <p>).
+   v1.4.37 (Aman approved): the hero text gets 18px side padding
+   (.hero-in padding 74px/64px 18px 150px/120px) — the preview's own
+   .hero-in shorthand zeroed the .wrap's side padding, so the phone hero
+   text sat flush against the screen edge. The preview file was synced
+   with the same change. */
+
+/* White-stripe fix (v1.4.46, same option-(a) pattern as v1.4.32's
+   body.nm-page rule): while on /legacy the body behind the
+   page-to-footer gap is the page's own dark tone (#070b17, the
+   .legacy-hub --ink) in both themes. The 128px gap (84px
+   .pb-safe-bottom padding + 44px footer margin-top) is transparent,
+   so the light theme's cream body (#FBF8F3) showed through as a
+   white band. Spacing is unchanged; the class is added by the page
+   component on mount and removed on unmount. This is the file's one
+   unscoped rule (everything else is scoped under .legacy-hub) —
+   the body is outside the page root, so the rule must be unscoped.
+   Each selector here outranks its theme-body rule, so it wins in
+   both modes regardless of stylesheet order. */
+.dark body.legacy-page,
+html[data-theme="dark"] body.legacy-page,
+html[data-theme="light"] body.legacy-page,
+html:not(.dark) body.legacy-page {
+  background-color: #070b17;
+  background-image: none;
+}
+
+.legacy-hub{--ink:#070b17;--ink2:#0c1226;--panel:#101733;--line:#27305a;--text:#eef1fb;--muted:#a3acc9;--saf:#ff9933;--grn:#2fb35a;--gold:#f2c14e;--silver:#ccd6e8;--bronze:#d08a4e;--oly:#ff9933;--asi:#4aa8ff;--cwg:#43d68a;color-scheme:dark;box-sizing:border-box;}
+@media (prefers-color-scheme:dark){.legacy-hub :root:not([data-theme="light"]){color-scheme:dark;}}
+.legacy-hub *, .legacy-hub *::before, .legacy-hub *::after{box-sizing:inherit;}
+.legacy-hub{margin:0;background:var(--ink);color:var(--text);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:hidden;background-image:radial-gradient(900px 500px at 80% -5%,rgba(255,153,51,.18),transparent 60%),radial-gradient(700px 500px at 0% 10%,rgba(74,168,255,.14),transparent 60%);}
+.legacy-hub h1, .legacy-hub h2, .legacy-hub h3, .legacy-hub .cd{font-family:"Barlow Condensed",Barlow,sans-serif;margin:0;}
+/* v1.4.36: Tailwind's preflight zeroes every heading/paragraph margin, but
+   the preview relies on the browser's default margins for h4 (athlete names,
+   tournament names, moments slide names) and for bare <p> (near-miss story,
+   athlete-overlay tally). `revert` restores the UA value. The preview's own
+   explicit margin rules (all class-based, more specific) still win. */
+.legacy-hub h4,.legacy-hub p{margin:revert;}
+.legacy-hub button{font:inherit;color:inherit;background:none;border:0 !important;cursor:pointer;padding:0;}
+.legacy-hub .wrap{max-width:1180px;margin:0 auto;padding:0 18px;}
+.legacy-hub a{color:inherit;text-decoration:none;}
+.legacy-hub /* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:#070b17;backdrop-filter:blur(12px);border-bottom:1px solid var(--line) !important;}
+.legacy-hub nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px;}
+.legacy-hub .logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-weight:700;font-size:24px;letter-spacing:.02em;font-style:italic;}
+.legacy-hub .logo i{width:34px;height:20px;background:linear-gradient(110deg,var(--saf) 0 34%,#fff 34% 62%,var(--grn) 62%);transform:skewX(-24deg);border-radius:3px;}
+.legacy-hub .logo small{display:block;font:500 10px Barlow;font-style:normal;color:var(--muted);letter-spacing:.04em;margin-top:-4px;}
+.legacy-hub .links{display:flex;gap:22px;font-weight:500;}
+.legacy-hub .links a{padding:19px 0;border-bottom:2px solid transparent !important;color:var(--muted);}
+.legacy-hub .links a:hover, .legacy-hub .links a.on{color:#fff;border-color:var(--saf) !important;}
+@media(max-width:760px){.legacy-hub .links{display:none;}}
+.legacy-hub /* hero */
+.hero{position:relative;overflow:hidden;background:#070b17;}
+/* v1.4.62: anchor targets must land below the sticky site header (60px
+   desktop, 100px phone — measured live). Without this, the hero CTA's
+   native scroll puts #moments' top edge at y=0, hidden behind the
+   header. scroll-margin-top also serves the runtime's scrollIntoView()
+   calls (e.g. bar click -> #athletes). */
+.legacy-hub section[id]{scroll-margin-top:76px;}
+@media(max-width:900px){.legacy-hub section[id]{scroll-margin-top:116px;}}
+.legacy-hub .hero-bg{position:absolute;inset:0;background:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/The_waving_Indian_flag.jpg/1920px-The_waving_Indian_flag.jpg") 70% 30%/cover no-repeat;}
+.legacy-hub .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,23,.93) 0%,rgba(7,11,23,.75) 42%,rgba(7,11,23,.2) 68%,rgba(7,11,23,.45) 100%),linear-gradient(0deg,#070b17 2%,transparent 36%);}
+.legacy-hub .hero-in{position:relative;z-index:1;padding:74px 18px 150px;}
+@media(max-width:900px){.legacy-hub .hero-in{padding:64px 18px 120px;}}
+.legacy-hub .kick{font:600 15px "Barlow Condensed";letter-spacing:.22em;color:var(--saf);margin:0 0 6px;text-transform:uppercase;}
+.legacy-hub h1{font-size:clamp(46px,8vw,86px);line-height:.95;font-style:italic;font-weight:700;text-transform:uppercase;}
+.legacy-hub h1 em{color:var(--saf);}
+.legacy-hub h1 b{color:var(--saf);}
+.legacy-hub .lede{color:var(--muted);max-width:440px;font-size:18px;margin:14px 0 22px;}
+.legacy-hub .cta{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--saf) !important;border-radius:999px;padding:11px 20px;font-weight:600;transition:.25s;}
+.legacy-hub .cta:hover{background:var(--saf);color:#1a1002;transform:translateX(4px);}
+.legacy-hub /* medal hub */
+.stage{container-type:inline-size;position:relative;width:100%;max-width:920px;margin:-110px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px;z-index:3;}
+.legacy-hub .core, .legacy-hub .sat{position:relative;border:0 !important;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:grid;place-content:center;text-align:center;cursor:pointer;transition:transform .35s,filter .35s;}
+.legacy-hub .core{grid-column:1/-1;justify-self:center;width:min(360px,80%);aspect-ratio:1.18;z-index:2;margin-bottom:-48px;background:linear-gradient(180deg,#e9c886,#a67c33);filter:drop-shadow(0 0 12px rgba(255,153,51,.35));animation:lh-pulse 3.6s ease-in-out infinite;}
+@keyframes lh-pulse{50%{filter:drop-shadow(0 0 16px rgba(255,153,51,.45))}}
+.legacy-hub .core:hover{transform:scale(1.04);}
+.legacy-hub .core .lab{font:600 2.4cqw "Barlow Condensed";letter-spacing:.14em;color:#ffd9a8;}
+.legacy-hub .core .num{font:700 9.5cqw/1 "Barlow Condensed";margin:.6cqw 0;text-shadow:0 2px 14px rgba(0,0,0,.45);}
+.legacy-hub .gsb{display:flex;gap:2.4cqw;justify-content:center;font:600 2.6cqw "Barlow Condensed";}
+.legacy-hub .gsb span{display:flex;flex-direction:column;align-items:center;gap:.4cqw;}
+.legacy-hub .m{width:3.2cqw;height:3.2cqw;border-radius:50%;display:inline-block;box-shadow:inset -1px -2px 3px rgba(0,0,0,.35);}
+.legacy-hub .m.g{background:var(--gold);}
+.legacy-hub .m.s{background:var(--silver);}
+.legacy-hub .m.b{background:var(--bronze);}
+.legacy-hub .hint{font-size:2.1cqw;color:var(--muted);margin-top:1.2cqw;}
+.legacy-hub .sat{aspect-ratio:1.15;z-index:1;background:var(--c);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c) 40%,transparent));animation:lh-bob 5s ease-in-out infinite;}
+.legacy-hub .sat:hover, .legacy-hub .sat:focus-visible{transform:scale(1.06);filter:drop-shadow(0 0 12px var(--c));}
+.legacy-hub .sat.oly{--c:#eda25f;margin-right:-20px;}
+.legacy-hub .sat.asi{--c:#82b4e6;z-index:3;animation-delay:-1.6s;}
+.legacy-hub .sat.cwg{--c:#7fc7a2;margin-left:-20px;animation-delay:-3.2s;}
+@keyframes lh-bob{50%{translate:0 -1.4cqw}}
+.legacy-hub .sat .nm{font:600 2.4cqw "Barlow Condensed";letter-spacing:.1em;text-transform:uppercase;color:#fff;line-height:1.1;max-width:90%;margin:0 auto;}
+.legacy-hub .sat .num{font:700 7.6cqw/1.05 "Barlow Condensed";text-shadow:0 2px 14px rgba(0,0,0,.45);}
+.legacy-hub .sat .vd{font-size:2.1cqw;color:var(--c);font-weight:600;white-space:nowrap;}
+.legacy-hub .hexbg{position:absolute;inset:2px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);z-index:0;}
+.legacy-hub .core .hexbg{background:radial-gradient(circle at 50% 22%,#3a2c10,#0a1030 78%);}
+.legacy-hub .sat .hexbg{filter:saturate(.85);}
+.legacy-hub .sat.oly .hexbg{background:linear-gradient(180deg,rgba(10,16,48,.18),rgba(10,16,48,.68)),url("https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg/1280px-Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg") center 30%/cover;}
+.legacy-hub .sat.asi .hexbg{background:linear-gradient(180deg,rgba(10,16,48,.18),rgba(10,16,48,.68)),url("https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Hangzhou_Skyline_against_the_West_Lake.png/1280px-Hangzhou_Skyline_against_the_West_Lake.png") center/cover;}
+.legacy-hub .sat.cwg .hexbg{background:linear-gradient(180deg,rgba(10,16,48,.18),rgba(10,16,48,.68)),url("https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Olympic_Stadium_%287724386874%29.jpg/1280px-Olympic_Stadium_%287724386874%29.jpg") center/cover;}
+.legacy-hub .sheen{position:absolute;inset:2px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);z-index:1;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.15) 46%,rgba(255,255,255,.04) 58%,rgba(255,255,255,0) 72%),linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 42%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06);}
+.legacy-hub .core>*:not(.hexbg):not(.sheen), .legacy-hub .sat>*:not(.hexbg):not(.sheen){position:relative;z-index:2;}
+/* v1.4.74 (M28): the core's medal split + "Tap to explore" hint were painted
+   over by the bobbing Asian Games hexagon (z-3) — lift them above it. */
+.legacy-hub .core>*:not(.hexbg):not(.sheen).hint,.legacy-hub .core>*:not(.hexbg):not(.sheen).gsb{z-index:5;}
+.legacy-hub .lg{display:block;margin:0 auto .8cqw;height:auto;}
+.legacy-hub .core .lg{width:6cqw;}
+.legacy-hub .sat .lg{width:8.5cqw;}
+@media(max-width:640px){.legacy-hub .stage{aspect-ratio:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;container-type:normal;padding:0 10px;margin:-64px auto 0;}
+.legacy-hub .core{position:relative;left:auto;top:auto;margin:0 auto -8px;width:64vw;max-width:290px;grid-column:1/-1;}
+.legacy-hub .sat{position:relative;left:auto!important;top:auto!important;margin:0;width:100%;height:auto;aspect-ratio:1;max-width:120px;justify-self:center;}
+.legacy-hub .sat.oly{margin-right:-8px;}
+.legacy-hub .sat.cwg{margin-left:-8px;}
+.legacy-hub .core .lab{font-size:15px;}
+.legacy-hub .core .num{font-size:clamp(46px,16vw,70px);}
+.legacy-hub .gsb{font-size:16px;gap:12px;}
+.legacy-hub .m{width:15px;height:15px;}
+.legacy-hub .hint{font-size:12px;}
+.legacy-hub .sat .nm{font-size:10px;}
+.legacy-hub .sat .num{font-size:26px;}
+.legacy-hub .sat .vd{font-size:9px;}
+.legacy-hub .core .lg{width:42px;}
+.legacy-hub .sat .lg{width:28px;}
+@keyframes lh-bob{50%{translate:0 -4px}}}
+.legacy-hub /* sections */
+section{padding:34px 0 6px;}
+.legacy-hub .sh{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-bottom:16px;}
+.legacy-hub .sh h2{font-size:clamp(30px,4.6vw,44px);text-transform:uppercase;font-weight:700;line-height:1;}
+.legacy-hub .sh p{color:var(--muted);margin:0;}
+.legacy-hub .panels{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;}
+@media(max-width:980px){.legacy-hub .panels{grid-template-columns:1fr;}}
+.legacy-hub .panel{position:relative;background:linear-gradient(160deg,#131c40,#0b1130);border:1px solid var(--line) !important;border-radius:18px;padding:18px;overflow:hidden;}
+.legacy-hub .panel::before{content:"";position:absolute;inset:-40% -20% auto auto;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,153,51,.16),transparent 65%);animation:lh-drift 14s ease-in-out infinite alternate;pointer-events:none;}
+@keyframes lh-drift{to{transform:translate(-90px,70px)}}
+.legacy-hub .ph{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.legacy-hub .ph h3{font-size:25px;text-transform:uppercase;color:var(--saf);line-height:1;}
+.legacy-hub .ph small{display:block;color:var(--muted);font:400 14px Barlow;}
+.legacy-hub .ph .sp{flex:1;}
+.legacy-hub .arr{width:40px;height:40px;border-radius:50%;border:1px solid var(--line) !important;background:rgba(255,255,255,.04);display:grid;place-items:center;font-size:18px;transition:.2s;}
+.legacy-hub .arr:hover{background:var(--saf);color:#1a1002;transform:scale(1.1);}
+.legacy-hub /* defining moments */
+.dm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;}
+@media(max-width:620px){.legacy-hub .dm{grid-template-columns:1fr;}}
+.legacy-hub .ringbox{--S:min(320px,82vw);--R:calc(var(--S)/2 - 24px);position:relative;width:var(--S);height:var(--S);margin:auto;}
+.legacy-hub .ringbox::before{content:"";position:absolute;inset:24px;border-radius:50%;border:1px dashed rgba(255,255,255,.2) !important;}
+/* v1.4.36: box-shadow:none neutralises Tailwind's `.ring` utility, which
+   otherwise draws a blue 3px ring shadow around the moments dial — the
+   preview's dial has no shadow. */
+.legacy-hub .ring{position:absolute;inset:0;transition:transform .9s cubic-bezier(.5,0,.2,1);box-shadow:none;}
+.legacy-hub .nd{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;transform:rotate(var(--a)) translateY(calc(var(--R)*-1)) rotate(calc(var(--a)*-1));background:#121a3a;box-shadow:0 0 0 2px var(--c);}
+.legacy-hub .nd span{display:grid;place-items:center;width:100%;height:100%;font:700 13px "Barlow Condensed";letter-spacing:.02em;transform:rotate(var(--rot,0deg));transition:transform .9s cubic-bezier(.5,0,.2,1),scale .4s;}
+.legacy-hub .nd.on{background:var(--c);color:#111;box-shadow:0 0 0 3px #fff,0 0 28px var(--c);z-index:2;}
+.legacy-hub .nd.on span{scale:1.18;}
+.legacy-hub .nd:hover span{scale:1.2;}
+.legacy-hub .hub{position:absolute;inset:23%;border-radius:50%;display:grid;place-content:center;text-align:center;padding:10px;background:radial-gradient(circle at 50% 25%,#1d2858,#0a1030);box-shadow:inset 0 0 30px rgba(255,153,51,.18),0 0 40px rgba(0,0,0,.5);}
+.legacy-hub .hub .yr{font:700 clamp(40px,12vw,58px)/1 "Barlow Condensed";color:var(--saf);}
+.legacy-hub .hub .vn{font-size:12px;color:var(--muted);max-width:130px;}
+.legacy-hub .float{perspective:900px;}
+.legacy-hub .card3{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s;animation:lh-fl 6s ease-in-out infinite;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12) !important;border-radius:16px;padding:16px;backdrop-filter:blur(6px);box-shadow:0 18px 40px rgba(0,0,0,.35);}
+@keyframes lh-fl{50%{translate:0 -7px}}
+.legacy-hub .pop{animation:lh-pop .6s cubic-bezier(.2,.8,.2,1);}
+@keyframes lh-pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.legacy-hub .card3 h4{font:700 29px/1.05 "Barlow Condensed";margin:0 0 6px;text-transform:uppercase;}
+.legacy-hub .card3 .vn2{font-size:13px;color:var(--saf);font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+.legacy-hub .card3 p{margin:6px 0;color:#d5dbf1;font-size:15.5px;}
+.legacy-hub .card3 p.dt{color:var(--muted);font-size:14.5px;}
+.legacy-hub .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.legacy-hub .chip{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid !important;}
+.legacy-hub .gold{color:var(--gold);border-color:rgba(242,193,78,.5) !important;background:rgba(242,193,78,.1);}
+.legacy-hub .silver{color:var(--silver);border-color:rgba(204,214,232,.5) !important;background:rgba(204,214,232,.08);}
+.legacy-hub .bronze{color:var(--bronze);border-color:rgba(208,138,78,.55) !important;background:rgba(208,138,78,.1);}
+.legacy-hub .prog{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:12px;overflow:hidden;}
+.legacy-hub .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--saf),#fff,var(--grn));}
+.legacy-hub .ctr{margin-left:auto;font:600 15px "Barlow Condensed";color:var(--muted);white-space:nowrap;}
+.legacy-hub /* tournaments */
+.tn{position:relative;min-height:330px;}
+.legacy-hub .slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:center;opacity:0;visibility:hidden;transform:translateX(40px) scale(.97);transition:.7s cubic-bezier(.2,.8,.2,1);}
+.legacy-hub .slide.on{opacity:1;visibility:visible;transform:none;}
+.legacy-hub .slide.out{transform:translateX(-40px) scale(.97);}
+@media(max-width:560px){.legacy-hub .tn{min-height:520px;}
+.legacy-hub .slide{grid-template-columns:1fr;align-content:start;}}
+.legacy-hub .art{position:relative;height:210px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:var(--bg);}
+.legacy-hub .art b{position:relative;z-index:2;font:700 clamp(60px,9vw,84px)/.9 "Barlow Condensed";font-style:italic;text-shadow:0 8px 30px rgba(0,0,0,.45);animation:lh-fl 5s ease-in-out infinite;}
+.legacy-hub .orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.6;animation:orb 7s ease-in-out infinite alternate;}
+@keyframes lh-orb{to{transform:translate(26px,-22px) scale(1.25)}}
+.legacy-hub .tinfo h4{font:700 34px/1 "Barlow Condensed";text-transform:uppercase;}
+.legacy-hub .tinfo .sub{color:var(--muted);}
+.legacy-hub .tag{display:inline-block;margin-bottom:6px;border:1px solid var(--saf) !important;color:var(--saf);border-radius:999px;font-size:12px;padding:1px 10px;font-weight:600;}
+.legacy-hub .cd{display:flex;gap:8px;margin:12px 0;}
+.legacy-hub .cd div{background:rgba(255,255,255,.06);border:1px solid var(--line) !important;border-radius:10px;padding:5px 0;width:56px;text-align:center;}
+.legacy-hub .cd b{display:block;font:700 24px/1.1 "Barlow Condensed";}
+.legacy-hub .cd small{font-size:11px;color:var(--muted);}
+.legacy-hub .dots{display:flex;gap:7px;justify-content:center;margin-top:10px;}
+.legacy-hub .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:.3s;}
+.legacy-hub .dots i.on{background:var(--saf);width:24px;border-radius:5px;}
+.legacy-hub .btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#ff9933,#ffb457);color:#1a1002;font-weight:700;padding:9px 18px;border-radius:10px;transition:.25s;}
+.legacy-hub .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,153,51,.4);}
+.legacy-hub /* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media(max-width:860px){.legacy-hub .tiles{grid-template-columns:repeat(2,1fr);}}
+.legacy-hub .tile{position:relative;text-align:left;min-height:150px;padding:16px;border-radius:16px;border:1px solid var(--line) !important;overflow:hidden;background:linear-gradient(150deg,#141d42,#0a1030);transition:.3s;display:block;}
+.legacy-hub .tile::after{content:attr(data-ic);position:absolute;right:-6px;bottom:-22px;font-size:104px;opacity:.12;transition:.4s;}
+.legacy-hub .tile:hover{transform:translateY(-6px);border-color:var(--saf) !important;box-shadow:0 14px 34px rgba(255,153,51,.18);}
+.legacy-hub .tile:hover::after{transform:scale(1.15) rotate(-8deg);opacity:.22;}
+.legacy-hub .tile h3{font-size:24px;text-transform:uppercase;color:var(--saf);}
+.legacy-hub .tile p{margin:4px 0 14px;color:var(--muted);font-size:14.5px;max-width:170px;}
+.legacy-hub .tile u{text-decoration:none;font-weight:600;}
+.legacy-hub /* sport bars */
+.bars{display:grid;gap:8px;}
+@media(max-width:480px){.legacy-hub .bar{grid-template-columns:92px 1fr 38px;font-size:14px;}}
+.legacy-hub .more{margin:14px auto 0;display:block;border:1px solid var(--line) !important;border-radius:999px;padding:8px 20px;font-weight:600;}
+.legacy-hub .more:hover{border-color:var(--saf) !important;}
+.legacy-hub /* filters & grids */
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.legacy-hub .pill{border:1px solid var(--line) !important;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;color:var(--muted);transition:.2s;}
+.legacy-hub .pill.on, .legacy-hub .pill:hover{color:#1a1002;background:var(--saf);border-color:var(--saf) !important;}
+.legacy-hub .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;}
+.legacy-hub .nm-c{background:var(--panel);border:1px solid var(--line) !important;border-left:4px solid var(--c) !important;border-radius:12px;padding:12px 14px;transition:.25s;animation:lh-pop .5s both;}
+.legacy-hub .nm-c:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.35);}
+.legacy-hub .nm-c .y{font:700 14px "Barlow Condensed";letter-spacing:.1em;color:var(--c);text-transform:uppercase;}
+.legacy-hub .nm-c h4{font:600 20px/1.15 Barlow;margin:2px 0;}
+.legacy-hub .nm-c .e{color:var(--muted);font-size:14px;}
+.legacy-hub .nm-c .mg{margin-top:8px;display:inline-block;font:700 15px "Barlow Condensed";background:rgba(255,255,255,.07);border-radius:6px;padding:1px 9px;}
+.legacy-hub .search{width:100%;max-width:340px;background:var(--panel);border:1px solid var(--line) !important;border-radius:999px;color:var(--text);padding:10px 16px;font:inherit;margin-bottom:12px;}
+.legacy-hub .ath{text-align:left;display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line) !important;border-radius:14px;padding:12px;transition:.25s;animation:lh-pop .5s both;}
+.legacy-hub .ath:hover{transform:translateY(-4px);border-color:var(--saf) !important;}
+.legacy-hub .av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 19px "Barlow Condensed";background:linear-gradient(135deg,var(--saf),#c2410c);color:#1a1002;}
+.legacy-hub .ath h4{font:600 17px/1.2 Barlow;}
+.legacy-hub .ath small{color:var(--muted);}
+.legacy-hub .ath .mm{display:flex;gap:10px;font:700 15px "Barlow Condensed";margin-top:2px;}
+.legacy-hub /* modal */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(3,6,16,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);}
+.legacy-hub .ov[hidden]{display:none;}
+.legacy-hub .sheet{position:relative;width:min(760px,100%);max-height:100%;overflow:auto;background:linear-gradient(170deg,#141d44,#0a1030);border:1px solid var(--line) !important;border-radius:20px;padding:22px 18px;animation:lh-pop .45s;}
+.legacy-hub .x{position:sticky;float:right;top:0;width:38px;height:38px;border-radius:50%;background:var(--panel);box-shadow:0 2px 12px rgba(0,0,0,.55);font-size:20px;z-index:3;}
+/* v1.4.74 (M36): the floated close button overlapped the RUNNING column —
+   the sheet content now clears it, and its solid background keeps it legible
+   while it sticks during scroll. */
+.legacy-hub #sh{clear:both;}
+.legacy-hub .sheet h3{font-size:30px;text-transform:uppercase;color:var(--saf);}
+.legacy-hub .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.legacy-hub .tbl{width:100%;border-collapse:collapse;font-size:15px;}
+.legacy-hub .tbl th{font:600 13px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right;padding:6px;}
+.legacy-hub .tbl td{padding:7px 6px;border-top:1px solid rgba(255,255,255,.07) !important;text-align:right;}
+.legacy-hub .tbl th:first-child, .legacy-hub .tbl td:first-child{text-align:left;font-weight:700;}
+.legacy-hub .tbl td .bb{display:block;height:5px;border-radius:3px;background:var(--c);margin-top:3px;opacity:.85;}
+.legacy-hub .big3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0;}
+.legacy-hub .big3 button{border:1px solid var(--c) !important;border-radius:14px;padding:12px 6px;text-align:center;background:rgba(255,255,255,.04);transition:.25s;}
+.legacy-hub .big3 button:hover{transform:translateY(-4px);background:rgba(255,255,255,.09);}
+.legacy-hub .big3 b{display:block;font:700 34px/1.1 "Barlow Condensed";}
+.legacy-hub .big3 small{color:var(--muted);font-size:13px;}
+.legacy-hub .note{color:var(--muted);font-size:13.5px;margin-top:12px;}
+.legacy-hub .era{border-left:3px solid var(--saf) !important;padding:6px 12px;margin:10px 0;background:rgba(255,255,255,.04);border-radius:0 10px 10px 0;}
+.legacy-hub .era b{font:700 21px "Barlow Condensed";text-transform:uppercase;}
+.legacy-hub .mg2{margin:10px 0 2px;font:600 16px "Barlow Condensed";letter-spacing:.1em;color:var(--saf);text-transform:uppercase;}
+.legacy-hub .mrow{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-top:1px solid rgba(255,255,255,.07) !important;font-size:14.5px;}
+.legacy-hub .mrow .chip{flex:none;}
+.legacy-hub footer{padding:36px 0 50px;color:var(--muted);font-size:13.5px;text-align:center;}
+@media(prefers-reduced-motion:reduce){.legacy-hub *{animation:none!important;transition-duration:.01ms!important;}}
+.legacy-hub #moments .panels{grid-template-columns:minmax(0,1fr);}
+.legacy-hub .bh{font:700 23px "Barlow Condensed";text-transform:uppercase;letter-spacing:.05em;color:var(--gold);margin:16px 0 8px;}
+.legacy-hub .bh:first-child{margin-top:2px;}
+.legacy-hub .spcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px;}
+.legacy-hub .spcard{background:var(--panel);border:1px solid var(--line) !important;border-radius:14px;padding:14px 16px;}
+.legacy-hub .spcard h4{font:700 20px "Barlow Condensed";text-transform:uppercase;margin:0 0 6px;}
+.legacy-hub .spcard p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;}
+.legacy-hub .spcard p b{color:var(--text);}
+.legacy-hub .nm-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:16px;}
+.legacy-hub .nm-h{background:linear-gradient(150deg,#1a2348,#0a1030);border:1px solid var(--line) !important;border-left:4px solid var(--saf) !important;border-radius:16px;padding:18px;}
+.legacy-hub .nm-h .y{font:700 15px "Barlow Condensed";letter-spacing:.14em;color:var(--saf);text-transform:uppercase;}
+.legacy-hub .nm-h h3{font:700 30px/1.05 "Barlow Condensed";text-transform:uppercase;margin:4px 0;}
+.legacy-hub .nm-h .e{color:var(--muted);font-size:14.5px;}
+.legacy-hub .nm-h .mg{margin-top:10px;display:inline-block;font:700 19px "Barlow Condensed";background:rgba(255,153,51,.16);color:var(--saf);border-radius:8px;padding:3px 12px;}
+.legacy-hub .nm-h .st{margin:10px 0 0;color:var(--text);font-size:15px;line-height:1.5;}
+.legacy-hub .pg{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;}
+.legacy-hub .pg span{font:600 15px "Barlow Condensed";letter-spacing:.08em;color:var(--muted);}
+.legacy-hub .pg .arr:disabled{opacity:.35;}
+.legacy-hub .xrow{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
+.legacy-hub .sel{background:var(--panel);border:1px solid var(--line) !important;border-radius:999px;color:var(--text);padding:10px 14px;font:inherit;}
+.legacy-hub #ag{grid-template-columns:repeat(2,1fr);}
+.legacy-hub #ag .ath{flex-direction:column;align-items:flex-start;gap:10px;}
+.legacy-hub #ag .av{width:72px;height:72px;font-size:24px;}
+.legacy-hub #ag .ath small{text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;}
+.legacy-hub #acount b{color:var(--text);}
+.legacy-hub .ppairs{margin-top:12px;font-size:14.5px;color:var(--muted);line-height:1.55;}
+.legacy-hub .ppairs b{color:var(--text);}
+/* v1.4.43: Decade-wise heatmap (ported from the approved preview). */
+.legacy-hub .pill.dectoggle{border:1px dashed var(--gold) !important;color:var(--gold);}
+.legacy-hub .pill.dectoggle.on{border-style:solid !important;border-color:var(--saf) !important;}
+.legacy-hub .pill.racetoggle{border:1px dashed var(--gold) !important;color:var(--gold);}
+.legacy-hub .pill.racetoggle.on{border-style:solid !important;border-color:var(--saf) !important;background:var(--saf);color:#1a1002;}
+
+/* v1.4.105 — Sport-wise Race: cumulative per-sport medals by decade.
+   Bars use the heatmap's darker-means-more scale (heatColor). */
+.legacy-hub .race-head{display:flex;align-items:baseline;gap:12px;margin:2px 0 10px;}
+.legacy-hub .race-year{font:700 30px "Barlow Condensed";color:var(--gold);text-transform:uppercase;letter-spacing:.05em;}
+.legacy-hub .race-total{font-weight:700;color:var(--muted);}
+.legacy-hub .race-ctrl{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.legacy-hub .race-play{flex:none;border:1px solid var(--saf) !important;background:var(--saf);color:#1a1002;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer;}
+.legacy-hub .race-ctrl input[type=range]{flex:1;min-width:0;accent-color:var(--saf);}
+.legacy-hub .race-count{flex:none;font-size:13px;color:var(--muted);white-space:nowrap;}
+.legacy-hub .race-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line) !important;}
+.legacy-hub .race-row:last-child{border-bottom:0 !important;}
+.legacy-hub .race-rank{flex:none;width:22px;text-align:right;font-weight:700;color:var(--muted);}
+.legacy-hub .race-name{flex:none;width:150px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.legacy-hub .race-bar{flex:1;height:14px;border-radius:999px;background:rgba(128,128,128,.18);overflow:hidden;}
+.legacy-hub .race-bar i{display:block;height:100%;border-radius:999px;transition:width .5s ease;}
+.legacy-hub .race-num{flex:none;width:44px;text-align:right;font-weight:700;}
+@media (max-width:640px){.legacy-hub .race-name{width:104px;}}
+.legacy-hub .pill .pdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;}
+.legacy-hub .legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2px 0 12px;color:var(--muted);font-size:13px;}
+.legacy-hub .legend .lhead{font:700 15px "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;color:var(--gold);}
+.legacy-hub .legend .hscale{width:150px;height:12px;border-radius:6px;background:linear-gradient(90deg,#ffedb0,#ff9933,#263066);}
+.legacy-hub .status{margin:0 0 12px;}
+.legacy-hub .hm{display:grid;gap:3px;--labw:130px;--totw:44px;}
+.legacy-hub .hm-row{display:grid;grid-template-columns:var(--labw) repeat(var(--ncols,12),1fr) var(--totw);gap:3px;align-items:center;}
+.legacy-hub .hm-lab{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.legacy-hub .hm-cell{height:30px;border-radius:5px;background:rgba(255,255,255,.045);font:700 12px Barlow,sans-serif;display:flex;align-items:center;justify-content:center;color:var(--text);}
+.legacy-hub .hm-cell[data-c]:hover{filter:brightness(1.3) saturate(1.1);}
+.legacy-hub .hm-cell.dim{opacity:.25;}
+.legacy-hub .hm-cell.hl{box-shadow:inset 0 0 0 2px var(--gold);}
+.legacy-hub .hm-cell .cn{opacity:0;}
+.legacy-hub .hm-cell.shownum .cn{opacity:1;}
+.legacy-hub .hm-tot{font:700 18px "Barlow Condensed",Barlow,sans-serif;text-align:right;}
+.legacy-hub .hm-head{font:600 12px Barlow,sans-serif;color:var(--muted);text-align:center;}
+.legacy-hub .hm-head.on{color:var(--gold);}
+.legacy-hub .hm-foot{border-top:1px solid var(--line) !important;margin-top:3px;padding-top:6px;}
+.legacy-hub .hm-foot .hm-lab{color:var(--gold);font-weight:700;}
+.legacy-hub .hm-foot .hm-cell{background:transparent !important;color:var(--gold);font-size:12.5px;height:22px;}
+.legacy-hub .hm-foot .hm-tot{color:var(--gold);}
+/* v1.4.74 (M26): at 390px the 12 decade columns squeeze the sport labels off
+   — the heatmap scrolls horizontally inside #bars-wrap and the label column
+   sticks to the left edge so a row stays identifiable while scrolling. */
+.legacy-hub #bars-wrap{overflow-x:auto;scrollbar-width:thin;}
+.legacy-hub .hm{min-width:620px;}
+.legacy-hub .hm-lab{position:sticky;left:0;z-index:2;background:var(--panel);padding-right:8px;}
+.legacy-hub #tip{position:fixed;z-index:90;pointer-events:none;opacity:0;transition:opacity .15s;background:#0c1226;border:1px solid var(--line) !important;border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.45;color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:min(280px,80vw);}
+.legacy-hub #tip.show{opacity:1;}
+.legacy-hub #tip .tchip{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;}
+.legacy-hub #tip .tgrid{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:center;}
+@media(max-width:640px){
+.legacy-hub .hm{--labw:82px;--totw:30px;gap:2px;}
+.legacy-hub .hm-row{gap:2px;}
+.legacy-hub .hm-lab{font-size:12px;}
+.legacy-hub .hm-cell{height:22px;border-radius:4px;font-size:10.5px;}
+.legacy-hub .hm-tot{font-size:15px;}
+.legacy-hub .hm-hrow{height:40px;}
+.legacy-hub .hm-head{display:block;position:relative;padding:0;}
+.legacy-hub .hm-head span{position:absolute;left:50%;bottom:5px;transform:rotate(-55deg);transform-origin:bottom left;font-size:10.5px;}
+}
+/* v1.4.45 — medal-split bars, stat cards, top-3 summary, India's Medal Droughts (ported from the approved preview) */
+.legacy-hub .ms-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0;}
+.legacy-hub .ms-stat{background:var(--panel);border:1px solid var(--line) !important;border-radius:14px;padding:12px 14px;text-align:center;}
+.legacy-hub .ms-stat b{display:block;font:700 30px/1.05 "Barlow Condensed";color:var(--gold);}
+.legacy-hub .ms-stat span{display:block;font:600 13px Barlow;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+.legacy-hub .ms-stat small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;}
+.legacy-hub #droughts{margin-top:26px;}
+.legacy-hub .dcards{--dbg:#0d1226;--dcard:#161d3a;--dtx:#f2f3f8;--dmut:#9aa3c7;--dbd:#262e55;--dg:#f0b429;--ds:#b0b5ba;--db:#d98b4a;--dac:#ff8a4c;--dbad:#ff6b6b;--dok:#51cf66;--dwarm:#ffa94d;}
+.legacy-hub .dcards .head{background:var(--dcard);border:1px solid var(--dbd) !important;border-left:4px solid var(--dbad) !important;border-radius:10px;padding:10px 12px;margin:10px 0 14px;font-size:.95rem;color:var(--dtx);}
+.legacy-hub .dcards .head b{color:var(--dbad);font-size:1.3rem;}
+.legacy-hub .dcards .m{flex:1;display:flex;gap:1px;height:10px;border-radius:5px;overflow:hidden;background:var(--dbd);}
+.legacy-hub .dcards .m i{display:block;height:100%;flex:0 0 auto;width:0;transition:width .6s;}
+.legacy-hub .dcards .m i.sg{background:var(--dg);}
+.legacy-hub .dcards .m i.ss{background:var(--ds);}
+.legacy-hub .dcards .m i.sb{background:var(--db);}
+.legacy-hub .dcards .deb{color:var(--dg);font-weight:600;}
+.legacy-hub .dcards .note{color:var(--dmut);font-size:.78rem;margin-top:14px;}
+@media(max-width:480px){
+.legacy-hub .ms-stat{padding:10px 8px;}
+.legacy-hub .ms-stat b{font-size:24px;}
+.legacy-hub .ms-stat span{font-size:11px;}
+.legacy-hub .ms-stat small{font-size:11px;}
+}
+/* v1.4.74 (B26): What-If toggle — counts the 155 near misses as medals,
+   flipping the hero total 1,507 → 1,662. Page's own tokens; the switch is a
+   real checkbox, so it works by keyboard and screen reader. */
+.legacy-hub .whatif{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line) !important;border-radius:16px;padding:16px 18px;margin-bottom:16px;}
+.legacy-hub .wi-main{flex:1;min-width:260px;}
+.legacy-hub .wi-switch{display:flex;align-items:center;gap:12px;cursor:pointer;}
+.legacy-hub .wi-switch input{position:absolute;opacity:0;width:1px;height:1px;}
+.legacy-hub .wi-track{flex:none;width:52px;height:30px;border-radius:999px;background:rgba(255,255,255,.16);position:relative;transition:background .2s;}
+.legacy-hub .wi-thumb{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;}
+.legacy-hub .wi-switch input:checked + .wi-track{background:var(--saf);}
+.legacy-hub .wi-switch input:checked + .wi-track .wi-thumb{transform:translateX(22px);}
+.legacy-hub .wi-switch input:focus-visible + .wi-track{outline:2px solid var(--gold);outline-offset:2px;}
+.legacy-hub .wi-label{font:700 19px "Barlow Condensed";letter-spacing:.02em;}
+.legacy-hub .wi-sub{color:var(--muted);font-size:14px;margin:8px 0 0 64px;}
+.legacy-hub .wi-sub b{color:var(--text);}
+.legacy-hub .wi-total{text-align:right;}
+.legacy-hub .wi-total #witotal{display:block;font:700 44px/1 "Barlow Condensed";color:var(--gold);}
+.legacy-hub .wi-cap{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+@media(max-width:640px){.legacy-hub .wi-sub{margin-left:0;}.legacy-hub .wi-total{text-align:left;}}
+/* v1.4.74 (M32): athlete detail sheet link to the full profile. */
+.legacy-hub .wi-plink{display:inline-block;margin-top:10px;font-weight:700;color:var(--saf);}
+.legacy-hub .wi-plink:hover{text-decoration:underline;}
+/* v1.4.74 (M34): the global back-to-top FAB sits bottom-right at 390px, over
+   the sport-wise bars' right-aligned medal counts (it covered the "14" of
+   "Para shooting 14"). On /legacy only, dock it bottom-left at phone width
+   so the counts stay readable and the button stays reachable; desktop is
+   untouched. Scoped via body.legacy-page (added by the wrapper on mount),
+   so no other page — and no global chrome file — is affected. */
+@media(max-width:640px){body.legacy-page div:has(>[data-testid="button-scroll-top"]){right:auto;left:1rem;}}
+
+/* --- v1.4.84: Paralympics row under the hero; Medal Mosaic (A1) and Wait River (B2), approved preview. Page's own tokens. --- */
+.legacy-hub .para-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:920px;margin:18px auto 0;padding:16px 20px;background:linear-gradient(160deg,#131c40,#0b1130);border:1px solid var(--line) !important;border-left:4px solid var(--gold) !important;border-radius:16px;}
+.legacy-hub .pr-main{display:flex;align-items:baseline;gap:12px;}
+.legacy-hub .pr-kick{font:700 22px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;}
+.legacy-hub .pr-num{font:700 44px/1 "Barlow Condensed";color:var(--gold);}
+.legacy-hub .pr-split{display:flex;gap:14px;font-weight:600;}
+.legacy-hub .pr-split span{display:flex;align-items:center;gap:6px;}
+.legacy-hub .pr-dot{width:11px;height:11px;border-radius:50%;display:inline-block;}
+.legacy-hub .pr-dot.g{background:var(--gold);}
+.legacy-hub .pr-dot.s{background:var(--silver);}
+.legacy-hub .pr-dot.b{background:var(--bronze);}
+.legacy-hub .pr-note{margin:0 0 0 auto;color:var(--muted);font-size:13.5px;max-width:340px;text-align:right;}
+.legacy-hub .mos{position:relative;width:100%;border-radius:14px;overflow:hidden;}
+.legacy-hub .mos-tile{position:absolute;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:1px;padding:8px 10px;border:0 !important;border-radius:0;text-align:left;cursor:pointer;font:inherit;overflow:hidden;}
+.legacy-hub .mos-tile:focus-visible{outline:2px solid #fff;outline-offset:-2px;}
+.legacy-hub .mos-tile[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #fff;}
+.legacy-hub .mos-lab{display:block;width:100%;font-weight:700;font-size:13px;line-height:1.15;white-space:nowrap;overflow:hidden;}
+.legacy-hub .mos-num{display:block;font-size:11.5px;font-weight:600;opacity:.85;white-space:nowrap;}
+.legacy-hub .mos-tile.other{background:var(--panel);color:var(--muted);}
+.legacy-hub .mos-rest{margin-top:10px;border-top:1px solid var(--line) !important;padding-top:6px;}
+.legacy-hub .mos-row{display:grid;grid-template-columns:minmax(120px,1fr) 1fr 44px;gap:10px;align-items:center;padding:5px 6px;border-radius:8px;}
+.legacy-hub .mos-row:hover{background:rgba(255,255,255,.05);}
+.legacy-hub .mos-row-nm{background:none;border:0 !important;padding:0;font:inherit;font-weight:600;color:var(--text);text-align:left;cursor:pointer;}
+.legacy-hub .mos-row b{font:700 18px "Barlow Condensed";text-align:right;}
+.legacy-hub .mos-rest .m,.legacy-hub .mos-detail .m{flex:1;display:flex;gap:1px;height:10px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.08);}
+.legacy-hub .mos-rest .m i,.legacy-hub .mos-detail .m i{display:block;height:100%;flex:0 0 auto;width:0;transition:width .6s;}
+.legacy-hub .mos-rest .m i.sg,.legacy-hub .mos-detail .m i.sg{background:var(--gold);}
+.legacy-hub .mos-rest .m i.ss,.legacy-hub .mos-detail .m i.ss{background:var(--silver);}
+.legacy-hub .mos-rest .m i.sb,.legacy-hub .mos-detail .m i.sb{background:var(--bronze);}
+.legacy-hub .mos-detail{margin-top:12px;}
+.legacy-hub .mos-detail:empty{display:none;}
+.legacy-hub .mos-det-head{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.legacy-hub .mos-det-head h3{margin:0;font:700 22px "Barlow Condensed";}
+.legacy-hub .mos-x,.legacy-hub .rv-x{background:none;border:1px solid var(--line) !important;color:var(--muted);border-radius:8px;width:28px;height:28px;font-size:18px;line-height:1;cursor:pointer;flex:none;}
+.legacy-hub .mos-x:hover,.legacy-hub .rv-x:hover{color:var(--text);border-color:var(--muted) !important;}
+.legacy-hub .mos-det-sub{margin:4px 0 10px;color:var(--muted);font-size:13.5px;}
+.legacy-hub .mos-det-split{margin:10px 0 0;font-size:14px;}
+.legacy-hub .river{padding:6px 2px 0;}
+.legacy-hub .rv-lane{display:grid;grid-template-columns:132px 1fr 92px;gap:10px;align-items:center;padding:5px 0;}
+.legacy-hub .rv-name{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.legacy-hub .rv-plot{position:relative;height:22px;}
+.legacy-hub .rv-track{position:absolute;left:3%;right:3%;top:50%;height:2px;background:rgba(255,255,255,.10);border-radius:2px;}
+.legacy-hub .rv-dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #0d1226 !important;background:var(--gold);box-shadow:0 0 0 2px rgba(242,193,78,.35),0 0 10px rgba(242,193,78,.55);cursor:pointer;padding:0;}
+.legacy-hub .rv-dot:hover{transform:scale(1.25);}
+.legacy-hub .rv-dot[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 12px rgba(242,193,78,.8);}
+.legacy-hub .rv-val{font-size:13px;font-weight:600;color:var(--muted);text-align:right;white-space:nowrap;}
+.legacy-hub .rv-axis{display:grid;grid-template-columns:132px 1fr 92px;gap:10px;align-items:start;}
+.legacy-hub .rv-axis .rv-plot{height:18px;}
+.legacy-hub .rv-tick{position:absolute;top:0;font-size:11px;color:var(--muted);}
+.legacy-hub .rv-empty{text-align:center;padding:26px 12px;color:var(--muted);}
+.legacy-hub .rv-empty p{margin:4px 0;}
+.legacy-hub .rv-empty b{color:var(--text);}
+.legacy-hub .river-detail{margin-top:12px;padding-top:12px;border-top:1px solid var(--dbd) !important;}
+.legacy-hub .river-detail[hidden]{display:none;}
+.legacy-hub .rv-det-head{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.legacy-hub .rv-det-head h3{margin:0;font:700 22px "Barlow Condensed";color:var(--dtx);}
+.legacy-hub .rv-det-sub{margin:4px 0 10px;color:var(--dmut);font-size:13.5px;}
+.legacy-hub .rv-det-split{margin:10px 0 0;font-size:14px;color:var(--dmut);}
+.legacy-hub #riverdetail b{color:var(--dtx);}
+@media(max-width:640px){
+.legacy-hub .para-row{gap:12px;padding:14px 16px;}
+.legacy-hub .pr-num{font-size:36px;}
+.legacy-hub .pr-note{margin:0;max-width:none;text-align:left;}
+.legacy-hub .rv-lane,.legacy-hub .rv-axis{grid-template-columns:104px 1fr 64px;gap:8px;}
+.legacy-hub .rv-name{white-space:normal;line-height:1.15;font-size:12.5px;}
+.legacy-hub .rv-val{font-size:12px;}
+}

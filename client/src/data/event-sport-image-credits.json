@@ -1,0 +1,831 @@
+{
+  "generated": "v1.4.130 — derived from ~/workspace/event-sport-images/sport-image-manifest.json (26 Nov 2026). Regenerate from the manifest; do not hand-edit entries.",
+  "counts": {
+    "images": 89,
+    "sports_covered": 65,
+    "need_attribution": 69,
+    "licences": {
+      "CC BY 2.0": 9,
+      "CC BY 3.0": 2,
+      "CC BY 4.0": 6,
+      "CC BY-SA 2.0": 5,
+      "CC BY-SA 2.5": 1,
+      "CC BY-SA 3.0": 13,
+      "CC BY-SA 4.0": 30,
+      "CC0": 11,
+      "GODL-India": 3,
+      "Public domain": 9
+    }
+  },
+  "credits": [
+    {
+      "sport": "Aquatics",
+      "file": "/img/aquatics.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:1912_Olympic_Games_Swimming_Start_of_a_race.jpg",
+      "licence": "Public domain",
+      "author": "photographer of IOC",
+      "also_covers": [],
+      "credit_line": "Public domain · photographer of IOC"
+    },
+    {
+      "sport": "Arm Wrestling",
+      "file": "/img/arm-wrestling.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Armwrestling_Championships.jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "Jnadler1",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 3.0 · Jnadler1"
+    },
+    {
+      "sport": "Ball Badminton",
+      "file": "/img/ball-badminton.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Ball_badminton_(522672869).jpg",
+      "licence": "CC BY 2.0",
+      "author": "Jason Miller from Chilliwack, Canada",
+      "also_covers": [],
+      "credit_line": "CC BY 2.0 · Jason Miller from Chilliwack, Canada"
+    },
+    {
+      "sport": "Baseball",
+      "file": "/img/baseball.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Heyward_lines_into_double_play_(28356212176).jpg",
+      "licence": "CC BY-SA 2.0",
+      "author": "Dave Herholz from St. Louis, USA",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 2.0 · Dave Herholz from St. Louis, USA"
+    },
+    {
+      "sport": "Basketball",
+      "file": "/img/basketball-2.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Wisconsin_vs._Milwaukee_women's_basketball_2022_27_(in-game_action).jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Michael Barera",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Michael Barera"
+    },
+    {
+      "sport": "Basketball",
+      "file": "/img/basketball-3.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Wisconsin_vs._Milwaukee_women's_basketball_2022_39_(in-game_action).jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Michael Barera",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Michael Barera"
+    },
+    {
+      "sport": "Basketball",
+      "file": "/img/basketball.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Wisconsin_vs._Milwaukee_women's_basketball_2022_18_(in-game_action).jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Michael Barera",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Michael Barera"
+    },
+    {
+      "sport": "Billiards and Snooker",
+      "file": "/img/billiards-snooker.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Billiards_and_snookers.jpg",
+      "licence": "CC BY 2.0",
+      "author": "Derbeth",
+      "also_covers": [],
+      "credit_line": "CC BY 2.0 · Derbeth"
+    },
+    {
+      "sport": "Bodybuilding",
+      "file": "/img/bodybuilding.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Bodybuilders.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Fquasie",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Fquasie"
+    },
+    {
+      "sport": "Bridge",
+      "file": "/img/bridge.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Three_outdoor_bridge-player,_Szeged_,_Hungary_march_1977.jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "Takkk",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 3.0 · Takkk"
+    },
+    {
+      "sport": "Canoeing",
+      "file": "/img/canoeing.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Canoeing_on_Tarn_River_11.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Krzysztof Golik",
+      "also_covers": [
+        "Canoeing and Kayaking"
+      ],
+      "credit_line": "CC BY-SA 4.0 · Krzysztof Golik"
+    },
+    {
+      "sport": "Esports",
+      "file": "/img/esports.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:1st_SOPS_prevails_in_esports_championship_(4725559).jpg",
+      "licence": "Public domain",
+      "author": "U.S. Air Force photo by Airman William Tracy",
+      "also_covers": [],
+      "credit_line": "Public domain · U.S. Air Force photo by Airman William Tracy"
+    },
+    {
+      "sport": "Fencing",
+      "file": "/img/fencing.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Final_2013_Fencing_WCH_FMS-EQ_t194733.jpg",
+      "licence": "CC BY 3.0",
+      "author": "Marie-Lan Nguyen",
+      "also_covers": [],
+      "credit_line": "CC BY 3.0 · Marie-Lan Nguyen"
+    },
+    {
+      "sport": "Football",
+      "file": "/img/football-2.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:99.3._St_Patrick's_Athletic_vs._Sligo_Rovers_(2023).jpg",
+      "licence": "CC BY 4.0",
+      "author": "FromMorningToMidnight",
+      "also_covers": [],
+      "credit_line": "CC BY 4.0 · FromMorningToMidnight"
+    },
+    {
+      "sport": "Football",
+      "file": "/img/football-3.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Billericay_Town_3_Reading_1.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "James Nason",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · James Nason"
+    },
+    {
+      "sport": "Football",
+      "file": "/img/football.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Football_in_Bloomington,_Indiana,_1995.jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "Rick Dikeman",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 3.0 · Rick Dikeman"
+    },
+    {
+      "sport": "Functional fitness",
+      "file": "/img/functional-fitness-2.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Centurion_CrossFit_hosts_hero_workout,_honors_fallen_soldier_130223-A-WD324-005.jpg",
+      "licence": "Public domain",
+      "author": "Sgt. Christopher Calvert",
+      "also_covers": [],
+      "credit_line": "Public domain · Sgt. Christopher Calvert"
+    },
+    {
+      "sport": "Functional fitness",
+      "file": "/img/functional-fitness-3.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Fitness_center_showcases_new_functional_fitness_box_(4384841).jpg",
+      "licence": "Public domain",
+      "author": "U.S. Air Force photo by Senior Airman Arielle Vasquez",
+      "also_covers": [],
+      "credit_line": "Public domain · U.S. Air Force photo by Senior Airman Arielle Vasquez"
+    },
+    {
+      "sport": "Functional fitness",
+      "file": "/img/functional-fitness.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:U.S._Marines_work_on_their_functional_fitness_by_flipping_a_seven-ton_tire_at_Joint_Expeditionary_Base_Little_Creek-Fort_Story,_2011.jpg",
+      "licence": "Public domain",
+      "author": "U.S. Department of Defense Current Photos",
+      "also_covers": [],
+      "credit_line": "Public domain · U.S. Department of Defense Current Photos"
+    },
+    {
+      "sport": "Gatka",
+      "file": "/img/gatka.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Gatka23.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "GatkaSports",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · GatkaSports"
+    },
+    {
+      "sport": "Gilli-Danda",
+      "file": "/img/gilli-danda.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Gilli-danda.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Kersi Rustomji",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Kersi Rustomji"
+    },
+    {
+      "sport": "Gymnastics",
+      "file": "/img/gymnastics.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:2019-06-27_1st_FIG_Artistic_Gymnastics_JWCH_Men's_All-around_competition_Subdivision_3_Vault_(Martin_Rulsch)_119.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Martin Rulsch, Wikimedia Commons",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Martin Rulsch, Wikimedia Commons"
+    },
+    {
+      "sport": "Handball",
+      "file": "/img/handball-2.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:2019-04-10_Ukraine_-_Faroe_Islands_handball_match_13.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Visem",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Visem"
+    },
+    {
+      "sport": "Handball",
+      "file": "/img/handball-3.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Faroese_handball_match_2010_VB_vs_Tjaldur.JPG",
+      "licence": "CC BY-SA 3.0",
+      "author": "Eileen Sandá",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 3.0 · Eileen Sandá"
+    },
+    {
+      "sport": "Handball",
+      "file": "/img/handball.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:CZE_vs_FRA_(01)_-_2010_European_Men's_Handball_Championship.jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "Steindy",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 3.0 · Steindy"
+    },
+    {
+      "sport": "Indigenous Games",
+      "file": "/img/indigenous-games.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:A_Kabaddi_match_at_2006_Asian_Games.jpg",
+      "licence": "CC BY 2.0",
+      "author": "Doha 2006",
+      "also_covers": [],
+      "credit_line": "CC BY 2.0 · Doha 2006"
+    },
+    {
+      "sport": "Ju-Jitsu",
+      "file": "/img/ju-jitsu.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Brazilian_Jiu-Jitsu_Gi_Competition-Armbar.jpg",
+      "licence": "CC BY-SA 2.0",
+      "author": "parhessiastes",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 2.0 · parhessiastes"
+    },
+    {
+      "sport": "Judo",
+      "file": "/img/judo-2.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:White_Throws_Blue_for_Ippon.jpg",
+      "licence": "CC BY 2.0",
+      "author": "Kurt Nordstrom",
+      "also_covers": [],
+      "credit_line": "CC BY 2.0 · Kurt Nordstrom"
+    },
+    {
+      "sport": "Judo",
+      "file": "/img/judo-3.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:A_judo_competition_(FL61746630).jpg",
+      "licence": "CC BY 4.0",
+      "author": "IPPA photographer",
+      "also_covers": [],
+      "credit_line": "CC BY 4.0 · IPPA photographer"
+    },
+    {
+      "sport": "Judo",
+      "file": "/img/judo.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Judo_throw.jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "Schnuffel2002",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 3.0 · Schnuffel2002"
+    },
+    {
+      "sport": "Kalaripayattu",
+      "file": "/img/kalaripayattu.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Kalaripayattu_mock_combat_in_rural_Kerala.jpg",
+      "licence": "CC0",
+      "author": "Ginu Plathottam",
+      "also_covers": [],
+      "credit_line": "CC0 · Ginu Plathottam"
+    },
+    {
+      "sport": "Karate",
+      "file": "/img/karate.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:2026-05-24_61._Karate-Europameisterschaften_2026_Frankfurt-Main_STP_6787.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Steffen Prößdorf",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Steffen Prößdorf"
+    },
+    {
+      "sport": "Kho Kho",
+      "file": "/img/kho-kho.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:A_game_of_Kho-Kho_in_progress_at_the_Sports_meet_for_Parliamentarians_and_Media_Persons,_in_New_Delhi_on_August_30,_2005.jpg",
+      "licence": "GODL-India",
+      "author": "Ministry of Parliamentary Affairs",
+      "also_covers": [
+        "Kho-Kho"
+      ],
+      "credit_line": "GODL-India · Ministry of Parliamentary Affairs"
+    },
+    {
+      "sport": "Kickboxing",
+      "file": "/img/kickboxing.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Amateur_Kick_boxing_(72386820).jpg",
+      "licence": "CC BY-SA 2.0",
+      "author": "over hilowsee from Akita, Japan",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 2.0 · over hilowsee from Akita, Japan"
+    },
+    {
+      "sport": "Mallakhamb",
+      "file": "/img/mallakhamb.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Hanging_mallakhamb.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Tamizhan Mallakhamb",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Tamizhan Mallakhamb"
+    },
+    {
+      "sport": "Motorsport",
+      "file": "/img/motorsport-2.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Formel3_racing_car_2_amk.jpg",
+      "licence": "CC BY-SA 2.5",
+      "author": "user:AngMoKio",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 2.5 · user:AngMoKio"
+    },
+    {
+      "sport": "Motorsport",
+      "file": "/img/motorsport-3.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Berlin,_Flughafen_Tempelhof,_Berlin_E-Prix_2019,_1._Training,_BMW_i_Andretti_Motorsport_--_2019_--_4777.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Dietmar Rabich",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Dietmar Rabich"
+    },
+    {
+      "sport": "Motorsport",
+      "file": "/img/motorsport.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:2023-04-23_Motorsport,_ABB_FIA_Formula_E_World_Championship,_Berlin_E-Prix_2023_1DX_1445_by_Stepro.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Steffen Prößdorf",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Steffen Prößdorf"
+    },
+    {
+      "sport": "Muaythai",
+      "file": "/img/muaythai.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Muay_Thai_Fight_Us_Vs_Burma_(80668025).jpeg",
+      "licence": "CC BY 3.0",
+      "author": "Gerrit Phil Baumann",
+      "also_covers": [],
+      "credit_line": "CC BY 3.0 · Gerrit Phil Baumann"
+    },
+    {
+      "sport": "Multi-sport",
+      "file": "/img/multi-sport-2.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:The_Indian_contingent_at_the_opening_ceremony_of_3rd_Commonwealth_Youth_Games-2008,_in_Pune_on_October_12,_2008.jpg",
+      "licence": "GODL-India",
+      "author": "Ministry of Youth Affairs and Sports",
+      "also_covers": [],
+      "credit_line": "GODL-India · Ministry of Youth Affairs and Sports"
+    },
+    {
+      "sport": "Multi-sport",
+      "file": "/img/multi-sport-3.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:India_contingent_at_the_Ist_Asian_Games,_1951_New_Delhi.webp",
+      "licence": "Public domain",
+      "author": "The Hindu",
+      "also_covers": [],
+      "credit_line": "Public domain · The Hindu"
+    },
+    {
+      "sport": "Multi-sport",
+      "file": "/img/multi-sport.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Dance_performances_at_opening_ceremony_of_Khelo_India_University_Games_2020.jpg",
+      "licence": "CC BY 4.0",
+      "author": "Government of Odisha",
+      "also_covers": [],
+      "credit_line": "CC BY 4.0 · Government of Odisha"
+    },
+    {
+      "sport": "Multi-sport (beach sports)",
+      "file": "/img/multi-sport-beach.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Beach_volleyball_(Slovenian_championship_2017).jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Petar Milošević",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Petar Milošević"
+    },
+    {
+      "sport": "Multi-sport (para)",
+      "file": "/img/multi-sport-para.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:2018_Asian_Para_Games_opening_ceremony_01.jpg",
+      "licence": "CC BY 4.0",
+      "author": "Mehdi Bolourian",
+      "also_covers": [
+        "Para-sports"
+      ],
+      "credit_line": "CC BY 4.0 · Mehdi Bolourian"
+    },
+    {
+      "sport": "Multi-sport (school)",
+      "file": "/img/multi-sport-school.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Delhi_Volleyball_Boys_team_won_the_Gold_Medal,_at_the_1st_Khelo_India_School_Games,_in_New_Delhi_on_February_05,_2018.jpg",
+      "licence": "GODL-India",
+      "author": "Ministry of Youth Affairs and Sports",
+      "also_covers": [],
+      "credit_line": "GODL-India · Ministry of Youth Affairs and Sports"
+    },
+    {
+      "sport": "Netball",
+      "file": "/img/netball-2.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:The_game_of_netball.jpg",
+      "licence": "CC0",
+      "author": "Samson Ssemakadde",
+      "also_covers": [],
+      "credit_line": "CC0 · Samson Ssemakadde"
+    },
+    {
+      "sport": "Netball",
+      "file": "/img/netball-3.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Netball_League.jpg",
+      "licence": "CC BY 2.0",
+      "author": "whyohgee singapore 2010",
+      "also_covers": [],
+      "credit_line": "CC BY 2.0 · whyohgee singapore 2010"
+    },
+    {
+      "sport": "Netball",
+      "file": "/img/netball.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Netball_match.jpg",
+      "licence": "CC0",
+      "author": "Samson Ssemakadde",
+      "also_covers": [],
+      "credit_line": "CC0 · Samson Ssemakadde"
+    },
+    {
+      "sport": "Obstacle course racing",
+      "file": "/img/obstacle-course-racing.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:MPOTY_2015_Tough_Mudding_Spartan_Sprint_Race_at_Fort_Bragg_Z-walls_obstacle.jpg",
+      "licence": "Public domain",
+      "author": "U.S. Air Force photo by Staff Sgt. Marianique Santos",
+      "also_covers": [],
+      "credit_line": "Public domain · U.S. Air Force photo by Staff Sgt. Marianique Santos"
+    },
+    {
+      "sport": "Open-water swimming",
+      "file": "/img/open-water-swimming.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:FINA_10K_WorldCup2009_Copenhagen_01.JPG",
+      "licence": "CC BY-SA 3.0",
+      "author": "Danielle",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 3.0 · Danielle"
+    },
+    {
+      "sport": "Para Athletics",
+      "file": "/img/para-athletics.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Meeting_d'Athlétisme_Paralympique_de_Paris_11.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Pierre-Yves Beaudouin",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Pierre-Yves Beaudouin"
+    },
+    {
+      "sport": "Para Swimming",
+      "file": "/img/para-swimming.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:250821_Swimming_venue_S9_100m_women's_final_Tokyo_KM_edit.JPEG",
+      "licence": "CC BY-SA 3.0",
+      "author": "Kate McLoughlin",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 3.0 · Kate McLoughlin"
+    },
+    {
+      "sport": "Para-sports",
+      "file": "/img/para-sports.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:2018_Asian_Para_Games_opening_ceremony_01.jpg",
+      "licence": "CC BY 4.0",
+      "author": "Mehdi Bolourian",
+      "also_covers": [
+        "Multi-sport (para)"
+      ],
+      "credit_line": "CC BY 4.0 · Mehdi Bolourian"
+    },
+    {
+      "sport": "Pencak Silat",
+      "file": "/img/pencak-silat.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Persaudaraan_Setia_Hati_Terate_-_Tendangan_terbang.jpg",
+      "licence": "CC0",
+      "author": "Agus Triyanto",
+      "also_covers": [],
+      "credit_line": "CC0 · Agus Triyanto"
+    },
+    {
+      "sport": "Pickleball",
+      "file": "/img/pickleball.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Pickleball_Pros.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Picklerpeej",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Picklerpeej"
+    },
+    {
+      "sport": "Polo",
+      "file": "/img/polo.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Jaeger-LeCoultre_Polo_Masters_2013_-_31082013_-_Match_Lynx_Energy_vs_Legacy.jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "Clément Bucco-Lechat",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 3.0 · Clément Bucco-Lechat"
+    },
+    {
+      "sport": "Powerlifting",
+      "file": "/img/powerlifting.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:2025_Skelton_Gym_Powerlifting_Competition_(9326221).jpg",
+      "licence": "Public domain",
+      "author": "U.S. Air Force photo by Senior Airman Haiden Morris",
+      "also_covers": [],
+      "credit_line": "Public domain · U.S. Air Force photo by Senior Airman Haiden Morris"
+    },
+    {
+      "sport": "Roller Sports",
+      "file": "/img/roller-sports.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Roller_entrainement_Cotonou_00004.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Yai.isac",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Yai.isac"
+    },
+    {
+      "sport": "Rowing",
+      "file": "/img/rowing.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Boat_Race_2018_-_Women%27s_Blues_Race_Cambridge_rowing(54).jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Katie Chan",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Katie Chan"
+    },
+    {
+      "sport": "Rugby",
+      "file": "/img/rugby-2.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:ST_vs_Gloucester_-_Match_-_23.JPG",
+      "licence": "CC BY-SA 3.0",
+      "author": "PierreSelim",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 3.0 · PierreSelim"
+    },
+    {
+      "sport": "Rugby",
+      "file": "/img/rugby-3.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Ireland_vs_Romania_rugby_match.jpg",
+      "licence": "CC BY-SA 2.0",
+      "author": "Joe Wicklow from Wicklow, Ireland",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 2.0 · Joe Wicklow from Wicklow, Ireland"
+    },
+    {
+      "sport": "Rugby",
+      "file": "/img/rugby.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Rugby_union_match_(vdFXAlek_yY).jpg",
+      "licence": "CC0",
+      "author": "Alexandre Chambon",
+      "also_covers": [],
+      "credit_line": "CC0 · Alexandre Chambon"
+    },
+    {
+      "sport": "Running",
+      "file": "/img/running-2.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Human_running_gait_-_terminal_swing_to_heel_strike_(runner_with_Asics_Metaspeed_Edge_Paris_-_2024_Ljubljana_Marathon).jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Petar Milošević",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Petar Milošević"
+    },
+    {
+      "sport": "Running",
+      "file": "/img/running-3.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Gay_Games_2018_5K_running_race_in_Parc_des_Buttes-Chaumont_02.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Daieuxetdailleurs",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Daieuxetdailleurs"
+    },
+    {
+      "sport": "Running",
+      "file": "/img/running.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Berlin-Marathon_2015_Runners_14.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Denis Barthel",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Denis Barthel"
+    },
+    {
+      "sport": "Sailing",
+      "file": "/img/sailing.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Cabo_San_Lucas_Race_Start_2013_photo_Don_Ramey_Logan.jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "Don Ramey Logan",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 3.0 · Don Ramey Logan"
+    },
+    {
+      "sport": "Sepak Takraw",
+      "file": "/img/sepak-takraw.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Sepak_Takraw_(3828519859).jpg",
+      "licence": "CC BY 2.0",
+      "author": "dbgg1979 from Cebu City, Philippines",
+      "also_covers": [],
+      "credit_line": "CC BY 2.0 · dbgg1979 from Cebu City, Philippines"
+    },
+    {
+      "sport": "Skateboarding",
+      "file": "/img/skateboarding.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:02024_1522_Skateboarding_in_Bielsko-Bia%C5%82a.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Silar",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Silar"
+    },
+    {
+      "sport": "Softball",
+      "file": "/img/softball.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Concordia_vs._MSOE_softball_2023_03_(in-game_action).jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Michael Barera",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Michael Barera"
+    },
+    {
+      "sport": "Sport Climbing",
+      "file": "/img/sport-climbing.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:India_Sport_Climbing_2016.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Lbking",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Lbking"
+    },
+    {
+      "sport": "Squash",
+      "file": "/img/squash-2.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Raketov%C3%BD_sport_squash.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Petr Bartacek 186",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Petr Bartacek 186"
+    },
+    {
+      "sport": "Squash",
+      "file": "/img/squash-3.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:PSA_Kuwait_Cup_2009_2.jpg",
+      "licence": "CC BY 2.0",
+      "author": "Ian Butterworth",
+      "also_covers": [],
+      "credit_line": "CC BY 2.0 · Ian Butterworth"
+    },
+    {
+      "sport": "Squash",
+      "file": "/img/squash.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Squash_sport_at_Kampala_club_limited_in_Uganda.jpg",
+      "licence": "CC0",
+      "author": "Samson Ssemakadde",
+      "also_covers": [],
+      "credit_line": "CC0 · Samson Ssemakadde"
+    },
+    {
+      "sport": "Surfing",
+      "file": "/img/surfing.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:La_horde_-_Surfers_riding_a_wave_in_Paea,_Tahiti.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Brigittebourger Brigitte Bourger",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Brigittebourger Brigitte Bourger"
+    },
+    {
+      "sport": "Table Tennis",
+      "file": "/img/table-tennis-2.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Table_tennis_match_in_Vivary_Park_-_geograph.org.uk_-_7053459.jpg",
+      "licence": "CC BY-SA 2.0",
+      "author": "Stephen Craven",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 2.0 · Stephen Craven"
+    },
+    {
+      "sport": "Table Tennis",
+      "file": "/img/table-tennis-3.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Boys_inter-_senior_schools_table_tennis_tournament.jpg",
+      "licence": "CC0",
+      "author": "Samson Ssemakadde",
+      "also_covers": [],
+      "credit_line": "CC0 · Samson Ssemakadde"
+    },
+    {
+      "sport": "Table Tennis",
+      "file": "/img/table-tennis.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Table-tennis-match-karlskrona-idrottshall.jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "TimMario",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 3.0 · TimMario"
+    },
+    {
+      "sport": "Taekwondo",
+      "file": "/img/taekwondo.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Taekwondo_Jumping_Side_Kick_at_Sunset,_Houlgate_Beach_-_01.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Benjamin Bellamy",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Benjamin Bellamy"
+    },
+    {
+      "sport": "Thang-Ta",
+      "file": "/img/thang-ta.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Peaceful_warriors.jpg",
+      "licence": "CC BY 2.0",
+      "author": "Ramesh Lalwani",
+      "also_covers": [],
+      "credit_line": "CC BY 2.0 · Ramesh Lalwani"
+    },
+    {
+      "sport": "Tug of War",
+      "file": "/img/tug-of-war.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Tug-of-war.jpg",
+      "licence": "Public domain",
+      "author": "Tech. Sgt. Dan Neely",
+      "also_covers": [],
+      "credit_line": "Public domain · Tech. Sgt. Dan Neely"
+    },
+    {
+      "sport": "Volleyball",
+      "file": "/img/volleyball-2.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Volleyball_game_being_played.jpg",
+      "licence": "CC0",
+      "author": "Samson Ssemakadde",
+      "also_covers": [],
+      "credit_line": "CC0 · Samson Ssemakadde"
+    },
+    {
+      "sport": "Volleyball",
+      "file": "/img/volleyball-3.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Marquette_at_Wisconsin_women's_volleyball_game_at_Kohl_Center_(Sep._17,_2024)_2298.jpg",
+      "licence": "CC BY 4.0",
+      "author": "SecretName101",
+      "also_covers": [],
+      "credit_line": "CC BY 4.0 · SecretName101"
+    },
+    {
+      "sport": "Volleyball",
+      "file": "/img/volleyball.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:ARG_vs_KOR_Women's_Volleyball_2024_friendly_match_at_GELP_(178).jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "BugWarp",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · BugWarp"
+    },
+    {
+      "sport": "Water Polo",
+      "file": "/img/water-polo.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Kazan_2015_-_Water_polo_-_Men_-_Bronze_medal_match_-_061.JPG",
+      "licence": "CC0",
+      "author": "Voltmetro",
+      "also_covers": [],
+      "credit_line": "CC0 · Voltmetro"
+    },
+    {
+      "sport": "Windsurfing",
+      "file": "/img/windsurfing.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Hood_river_windsurfers_20060701_0759.jpeg",
+      "licence": "CC BY-SA 3.0",
+      "author": "EncMstr",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 3.0 · EncMstr"
+    },
+    {
+      "sport": "Winter sports",
+      "file": "/img/winter-sports.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:2020-01-12_Alpine_Skiing_at_the_2020_Winter_Youth_Olympics_%E2%80%93_Women%27s_Giant_Slalom_%E2%80%93_2nd_run_(Martin_Rulsch)_075.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Martin Rulsch, Wikimedia Commons",
+      "also_covers": [],
+      "credit_line": "CC BY-SA 4.0 · Martin Rulsch, Wikimedia Commons"
+    },
+    {
+      "sport": "Woodball",
+      "file": "/img/woodball.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Woodball_2013.jpg",
+      "licence": "CC BY 2.0",
+      "author": "ChefMattRock",
+      "also_covers": [],
+      "credit_line": "CC BY 2.0 · ChefMattRock"
+    },
+    {
+      "sport": "Wushu",
+      "file": "/img/wushu.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Wushu_(sport).jpg",
+      "licence": "CC0",
+      "author": "Mostafameraji",
+      "also_covers": [],
+      "credit_line": "CC0 · Mostafameraji"
+    },
+    {
+      "sport": "Yoga",
+      "file": "/img/yoga.webp",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Beach_asana_class,_Plage_Pereire,_Arcachon,_2015.jpg",
+      "licence": "CC0",
+      "author": "DimiTalen",
+      "also_covers": [],
+      "credit_line": "CC0 · DimiTalen"
+    }
+  ]
+}

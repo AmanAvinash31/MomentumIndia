@@ -1,0 +1,402 @@
+# Games|Year|Source (Wikipedia "India at the 2022 Asian Games" (held Sept-Oct 2023), retrieved 2026-12-05; competitor tables by sport).
+# Format per line:  Name @ sport-hint
+# Individual and squad tables only; sports with unsplittable name strings (basketball, handball, volleyball, bridge, roller, sepak takraw, climbing, wushu, cycling, esports) are NOT included.
+# Source URL Asian Games 2022: https://en.wikipedia.org/wiki/India_at_the_2022_Asian_Games
+[Asian Games|2022]
+Divyansh Singh Panwar@shooting
+Rudrankksh Patil@shooting
+Aishwary Pratap Singh Tomar@shooting
+Akhil Sheoran@shooting
+Swapnil Kusale@shooting
+Sarabjot Singh@shooting
+Shiva Narwal@shooting
+Arjun Singh Cheema@shooting
+Anish Bhanwala@shooting
+Vijayveer Singh@shooting
+Adarsh Singh@shooting
+Prithviraj Tondaiman@shooting
+Zoravar Singh Sandhu@shooting
+Kynan Chenai@shooting
+Anantjeet Singh Naruka@shooting
+Angad Vir Singh Bajwa@shooting
+Gurjoat Siingh Khangura@shooting
+Mehuli Ghosh@shooting
+Ramita Jindal@shooting
+Ashi Chouksey@shooting
+Sift Kaur Samra@shooting
+Manini Kaushik@shooting
+Divya T. S.@shooting
+Palak Gulia@shooting
+Esha Singh@shooting
+Rhythm Sangwan@shooting
+Manu Bhaker@shooting
+Manisha Keer@shooting
+Preeti Rajak@shooting
+Rajeshwari Kumari@shooting
+Ganemat Sekhon@shooting
+Parinaaz Dhaliwal@shooting
+Darshna Rathore@shooting
+Ojas Deotale@archery
+Abhishek Verma@archery
+Rajat Chauhan@archery
+Prathamesh Jawkar@archery
+Avneet Kaur@archery
+Jyothi Surekha@archery
+Aditi Swami@archery
+Parneet Kaur@archery
+Tushar Shelke@archery
+Mrinal Chauhan@archery
+Dhiraj Bommadevara@archery
+Atanu Das@archery
+Prachi Singh@archery
+Ankita Bhakat@archery
+Bhajan Kaur@archery
+Simranjeet Kaur@archery
+Amlan Borgohain@athletics
+Muhammad Ajmal@athletics
+Muhammed Anas@athletics
+Krishan Kumar@athletics
+Mohammed Afsal@athletics
+Ajay Kumar Saroj@athletics
+Jinson Johnson@athletics
+Avinash Sable@athletics
+Gulveer Singh@athletics
+Kartik Kumar@athletics
+Yashas Palaksha@athletics
+Santhosh Kumar@athletics
+Amoj Jacob@athletics
+Rajesh Ramesh@athletics
+Sarvesh Kushare@athletics
+Jesse Sandesh@athletics
+Murali Sreeshankar@athletics
+Jeswin Aldrin@athletics
+Abdulla Aboobacker@athletics
+Praveen Chithravel@athletics
+Neeraj Chopra@athletics
+Kishore Jena@athletics
+Tajinderpal Singh Toor@athletics
+Sahib Singh@athletics
+Man Singh@athletics
+Appachangada Belliappa@athletics
+Vikash Singh@athletics
+Sandeep Kumar@athletics
+Tejaswin Shankar@athletics
+Jyothi Yarraji@athletics
+Himanshi Malik@athletics
+Aishwarya Mishra@athletics
+K. M. Chanda@athletics
+Harmilan Bains@athletics
+K. M. Deeksha@athletics
+Parul Chaudhary@athletics
+Ankita Dhyani@athletics
+Nithya Ramraj@athletics
+Vithya Ramraj@athletics
+Sinchal Kaveramma@athletics
+Priti Lamba@athletics
+Prachi Choudhary@athletics
+Subha Venkatesan@athletics
+Rubina Yadav@athletics
+Pooja Singh@athletics
+Ancy Sojan@athletics
+Shaili Singh@athletics
+Sheena Varkey@athletics
+Annu Rani@athletics
+Kiran Baliyan@athletics
+Manpreet Kaur@athletics
+K. M. Rachna@athletics
+Tanya Chaudhary@athletics
+Pavithra Venkatesh@athletics
+Seema Punia@athletics
+Swapna Barman@athletics
+Agasara Nandini@athletics
+Priyanka Goswami@athletics
+Ram Baboo@athletics
+Manju Rani@athletics
+Prannoy H. S.@badminton
+Srikanth Kidambi@badminton
+Chirag Shetty@badminton
+Satwiksairaj Rankireddy@badminton
+Arjun M.R.@badminton
+Dhruv Kapila@badminton
+Lakshya Sen@badminton
+Mithun Manjunath@badminton
+Rohan Kapoor@badminton
+K. Sai Pratheek@badminton
+P. V. Sindhu@badminton
+Ashmita Chaliha@badminton
+Treesa Jolly@badminton
+Gayatri Gopichand@badminton
+Tanisha Crasto@badminton
+Ashwini Ponnappa@badminton
+Anupama Upadhyaya@badminton
+Malvika Bansod@badminton
+N. Sikki Reddy@badminton
+Deepak Bhoria@boxing
+Sachin Siwach@boxing
+Shiva Thapa@boxing
+Nishant Dev@boxing
+Lakshya Chahar@boxing
+Sanjeet Kumar@boxing
+Narender Berwal@boxing
+Nikhat Zareen@boxing
+Preeti Pawar@boxing
+Parveen Hooda@boxing
+Jaismine Lamboria@boxing
+Arundhati Chaudhary@boxing
+Lovlina Borgohain@boxing
+Anirban Lahiri@golf
+Shubhankar Sharma@golf
+Shiv Chawrasia@golf
+Khalin Joshi@golf
+Aditi Ashok@golf
+Pranavi Urs@golf
+Avani Prashanth@golf
+Saurav Ghosal@squash
+Mahesh Mangaonkar@squash
+Joshna Chinappa@squash
+Tanvi Khanna@squash
+Harinder Pal Sandhu@squash
+Dipika Pallikal@squash
+Abhay Singh@squash
+Anahat Singh@squash
+Sumit Nagal@tennis
+Ramkumar Ramanathan@tennis
+Ankita Raina@tennis
+Rutuja Bhosale@tennis
+Rohan Bopanna@tennis
+Yuki Bhambri@tennis
+Saketh Myneni@tennis
+Prarthana Thombare@tennis
+Karman Thandi@tennis
+Sharath Kamal@table
+Sathiyan Gnanasekaran@table
+Manika Batra@table
+Sreeja Akula@table
+Manav Thakkar@table
+Manush Shah@table
+Harmeet Desai@table
+Sutirtha Mukherjee@table
+Ayhika Mukherjee@table
+Diya Chitale@table
+Aman Sehrawat@wrestling
+Bajrang Punia@wrestling
+Yash Tushir@wrestling
+Deepak Punia@wrestling
+Vicky Hooda@wrestling
+Sumit Malik@wrestling
+Pooja Gehlot@wrestling
+Antim Panghal@wrestling
+Mansi Ahlawat@wrestling
+Sonam Malik@wrestling
+Radhika Hooda@wrestling
+Kiran Bishnoi@wrestling
+Gyanender Dahiya@wrestling
+Neeraj Dahiya@wrestling
+Vikas Dalal@wrestling
+Sunil Kumar@wrestling
+Narinder Cheema@wrestling
+Naveen Kumar@wrestling
+Mirabai Chanu@weightlifting
+Bindyarani Devi@weightlifting
+Gukesh D@chess
+R Praggnanandhaa@chess
+Vidit Gujrathi@chess
+Arjun Erigaisi@chess
+Pentala Harikrishna@chess
+Koneru Humpy@chess
+Harika Dronavalli@chess
+R Vaishali@chess
+Vantika Agrawal@chess
+Savitha Shri B@chess
+Harmanpreet Kaur@cricket
+Smriti Mandhana@cricket
+Shafali Verma@cricket
+Jemimah Rodrigues@cricket
+Deepti Sharma@cricket
+Richa Ghosh@cricket
+Amanjot Kaur@cricket
+Devika Vaidya@cricket
+Pooja Vastrakar@cricket
+Titas Sadhu@cricket
+Rajeshwari Gayakwad@cricket
+Minnu Mani@cricket
+Kanika Ahuja@cricket
+Uma Chetry@cricket
+Anusha Bareddy@cricket
+Ruturaj Gaikwad@cricket
+Yashasvi Jaiswal@cricket
+Rahul Tripathi@cricket
+Tilak Varma@cricket
+Rinku Singh@cricket
+Jitesh Sharma@cricket
+Washington Sundar@cricket
+Shahbaz Ahmed@cricket
+Ravi Bishnoi@cricket
+Avesh Khan@cricket
+Arshdeep Singh@cricket
+Mukesh Kumar@cricket
+Shivam Dube@cricket
+Prabhsimran Singh@cricket
+Sai Kishore@cricket
+Abhishek Nain@hockey
+Gurjant Singh@hockey
+Hardik Singh@hockey
+Harmanpreet Singh@hockey
+Jarmanpreet Singh@hockey
+Mandeep Singh@hockey
+Manpreet Singh@hockey
+Sanjay Rana@hockey
+Shamsher Singh@hockey
+Sukhjeet Singh@hockey
+Sumit Walmiki@hockey
+P. R. Sreejesh@hockey
+Varun Kumar@hockey
+Krishan Pathak@hockey
+Vivek Prasad@hockey
+Amit Rohidas@hockey
+Nilakanta Sharma@hockey
+Lalit Upadhyay@hockey
+Deepika Sehrawat@hockey
+Lalremsiami@hockey
+Monika Malik@hockey
+Navneet Kaur@hockey
+Neha Goyal@hockey
+Nisha Warsi@hockey
+Savita Punia@hockey
+Sonika Tandi@hockey
+Udita Duhan@hockey
+Ishika Chaudhary@hockey
+Deep Grace Ekka@hockey
+Vandana Kataria@hockey
+Bichu Devi Kharibam@hockey
+Sangita Kumari@hockey
+Vaishnavi Phalke@hockey
+Salima Tete@hockey
+Nikki Pradhan@hockey
+Sushila Chanu@hockey
+Nitesh Kumar@kabaddi
+Parvesh Bhainswal@kabaddi
+Sachin Tanwar@kabaddi
+Surjeet Singh Narwal@kabaddi
+Vishal Bhardwaj@kabaddi
+Arjun Deshwal@kabaddi
+Aslam Inamdar@kabaddi
+Naveen Kumar@kabaddi
+Pawan Sehrawat@kabaddi
+Nitin Rawal@kabaddi
+Akash Shinde@kabaddi
+Akshima Singh@kabaddi
+Jyoti Thakur@kabaddi
+Pooja Hathwala@kabaddi
+Pooja Narwal@kabaddi
+Priyanka Pilaniya@kabaddi
+Pushpa Rana@kabaddi
+Sakshi Kumari@kabaddi
+Ritu Negi@kabaddi
+Nidhi Sharma@kabaddi
+Sushma Sharma@kabaddi
+Snehal Shinde@kabaddi
+Muskan Malik@kabaddi
+Gurmeet Singh@football
+Dheeraj Singh Moirangthem@football
+Sumit Rathi@football
+Narender Gahlot@football
+Jeakson Singh@football
+Sandesh Jhingan@football
+Chinglensana Singh@football
+Lalchungnunga@football
+Amarjit Singh Kiyam@football
+Rahul KP@football
+Abdul Rabeeh@football
+Ayush Dev Chhetri@football
+Bryce Miranda@football
+Sunil Chhetri@football
+Rahim Ali@football
+Rohit Danu@football
+Gurkirat Singh@football
+Aniket Jadhav@football
+Elangbam Panthoi Chanu@football
+Shreya Hooda@football
+Loitongbam Ashalata Devi@football
+Ngangbam Sweety Devi@football
+Sanju Yadav@football
+Ritu Rani@football
+Dalima Chhibber@football
+Astam Oraon@football
+Anju Tamang@football
+Indumathi Kathiresan@football
+Sangita Basfore@football
+Grace Dangmei@football
+Manisha Kalyan@football
+Pyari Xaxa@football
+Jyoti Chouhan@football
+Bala Devi@football
+Balraj Panwar@rowing
+Satnam Singh@rowing
+Parminder Singh@rowing
+Jakar Khan@rowing
+Sukhmeet Singh@rowing
+Arvind Singh@rowing
+Arjun Lal Jat@rowing
+Babu Lal Yadav@rowing
+Lekh Ram@rowing
+Jaswinder Singh@rowing
+Bheem Singh@rowing
+Punit Kumar@rowing
+Neeraj Maan@rowing
+Naresh Kalwaniya@rowing
+Neetish Kumar@rowing
+Charanjeet Singh@rowing
+Dhananjay Pande@rowing
+Eabad Ali@sailing
+Vishnu Saravanan@sailing
+Neha Thakur@sailing
+Nethra Kumanan@sailing
+Ishwariya Ganesh@sailing
+Preethi Kongara@sailing
+Hitesh Kewat@canoe
+Shubham Kewat@canoe
+Vishal Kewat@canoe
+Shikha Chouhan@canoe
+Niraj Verma@canoe
+Arjun Singh@canoe
+Megha Pradeep@canoe
+Soniya Devi Phairembam@canoe
+Binita Chanu Oinam@canoe
+Parvathy Geetha@canoe
+Bhavani Devi@fencing
+Arjun Dev@fencing
+Bibish Kathireshan@fencing
+Taniksha Khatri@fencing
+Ena Arora@fencing
+Sajan Prakash@swimming
+Aneesh Gowda@swimming
+Srihari Nataraj@swimming
+Utkarsh Patil@swimming
+Advait Page@swimming
+Likith S. P.@swimming
+Virdhawal Khade@swimming
+Tanish George@swimming
+Kushagra Rawat@swimming
+Aryan Nehra@swimming
+Vishal Grewal@swimming
+Nina Venkatesh@swimming
+Maana Patel@swimming
+Palak Joshi@swimming
+Shivangi Sarma@swimming
+Dhinidhi Desinghu@swimming
+Hashika Ramchandra@swimming
+Vritti Agarwal@swimming
+Janhvi Choudhary@swimming
+Anush Agarwalla@equestrian
+Hriday Chheda@equestrian
+Divyakirti Singh@equestrian
+Sudipti Hajela@equestrian
+Ashish Limaye@equestrian
+Apoorva Dabade@equestrian
+Vikas Kumar@equestrian
+Pranati Nayak@gymnastics
+Avtar Singh@judo
+Garima Chaudhary@judo
+Tulika Maan@judo
+Indubala Maibam@judo

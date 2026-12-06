@@ -1,0 +1,236 @@
+# Games|Year|Source (Wikipedia "India at the … Summer Olympics", retrieved 2026-11-30 stored copy; competitor tables by sport)
+# Format per line:  Name @ sport-hint   (hint matched against roster sport, lowercase substring)
+# Source URL 2024: https://en.wikipedia.org/wiki/India_at_the_2024_Summer_Olympics
+# Source URL 2020: https://en.wikipedia.org/wiki/India_at_the_2020_Summer_Olympics
+[Olympics|2024]
+Dhiraj Bommadevara@archery
+Tarundeep Rai@archery
+Pravin Jadhav@archery
+Bhajan Kaur@archery
+Deepika Kumari@archery
+Ankita Bhakat@archery
+Jyothi Yarraji@athletics
+Kiran Pahal@athletics
+Avinash Sable@athletics
+Ankita Dhyani@athletics
+Parul Chaudhary@athletics
+Amoj Jacob@athletics
+Muhammad Ajmal@athletics
+Muhammed Anas@athletics
+Rajesh Ramesh@athletics
+Jyothika Sri Dandi@athletics
+M. R. Poovamma@athletics
+Subha Venkatesan@athletics
+Vithya Ramraj@athletics
+Akshdeep Singh@athletics
+Vikash Singh@athletics
+Paramjeet Singh Bisht@athletics
+Priyanka Goswami@athletics
+Suraj Panwar@athletics
+Sarvesh Kushare@athletics
+Jeswin Aldrin@athletics
+Abdulla Aboobacker@athletics
+Praveen Chithravel@athletics
+Tajinderpal Singh Toor@athletics
+Neeraj Chopra@athletics
+Kishore Jena@athletics
+Annu Rani@athletics
+Prannoy H. S.@badminton
+Lakshya Sen@badminton
+P. V. Sindhu@badminton
+Satwiksairaj Rankireddy@badminton
+Chirag Shetty@badminton
+Tanisha Crasto@badminton
+Ashwini Ponnappa@badminton
+Amit Panghal@boxing
+Nishant Dev@boxing
+Nikhat Zareen@boxing
+Preeti Pawar@boxing
+Jaismine Lamboria@boxing
+Lovlina Borgohain@boxing
+Anush Agarwalla@equestrian
+Jarmanpreet Singh@hockey
+Abhishek Nain@hockey
+Manpreet Singh@hockey
+Hardik Singh@hockey
+Gurjant Singh@hockey
+Sanjay Rana@hockey
+Mandeep Singh@hockey
+Harmanpreet Singh@hockey
+Lalit Upadhyay@hockey
+P. R. Sreejesh@hockey
+Sumit Walmiki@hockey
+Shamsher Singh@hockey
+Raj Kumar Pal@hockey
+Amit Rohidas@hockey
+Vivek Prasad@hockey
+Sukhjeet Singh@hockey
+Shubhankar Sharma@golf
+Gaganjeet Bhullar@golf
+Aditi Ashok@golf
+Diksha Dagar@golf
+Tulika Maan@judo
+Balraj Panwar@rowing
+Vishnu Saravanan@sailing
+Nethra Kumanan@sailing
+Arjun Babuta@shooting
+Sandeep Singh@shooting
+Arjun Singh Cheema@shooting
+Sarabjot Singh@shooting
+Aishwary Pratap Singh Tomar@shooting
+Swapnil Kusale@shooting
+Anish Bhanwala@shooting
+Vijayveer Sidhu@shooting
+Prithviraj Tondaiman@shooting
+Anantjeet Singh Naruka@shooting
+Elavenil Valarivan@shooting
+Ramita Jindal@shooting
+Rhythm Sangwan@shooting
+Manu Bhaker@shooting
+Esha Singh@shooting
+Anjum Moudgil@shooting
+Sift Kaur Samra@shooting
+Rajeshwari Kumari@shooting
+Shreyasi Singh@shooting
+Maheshwari Chauhan@shooting
+Raiza Dhillon@shooting
+Srihari Nataraj@swimming
+Dhinidhi Desinghu@swimming
+Sharath Kamal@table tennis
+Harmeet Desai@table tennis
+Manav Thakkar@table tennis
+Manika Batra@table tennis
+Sreeja Akula@table tennis
+Archana Kamath@table tennis
+Sumit Nagal@tennis
+Rohan Bopanna@tennis
+Sriram Balaji@tennis
+Saikhom Mirabai Chanu@weightlifting
+Aman Sehrawat@wrestling
+Vinesh Phogat@wrestling
+Antim Panghal@wrestling
+Anshu Malik@wrestling
+Nisha Dahiya@wrestling
+Reetika Hooda@wrestling
+[Olympics|2020]
+Atanu Das@archery
+Pravin Jadhav@archery
+Tarundeep Rai@archery
+Deepika Kumari@archery
+M. P. Jabir@athletics
+Avinash Sable@athletics
+Amoj Jacob@athletics
+Naganathan Pandi@athletics
+Arokia Rajiv@athletics
+Noah Nirmal Tom@athletics
+Muhammed Anas@athletics
+Sandeep Kumar@athletics
+Rahul Rohilla@athletics
+Irfan Kolothum Thodi@athletics
+Gurpreet Singh@athletics
+Dutee Chand@athletics
+Priyanka Goswami@athletics
+Bhawna Jat@athletics
+Revathi Veeramani@athletics
+Subha Venkatesan@athletics
+Murali Sreeshankar@athletics
+Tajinderpal Singh Toor@athletics
+Neeraj Chopra@athletics
+Shivpal Singh@athletics
+Kamalpreet Kaur@athletics
+Seema Punia@athletics
+Annu Rani@athletics
+B. Sai Praneeth@badminton
+P. V. Sindhu@badminton
+Satwiksairaj Rankireddy@badminton
+Chirag Shetty@badminton
+Amit Panghal@boxing
+Manish Kaushik@boxing
+Vikas Krishan Yadav@boxing
+Ashish Kumar@boxing
+Satish Kumar@boxing
+Mary Kom@boxing
+Simranjit Kaur@boxing
+Lovlina Borgohain@boxing
+Pooja Rani@boxing
+Fouaad Mirza@equestrian
+C. A. Bhavani Devi@fencing
+Dilpreet Singh@hockey
+Rupinder Pal Singh@hockey
+Surender Kumar@hockey
+Manpreet Singh@hockey
+Hardik Singh@hockey
+Gurjant Singh@hockey
+Simranjeet Singh@hockey
+Mandeep Singh@hockey
+Harmanpreet Singh@hockey
+Lalit Upadhyay@hockey
+P. R. Sreejesh@hockey
+Sumit Walmiki@hockey
+Nilakanta Sharma@hockey
+Shamsher Singh@hockey
+Varun Kumar@hockey
+Birendra Lakra@hockey
+Amit Rohidas@hockey
+Vivek Prasad@hockey
+Navjot Kaur@hockey
+Gurjit Kaur@hockey
+Deep Grace Ekka@hockey
+Monika Malik@hockey
+Sharmila Devi@hockey
+Nikki Pradhan@hockey
+Savita Punia@hockey
+Nisha Warsi@hockey
+Vandana Katariya@hockey
+Udita Duhan@hockey
+Lalremsiami@hockey
+Navneet Kaur@hockey
+Sushila Chanu@hockey
+Rani Rampal@hockey
+Salima Tete@hockey
+Neha Goyal@hockey
+Anirban Lahiri@golf
+Udayan Mane@golf
+Aditi Ashok@golf
+Diksha Dagar@golf
+Pranati Nayak@gymnastics
+Shushila Likmabam@judo
+Arjun Lal@rowing
+Arvind Singh@rowing
+Vishnu Saravanan@sailing
+K.C. Ganapathy@sailing
+Varun Thakkar@sailing
+Nethra Kumanan@sailing
+Deepak Kumar@shooting
+Divyansh Singh Panwar@shooting
+Aishwary Tomar@shooting
+Sanjeev Rajput@shooting
+Saurabh Chaudhary@shooting
+Abhishek Verma@shooting
+Angad Bajwa@shooting
+Mairaj Ahmad Khan@shooting
+Apurvi Chandela@shooting
+Elavenil Valarivan@shooting
+Anjum Moudgil@shooting
+Tejaswini Sawant@shooting
+Manu Bhaker@shooting
+Yashaswini Deswal@shooting
+Rahi Sarnobat@shooting
+Srihari Nataraj@swimming
+Sajan Prakash@swimming
+Maana Patel@swimming
+Sharath Kamal@table tennis
+Sathiyan Gnanasekaran@table tennis
+Manika Batra@table tennis
+Sutirtha Mukherjee@table tennis
+Sumit Nagal@tennis
+Sania Mirza@tennis
+Ankita Raina@tennis
+Saikhom Mirabai Chanu@weightlifting
+Ravi Kumar Dahiya@wrestling
+Bajrang Punia@wrestling
+Deepak Punia@wrestling
+Seema Bisla@wrestling
+Vinesh Phogat@wrestling
+Anshu Malik@wrestling
+Sonam Malik@wrestling

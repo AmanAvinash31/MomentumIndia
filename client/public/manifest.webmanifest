@@ -1,0 +1,30 @@
+{
+  "background_color": "#0A0F1E",
+  "description": "Indian sport: results, medal history and athlete stories from the Olympics, Asian Games and Commonwealth Games.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "/icon-512-maskable.png",
+      "type": "image/png"
+    }
+  ],
+  "name": "The Momentum India",
+  "scope": "/",
+  "short_name": "Momentum India",
+  "start_url": "/",
+  "theme_color": "#FBF8F3"
+}

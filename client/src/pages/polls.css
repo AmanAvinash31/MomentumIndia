@@ -1,0 +1,22 @@
+/* /polls — page-scoped styles (v1.4.75).
+   Imported by polls.tsx. Parity with next-major.css (nm-page) and
+   legacy-hub.css (legacy-page): each dark page keeps its own body rule
+   in its own file, in its own dark tone. */
+
+/* White-stripe fix (v1.4.75, /polls — same pattern as v1.4.32 nm-page
+   and v1.4.46 legacy-page): while on /polls the body behind the
+   page-to-footer gap is the page's own dark tone (#081426, the page
+   root's own background) in both themes. The 128px gap (84px
+   .pb-safe-bottom padding + 44px footer margin-top) is transparent,
+   so the light theme's cream body (#FBF8F3) showed through as a white
+   band. Spacing is unchanged; the class is added by the page component
+   on mount and removed on unmount. Each selector here outranks its
+   theme-body rule, so it wins in both modes regardless of stylesheet
+   order. */
+.dark body.polls-page,
+html[data-theme="dark"] body.polls-page,
+html[data-theme="light"] body.polls-page,
+html:not(.dark) body.polls-page {
+  background-color: #081426;
+  background-image: none;
+}

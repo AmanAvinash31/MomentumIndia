@@ -1,0 +1,147 @@
+/* "New to Indian sport?" beginner hub — light theme.
+   Scoped to .mi-guide. Site design system: warm cream, white panels,
+   serif display headings, tricolour strip, burnt-orange pills.
+   NOTE — the site's global CSS strips borders site-wide on .card /
+   [class*="card"] / div[class*="rounded-"] / section / table cells,
+   so no class here contains "card", "rounded-" or "border-", no <hr>
+   is used, and visible outlines are box-shadow rings (0 0 0 1px),
+   which the global rules cannot strip. Explicit colours throughout:
+   this is a LIGHT page (cream) in either mode, so it needs no
+   dark-page body-class work. */
+.mi-guide {
+  --mi-bg: #fbf8f3;
+  --mi-panel: #ffffff;
+  --mi-ink: #292524;
+  --mi-muted: #6f655c;
+  --mi-line: #e8dfd2;
+  --mi-soft: #f3eee6;
+  --mi-or: #e8590c;
+  --mi-ordeep: #b53808;
+  --mi-gr: #15803d;
+  background: var(--mi-bg);
+  color: var(--mi-ink);
+}
+.mi-guide-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+.mi-guide-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mi-ordeep);
+}
+.mi-guide h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(2.4rem, 1.2rem + 4vw, 4.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  margin-top: 12px;
+}
+.mi-guide-dek {
+  margin-top: 14px;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--mi-muted);
+  max-width: 34rem;
+}
+.mi-guide h2 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.7rem, 1.1rem + 2vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.mi-guide-qa,
+.mi-guide-glossary,
+.mi-guide-next {
+  margin-top: 44px;
+}
+.mi-guide-item {
+  margin-top: 12px;
+  background: var(--mi-panel);
+  box-shadow: 0 0 0 1px var(--mi-line);
+  padding: 0 18px;
+}
+.mi-guide-item summary {
+  cursor: pointer;
+  padding: 16px 0;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  list-style: none;
+}
+.mi-guide-item summary::-webkit-details-marker {
+  display: none;
+}
+.mi-guide-item summary::after {
+  content: "+";
+  float: right;
+  color: var(--mi-ordeep);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.mi-guide-item[open ] summary::after {
+  content: "–";
+}
+.mi-guide-item p {
+  padding: 0 0 18px;
+  line-height: 1.6;
+  color: var(--mi-ink);
+}
+.mi-guide-item a,
+.mi-guide-next a {
+  color: var(--mi-ordeep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.mi-guide-note {
+  margin-top: 8px;
+  color: var(--mi-muted);
+  font-size: 0.95rem;
+}
+.mi-guide-term {
+  margin-top: 12px;
+  background: var(--mi-panel);
+  box-shadow: 0 0 0 1px var(--mi-line);
+  padding: 16px 18px;
+}
+.mi-guide-term dt {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.mi-guide-term dd {
+  margin-top: 4px;
+  line-height: 1.6;
+  color: var(--mi-muted);
+}
+.mi-guide-next ul {
+  margin-top: 12px;
+  list-style: none;
+  padding: 0;
+}
+.mi-guide-next li {
+  background: var(--mi-soft);
+  box-shadow: 0 0 0 1px var(--mi-line);
+  padding: 14px 18px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.mi-guide-next li span {
+  color: var(--mi-muted);
+}
+.mi-guide-source {
+  margin-top: 44px;
+  padding-top: 20px;
+  box-shadow: 0 -1px 0 var(--mi-line);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--mi-muted);
+}
+@media (min-width: 768px) {
+  .mi-guide-wrap {
+    padding-top: 64px;
+  }
+}

@@ -1,0 +1,86 @@
+# Games|Year|Source (Wikipedia "India at the 2024 Summer Paralympics", retrieved 2026-12-05; competitor tables by sport).
+# Format per line:  Name @ sport-hint
+# Not included: rowing (Anita / Narayana Konganapalle: source name string unsplittable).
+# Source URL Paralympics 2024: https://en.wikipedia.org/wiki/India_at_the_2024_Summer_Paralympics
+[Paralympics|2024]
+Rakesh Kumar@archery
+Shyam Sundar Swami@archery
+Sheetal Devi@archery
+Sarita Adhana@archery
+Harvinder Singh@archery
+Pooja Jatyan@archery
+Preethi Pal@athletics
+Simran Sharma@athletics
+Deepthi Jeevanji@athletics
+Rakshitha Raju@athletics
+Dilip Gavit@athletics
+Dharambir Nain@athletics
+Pranav Soorma@athletics
+Amit Kumar Saroha@athletics
+Yogesh Kathuniya@athletics
+Sharad Kumar@athletics
+Mariyappan Thangavelu@athletics
+Shailesh Kumar@athletics
+Nishad Kumar@athletics
+Rampal Chahar@athletics
+Praveen Kumar@athletics
+Navdeep Singh@athletics
+Ajeet Singh Yadav@athletics
+Rinku Hooda@athletics
+Sundar Singh Gurjar@athletics
+Dipesh Kumar@athletics
+Sandip Sargar@athletics
+Sandeep Chaudhary@athletics
+Sumit Antil@athletics
+Arvind Malik@athletics
+Manu Manu@athletics
+Ravi Rongali@athletics
+Sachin Khilari@athletics
+Mohd Yasser@athletics
+Rohit Kumar@athletics
+Hokato Hotozhe Sema@athletics
+Soman Rana@athletics
+Kanchan Lakhani@athletics
+Sakshi Kasana@athletics
+Karamjyoti Dalal@athletics
+Bhavanaben Chaudhary@athletics
+Bhagyashree Jadhav@athletics
+Amisha Rawat@athletics
+Manoj Sarkar@badminton
+Kumar Nitesh@badminton
+Suhas Yathiraj@badminton
+Sukant Kadam@badminton
+Tarun Dhillon@badminton
+Krishna Nagar@badminton
+Sivarajan Solaimalai@badminton
+Manasi Joshi@badminton
+Mandeep Kaur@badminton
+Palak Kohli@badminton
+Thulasimathi Murugesan@badminton
+Manisha Ramadass@badminton
+Nithya Sivan@badminton
+Arshad Shaik@cycling
+Jyoti Gaderiya@cycling
+Kapil Parmar@judo
+Kokila Kaushiklate@judo
+Yash Kumar@canoe
+Pooja Ojha@canoe
+Prachi Yadav@canoe
+Parmjeet Kumar@powerlifting
+Ashok Malik@powerlifting
+Sakina Khatun@powerlifting
+Kasthuri Rajamani@powerlifting
+Rudransh Khandelwal@shooting
+Manish Narwal@shooting
+Swaroop Unhalkar@shooting
+Avani Lekhara@shooting
+Mona Agarwal@shooting
+Rubina Francis@shooting
+Sidhartha Babu@shooting
+Sriharsha Davareddi@shooting
+Nihal Singh@shooting
+Amir Bhat@shooting
+Suyash Jadhav@swimming
+Sonalben Patel@table
+Bhavina Patel@table
+Aruna Tanwar@taekwondo

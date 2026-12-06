@@ -1,0 +1,650 @@
+PROJECT: INDIA SPORTS EVENTS 2026
+Comprehensive National Sports Events Directory, Research Engine & Interactive Dashboard
+1. PROJECT OBJECTIVE
+Build an extensive, research-driven directory of sporting events scheduled to take place or actually held anywhere in India between 1 January 2026 and 31 December 2026.
+The directory must cover ALL sporting disciplines, irrespective of popularity, audience size, governing body, or professional status.
+The objective is to create one of India's most comprehensive sports event discovery platforms, helping athletes, coaches, sports enthusiasts, event organizers, journalists, scouts, sponsors, and tourists discover sporting events across the country.
+Do not restrict the research to cricket, football, or other mainstream sports.
+Include everything from international championships and national tournaments to grassroots competitions, endurance races, mass-participation events, and major amateur sporting festivals.
+The platform will be part of The Momentum India.
+2. RESEARCH PERIOD AND GEOGRAPHICAL COVERAGE
+Research events taking place between:
+• Start date: 1 January 2026
+• End date: 31 December 2026
+• Country: India
+• Geographic coverage: All 28 states and 8 union territories.
+Include events held in major cities, smaller cities, district headquarters, rural areas, sports academies, stadiums, convention centres, race circuits, and other officially designated venues.
+Research every state and union territory individually to minimize geographical gaps.
+Include events that have already concluded, are currently underway, or are scheduled for the remainder of 2026.
+Include recurring annual events, newly announced competitions, one-off sporting festivals, and major events whose dates or venues have not yet been confirmed.
+Do not assume that an event occurred simply because it was held in previous years.
+3. SPORTS COVERAGE
+Research every discipline featured in the Olympic Games, Commonwealth Games, and Asian Games, along with other sports that have significant participation, national championships, or major events in India.
+A. Olympic sports
+Cover all sports and disciplines included in the 2026 Olympic programme where applicable, as well as sports included in recent Olympic editions.
+Examples include:
+• Athletics, track and field, cross-country where applicable, road running, and race walking
+• Swimming, diving, artistic swimming, and water polo
+• Gymnastics: artistic, rhythmic, and trampoline
+• Cycling: road, track, mountain bike, and BMX
+• Basketball, 3x3 basketball, volleyball, and beach volleyball
+• Football, including men's and women's competitions
+• Hockey
+• Rugby sevens
+• Handball
+• Tennis, table tennis, and badminton
+• Boxing, wrestling, judo, taekwondo, and fencing
+• Weightlifting
+• Archery and shooting
+• Rowing, canoe sprint, canoe slalom, sailing, and sport climbing
+• Equestrian disciplines
+• Golf
+• Triathlon
+• Modern pentathlon
+• Skateboarding, surfing, and breaking where relevant to the applicable Games programme
+• Baseball/softball where applicable
+• Cricket and lacrosse where included in the relevant Olympic edition
+• Winter Olympic disciplines, including skiing, skating, ice hockey, curling, and other relevant sports where competitions are organized in India.
+Verify the programme of each relevant Games edition instead of assuming every sport appears in every edition.
+B. Commonwealth Games sports
+Include events from sports and disciplines featured in the relevant Commonwealth Games programme, including:
+• Athletics
+• Badminton
+• Boxing
+• Hockey
+• Squash
+• Table tennis
+• Weightlifting
+• Wrestling
+• Gymnastics
+• Swimming
+• Diving
+• Cycling
+• Lawn bowls
+• Netball
+• Rugby sevens
+• Triathlon
+• Basketball
+• Cricket where applicable
+• Shooting and archery where included in the relevant programme
+• Para-sports and other officially recognized disciplines.
+Distinguish between sports in the 2026 Commonwealth Games programme and sports featured in previous editions.
+C. Asian Games sports
+Include Asian Games disciplines and major Indian competitions in sports such as:
+• Athletics
+• Swimming and other aquatic sports
+• Badminton
+• Basketball and 3x3 basketball
+• Volleyball
+• Football
+• Cricket
+• Hockey
+• Kabaddi
+• Kho kho where relevant to national competitions
+• Sepak takraw
+• Wushu
+• Kurash
+• Martial arts and combat sports
+• Shooting
+• Archery
+• Wrestling
+• Boxing
+• Weightlifting
+• Rowing
+• Canoeing
+• Cycling
+• Equestrian sports
+• Fencing
+• Golf
+• Gymnastics
+• Handball
+• Rugby sevens
+• Sailing
+• Squash
+• Tennis
+• Table tennis
+• Triathlon
+• Sport climbing
+• Skateboarding
+• Roller sports
+• Esports where officially included in the relevant competition programme
+• Other recognized Asian Games disciplines.
+Validate the programme applicable to the relevant edition.
+D. Endurance, fitness, and mass-participation events
+Give special attention to events that may be missed by conventional sports databases.
+Include:
+• Full marathons
+• Half marathons
+• 10K, 5K, and other road races
+• Ultra-marathons
+• Trail running
+• Mountain running
+• Cross-country races
+• Obstacle course races
+• HYROX competitions
+• IRONMAN events
+• IRONMAN 70.3
+• Long-distance triathlons
+• Duathlons
+• Aquathlons
+• Open-water swimming competitions
+• Cycling fondos
+• Gran fondos
+• Mountain biking events
+• Gravel cycling races
+• Road cycling tours and competitive races
+• CrossFit competitions
+• Functional fitness championships
+• Strength and powerlifting competitions
+• Bodybuilding championships
+• Strongman competitions
+• Adventure races
+• Trekking and competitive endurance challenges
+• Ultra-cycling events
+• Mass-participation fitness festivals.
+Include independently organized events where reliable evidence establishes that they are genuine sporting competitions.
+Do not assume every recreational fitness gathering qualifies as a competitive sporting event.
+E. Chess, mind sports, and indoor competitions
+Include:
+• National chess championships
+• International chess tournaments
+• FIDE-rated tournaments
+• Grandmaster and International Master tournaments
+• Rapid chess championships
+• Blitz championships
+• Classical chess tournaments
+• National age-group chess championships
+• State chess championships
+• Major open chess tournaments
+• Chess leagues and team championships
+• School, university, and inter-collegiate chess competitions with published schedules
+• Major bridge tournaments
+• Recognized esports competitions
+• Other significant mind-sport competitions.
+Include both over-the-board and online competitions where the event is organized in India or has a substantial, verifiable Indian event component.
+F. Additional sporting disciplines
+Research the following categories without limiting the search to these examples:
+• Cricket: international, domestic, women's, junior, league, and major state tournaments
+• Football: professional leagues, national championships, youth tournaments, and women's competitions
+• Motorsports: circuit racing, rallying, karting, motocross, and other recognized competitions
+• Golf: professional tours, amateur championships, and major tournaments
+• Squash and racquet sports
+• Pickleball and padel
+• Snooker, billiards, and pool
+• Wrestling, kabaddi, and indigenous Indian sports
+• Kho kho
+• Mallakhamb
+• Kalaripayattu and recognized martial arts competitions
+• Archery and traditional archery events
+• Shooting championships
+• Rowing, kayaking, canoeing, and rafting competitions
+• Sailing and yachting
+• Surfing and watersports
+• Equestrian competitions, polo, and horse racing
+• Ice skating, ice hockey, and winter sports
+• Roller skating and roller hockey
+• Powerlifting and weightlifting
+• Bodybuilding and fitness competitions
+• School games, university games, Khelo India events, and national youth competitions
+• Para-sports and disability-inclusive sporting events
+• Special Olympics competitions
+• Police, armed forces, departmental, and inter-services championships where publicly documented
+• Other traditional, regional, emerging, and recognized competitive sports.
+Include major sports festivals and multi-sport events that bring together several disciplines.
+4. SOURCES AND RESEARCH METHODOLOGY
+Conduct systematic web research rather than relying on a single calendar or search engine.
+Prioritize the following sources:
+1. Ministry of Youth Affairs and Sports.
+2. Sports Authority of India.
+3. Indian Olympic Association.
+4. National Sports Federations.
+5. State sports associations and federations.
+6. Official competition and event websites.
+7. International federations and governing bodies.
+8. World Athletics and recognized athletics organizations.
+9. Athletics Federation of India.
+10. Athletics associations and official race organizers.
+11. Chess federations, including the All India Chess Federation and FIDE.
+12. Official marathon, IRONMAN, HYROX, triathlon, and endurance-event websites.
+13. BCCI and recognized cricket governing bodies.
+14. Official professional sports leagues.
+15. Sports councils, universities, and government sports departments.
+16. Official stadium, venue, and event-host websites.
+17. Established sports news publications and credible national media.
+18. Reliable ticketing and registration platforms when they provide independently verifiable event information.
+Search for information in English and relevant Indian languages wherever practical.
+Use combinations of searches such as:
+• India sports events calendar 2026
+• National sports championships India 2026 schedule
+• Indian National Championships 2026 dates and venues
+• State sports calendar 2026
+• International sporting events in India 2026
+• Marathon calendar India 2026
+• Ultra marathon India 2026
+• IRONMAN India 2026
+• IRONMAN 70.3 India 2026
+• HYROX India 2026 schedule
+• Chess tournaments India 2026
+• FIDE-rated tournaments India 2026
+• Athletics competitions India 2026
+• Khelo India 2026 schedule
+• University sports championships India 2026
+• National championships by sport India 2026
+• Women's sports tournaments India 2026
+• Para-sports events India 2026
+• Motorsports calendar India 2026
+• Cycling races India 2026
+• Swimming championships India 2026
+• Golf tournaments India 2026
+• State-level sports events 2026
+• Sports events in individual Indian cities in 2026.
+Repeat the searches for every state and union territory and for individual sports.
+Use targeted searches to find competitions that do not appear in general event calendars.
+5. EVENT VERIFICATION RULES
+Accuracy is more important than producing a large but unreliable list.
+For every event:
+• Verify that the event is scheduled for or took place in 2026.
+• Confirm its location in India.
+• Find the exact date or date range where possible.
+• Record the venue and city.
+• Identify the sport and event category.
+• Save the original source URL.
+• Record when the source was last checked.
+• Identify whether the event is completed, upcoming, ongoing, postponed, cancelled, or awaiting confirmation.
+Use the following verification statuses:
+CONFIRMED: Supported by an official organizer, governing body, federation, government, or venue source.
+CROSS-VERIFIED: Supported by an official source and at least one credible independent source.
+PARTIALLY VERIFIED: Some details are available, but one or more important fields remain unconfirmed.
+UNCONFIRMED: Reported or discovered through a source that does not adequately establish the event details.
+CANCELLED OR POSTPONED: The organizer or another reliable source confirms the change.
+Do not invent dates, venues, event names, registration links, attendance figures, or organizer details.
+Do not mark an event as confirmed solely because a search snippet mentions it.
+If the date is unknown, use null and display "Date TBA."
+If the venue is unknown, use null and display "Venue TBA."
+If a city is known but the exact venue is not, map the event approximately to the city and mark the venue as unconfirmed.
+If an event has multiple rounds or venues, represent the stages separately when the dates and locations differ.
+Deduplicate events that appear under different names on different websites.
+Distinguish between:
+• A tournament and its individual matches.
+• A multi-day event and its individual sessions.
+• A race series and each separate race.
+• A national championship and its state qualifying competitions.
+• An event's announcement date and the actual competition date.
+Do not present historical editions of an event as 2026 editions.
+6. REQUIRED EVENT DATABASE
+Create a structured database containing at least the following fields:
+• event_id
+• event_name
+• official_event_name
+• sport
+• discipline
+• sport_category
+• event_type
+• competition_level
+• gender_category
+• age_category
+• para_sport
+• international_or_domestic
+• start_date
+• end_date
+• date_precision
+• date_status
+• country
+• state_or_union_territory
+• city
+• district
+• venue
+• venue_address
+• latitude
+• longitude
+• organizer
+• governing_federation
+• event_description
+• competition_format
+• registration_url
+• official_event_url
+• source_urls
+• verification_status
+• last_verified_at
+• event_status
+• price_or_registration_fee
+• registration_deadline
+• recurring_event
+• expected_participants
+• national_or_international_significance
+• data_completeness
+• last_updated_at.
+Make nonessential fields nullable.
+Do not fabricate registration fees, participant numbers, coordinates, or other unavailable information.
+Store dates in ISO 8601 format.
+Store timestamps in UTC, while displaying event dates in Indian Standard Time where appropriate.
+Use a consistent location hierarchy: state or union territory, district, city, venue.
+Keep a separate record of source evidence so conflicting dates and venue changes can be investigated.
+7. GRAPHICAL DASHBOARD
+Create an attractive, modern, mobile-responsive graphical dashboard.
+The dashboard should feel like a professional sports intelligence and discovery platform rather than a basic spreadsheet.
+Use The Momentum India branding.
+A. National interactive map
+Display a map of India showing sporting events across all states and union territories.
+Use an interactive mapping library such as Leaflet with OpenStreetMap, MapLibre, or another suitable mapping solution.
+Required map features:
+• Markers for sporting events.
+• Cluster markers in cities with many events.
+• State and union territory boundaries.
+• Zoom and pan controls.
+• Sport-specific marker colours or icons.
+• Different symbols for international, national, state, and mass-participation events.
+• Clickable markers with event details.
+• Multiple events at the same venue.
+• City-level placement when exact venue coordinates are unavailable.
+• Filters that immediately update the map.
+• A date-range selector.
+• A calendar heatmap showing event density by state and month.
+• A state-level summary showing the number of events in each region.
+Do not use random coordinates or place every event in a state's capital.
+Use geocoded venue coordinates when available and verified city coordinates when necessary.
+Clearly indicate approximate map positions.
+B. Key performance indicators
+Display summary cards for:
+• Total unique events discovered.
+• Confirmed events.
+• Upcoming events.
+• Completed events.
+• International competitions.
+• National championships.
+• State-level competitions.
+• Marathon and road-running events.
+• Ultra-marathons and trail races.
+• IRONMAN and triathlon events.
+• HYROX and functional fitness competitions.
+• Chess tournaments.
+• Olympic-sport events.
+• Commonwealth-sport events.
+• Asian Games-sport events.
+• Para-sport competitions.
+• Events awaiting verification.
+• States and union territories represented.
+Calculate these figures dynamically from the database.
+Do not hardcode totals.
+Where one event belongs to several sporting categories, avoid double-counting it in the unique-event total.
+C. Sports category explorer
+Create a searchable sports explorer with categories such as:
+• Olympic sports
+• Commonwealth Games sports
+• Asian Games sports
+• Athletics and running
+• Marathons and ultra-marathons
+• Triathlon and IRONMAN
+• HYROX and fitness
+• Chess and mind sports
+• Cricket
+• Football
+• Hockey
+• Badminton
+• Tennis and racquet sports
+• Combat sports
+• Cycling
+• Swimming and aquatic sports
+• Motorsports
+• Golf
+• Winter sports
+• Para-sports
+• School and university competitions
+• Traditional Indian sports
+• Other sports.
+Selecting a category should update the map, event list, statistics, and calendar simultaneously.
+D. Event calendar
+Provide month, week, and agenda views.
+Users must be able to:
+• Navigate from January to December 2026.
+• View events on their actual dates.
+• Filter by sport, state, city, event level, and verification status.
+• Open detailed event information.
+• Identify date conflicts and overlapping competitions.
+• Export selected events to CSV or calendar-compatible formats.
+• Subscribe to an event calendar if technically supported.
+Support multi-day competitions and events with multiple stages.
+E. Searchable event directory
+Create a table and card-based directory with:
+• Event name
+• Sport
+• Start and end dates
+• City and state
+• Venue
+• Competition level
+• Event status
+• Verification status
+• Organizer
+• Registration link
+• Official source.
+Provide sorting, pagination, full-text search, filters, and export options.
+Include a detailed event page with source links and a map preview.
+F. State-by-state sports dashboard
+Create an interactive state explorer.
+When a user selects a state or union territory, display:
+• Total sporting events.
+• Events by month.
+• Events by sport.
+• Major championships.
+• International events.
+• Marathons and endurance races.
+• Chess tournaments.
+• Upcoming competitions.
+• Verified event locations.
+• Sources and organizers.
+Allow users to compare states and identify regions with high sporting activity.
+G. Sports calendar analytics
+Create graphical visualizations for:
+• Events by month.
+• Events by sport.
+• Events by state.
+• Events by competition level.
+• Confirmed versus unconfirmed events.
+• Upcoming versus completed events.
+• Events by Olympic, Commonwealth, and Asian Games sporting categories.
+• Regional distribution of endurance events.
+• Cities hosting the greatest number of sporting competitions.
+Use charts and maps that remain readable on mobile devices.
+8. AUTOMATED RESEARCH AND DATA UPDATES
+Design the platform so that the directory can be updated automatically rather than relying on a manually maintained static list.
+Implement an ingestion pipeline that can:
+1. Discover new event announcements from approved sources.
+2. Retrieve event schedules and official calendar data.
+3. Parse event names, dates, locations, and sports.
+4. Match discovered records against existing events.
+5. Identify possible duplicates.
+6. detect date or venue changes.
+7. Store source URLs and retrieval timestamps.
+8. Assign an initial verification status.
+9. Flag conflicting information for review.
+10. Update the database only according to explicit verification rules.
+11. Log every change.
+12. Notify an administrator when significant changes are detected.
+Support official APIs, structured feeds, permitted website crawling, public calendars, and manually reviewed imports.
+Respect website terms of service, robots.txt, rate limits, and applicable copyright restrictions.
+Do not bypass authentication, access controls, paywalls, or anti-bot protections.
+Do not treat an AI-generated summary as independent proof of an event.
+Use a scheduled background worker or cron job to run discovery and refresh tasks at configurable intervals, such as every 6–12 hours.
+Use incremental updates to avoid unnecessary repeated processing.
+Do not overwrite verified event information with lower-confidence data.
+Maintain an audit trail and preserve the last known valid record when a source becomes unavailable.
+Display the last successful update time on the dashboard.
+If an automated data source fails, retain existing data and display a warning to administrators.
+9. ADMINISTRATOR PANEL
+Build a secure administration interface that allows authorized users to:
+• Add an event manually.
+• Edit event details.
+• Approve or reject discovered events.
+• Change verification status.
+• Merge duplicates.
+• Correct map coordinates.
+• Add or remove sources.
+• Review conflicting dates.
+• Mark events postponed or cancelled.
+• Import CSV and JSON files.
+• Export the entire database.
+• View update logs.
+• Review failed ingestion jobs.
+• Trigger a manual refresh.
+• Manage categories and aliases.
+• Review proposed community submissions.
+Require authentication and role-based authorization for administrative operations.
+Never expose administrative credentials or API keys in the frontend.
+10. TECHNICAL ARCHITECTURE
+Build a production-ready application with a maintainable architecture.
+Suggested stack:
+Frontend:
+• React or Next.js
+• TypeScript
+• Tailwind CSS
+• Leaflet or MapLibre
+• A suitable charting library
+• Responsive components.
+Backend:
+• Node.js with a suitable API framework, or another appropriate backend.
+• PostgreSQL for structured event data.
+• PostGIS if useful for geospatial queries.
+• A background job system for scheduled ingestion.
+• Redis or a compatible queue service if required.
+Deployment:
+• Render for hosting the application and backend.
+• Managed PostgreSQL for persistent data.
+• Scheduled jobs or workers for automatic updates.
+• Environment variables for secrets and service configuration.
+• Appropriate logging, health checks, and error handling.
+Choose the simplest architecture that reliably supports the requirements.
+Do not introduce unnecessary infrastructure or expensive external services.
+Include:
+• Database schema and migrations.
+• API documentation.
+• Environment-variable examples.
+• Setup instructions.
+• Deployment configuration.
+• Error handling.
+• Basic automated tests.
+• Data import and export utilities.
+• Instructions for restoring the database from backups.
+11. REQUIRED API ENDPOINTS
+Implement suitable API endpoints for:
+• Listing events.
+• Searching events.
+• Retrieving event details.
+• Filtering events by sport.
+• Filtering events by state or city.
+• Filtering events by date.
+• Retrieving map markers.
+• Retrieving dashboard statistics.
+• Retrieving state-level summaries.
+• Retrieving monthly event counts.
+• Retrieving event sources and verification history.
+• Exporting event data.
+• Submitting proposed events.
+• Administrative event approval.
+• Triggering authorized ingestion jobs.
+Use pagination and filtering on the server for large datasets.
+Validate all incoming data.
+Do not expose sensitive administrative functions publicly.
+12. DATA QUALITY AND COMPLETENESS
+The objective is extensive national coverage, not merely an attractive interface.
+Implement a research coverage matrix containing every state and union territory and every major sporting category.
+For each region and category, track:
+• Sources searched.
+• Relevant events discovered.
+• Events confirmed.
+• Categories researched.
+• Last research date.
+• Outstanding research gaps.
+A category with no discovered events must not automatically be classified as having zero events.
+Distinguish between:
+• No events found.
+• Research incomplete.
+• No qualifying events verified.
+• Confirmed absence of qualifying events.
+Display a research completeness indicator on the administration dashboard.
+Prioritize missing states, sports, and months.
+Keep a separate list of events that require additional verification.
+13. SEARCH AND DISCOVERY QUALITY
+Build a research process capable of finding events beyond the first page of search results.
+For every major sport:
+• Search official national calendars.
+• Search relevant international federation calendars.
+• Search national championship schedules.
+• Search state association calendars.
+• Search individual event websites.
+• Search regional event listings.
+• Search credible sports news reports.
+• Check whether announced dates changed later.
+For running, endurance, and fitness events, investigate city-specific calendars and organizers.
+For chess, investigate national, state, regional, age-group, open, rapid, blitz, and internationally rated tournaments.
+For multi-sport competitions, include the overall event and its individual sports only where doing so adds useful discovery value. Clearly distinguish parent events from component competitions to avoid double-counting.
+14. USER EXPERIENCE AND DESIGN
+The visual style should be modern, data-rich, and professional.
+Use:
+• A prominent India map.
+• Clear typography.
+• High-contrast data cards.
+• Intuitive filters.
+• Fast search.
+• Smooth map interactions.
+• Responsive event cards.
+• Clear date and location labels.
+• Accessible colour contrast.
+• Useful empty states.
+• Loading indicators.
+• Error messages.
+• Source attribution.
+• A visible verification badge for each event.
+On mobile, allow users to switch between map and list views without losing their filters.
+Keep the interface practical for users who want to discover competitions quickly.
+15. DELIVERABLES
+Deliver the following:
+1. A comprehensive researched 2026 event dataset.
+2. A downloadable CSV export.
+3. A structured JSON export.
+4. A database schema and migration files.
+5. A national interactive event map.
+6. A searchable event directory.
+7. A monthly calendar.
+8. A sports category explorer.
+9. A state-by-state dashboard.
+10. A research completeness dashboard.
+11. An administrator panel.
+12. Automated data ingestion and scheduled updates.
+13. Event verification and deduplication logic.
+14. A responsive website.
+15. Deployment configuration for Render.
+16. A README containing installation and deployment instructions.
+17. A list of known data gaps and limitations.
+18. A final research report explaining source coverage, verification quality, and regional gaps.
+16. ACCEPTANCE CRITERIA
+The project is complete only when:
+• The directory covers all 28 states and 8 union territories in its research framework.
+• The system includes all relevant Olympic, Commonwealth, and Asian Games disciplines, with programme-specific distinctions.
+• Major running, endurance, fitness, chess, and other sports events are included.
+• Every listed event has a traceable source or is explicitly labelled as unverified.
+• Unknown dates and venues are not invented.
+• The map displays events using verified or clearly approximate coordinates.
+• Filters work consistently across the map, calendar, directory, and charts.
+• Duplicate events are handled correctly.
+• Event statuses can be updated.
+• Scheduled ingestion can run without manually opening the website.
+• The database persists across deployments.
+• Administrative operations are protected.
+• The site works on mobile and desktop.
+• Data exports work.
+• The deployment has been tested.
+• The README explains how to operate and maintain the platform.
+17. EXECUTION INSTRUCTIONS
+Work in phases.
+PHASE 1 — Research: Establish the event taxonomy, source inventory, regional coverage matrix, and research methodology.
+PHASE 2 — Data collection: Search for events across every sport, state, and union territory. Build the initial dataset and retain source evidence.
+PHASE 3 — Verification: Resolve duplicate records, verify dates and venues, and assign confidence statuses.
+PHASE 4 — Database: Implement the database schema, imports, exports, and query APIs.
+PHASE 5 — Dashboard: Build the map, calendar, event directory, state explorer, charts, and filters.
+PHASE 6 — Automation: Implement scheduled discovery, source monitoring, change detection, and administrative review.
+PHASE 7 — Deployment: Deploy the application, configure persistent storage and scheduled jobs, and test production functionality.
+PHASE 8 — Final audit: Review geographical coverage, sports coverage, source reliability, map accuracy, and unresolved gaps.
+Do not stop after producing a mockup or sample dataset.
+Do not claim comprehensive coverage unless the research process supports that claim.
+If the complete research cannot be finished in one execution, deliver a functioning first version, document exactly what has been verified, identify the remaining gaps, and continue research systematically.
+The final result should be a credible, extensible, automatically maintainable national sports events intelligence platform for India in 2026.
