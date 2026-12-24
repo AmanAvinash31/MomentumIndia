@@ -8,6 +8,7 @@ export type ThemePref = "light" | "dark" | "system";
 type Prefs = {
   language: "en" | "hi";
   setLanguage: (language: "en" | "hi") => void;
+  translationUnavailable: boolean;
   theme: Theme;
   themePref: ThemePref;
   resolvedTheme: Theme;
@@ -115,7 +116,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = language;
   }, [language]);
 
-  useAutomaticTranslation(language);
+  const translationUnavailable = useAutomaticTranslation(language);
 
   const setLanguage = (next: "en" | "hi") => {
     setLanguageState(next);
@@ -127,6 +128,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const value = useMemo<Prefs>(() => ({
     language,
     setLanguage,
+    translationUnavailable,
     theme,
     themePref,
     resolvedTheme: theme,
@@ -140,7 +142,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     t: (k, fb) => language === "hi"
       ? I18N_HI?.[k] ?? fb ?? k
       : EXTRA_EN[k] ?? I18N_EN?.[k] ?? fb ?? k,
-  }), [language, theme, themePref, lite, followEmail, isMobile]);
+  }), [language, translationUnavailable, theme, themePref, lite, followEmail, isMobile]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

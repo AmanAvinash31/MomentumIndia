@@ -19,6 +19,7 @@ import { isMixedSportResultHeadline, isOffTopicSportsGossip } from "../shared/re
 import { todayIst, toIso8601Utc } from "../shared/time-ist";
 import { sharedRows } from "./snapshots";
 import { getEventsSnapshot, getResultsSnapshot } from "./cache";
+import { translateEnglishTexts } from "../shared/translation";
 import { handleUnsubscribeRequest, sendSubscribeWelcomeEmail } from "./email";
 import {
   cleanText,
@@ -155,27 +156,8 @@ export async function handlePublicRoutes(
     if (!texts.length || !target || (target === "hi" && source !== "en")) {
       return jsonError("Provide English text and a valid target language.", 400);
     }
-    if (!env.AI) {
-      return jsonError("Translation service is not configured.", 503);
-    }
     try {
-      const result = await env.AI.run("@cf/meta/m2m100-1.2b", {
-        text: texts,
-        source_lang: source,
-        target_lang: target,
-      }) as unknown;
-      let translations: string[] = [];
-      if (Array.isArray(result)) {
-        translations = result.map((item: any) => String(item?.translated_text ?? item?.translation_text ?? item?.text ?? ""));
-      } else if (result && typeof result === "object") {
-        const payload = result as any;
-        if (Array.isArray(payload.translated_text)) translations = payload.translated_text.map(String);
-        else if (typeof payload.translated_text === "string") translations = [payload.translated_text];
-        else if (Array.isArray(payload.result)) translations = payload.result.map((item: any) => String(item?.translated_text ?? item?.text ?? ""));
-        else if (typeof payload.result === "string") translations = [payload.result];
-        else if (typeof payload.response === "string") translations = [payload.response];
-      }
-      if (translations.length !== texts.length) translations = texts;
+      const translations = await translateEnglishTexts(texts, target);
       return jsonOk({ translations }, 200, { "Cache-Control": "public, max-age=86400" });
     } catch (error) {
       return jsonError("Translation is temporarily unavailable.", 503, { detail: String(error) });

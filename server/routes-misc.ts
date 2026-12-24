@@ -22,6 +22,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import content from "../client/src/data/content.json";
+import { translateEnglishTexts } from "../shared/translation";
 
 const C: any = content;
 
@@ -64,31 +65,14 @@ function exportAllowed(req: any, res: any): boolean {
 export function registerMiscRoutes(app: Express): void {
   app.post("/api/translate", async (req, res) => {
     const texts = Array.isArray(req.body?.texts)
-      ? req.body.texts.map((text: unknown) => typeof text === "string" ? text.trim().slice(0, 4000) : "").filter(Boolean).slice(0, 80)
+      ? req.body.texts.map((text: unknown) => typeof text === "string" ? text.slice(0, 4000) : "").filter((text: string) => text.trim()).slice(0, 80)
       : [];
     const target = req.body?.target;
     if (!texts.length || !["en", "hi"].includes(target)) {
       return res.status(400).json({ message: "Provide text and a valid target language." });
     }
-    const endpoint = process.env.LIBRETRANSLATE_URL || "https://libretranslate.com/translate";
     try {
-      const translations = await Promise.all(texts.map(async (text: string) => {
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            q: text,
-            source: "en",
-            target,
-            format: "text",
-            ...(process.env.LIBRETRANSLATE_API_KEY ? { api_key: process.env.LIBRETRANSLATE_API_KEY } : {}),
-          }),
-          signal: AbortSignal.timeout(10000),
-        });
-        if (!response.ok) throw new Error(`Translation returned ${response.status}`);
-        const data = await response.json() as { translatedText?: string };
-        return data.translatedText || text;
-      }));
+      const translations = await translateEnglishTexts(texts, target);
       res.setHeader("Cache-Control", "public, max-age=86400");
       res.json({ translations });
     } catch (error) {

@@ -1,8 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Language = "en" | "hi";
 
-const CACHE_PREFIX = "mi-translation-v1:";
+const CACHE_PREFIX = "mi-translation-v2:";
 const SKIPPED_TAGS = new Set(["SCRIPT", "STYLE", "TEXTAREA", "INPUT", "SELECT", "OPTION"]);
 
 function cacheKey(source: string, target: Language) {
@@ -38,23 +38,30 @@ async function translateTexts(texts: string[], target: "hi" | "en") {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ texts, source: "en", target }),
   });
-  if (!response.ok) throw new Error("Translation unavailable");
+  if (!response.ok) throw new Error(`Translation request failed (${response.status}).`);
   const data = await response.json() as { translations?: string[] };
   if (!Array.isArray(data.translations)) throw new Error("Invalid translation response");
   return data.translations;
 }
 
-export function useAutomaticTranslation(language: Language) {
+export function useAutomaticTranslation(language: Language): boolean {
+  const [unavailable, setUnavailable] = useState(false);
+  const originalNodes = useRef(new WeakMap<Text, string>());
+
   useEffect(() => {
     if (typeof window === "undefined") return;
 
     const root = document.querySelector<HTMLElement>("#root");
     if (!root) return;
 
-    const originalNodes = new WeakMap<Text, string>();
+    const originals = originalNodes.current;
+    let active = true;
+    let processing = false;
+    let processAgain = false;
+    let failed = false;
 
     const restoreNode = (node: Text) => {
-      const original = originalNodes.get(node);
+      const original = originals.get(node);
       if (original !== undefined) node.nodeValue = original;
     };
 
@@ -71,47 +78,74 @@ export function useAutomaticTranslation(language: Language) {
 
     if (language === "en") {
       restoreAll();
+      setUnavailable(false);
       return;
     }
 
+    setUnavailable(false);
     let scheduled = 0;
 
     const processNodes = async () => {
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      const pending: Text[] = [];
-      let node = walker.nextNode();
-      while (node) {
-        const textNode = node as Text;
-        const parent = textNode.parentElement;
-        if (
-          parent &&
-          !SKIPPED_TAGS.has(parent.tagName) &&
-          !parent.closest("[data-no-translate], [aria-hidden='true'], [contenteditable='true']")
-        ) {
-          if (!originalNodes.has(textNode)) originalNodes.set(textNode, textNode.nodeValue ?? "");
-          const original = originalNodes.get(textNode) ?? "";
-          if (shouldTranslate(original)) {
-            const cached = readCache(original, "hi");
-            if (cached) textNode.nodeValue = cached;
-            else pending.push(textNode);
+      if (processing || !active || failed) {
+        processAgain = true;
+        return;
+      }
+      processing = true;
+      try {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const pending: Text[] = [];
+        let node = walker.nextNode();
+        while (node) {
+          const textNode = node as Text;
+          const parent = textNode.parentElement;
+          if (
+            parent &&
+            !SKIPPED_TAGS.has(parent.tagName) &&
+            !parent.closest("[data-no-translate], [aria-hidden='true'], [contenteditable='true']")
+          ) {
+            if (!originals.has(textNode)) originals.set(textNode, textNode.nodeValue ?? "");
+            const original = originals.get(textNode) ?? "";
+            if (shouldTranslate(original)) {
+              const cached = readCache(original, "hi");
+              if (cached) {
+                if (textNode.nodeValue !== cached) textNode.nodeValue = cached;
+              } else {
+                pending.push(textNode);
+              }
+            }
+          }
+          node = walker.nextNode();
+        }
+
+        const unique = Array.from(new Set(pending.map((textNode) => originals.get(textNode) ?? "")));
+        for (let offset = 0; offset < unique.length; offset += 20) {
+          if (!active) return;
+          const batch = unique.slice(offset, offset + 20);
+          try {
+            const translations = await translateTexts(batch, "hi");
+            if (!active) return;
+            const bySource = new Map(batch.map((source, index) => [source, translations[index]]));
+            for (const textNode of pending) {
+              const original = originals.get(textNode) ?? "";
+              const translated = bySource.get(original);
+              if (translated !== undefined) {
+                if (textNode.nodeValue !== translated) textNode.nodeValue = translated;
+                writeCache(original, "hi", translated);
+              }
+            }
+          } catch (error) {
+            failed = true;
+            console.error("Hindi translation failed.", error);
+            setUnavailable(true);
+            return;
           }
         }
-        node = walker.nextNode();
-      }
-
-      const unique = Array.from(new Set(pending.map((node) => originalNodes.get(node) ?? "")));
-      if (!unique.length) return;
-      try {
-        const translations = await translateTexts(unique.slice(0, 80), "hi");
-        const bySource = new Map(unique.map((source, index) => [source, translations[index] ?? source]));
-        for (const textNode of pending) {
-          const original = originalNodes.get(textNode) ?? "";
-          const translated = bySource.get(original) ?? original;
-          textNode.nodeValue = translated;
-          writeCache(original, "hi", translated);
+      } finally {
+        processing = false;
+        if (processAgain && active && !failed) {
+          processAgain = false;
+          queueProcess();
         }
-      } catch {
-        // Keep the original English text when the free translation service is unavailable.
       }
     };
 
@@ -124,8 +158,11 @@ export function useAutomaticTranslation(language: Language) {
     const observer = new MutationObserver(queueProcess);
     observer.observe(root, { childList: true, characterData: true, subtree: true });
     return () => {
+      active = false;
       window.clearTimeout(scheduled);
       observer.disconnect();
     };
   }, [language]);
+
+  return unavailable;
 }

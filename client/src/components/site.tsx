@@ -289,7 +289,7 @@ export function Header({ onSearch, miniTitle }: {
   onSearch: () => void;
   miniTitle?: string;
 }) {
-  const { t, language, setLanguage } = usePrefs();
+  const { t, language, setLanguage, translationUnavailable } = usePrefs();
   const brandRef = useRef<HTMLAnchorElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const [loc] = useLocation();
@@ -391,7 +391,7 @@ export function Header({ onSearch, miniTitle }: {
         <Link href="/" ref={brandRef} data-testid="link-home" className="brand" aria-label="The Momentum India home" id="brand-logo" onClick={replayLogo}>
           <Logo className="h-9 w-9" />
           <span className="wordmark">
-            <span className="wm-name" aria-label="The Momentum India">
+            <span className="wm-name" aria-label="The Momentum India" data-no-translate>
               <span className="wm-part">The</span>
               <span className="wm-gap" aria-hidden="true"> </span>
               <span className="wm-part">Momentu</span>
@@ -454,14 +454,18 @@ export function Header({ onSearch, miniTitle }: {
           <button
             type="button"
             data-testid="button-language"
+            data-no-translate
             onClick={() => setLanguage(language === "en" ? "hi" : "en")}
-            aria-label={language === "en" ? "Switch to Hindi" : "Switch to English"}
-            title={language === "en" ? "हिंदी" : "English"}
+            aria-label={translationUnavailable
+              ? "Hindi translation unavailable; switch language to retry"
+              : language === "en" ? "Switch to Hindi" : "Switch to English"}
+            title={translationUnavailable ? "Hindi translation is temporarily unavailable." : language === "en" ? "हिंदी" : "English"}
             className="mi-hdr-iconbtn flex items-center gap-1"
           >
             <Globe2 className="h-[18px] w-[18px]" />
             <span className="hidden text-xs font-bold sm:inline">{language === "en" ? "हिंदी" : "EN"}</span>
           </button>
+          {translationUnavailable && <span role="status" className="sr-only">Hindi translation is temporarily unavailable; some text remains in English.</span>}
           <button type="button" data-testid="button-search" onClick={onSearch} aria-label={t("search")} className="mi-hdr-iconbtn xl:hidden">
             <Search className="h-[18px] w-[18px]" />
           </button>
