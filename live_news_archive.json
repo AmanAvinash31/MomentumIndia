@@ -1,5 +1,22 @@
 [
   {
+    "id": 55,
+    "sport": "General",
+    "title": "Bulk guard feed item with a unique title 60",
+    "summary": "Feed summary text for the bulk guard test, long enough to be stored as a real summary.",
+    "source": "Test Feed",
+    "url": "https://example.com/bulk-guard-60",
+    "image_url": null,
+    "published_at": "2026-12-24T19:12:12.634Z",
+    "sentiment": "neutral",
+    "key_points": [],
+    "created_at": "2026-12-24 19:12:12",
+    "normalized_title": "bulk guard feed item with unique title 60",
+    "ingested_at": "2026-12-24 19:12:12",
+    "source_url": null,
+    "fetched_at": null
+  },
+  {
     "id": 16,
     "sport": "Cricket",
     "title": "India vs. Sri Lanka second T20I: Kishan special sets up another series win for Men in Blue",
@@ -12,7 +29,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "india vs sri lanka second t20i kishan special sets up another series win for men in blue",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -29,7 +46,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "arshdeep singh achieves massive t20i world record as india seal series win over sri lanka",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -46,7 +63,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "vijay hazare trophy 2026 27 highlights yashasvi jaiswal slams century for mumbai rishabh pant s delhi lose thriller",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -63,7 +80,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "nihaal cheema scripts history with record 28 under total wins us kids golf title by 30 shots",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -80,7 +97,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "india vs sri lanka highlights 2nd t20i ishan kishan arshdeep singh break world records as india wrap up series win",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -97,7 +114,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "kishan s 82 leads india to yet another series win",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -114,7 +131,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "isl 2026 27 chennaiyin fc signs adison singh to bolster squad",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -131,13 +148,13 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "ind vs sl 2nd t20i ishan kishan scripts impressive win for india",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
   {
     "id": 40,
-    "sport": "Cricket",
+    "sport": "General",
     "title": "Kishan’s valiance, Arshdeep’s early strikes seal series for India",
     "summary": null,
     "source": "Cricbuzz",
@@ -148,7 +165,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "kishan s valiance arshdeep s early strikes seal series for india",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -165,7 +182,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "india vs sri lanka highlights 2nd t20i ind beats sl by 30 runs to clinch series",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -182,7 +199,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "indian sports wrap december 24 shrivalli sahaja set up all indian quarterfinal in pune",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -199,7 +216,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "tnca president srinivasaraj second stadium either in coimbatore or outskirts of chennai definitely on cards",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -216,7 +233,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "ajit agarkar makes big suryakumar yadav revelation in first appearance after exit as bcci chief selector",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -233,7 +250,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "iwl 2026 27 garhwal united beats juba sangha 3 0 to climb to fourth in standings",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -250,7 +267,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "ishan kishan shatters pakistan star mohammad rizwan s world record rescues india vs sri lanka",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -267,7 +284,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "mitchell marsh breaks silence on ipl exit reveals money and family behind psl move",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -284,7 +301,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "ind vs sl 2nd t20i ishan kishan suffers back spasms to remain off field in second innings",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -301,7 +318,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "ishan kishan breaks record for most t20i runs in calendar year",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -318,7 +335,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "indian women s league third leg shifted from bengaluru to kalyani united kolkata bacaum earn promotion",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -335,7 +352,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "removing suryakumar yadav as captain after t20 world cup win was not easy decision ajit agarkar",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -352,7 +369,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "national ranking tt championships naisha shines across junior and senior divisions",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -369,7 +386,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "bengaluru races miracle star for chief minister s trophy",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -386,7 +403,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "vijay hazare trophy jaiswal slams third successive ton sai sudharsan s form continues",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -403,7 +420,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "vijay hazare trophy jaiswal s unbeaten ton powers mumbai past hyderabad",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -420,7 +437,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "full scorecard india inns",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -437,7 +454,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "vht 2026 27 jaiswal s golden run helps mumbai dominate hyderabad",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -454,7 +471,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "jasprit bumrah begins training for border gavaskar trophy in ahmedabad",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -471,7 +488,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "vht 2026 27 chhattisgarh benefits from ajay mandal s change in batting role to chase down 372 against delhi",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -488,7 +505,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "hazare trophy mandal pradhan star as chhattisgarh pips delhi in thriller",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -505,7 +522,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "sandeep singh parth mane and ashi chouksey headline rr lakshya cup",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -522,7 +539,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "sri lanka bowl make three changes against unchanged india",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -539,7 +556,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "bengaluru track moonveil iron mirage signs of change bonifacio and brave and bright impress",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -556,7 +573,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "india completes 2000 matches in international cricket",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -573,7 +590,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "mumbai races thundering phoenix obliges in radha sigtia trophy",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -590,13 +607,13 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "playing xi ind vs sl 2nd t20i sri lanka tour of india squad",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
   {
     "id": 52,
-    "sport": "Cricket",
+    "sport": "General",
     "title": "‘Just stupid’: Kirti Azad slams Ashok Malhotra over ‘dictator’ remark on Sunil Gavaskar",
     "summary": null,
     "source": "The Times of India",
@@ -607,7 +624,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "just stupid kirti azad slams ashok malhotra over dictator remark on sunil gavaskar",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -624,7 +641,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "33rd match d n indian street premier league at verna dec 24 2026",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -641,7 +658,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "tamim confident india will travel to bangladesh for u19 women s t20 world cup",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -658,13 +675,30 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "latest cricket news live scores and video",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
+    "source_url": null,
+    "fetched_at": null
+  },
+  {
+    "id": 54,
+    "sport": "Cricket",
+    "title": "Former Australia all-rounder Shane Watson stunned by Virat Kohli's 'superpower': Never seen anything like it before | Cricket",
+    "summary": null,
+    "source": "Hindustan Times",
+    "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNb1ZzdngydTZFWlZQN19TMDhnWjVMZVAtVS1aN25XNXFlVjdfUkVrbkJ5N2ZWekVhdmRQSzlLU0lVdDZtTGVwV1BpeUowMHU5ZGppXzRRUnhCYTRYT3VWcjhTTjNySnlTU25DQTBxUjR6RFRrSjJmZndsMEdxV0pNMjRWdi1NUjREN2JzWHdudU1ZS0VoeGhiUk1JSnNHcHg0SWNjRlJnV00tbGxhaWxGcmxsemNmbl9DVWhzY2FqQW9wUUJiUlFPWTBHZU0yQXIzcXFELVFQbjZFVVJEdEpQV20teHplclhpU2VKMTg2ZUtVQk9ncWItVW5XQXJsakVP0gGGAkFVX3lxTE9FUWFpSHBiU2xHanhQcENhdlVTVkRnXzFtaG1Nc05LOE1QWDlncEhPVF9FRmpnWWx6NG9QTlZ1bUVDeWd1blJFcmFhMVE3STBfakZadGFHM1R4Q0RUVjFTNjIxVTBhWXJpNjVQdmE2Ql84X2s2VmJKSVJmcTNWWWhvZW1wUC05ZnBaOHpHYkItemluX3l6NGI5WVZ2QXU2U3RQQzNhRFpzTmJCM3NSWF9DY1lOcVVRWEpDaDFkM1AyMHVJUm5hVUo0TS1GMVI5TUVBMERqX2Q3aWluZXVLMEFfbXNTMXhTb0ctNWluX0FHcmVtcXFiMkpPYjhBZTZXUTZfTklJMHc?oc=5",
+    "image_url": null,
+    "published_at": "2026-12-24T05:36:24.000Z",
+    "sentiment": "neutral",
+    "key_points": [],
+    "created_at": "2026-12-24 19:10:02",
+    "normalized_title": "former australia all rounder shane watson stunned by virat kohli s superpower never seen anything like it before cricket",
+    "ingested_at": "2026-12-24 19:10:02",
     "source_url": null,
     "fetched_at": null
   },
   {
     "id": 43,
-    "sport": "Cricket",
+    "sport": "General",
     "title": "India set to script history against Sri Lanka, become only the third nation to reach this milestone",
     "summary": null,
     "source": "The Times of India",
@@ -675,13 +709,13 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "india set to script history against sri lanka become only third nation to reach this milestone",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
   {
     "id": 46,
-    "sport": "Cricket",
+    "sport": "General",
     "title": "VVS as coach, Shreyas to captain India | The Morning Standard - newspaper",
     "summary": null,
     "source": "Magzter",
@@ -692,7 +726,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "vvs as coach shreyas to captain india morning standard newspaper",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -709,7 +743,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "mandhana shafali s hit centuries as india complete 3 0 clean sweep of south africa",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -726,30 +760,13 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "tennis vaidehee sahaja advance",
-    "ingested_at": null,
-    "source_url": null,
-    "fetched_at": null
-  },
-  {
-    "id": 45,
-    "sport": "General",
-    "title": "Cristiano Ronaldo goal helps Al-Nassr beat Al-Ahli to win Saudi Super Cup",
-    "summary": null,
-    "source": "Al Jazeera",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNYnNValpFNHYxdGpxT0tVWHpLNm9ZNnNQNWNvTUVUdjVLTnQ3S0dvTUkxOWFJeEhLTDM3YWdNRExxWTVvZzBPYzRaUzJuakVKMDBDVzBFblI1anppQ2N2dUxSb3pxekoxTXVIU3h5UmM2WE9UWU4xeTJMWXBPdFpISF9EajZXeldQMWhyUk8tVHlIS1NRbnJkZy1ZbTRxalJaYjEySVhqZ1NkcDdObHN0RnVHNDNqRGpk0gG-AUFVX3lxTE1xVmRSYWM5Z1RnLWNLcGlZUlp1bXh4WWJ6WTZJbEt1bGpHSVRlUEU3OU95TTg0cDVaSmNPTXo1V0Q1QXBWWjU0UnExU2pxRHE4T1lBWUJUc01tYzFyVmwxM0l2UTJvZkNLSlNiSFRCTWdoTld0WVBYT1BhcHlPbDRIYnZ3TE8tbERDcDR1V3R3U1MxU0haZUo4SjZ3LWxlNEp5Z3AwaUNXX1lKNFFuZTZEay1tWlhtYUdiTzE3bmc?oc=5",
-    "image_url": null,
-    "published_at": "2026-12-23T19:57:19.000Z",
-    "sentiment": "neutral",
-    "key_points": [],
-    "created_at": "2026-12-24 19:02:17",
-    "normalized_title": "cristiano ronaldo goal helps al nassr beat al ahli to win saudi super cup",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
   {
     "id": 24,
-    "sport": "Chess",
+    "sport": "General",
     "title": "Chennai to host Total Chess World Championship Tour opener in March 2027",
     "summary": "",
     "source": "The Hindu",
@@ -760,7 +777,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:16",
     "normalized_title": "chennai to host total chess world championship tour opener in march 2027",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:16",
     "source_url": null,
     "fetched_at": null
   },
@@ -777,13 +794,13 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "one day cricket has shown me lot of lows shafali verma on maiden odi ton after scripting women s cri",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
   {
     "id": 51,
-    "sport": "Cricket",
+    "sport": "General",
     "title": "Tripura vs Odisha at Ranchi, Vijay Hazare Trophy Elite, 24 Dec 2026",
     "summary": null,
     "source": "BCCI",
@@ -794,7 +811,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "tripura vs odisha at ranchi vijay hazare trophy elite 24 dec 2026",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -811,7 +828,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "india look for more of same in cuttack sri lanka need much more",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -828,7 +845,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "axar abhishek kishan help india cruise to 1 0 lead",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -845,7 +862,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "shreyas iyer to lead india in zimbabwe odis as test regulars prepare for bgt",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -862,7 +879,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "mandhana and shafali star with tons as india blank sa 3 0",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -879,7 +896,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "vaibhav sooryavanshi makes home t20i debut as india bowl first",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   },
@@ -896,7 +913,7 @@
     "key_points": [],
     "created_at": "2026-12-24 19:02:17",
     "normalized_title": "former namibia captain yasmeen khan debuts for sa as india bat",
-    "ingested_at": null,
+    "ingested_at": "2026-12-24 19:02:17",
     "source_url": null,
     "fetched_at": null
   }
