@@ -1,10 +1,13 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { I18N_EN } from "@/data";
+import { I18N_EN, I18N_HI } from "@/data";
+import { useAutomaticTranslation } from "@/lib/translation";
 
 export type Theme = "light" | "dark";
 export type ThemePref = "light" | "dark" | "system";
 
 type Prefs = {
+  language: "en" | "hi";
+  setLanguage: (language: "en" | "hi") => void;
   theme: Theme;
   themePref: ThemePref;
   resolvedTheme: Theme;
@@ -45,6 +48,15 @@ function getInitialThemePref(): ThemePref {
 }
 
 export function PrefsProvider({ children }: { children: ReactNode }) {
+  const [language, setLanguageState] = useState<"en" | "hi">(() => {
+    if (typeof window === "undefined") return "en";
+    try {
+      const saved = localStorage.getItem("momentum_language");
+      return saved === "hi" ? "hi" : "en";
+    } catch {
+      return "en";
+    }
+  });
   const [themePref, setThemePrefState] = useState<ThemePref>(getInitialThemePref);
   const [systemDark, setSystemDark] = useState<boolean>(() =>
     typeof window !== "undefined" && !!window.matchMedia?.("(prefers-color-scheme: dark)").matches);
@@ -100,10 +112,21 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.lang = "en";
-  }, []);
+    document.documentElement.lang = language;
+  }, [language]);
+
+  useAutomaticTranslation(language);
+
+  const setLanguage = (next: "en" | "hi") => {
+    setLanguageState(next);
+    try {
+      localStorage.setItem("momentum_language", next);
+    } catch {}
+  };
 
   const value = useMemo<Prefs>(() => ({
+    language,
+    setLanguage,
     theme,
     themePref,
     resolvedTheme: theme,
@@ -114,8 +137,10 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     followEmail,
     setFollowEmail,
     isMobile,
-    t: (k, fb) => EXTRA_EN[k] ?? I18N_EN?.[k] ?? fb ?? k,
-  }), [theme, themePref, lite, followEmail, isMobile]);
+    t: (k, fb) => language === "hi"
+      ? I18N_HI?.[k] ?? fb ?? k
+      : EXTRA_EN[k] ?? I18N_EN?.[k] ?? fb ?? k,
+  }), [language, theme, themePref, lite, followEmail, isMobile]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

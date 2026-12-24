@@ -145,6 +145,43 @@ export async function handlePublicRoutes(
   const path = url.pathname;
   const method = request.method;
 
+  if (path === "/api/translate" && method === "POST") {
+    const body = await readJsonBody<{ texts?: unknown; source?: unknown; target?: unknown }>(request);
+    const texts = Array.isArray(body?.texts)
+      ? body.texts.map((text) => cleanText(typeof text === "string" ? text : "", 4000)).filter(Boolean).slice(0, 80)
+      : [];
+    const target = body?.target === "hi" ? "hi" : body?.target === "en" ? "en" : "";
+    const source = body?.source === "en" ? "en" : "";
+    if (!texts.length || !target || (target === "hi" && source !== "en")) {
+      return jsonError("Provide English text and a valid target language.", 400);
+    }
+    if (!env.AI) {
+      return jsonError("Translation service is not configured.", 503);
+    }
+    try {
+      const result = await env.AI.run("@cf/meta/m2m100-1.2b", {
+        text: texts,
+        source_lang: source,
+        target_lang: target,
+      }) as unknown;
+      let translations: string[] = [];
+      if (Array.isArray(result)) {
+        translations = result.map((item: any) => String(item?.translated_text ?? item?.translation_text ?? item?.text ?? ""));
+      } else if (result && typeof result === "object") {
+        const payload = result as any;
+        if (Array.isArray(payload.translated_text)) translations = payload.translated_text.map(String);
+        else if (typeof payload.translated_text === "string") translations = [payload.translated_text];
+        else if (Array.isArray(payload.result)) translations = payload.result.map((item: any) => String(item?.translated_text ?? item?.text ?? ""));
+        else if (typeof payload.result === "string") translations = [payload.result];
+        else if (typeof payload.response === "string") translations = [payload.response];
+      }
+      if (translations.length !== texts.length) translations = texts;
+      return jsonOk({ translations }, 200, { "Cache-Control": "public, max-age=86400" });
+    } catch (error) {
+      return jsonError("Translation is temporarily unavailable.", 503, { detail: String(error) });
+    }
+  }
+
   // 1. SSE Event Stream for Live / Match Centre
   if (path === "/api/v1/stream" && method === "GET") {
     const payload = JSON.stringify({

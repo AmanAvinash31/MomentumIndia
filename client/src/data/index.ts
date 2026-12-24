@@ -1867,6 +1867,7 @@ export const SPORTS: { n: string; gm: string[]; t: string }[] = D.SPORTS;
 // content.json (shared dataset, not a code path — removing them is a
 // content edit for a later patch, not a behaviour change).
 export const I18N_EN: Record<string, string> = D.I18N.en;
+export const I18N_HI: Record<string, string> = D.I18N.hi;
 
 export const COUNTDOWNS = [
   { t: "Asian Para Games", where: "Aichi-Nagoya, Japan", d: "18 to 24 October 2026", at: "2026-10-18T00:00:00+09:00", img: IMG.relay },

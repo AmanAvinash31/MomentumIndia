@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { ChevronUp, Trophy, type LucideIcon, Search, ArrowRight, Check, Loader2, Feather } from "lucide-react";
+import { ChevronUp, Trophy, type LucideIcon, Search, ArrowRight, Check, Loader2, Feather, Globe2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { usePrefs } from "@/lib/prefs";
 import { IMG, ATHLETE_PHOTOS, type MedalCode } from "@/data";
@@ -289,7 +289,7 @@ export function Header({ onSearch, miniTitle }: {
   onSearch: () => void;
   miniTitle?: string;
 }) {
-  const { t } = usePrefs();
+  const { t, language, setLanguage } = usePrefs();
   const brandRef = useRef<HTMLAnchorElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const [loc] = useLocation();
@@ -451,6 +451,17 @@ export function Header({ onSearch, miniTitle }: {
         </button>
 
         <div className="ml-auto flex items-center gap-1.5 lg:ml-2">
+          <button
+            type="button"
+            data-testid="button-language"
+            onClick={() => setLanguage(language === "en" ? "hi" : "en")}
+            aria-label={language === "en" ? "Switch to Hindi" : "Switch to English"}
+            title={language === "en" ? "हिंदी" : "English"}
+            className="mi-hdr-iconbtn flex items-center gap-1"
+          >
+            <Globe2 className="h-[18px] w-[18px]" />
+            <span className="hidden text-xs font-bold sm:inline">{language === "en" ? "हिंदी" : "EN"}</span>
+          </button>
           <button type="button" data-testid="button-search" onClick={onSearch} aria-label={t("search")} className="mi-hdr-iconbtn xl:hidden">
             <Search className="h-[18px] w-[18px]" />
           </button>
