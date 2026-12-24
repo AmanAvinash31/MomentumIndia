@@ -33,15 +33,26 @@ function shouldTranslate(text: string) {
 }
 
 async function translateTexts(texts: string[], target: "hi" | "en") {
-  const response = await fetch("/api/translate", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ texts, source: "en", target }),
-  });
-  if (!response.ok) throw new Error(`Translation request failed (${response.status}).`);
-  const data = await response.json() as { translations?: string[] };
-  if (!Array.isArray(data.translations)) throw new Error("Invalid translation response");
-  return data.translations;
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const response = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ texts, source: "en", target }),
+      });
+      if (!response.ok) throw new Error(`Translation request failed (${response.status}).`);
+      const data = await response.json() as { translations?: string[] };
+      if (!Array.isArray(data.translations) || data.translations.length !== texts.length) {
+        throw new Error("Invalid translation response");
+      }
+      return data.translations;
+    } catch (error) {
+      lastError = error;
+      if (attempt < 2) await new Promise((resolve) => window.setTimeout(resolve, 350 * (attempt + 1)));
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("Translation request failed.");
 }
 
 export function useAutomaticTranslation(language: Language): boolean {
@@ -58,7 +69,6 @@ export function useAutomaticTranslation(language: Language): boolean {
     let active = true;
     let processing = false;
     let processAgain = false;
-    let failed = false;
 
     const restoreNode = (node: Text) => {
       const original = originals.get(node);
@@ -86,7 +96,7 @@ export function useAutomaticTranslation(language: Language): boolean {
     let scheduled = 0;
 
     const processNodes = async () => {
-      if (processing || !active || failed) {
+      if (processing || !active) {
         processAgain = true;
         return;
       }
@@ -134,15 +144,15 @@ export function useAutomaticTranslation(language: Language): boolean {
               }
             }
           } catch (error) {
-            failed = true;
-            console.error("Hindi translation failed.", error);
+            // Keep processing later chunks: a temporary provider failure must
+            // not leave every page after the first header batch in English.
+            console.error("Hindi translation batch failed; continuing.", error);
             setUnavailable(true);
-            return;
           }
         }
       } finally {
         processing = false;
-        if (processAgain && active && !failed) {
+        if (processAgain && active) {
           processAgain = false;
           queueProcess();
         }
