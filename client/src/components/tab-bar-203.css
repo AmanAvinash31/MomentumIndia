@@ -1,0 +1,518 @@
+/**
+ * v1.4.203 — tab bar port (approved preview, exact target).
+ *
+ * Ports ~/workspace/tab-bar-preview/index.html into the site: the
+ * floating frosted pill (Home / Events / News / Search / Menu) that
+ * shrinks on scroll, expands into the full menu panel (the bar
+ * becomes a menu — no side drawer), and the thumb search bottom
+ * sheet chrome around the real UnifiedSearch.
+ *
+ * Preview tokens, verbatim:
+ *   ink #f4f6fb / muted #9aa7c2 / line rgba(255,255,255,.09)
+ *   glass rgba(13,20,40,.72) / glass-line rgba(255,255,255,.14)
+ *   saffron #ff9933 / green #1faa59
+ *   light: ink #101a33 / muted #5a6a8a / line rgba(16,26,51,.10)
+ *          glass rgba(255,255,255,.78) / glass-line rgba(16,26,51,.14)
+ * Light tokens key off the site theme (html[data-theme="light"]);
+ * the homepage stays dark navy in both modes by design, and the
+ * pill follows the theme exactly as the preview's toggle did.
+ *
+ * Breakpoint: lg (1024px). Everything below applies ONLY below lg;
+ * desktop keeps the existing top nav and the full-screen search.
+ * Layering mirrors the preview (header 40 < backdrop 50 < dock 60
+ * < sheet 70) against the site header's z-50: backdrop 55, dock 60,
+ * search sheet root keeps its z-[70].
+ */
+
+@media (max-width: 1023px) {
+  .mi-203-dock,
+  .mi-203-sheet {
+    --tb-ink: #f4f6fb;
+    --tb-muted: #9aa7c2;
+    --tb-line: rgba(255, 255, 255, 0.09);
+    --tb-glass: rgba(13, 20, 40, 0.72);
+    --tb-glass-line: rgba(255, 255, 255, 0.14);
+    --tb-saffron: #ff9933;
+    --tb-green: #1faa59;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :root[data-theme="light"] .mi-203-dock,
+  :root[data-theme="light"] .mi-203-sheet {
+    --tb-ink: #101a33;
+    --tb-muted: #5a6a8a;
+    --tb-line: rgba(16, 26, 51, 0.1);
+    --tb-glass: rgba(255, 255, 255, 0.78);
+    --tb-glass-line: rgba(16, 26, 51, 0.14);
+  }
+
+  /* ---------- backdrop ---------- */
+  .mi-203-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(3, 5, 12, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+  .mi-203-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ---------- floating pill dock ---------- */
+  .mi-203-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    padding: 0 12px;
+  }
+  .mi-203-pill {
+    pointer-events: auto;
+    width: min(398px, 100%);
+    background: var(--tb-glass);
+    border: 0;
+    border-radius: 30px;
+    backdrop-filter: blur(24px) saturate(1.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    box-shadow: inset 0 0 0 1px var(--tb-glass-line), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 44px rgba(0, 0, 0, 0.32), 0 2px 10px rgba(0, 0, 0, 0.16);
+    overflow: hidden;
+    transition: width 0.32s cubic-bezier(0.32, 0.72, 0.24, 1), border-radius 0.32s ease,
+      transform 0.32s ease, background 0.3s;
+  }
+  .mi-203-dock.compact .mi-203-pill {
+    width: min(308px, 86%);
+    transform: translateY(4px);
+  }
+  .mi-203-dock.menu-open .mi-203-pill {
+    width: min(398px, 100%);
+    transform: none;
+    border-radius: 28px;
+  }
+
+  /* menu panel inside the pill — the bar becomes a menu.
+     The cap is viewport-bound and the inner list scrolls on
+     short screens; with the panel down to the six rows + Light
+     mode switch (§204/§205) the content height rules on normal
+     phones, so there is no dead space. The .38s grow timing is
+     the preview's. */
+  .mi-203-menu-panel {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.38s cubic-bezier(0.32, 0.72, 0.24, 1), opacity 0.25s ease;
+  }
+  .mi-203-dock.menu-open .mi-203-menu-panel {
+    max-height: min(760px, calc(100dvh - 96px));
+    opacity: 1;
+  }
+  .mi-203-menu-inner {
+    padding: 10px 10px 4px;
+    max-height: min(760px, calc(100dvh - 96px));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .mi-203-menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px 10px;
+  }
+  .mi-203-menu-head b {
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: var(--tb-ink);
+  }
+  .mi-203-menu-head span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tb-muted);
+  }
+  .mi-203-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 16px;
+    background: none;
+    color: var(--tb-ink);
+    font: inherit;
+    font-size: 16.5px;
+    font-weight: 650;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .mi-203-menu-item:active {
+    background: rgba(127, 145, 190, 0.16);
+  }
+  .mi-203-menu-item .mi {
+    flex: 0 0 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(127, 145, 190, 0.14);
+    border: 1px solid var(--tb-line);
+    color: var(--tb-ink);
+  }
+  .mi-203-menu-item .sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--tb-muted);
+    margin-top: 1px;
+  }
+  .mi-203-menu-item .chev {
+    margin-left: auto;
+    color: var(--tb-muted);
+    flex: 0 0 auto;
+    transition: transform 0.2s ease;
+  }
+  .mi-203-menu-group.expanded > .mi-203-menu-item .chev {
+    transform: rotate(90deg);
+    color: var(--tb-saffron);
+  }
+  .mi-203-submenu {
+    margin: 2px 6px 8px 54px;
+    padding-left: 12px;
+    border-left: 2px solid var(--tb-line);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .mi-203-submenu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 12px;
+    color: var(--tb-ink);
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .mi-203-submenu-item:active {
+    background: rgba(127, 145, 190, 0.16);
+  }
+  .mi-203-submenu-item .sub {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--tb-muted);
+    margin-top: 1px;
+  }
+  .mi-203-submenu-item .chev {
+    margin-left: auto;
+    color: var(--tb-muted);
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+  }
+  .mi-203-menu-sep {
+    height: 1px;
+    background: var(--tb-line);
+    margin: 6px 10px;
+  }
+  .mi-203-switch {
+    margin-left: auto;
+    width: 50px;
+    height: 30px;
+    border-radius: 999px;
+    background: rgba(127, 145, 190, 0.35);
+    position: relative;
+    flex: 0 0 auto;
+    transition: background 0.25s;
+  }
+  .mi-203-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s cubic-bezier(0.32, 0.72, 0.24, 1);
+  }
+  .mi-203-switch.on {
+    background: var(--tb-green);
+  }
+  .mi-203-switch.on::after {
+    transform: translateX(20px);
+  }
+
+  /* tab bar */
+  .mi-203-tabbar {
+    position: relative;
+    display: flex;
+    padding: 8px;
+  }
+  .mi-203-indicator {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: calc((100% - 16px) / 5);
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255, 153, 51, 0.28), rgba(255, 153, 51, 0.16));
+    border: 1px solid rgba(255, 153, 51, 0.35);
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0.24, 1), opacity 0.2s;
+  }
+  .mi-203-tab {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
+    min-height: 52px;
+    border: 0;
+    background: none;
+    color: var(--tb-muted);
+    font: inherit;
+    cursor: pointer;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    text-decoration: none;
+    transition: color 0.2s, min-height 0.32s ease, padding 0.32s ease;
+  }
+  .mi-203-tab svg {
+    width: 23px;
+    height: 23px;
+    flex: 0 0 auto;
+  }
+  .mi-203-tab .lbl {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    max-height: 16px;
+    opacity: 1;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.2s ease;
+  }
+  .mi-203-tab.active {
+    color: var(--tb-ink);
+  }
+  .mi-203-tab.active svg {
+    color: var(--tb-saffron);
+  }
+  .mi-203-dock.compact .mi-203-tab {
+    min-height: 46px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .mi-203-dock.compact .mi-203-tab .lbl {
+    max-height: 0;
+    opacity: 0;
+  }
+  .mi-203-dock.compact .mi-203-indicator {
+    top: 6px;
+    bottom: 6px;
+  }
+  /* animated icon: draw-on + pop on activation */
+  .mi-203-tab svg * {
+    vector-effect: non-scaling-stroke;
+  }
+  .mi-203-tab.pop svg {
+    animation: mi203-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .mi-203-tab.pop svg .draw {
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+    animation: mi203-draw 0.45s ease forwards;
+  }
+  @keyframes mi203-pop {
+    0% { transform: scale(0.78); }
+    55% { transform: scale(1.16); }
+    100% { transform: scale(1); }
+  }
+  @keyframes mi203-draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* ---------- search bottom sheet (UnifiedSearch chrome) ----------
+     The dialog keeps its real search logic and results; below lg
+     its container becomes the preview's sheet. The root keeps
+     z-[70]; the backdrop sits inside it, under the sheet. */
+  .mi-203-search-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 5, 12, 0.55);
+    animation: mi203-fade 0.28s ease;
+  }
+  @keyframes mi203-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  div.mi-203-sheet {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    top: auto;
+    right: auto;
+    width: min(430px, 100%);
+    transform: translateX(-50%);
+    background: var(--tb-glass);
+    border-top: 1px solid var(--tb-glass-line);
+    border-radius: 26px 26px 0 0;
+    backdrop-filter: blur(22px) saturate(1.5);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.5);
+    padding: 10px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+    max-height: 82dvh;
+    color: var(--tb-ink);
+    animation: mi203-sheet-in 0.38s cubic-bezier(0.32, 0.72, 0.24, 1);
+  }
+  @keyframes mi203-sheet-in {
+    from { transform: translate(-50%, 105%); }
+    to { transform: translate(-50%, 0); }
+  }
+  .mi-203-grab {
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(127, 145, 190, 0.55);
+    margin: 2px auto 14px;
+    flex: 0 0 auto;
+    cursor: grab;
+    touch-action: none;
+  }
+  /* preview searchbox: the existing top bar, restyled */
+  .mi-203-sheet .mi-203-search-top {
+    border-bottom: 0;
+    padding: 0;
+  }
+  .mi-203-sheet .mi-203-search-top > div {
+    max-width: none;
+    gap: 0;
+  }
+  .mi-203-sheet .mi-203-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(127, 145, 190, 0.14);
+    border: 1px solid var(--tb-line);
+    border-radius: 16px;
+    padding: 0 14px;
+    min-height: 52px;
+  }
+  .mi-203-sheet .mi-203-search-box > svg {
+    position: static;
+    transform: none;
+    width: 20px;
+    height: 20px;
+    color: var(--tb-muted);
+    flex: 0 0 auto;
+  }
+  .mi-203-sheet .mi-203-search-box input {
+    height: 52px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 16.5px;
+    font-weight: 400;
+    color: var(--tb-ink);
+  }
+  .mi-203-sheet .mi-203-search-box input::placeholder {
+    color: var(--tb-muted);
+  }
+  .mi-203-sheet .mi-203-search-box input:focus {
+    border: 0;
+    box-shadow: none;
+    outline: 0;
+  }
+  .mi-203-sheet .mi-203-cancel {
+    border: 0;
+    background: none;
+    color: var(--tb-saffron);
+    font: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 2px 10px 8px;
+    cursor: pointer;
+  }
+  /* preview quick chips */
+  .mi-203-quick {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 4px;
+    flex: 0 0 auto;
+  }
+  .mi-203-quick button {
+    border: 1px solid var(--tb-line);
+    background: rgba(127, 145, 190, 0.1);
+    color: var(--tb-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    padding: 9px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 40px;
+  }
+  .mi-203-quick button:active {
+    background: rgba(255, 153, 51, 0.25);
+  }
+  /* the preview chips replace the trending row on mobile */
+  .mi-203-sheet .mi-203-trending {
+    display: none;
+  }
+  .mi-203-sheet .mi-203-search-body {
+    padding: 8px 0 0;
+    overscroll-behavior: contain;
+  }
+  .mi-203-sheet .mi-203-search-body > div {
+    max-width: none;
+  }
+}
+
+/* Desktop: no dock, no backdrop, no grab handle, no quick chips;
+   the search dialog keeps its full-screen presentation. */
+@media (min-width: 1024px) {
+  .mi-203-dock,
+  .mi-203-backdrop,
+  .mi-203-search-backdrop,
+  .mi-203-grab,
+  .mi-203-quick {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mi-203-backdrop,
+  .mi-203-pill,
+  .mi-203-menu-panel,
+  .mi-203-indicator,
+  .mi-203-tab,
+  .mi-203-tab .lbl,
+  .mi-203-switch,
+  .mi-203-switch::after {
+    transition-duration: 0.01ms !important;
+  }
+  .mi-203-tab.pop svg,
+  .mi-203-tab.pop svg .draw,
+  .mi-203-search-backdrop,
+  div.mi-203-sheet {
+    animation-duration: 0.01ms !important;
+  }
+}

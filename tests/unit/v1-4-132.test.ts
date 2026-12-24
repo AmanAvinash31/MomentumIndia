@@ -137,9 +137,9 @@ describe("v1.4.132 — PATCH_NOTES stays cumulative", () => {
 });
 
 describe("v1.4.132 — the data is untouched", () => {
-  it("inventory JSONs keep their v1.4.146 md5s except the v1.4.161 v-322 registration_url null (v1.4.146 folded in the 177 federation events)", () => {
-    expect(md5("server/data/verified-events-2026.json")).toBe("deb6d868d4681b531a666a594ed215fd");
-    expect(md5("server/data/verified-events-2027.json")).toBe("a6b3dcc01375a6a615dc70b81a5a1124");
+  it("inventory JSONs keep their v4.0.12 md5s (75 seed corrections; v1.4.146 folded in the 177 federation events)", () => {
+    expect(md5("server/data/verified-events-2026.json")).toBe("171ae92673982511fa2f43ca9036171b"); // v4.0.12
+    expect(md5("server/data/verified-events-2027.json")).toBe("6db9a7a8e035a566e77cf2dc0d5cbba7");
     // data.db / live_news_archive.json are NOT asserted here: the full
     // suite itself mutates the work tree's data.db (event-counts.test.ts
     // opens the real DB layer — pre-existing), so their md5s are
@@ -151,20 +151,20 @@ describe("v1.4.132 — the data is untouched", () => {
     // is still restored from the base (34f5fc2dff8c2c5d8e5f3b0c28b5c99b).
   });
 
-  it("v-366 is still in Chungcheong, South Korea — only the count changed", () => {
+  it("v-366 is in Chungcheong, South Korea, across four host areas (v4.0.7)", () => {
     const events = loadRealHubEvents();
     const fisu = events.find((e) => e.id === "v-366");
     expect(fisu).toBeDefined();
     expect(fisu!.state).toBe("Chungcheong");
     expect(fisu!.country).toBe("South Korea");
-    expect(fisu!.city).toBe("Not published");
+    expect(fisu!.city).toContain("Daejeon"); // v4.0.7 four-area city at seed
   });
 });
 
 describe("v1.4.132 — hero states count (36 Indian states & UTs)", () => {
   it("the hero reads 566 events · 86 sports · 36 states & UTs on the live inventory", () => {
     const events = loadRealHubEvents();
-    expect(hubHeroMeta(events)).toEqual({ total: 566, sports: 86, states: 36 });
+    expect(hubHeroMeta(events)).toEqual({ total: 566, sports: 86, states: 36 }); // v4.0.12: back to 36 after v-188/v-206/v-224 state null
   });
 
   it("a future foreign state must not leak into the hero count", () => {
@@ -199,16 +199,17 @@ describe("v1.4.132 — hero states count (36 Indian states & UTs)", () => {
 });
 
 describe("v1.4.132 — map clustering", () => {
-  it("whole-India zoom: 522 plotted points become clusters whose counts sum to 522", () => {
+  it("whole-India zoom: 515 plotted points become clusters whose counts sum to 515 (v4.0.12)", () => {
     const events = loadRealHubEvents();
     const vocab = buildHubVocabulary(events);
     const { points, unplotted } = resolveHubMapPoints(events, vocab);
-    expect(points).toHaveLength(522);
-    expect(unplotted).toHaveLength(44);
+    // v4.0.5: postponed v-315 unplottable.
+    expect(points).toHaveLength(515); // v4.0.12 // v4.0.11: v-165 // v4.0.9
+    expect(unplotted).toHaveLength(51); // v4.0.12 // v4.0.11 // v4.0.9
     const clusters = clusterHubMapPoints(points, 4.8);
     expect(clusters.length).toBeGreaterThan(1);
     expect(clusters.length).toBeLessThan(points.length);
-    expect(clusters.reduce((s, c) => s + c.count, 0)).toBe(522);
+    expect(clusters.reduce((s, c) => s + c.count, 0)).toBe(515); // v4.0.12 // v4.0.11
     // No cluster sits outside India or in the sea: every centroid is
     // inside the India bounding box, on its members' real location.
     for (const c of clusters) {
@@ -274,7 +275,7 @@ describe("v1.4.132 — map clustering", () => {
     const counts = [4.8, 8, 12, 16].map(
       (z) => clusterHubMapPoints(points, z).reduce((s, c) => s + c.count, 0),
     );
-    expect(counts).toEqual([522, 522, 522, 522]);
+    expect(counts).toEqual([515, 515, 515, 515]); // v4.0.12 // v4.0.11 // v4.0.9
     const sizes = [4.8, 8, 12, 16].map((z) => clusterHubMapPoints(points, z).length);
     for (let i = 1; i < sizes.length; i++) expect(sizes[i]).toBeGreaterThanOrEqual(sizes[i - 1]);
     expect(sizes[3]).toBeGreaterThan(sizes[0]);
@@ -297,16 +298,16 @@ describe("v1.4.132 — map clustering", () => {
     expect(hubClusterStatus([hubEvent({ name: "N", status: "Not published" })])).toBe("Completed");
   });
 
-  it("filtering re-clusters the filtered set exactly (Cricket: 26 plotted, 4 unplotted)", () => {
+  it("filtering re-clusters the filtered set exactly (Cricket: 24 plotted, 6 unplotted, v4.0.12)", () => {
     const events = loadRealHubEvents();
     const vocab = buildHubVocabulary(events);
     const filtered = filterHubEvents(events, { ...emptyHubFilters(), sport: ["Cricket"] }, TODAY);
     expect(filtered).toHaveLength(30);
     const { points, unplotted } = resolveHubMapPoints(filtered, vocab);
-    expect(points).toHaveLength(26);
-    expect(unplotted).toHaveLength(4);
+    expect(points).toHaveLength(24); // v4.0.12
+    expect(unplotted).toHaveLength(6); // v4.0.12
     const clusters = clusterHubMapPoints(points, 4.8);
-    expect(clusters.reduce((s, c) => s + c.count, 0)).toBe(26);
+    expect(clusters.reduce((s, c) => s + c.count, 0)).toBe(24); // v4.0.12
     expect(new Set(clusters.flatMap((c) => c.members.map((m) => m.event.id)))).toEqual(
       new Set(points.map((p) => p.event.id)),
     );
@@ -371,10 +372,10 @@ describe("v1.4.132 — maroon heatmap with a 2026/2027 toggle", () => {
     expect(src).toContain("monthYear");
     expect(src).toContain('aria-label="Year"');
     // Live data: the 24 monthly columns split 2026 / 2027 and sum to
-    // the pinned heatmap total (519); the state rows stay ranked by
+    // the pinned heatmap total (513, v4.0.12); the state rows stay ranked by
     // their full totals either way.
     const n = insightsNumbers(liveDirectory());
-    expect(n.heatmapTotal).toBe(519);
+    expect(n.heatmapTotal).toBe(513); // v4.0.12 // v4.0.11 // v4.0.9: v-203
     expect(n.years).toEqual([2026, 2027]);
     let y2026 = 0;
     let y2027 = 0;
@@ -382,7 +383,7 @@ describe("v1.4.132 — maroon heatmap with a 2026/2027 toggle", () => {
       y2026 += row.slice(0, 12).reduce((a, b) => a + b, 0);
       y2027 += row.slice(12, 24).reduce((a, b) => a + b, 0);
     }
-    expect(y2026 + y2027).toBe(519);
+    expect(y2026 + y2027).toBe(513); // v4.0.12 // v4.0.11 // v4.0.9: v-203
     expect(y2026).toBeGreaterThan(y2027);
     const top = [...n.heatmap.entries()]
       .sort((a, b) => b[1].reduce((x, y) => x + y, 0) - a[1].reduce((x, y) => x + y, 0))

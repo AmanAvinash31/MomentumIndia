@@ -251,25 +251,22 @@ describe("v1.4.95 — Next Major menu submenu", () => {
     expect(site).toContain("Legacy · Events · News · Vision2030 · Next Major · Fun");
   });
 
-  it("mobile: the Top 8 stays 8, and Next Major expands to the two entries", () => {
-    const mobile = read("client/src/components/mobile-nav.tsx");
-    const grid = mobile.slice(mobile.indexOf("TOP_8_DESTINATIONS"), mobile.indexOf("];", mobile.indexOf("TOP_8_DESTINATIONS")));
-    const hrefs = [...grid.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
-    expect(hrefs).toHaveLength(8);
-    expect(hrefs[4]).toBe("/next-major");
-    // The submenu lives outside the TOP_8 literal.
-    expect(mobile).toContain("NEXT_MAJOR_SUBS");
-    const subs = mobile.slice(mobile.indexOf("NEXT_MAJOR_SUBS"), mobile.indexOf("];", mobile.indexOf("NEXT_MAJOR_SUBS")));
-    expect(subs).toContain('href: "/next-major"');
-    expect(subs).toContain('title: "Road to LA 2028"');
-    expect(subs).toContain('href: "/games/ahmedabad-2030"');
-    expect(subs).toContain('title: "Ahmedabad 2030"');
-    expect(mobile).toContain('buttonTestid="top8-next-major"');
-    expect(mobile).toContain("data-testid={buttonTestid}");
-    expect(mobile).toContain('testid: "top8-next-major-la28"');
-    expect(mobile).toContain('testid: "top8-next-major-ahmedabad"');
-    expect(mobile).toContain("data-testid={s.testid}");
-    expect(mobile).toContain("nextMajorOpen");
+  it("mobile: v1.4.197 removes the Top 8 and the Next Major tile; the mobile menu keeps Next Major (v1.4.203: tab-bar panel), the desktop dropdown is untouched", () => {
+    const mobile = read("client/src/components/tab-bar.tsx") + read("client/src/lib/tab-bar-203.ts");
+    // v1.4.197 (Aman, "Remove 1,2,3"): the Top 8 grid and the
+    // expandable Next Major tile are gone from the mobile drawer.
+    expect(mobile).not.toContain("TOP_8_DESTINATIONS");
+    expect(mobile).not.toContain("NEXT_MAJOR_SUBS");
+    expect(mobile).not.toContain("nextMajorOpen");
+    expect(mobile).not.toContain("top8-next-major");
+    expect(mobile).not.toContain("top8-next-major-la28");
+    expect(mobile).not.toContain("top8-next-major-ahmedabad");
+    expect(mobile).not.toContain("ExpandableTile");
+    // Next Major keeps its mobile-menu entry (preview order, real
+    // route — since v1.4.203 a tab-bar panel row) and its desktop
+    // dropdown (asserted in the test above).
+    expect(mobile).toContain('testid: "tabmenu-next-major"');
+    expect(mobile).toContain('href: "/next-major"');
   });
 
   it("the /next-major page itself is untouched — no section 06, no Ahmedabad", () => {

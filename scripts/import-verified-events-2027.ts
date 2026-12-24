@@ -12,10 +12,13 @@
  * INSERT OR REPLACE — deliberately NOT eventsStorage.upsert, because
  * upsert's CONFIRMED-protection would keep an old status instead of the
  * dataset's exact verification_status. The script asserts the dataset is
- * exactly 87 records: 30 CROSS-VERIFIED and 57 CONFIRMED (v1.4.141
+ * exactly 87 records: 29 CROSS-VERIFIED and 58 CONFIRMED (v1.4.141
  * re-tag — the rubric requires two independent sources AND an official
  * URL; v1.4.146 federation fold adds 31 rows: 29 CROSS-VERIFIED /
- * 2 CONFIRMED), and prints before/after counts by verification_status so the
+ * 2 CONFIRMED; v4.0.7 downgrades v-561 Bengaluru Mountain Festival
+ * CROSS-VERIFIED -> CONFIRMED, its date/fees provisional and
+ * unconfirmed by the organiser), and prints before/after counts by
+ * verification_status so the
  * deployer can verify nothing was upgraded or downgraded.
  *
  * It is idempotent: re-running it replaces the same rows with the same values.
@@ -34,7 +37,8 @@
  *   unknown -> TBA. date_status: confirmed -> CONFIRMED, tentative ->
  *   TENTATIVE, TBA -> TBA, "Start date only ..." -> TBA.
  * - event_status: completed -> COMPLETED, upcoming -> UPCOMING,
- *   ongoing -> ONGOING, tba -> UPCOMING with date_status TBA.
+ *   ongoing -> ONGOING, postponed -> POSTPONED, cancelled ->
+ *   CANCELLED (v4.0.5, v-315), tba -> UPCOMING with date_status TBA.
  * - source_urls array -> JSON string.
  * - latitude/longitude null -> 0 (never invented coordinates); count logged.
  *   coordinate_source (v1.4.141): "venue" for the event's own published
@@ -66,10 +70,12 @@
  *       -> 2027-01-01..2027-12-31, precision TBA, status TBA.
  *   Other TBA-dated records carry their own explicit windows in the JSON
  *   (never invented exact dates): v-338 Hockey India League 2027 (full
- *   January month window, MONTH), v-347 39th National Games (proposed
- *   10-30 Mar window, TBA), v-365 Archery World Cup Final (tentative
- *   29 Jul-1 Aug, TBA), v-368 Asian Relay Championships (12-13 Aug from a
- *   single secondary outlet, TBA).
+ *   January month window, MONTH), v-347 39th National Games (tentative
+ *   March 2027 month window, MONTH/TENTATIVE, exact dates not confirmed
+ *   — v4.0.8), v-358 IHAI Women's League (tentative Jan-Oct 2027 stage
+ *   window, TBA/TENTATIVE — v4.0.8), v-365 Archery World Cup Final
+ *   (tentative 29 Jul-1 Aug, TBA), v-368 Asian Relay Championships
+ *   (12-13 Aug, EXACT/TENTATIVE).
  *   Any other record with no usable date fails the run loudly.
  * - last_verified_at / last_updated_at date-only values -> ISO timestamps.
  */
@@ -79,9 +85,9 @@ import { fileURLToPath } from "node:url";
 import { sqlite, DB_PATH } from "../server/storage";
 import { ensureEventsSchema, type Event2026Record } from "../server/events-storage";
 
-export const EXPECTED_TOTAL = 87;
-export const EXPECTED_CROSS_VERIFIED = 30;
-export const EXPECTED_CONFIRMED = 57;
+export const EXPECTED_TOTAL = 91;
+export const EXPECTED_CROSS_VERIFIED = 29;
+export const EXPECTED_CONFIRMED = 62;
 
 export interface ImportDefaultsLog {
   defaultedCoordinates: string[];
@@ -164,6 +170,8 @@ export function mapVerifiedEvent(raw: any, log: ImportDefaultsLog): Event2026Rec
   if (eventStatusRaw === "completed") eventStatus = "COMPLETED";
   else if (eventStatusRaw === "ongoing") eventStatus = "ONGOING";
   else if (eventStatusRaw === "upcoming") eventStatus = "UPCOMING";
+  else if (eventStatusRaw === "postponed") eventStatus = "POSTPONED";
+  else if (eventStatusRaw === "cancelled") eventStatus = "CANCELLED";
   else if (eventStatusRaw === "tba") { eventStatus = "UPCOMING"; dateStatus = "TBA"; }
   else throw new Error(`${raw.event_id}: unknown event_status "${raw.event_status}"`);
 
@@ -259,6 +267,7 @@ export function mapVerifiedEvent(raw: any, log: ImportDefaultsLog): Event2026Rec
     national_or_international_significance: raw.national_or_international_significance ?? null,
     data_completeness: completeness,
     last_updated_at: updatedAt,
+    how_to_reach_json: raw.how_to_reach ? JSON.stringify(raw.how_to_reach) : null,
   };
   return record;
 }
@@ -272,7 +281,7 @@ const COLUMNS = [
   "competition_format", "registration_url", "official_event_url", "source_urls",
   "verification_status", "last_verified_at", "event_status", "price_or_registration_fee",
   "registration_deadline", "follow_or_participate", "recurring_event", "expected_participants",
-  "national_or_international_significance", "data_completeness", "last_updated_at",
+  "national_or_international_significance", "data_completeness", "last_updated_at", "how_to_reach_json",
 ];
 
 function countsByVerification(): Record<string, number> {

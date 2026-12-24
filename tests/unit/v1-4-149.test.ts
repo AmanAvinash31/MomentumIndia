@@ -279,21 +279,28 @@ describe("v1.4.149 — related links render from verified fields", () => {
     expect(html).toContain("Details being verified");
   });
 
-  it("a medallist links their Games medal page and the medal history", () => {
+  it("a medallist links their Games medals to /legacy, deduped to one entry", () => {
     const html = htmlFor("pranab-bardhan", true);
-    expect(html).toContain('href="/medals/asian-games"');
+    // /medals is removed: the Asian Games link and the medal-history
+    // link both target /legacy, so dedupe-by-href keeps a single entry.
+    expect(html).toContain('href="/legacy"');
     // React escapes the apostrophe in server-rendered text.
     expect(html).toContain("India&#x27;s Asian Games medals");
-    expect(html).toContain('href="/medals"');
-    expect(html).toContain("India&#x27;s medal history");
+    expect(html).not.toContain('href="/medals"');
+    expect(html).not.toContain("/medals/");
+    expect(html).not.toContain("India&#x27;s medal history");
+    expect(html.split('href="/legacy"')).toHaveLength(2);
     expect(html).toContain('href="/events/sport/bridge"');
   });
 
-  it("a para athlete links /para for both para Games", () => {
+  it("a para athlete links /para once for both para Games (deduped by href)", () => {
     const html = htmlFor("abhishek-chamoli", true);
+    // Both para Games target /para; dedupe-by-href keeps the first
+    // label only, as a single entry.
     expect(html).toContain('href="/para"');
     expect(html).toContain("Asian Para Games medals");
-    expect(html).toContain("India&#x27;s Paralympic medals");
+    expect(html).not.toContain("India&#x27;s Paralympic medals");
+    expect(html.split('href="/para"')).toHaveLength(2);
     expect(html).toContain("More Athletics athletes");
   });
 

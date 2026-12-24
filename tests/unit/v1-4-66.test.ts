@@ -116,7 +116,7 @@ describe("v1.4.66 — removed page components are gone, neighbours stay", () => 
 
 describe("v1.4.66 — every link to a removed page is gone", () => {
   it("mobile nav no longer lists My Momentum, Clubs and Coaches or Golden Moments", () => {
-    const nav = read("client/src/components/mobile-nav.tsx");
+    const nav = read("client/src/components/tab-bar.tsx") + read("client/src/lib/tab-bar-203.ts");
     expect(nav).not.toContain("/my-momentum");
     expect(nav).not.toContain("/clubs");
     expect(nav).not.toContain("/golden-moments");
@@ -166,17 +166,18 @@ describe("v1.4.66 — every link to a removed page is gone", () => {
     expect(src).toContain('href="/contact"');
   });
 
-  it("/medal-story links now go to /medals (polls archive + /polls SEO links)", () => {
-    expect(ARCHIVE_ROWS[0].href).toBe("/medals");
-    expect(ARCHIVE_ROWS[1].href).toBe("/medals");
+  it("/medal-story links now go to /legacy (polls archive + /polls SEO links)", () => {
+    expect(ARCHIVE_ROWS[0].href).toBe("/legacy");
+    expect(ARCHIVE_ROWS[1].href).toBe("/legacy");
     const polls = read("client/src/data/polls.ts");
     expect(polls).not.toContain("/medal-story");
     const seo = read("client/src/lib/seo.ts");
     // v1.4.69: "/medal-story" re-enters seo.ts exactly once, as a LEGACY
-    // redirect source to /medals — the page itself stays removed.
+    // redirect source — first to /medals, now to /legacy since /medals
+    // itself is removed; the page itself stays removed.
     expect(seo.split('"/medal-story"').length - 1).toBe(1);
-    expect(seo).toContain('["/medal-story", "/medals"]');
-    expect(seoFor("/polls").links).toContainEqual(["India's medal story", "/medals"]);
+    expect(seo).toContain('["/medal-story", "/legacy"]');
+    expect(seoFor("/polls").links).toContainEqual(["India's medal legacy", "/legacy"]);
   });
 });
 
@@ -187,7 +188,8 @@ describe("v1.4.66 — what stays: follow API, clubs storage, manage-token commen
   });
 
   it("server still has the /api/follow and /api/subscribe endpoints", () => {
-    const routes = read("server/routes.ts");
+    // v1.4.185 B3: the public endpoints moved from routes.ts into routes-public.ts.
+    const routes = read("server/routes-public.ts");
     expect(routes).toContain('app.post("/api/follow"');
     expect(routes).toContain('app.post("/api/subscribe"');
     // The stale manage-URL comment no longer points at the removed page.

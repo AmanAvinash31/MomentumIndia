@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { I18N } from "@/data";
+import { I18N_EN } from "@/data";
 
 export type Theme = "light" | "dark";
 export type ThemePref = "light" | "dark" | "system";
@@ -114,7 +114,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     followEmail,
     setFollowEmail,
     isMobile,
-    t: (k, fb) => EXTRA_EN[k] ?? I18N.en?.[k] ?? fb ?? k,
+    t: (k, fb) => EXTRA_EN[k] ?? I18N_EN?.[k] ?? fb ?? k,
   }), [theme, themePref, lite, followEmail, isMobile]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

@@ -15,7 +15,9 @@
  * Mobile: the same expand-in-place tile pattern as Next Major, in
  * its own section below the Top Destinations grid — the top 8 stays
  * genuinely 8. The Next Major tile is refactored to share the
- * ExpandableTile component; its behaviour is unchanged.
+ * ExpandableTile component; its behaviour is unchanged. v1.4.197
+ * removed the Top 8 grid and the Archives tile from the mobile
+ * drawer (Aman, 9 Dec 2026, "Remove 1,2,3").
  *
  * What is pinned:
  * - PATCH_NOTES stays cumulative (166 header on top, 165/164/163
@@ -25,9 +27,11 @@
  *   holding exactly the two Games links with the exact URLs.
  * - No existing menu title changed; the footer nav and foot-tag are
  *   untouched (they still list the six original titles).
- * - Mobile: ARCHIVES_SUBS lives outside the TOP_8 literal; the top 8
- *   still holds exactly the same 8 hrefs in order; the Archives tile
- *   expands to the same two links under a "2026" group.
+ * - Mobile: ARCHIVES_SUBS lived outside the TOP_8 literal; the top 8
+ *   held exactly the same 8 hrefs in order; the Archives tile
+ *   expanded to the same two links under a "2026" group. v1.4.197
+ *   removed the Top 8 grid and the Archives tile from the mobile
+ *   drawer; the desktop dropdown and the routes are untouched.
  * - No new route: App.tsx gains no /archives route.
  */
 import { describe, it, expect } from "vitest";
@@ -38,19 +42,13 @@ const ROOT = process.cwd();
 const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 const NOTES = () => read("PATCH_NOTES.md");
 const SITE = () => read("client/src/components/site.tsx");
-const MOBILE = () => read("client/src/components/mobile-nav.tsx");
+const MOBILE = () => read("client/src/components/tab-bar.tsx") + read("client/src/lib/tab-bar-203.ts");
 const CSS = () => read("client/src/mi-site-v18.css");
 
 /** The header <nav className="primary"> block. */
 const NAV = () => {
   const site = SITE();
   return site.slice(site.indexOf('<nav className="primary"'), site.indexOf("</nav>", site.indexOf('<nav className="primary"')));
-};
-
-/** The TOP_8_DESTINATIONS literal in the mobile nav. */
-const TOP8 = () => {
-  const mobile = MOBILE();
-  return mobile.slice(mobile.indexOf("TOP_8_DESTINATIONS"), mobile.indexOf("];", mobile.indexOf("TOP_8_DESTINATIONS")));
 };
 
 describe("v1.4.166 — PATCH_NOTES stays cumulative", () => {
@@ -106,7 +104,9 @@ describe("v1.4.166 — desktop: Archives dropdown at the end of the menu", () =>
     const site = SITE();
     expect(site).toContain('<Link href="/legacy" data-testid="nav-legacy"');
     expect(site).toContain('<Link href="/events" data-testid="nav-events"');
-    expect(site).toContain('<Link href="/news" data-testid="nav-news"');
+    // v1.4.194: News is a dropdown now — the /news link lives inside
+    // it (nav-news-latest), and nav-news is on the summary.
+    expect(site).toContain('<Link href="/news" data-testid="nav-news-latest"');
     expect(site).toContain("Vision2030 <span");
     expect(site).toContain('data-testid="nav-next-major-drop"');
     expect(site).toContain("Fun <span");
@@ -145,35 +145,26 @@ describe("v1.4.166 — desktop: Archives dropdown at the end of the menu", () =>
   });
 });
 
-describe("v1.4.166 — mobile: Archives tile below the Top 8", () => {
-  it("the top 8 stays genuinely 8, in the same order", () => {
-    const grid = TOP8();
-    const hrefs = [...grid.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
-    expect(hrefs).toHaveLength(8);
-    expect(hrefs).toEqual([
-      "/legacy",
-      "/events",
-      "/news",
-      "/india-sports-vision-2030",
-      "/next-major",
-      "/fan-zone",
-      "/match-centre",
-      "/schedule",
-    ]);
-    expect(grid).not.toContain("archives");
-    expect(grid).not.toContain("Archives");
+describe("v1.4.166 — mobile: Archives tile below the Top 8 (removed v1.4.197)", () => {
+  it("v1.4.197 removes the Top 8 grid from the drawer", () => {
+    const mobile = MOBILE();
+    expect(mobile).not.toContain("TOP_8_DESTINATIONS");
+    expect(mobile).not.toContain("Top Destinations");
+    expect(mobile).not.toContain("ExpandableTile");
+    expect(mobile).not.toContain("top8-");
   });
 
-  it("ARCHIVES_SUBS lives outside the TOP_8 literal with exactly the two Games links", () => {
+  it("v1.4.197 removes the Archives tile and its subs from the drawer; the Games routes stay", () => {
     const mobile = MOBILE();
-    expect(mobile).toContain("ARCHIVES_SUBS");
-    const subs = mobile.slice(mobile.indexOf("ARCHIVES_SUBS"), mobile.indexOf("];", mobile.indexOf("ARCHIVES_SUBS")));
-    expect(subs).toContain('href: "/games/asian-games/aichi-nagoya-2026"');
-    expect(subs).toContain('title: "Aichi-Nagoya 2026 Asian Games"');
-    expect(subs).toContain('testid: "more-archives-aichi"');
-    expect(subs).toContain('href: "/games/commonwealth-games/glasgow-2026"');
-    expect(subs).toContain('title: "Glasgow 2026 Commonwealth Games"');
-    expect(subs).toContain('testid: "more-archives-glasgow"');
+    expect(mobile).not.toContain("ARCHIVES_SUBS");
+    expect(mobile).not.toContain("ARCHIVES_TILE");
+    expect(mobile).not.toContain("more-archives");
+    expect(mobile).not.toContain("archivesOpen");
+    expect(mobile).not.toContain('title: "Archives"');
+    // The routes themselves are untouched (still no /archives route).
+    const app = read("client/src/App.tsx");
+    expect(app).toContain('path="/games/asian-games/aichi-nagoya-2026"');
+    expect(app).toContain('path="/games/commonwealth-games/glasgow-2026"');
   });
 
   it("the icon shim exports Archive (the tile icon)", () => {
@@ -182,19 +173,17 @@ describe("v1.4.166 — mobile: Archives tile below the Top 8", () => {
     expect(shim).toContain("  Archive,");
   });
 
-  it("the Archives tile expands in place under a 2026 group, sharing the Next Major pattern", () => {
+  it("v1.4.197 removes the expandable-tile pattern from the mobile nav", () => {
     const mobile = MOBILE();
-    // Shared expandable-tile component, wired to the button testid.
-    expect(mobile).toContain("function ExpandableTile");
-    expect(mobile).toContain("data-testid={buttonTestid}");
-    // Next Major tile still uses it (same testid as before).
-    expect(mobile).toContain('buttonTestid="top8-next-major"');
-    // Archives tile: own section below the grid, 2026 group label.
-    expect(mobile).toContain('buttonTestid="more-archives"');
-    expect(mobile).toContain('groupLabel="2026"');
-    expect(mobile).toContain('d={ARCHIVES_TILE}');
-    expect(mobile).toContain('title: "Archives"');
-    expect(mobile).toContain("archivesOpen");
-    expect(mobile).toContain("setArchivesOpen(false)");
+    expect(mobile).not.toContain("function ExpandableTile");
+    expect(mobile).not.toContain("data-testid={buttonTestid}");
+    expect(mobile).not.toContain('buttonTestid={isLive ? "top8-live" : isNews ? "top8-news" : "top8-next-major"}');
+    expect(mobile).not.toContain('buttonTestid="more-archives"');
+    expect(mobile).not.toContain('groupLabel="2026"');
+    expect(mobile).not.toContain("archivesOpen");
+    expect(mobile).not.toContain("setArchivesOpen(false)");
+    expect(mobile).not.toContain("nextMajorOpen");
+    expect(mobile).not.toContain("liveOpen");
+    expect(mobile).not.toContain("newsOpen");
   });
 });

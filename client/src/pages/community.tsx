@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, ExternalLink, HandCoins, MapPin, Package, Phone, Sparkles, Trophy, Wallet } from "lucide-react";
+import { ArrowRight, ExternalLink, HandCoins, MapPin, Package, Phone, Trophy, Wallet } from "lucide-react";
 import { Container, Kicker, SectionHead, PageHero, Tabs } from "@/components/site";
 import { F, field, StateSelect, Done, Err, SubmitBtn, useSubmit } from "@/pages/nation";
 import { cn } from "@/lib/utils";
 
-const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+const inr = (n: number) => "₹" + (Number(n ?? 0) || 0).toLocaleString("en-IN");
 
 /* ===================================================== adopt a ground and gear exchange */
 type Ground = { id: number; name: string; place: string; district: string; state: string; sport: string; need: string; budget: number; story: string; users: string | null; adopters: number };
@@ -18,13 +18,13 @@ export function AdoptGround() {
       <PageHero kicker="Adopt a ground · Gear exchange" img="/img/youth-training.webp" accent="#138808" title="Give the next champion a place to train" dek="Fund the upkeep, lights or kit for one local ground. Pass on the shoes, rackets and bows your family has outgrown." />
       <Container className="py-10 md:py-14">
         <Tabs tabs={[["grounds", "Adopt a ground"], ["gear", "Gear exchange"]]} value={tab} onChange={setTab} />
-        <div className="mt-8">{tab === "grounds" ? <Grounds /> : <GearExchange />}</div>
+        <div className="mt-8">{tab === "grounds" ? <Grounds onOfferGear={() => setTab("gear")} /> : <GearExchange />}</div>
       </Container>
     </>
   );
 }
 const NEEDS = ["Levelling and maintenance", "Floodlights", "Equipment", "Toilets and changing rooms", "Drinking water", "Fencing and security"];
-function Grounds() {
+function Grounds({ onOfferGear }: { onOfferGear: () => void }) {
   const { data } = useQuery<{ grounds: Ground[] }>({ queryKey: ["/api/grounds"] });
   const grounds = data?.grounds ?? [];
   const [adopt, setAdopt] = useState<Ground | null>(null);
@@ -34,7 +34,8 @@ function Grounds() {
         <div className="mb-6 grid gap-3 sm:grid-cols-3">{([[HandCoins, "Pick a ground", "Each listing is checked with the school, panchayat or RWA that runs it."], [Wallet, "Fund what it needs", "Pay the ground's committee directly. We introduce you; we never handle money."], [Trophy, "See it used", "Get photos and a short report after the work, and see it on the success wall."]] as const).map(([I, t, d]) => (
           <div key={t} className="rounded-lg border border-border bg-card p-4"><I className="h-5 w-5 text-indgreen" /><p className="mt-2 font-bold">{t}</p><p className="text-sm text-muted-foreground">{d}</p></div>))}</div>
         {grounds.length === 0 ? (
-          <div className="mi-empty" role="status"><p>No grounds listed yet</p><span className="mi-empty--sub">Schools, panchayats, RWAs and clubs can list a ground that needs help, using the form.</span></div>
+          <div className="mi-empty" role="status"><p>No grounds listed yet</p><span className="mi-empty--sub">Schools, panchayats, RWAs and clubs can list a ground that needs help, using the form.</span>
+            <span className="mt-4 flex flex-wrap justify-center gap-2"><button type="button" onClick={() => document.getElementById("ground-form")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground">List a ground</button><button type="button" onClick={onOfferGear} className="rounded-full border border-border px-5 py-2.5 text-sm font-bold">Offer gear</button></span></div>
         ) : (
           <ul className="grid gap-4 sm:grid-cols-2">{grounds.map(g => (
             <li key={g.id} className="flex flex-col rounded-xl border border-border bg-card p-5" data-testid={`ground-${g.id}`}>
@@ -47,6 +48,22 @@ function Grounds() {
                 <button onClick={() => { setAdopt(g); setTimeout(() => document.getElementById("adopt-form")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50); }} className="rounded-full bg-indgreen px-4 py-2 text-sm font-bold text-white" data-testid={`adopt-${g.id}`}>Adopt</button></div>
             </li>))}</ul>
         )}
+        {/* v1.4.189 (C11): verification, consent, no-payment, fraud
+            warning and reporting — stated on the page. No listings go
+            live until admin moderation exists: none are listed now,
+            and the empty state above stays honest about that. */}
+        <section className="mt-8 rounded-xl border border-border bg-card p-5 md:p-6" data-testid="adopt-trust" aria-label="How listing works">
+          <p className="font-display text-xl font-semibold">How listing works</p>
+          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li><b className="text-foreground">Verification status:</b> every ground is checked with the school, panchayat, RWA or club that runs it before it is listed. No ground is listed until that check is done — none are listed yet.</li>
+            <li><b className="text-foreground">Ground-owner consent:</b> only the ground&apos;s owner or committee, or someone they have authorised, may list it. The form asks you to confirm that.</li>
+            <li><b className="text-foreground">No payment through Momentum India:</b> we never handle money. We introduce; you pay the ground directly.</li>
+            <li><b className="text-foreground">Listing criteria:</b> a ground used by the community, a named owner or committee, a verified need with an estimate, and owner consent.</li>
+          </ul>
+          <p className="mt-4 rounded-lg bg-muted p-4 text-sm"><b>Beware of fraud.</b> Momentum India never asks for payment, never asks you to pay in advance to &ldquo;reserve&rdquo; a ground, and never contacts you from a personal number or payment link. Anyone who does is not us — do not pay, and report it.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Report a suspicious listing, message or payment request via the <Link href="/contact" className="font-bold text-primary hover:underline">contact form</Link> (choose “General feedback” and say what happened). We check every report.</p>
+          <p className="mt-3 text-sm font-bold">We introduce; you pay the ground directly.</p>
+        </section>
       </div>
       <div className="space-y-6">
         {adopt && <AdoptForm g={adopt} clear={() => setAdopt(null)} />}
@@ -79,13 +96,14 @@ function AdoptForm({ g, clear }: { g: Ground; clear: () => void }) {
 }
 function GroundForm() {
   const sub = useSubmit("/api/grounds", "/api/grounds");
-  const blank = { name: "", place: "", district: "", state: "", sport: "", need: NEEDS[0], budget: "", story: "", users: "", contact_name: "", email: "", phone: "" };
+  const blank = { name: "", place: "", district: "", state: "", sport: "", need: NEEDS[0], budget: "", story: "", users: "", contact_name: "", email: "", phone: "", consent: false };
   const [f, setF] = useState(blank);
-  const set = (k: keyof typeof blank) => (e: any) => setF({ ...f, [k]: e.target.value });
+  const [err, setErr] = useState<string | null>(null);
+  const set = (k: keyof typeof blank) => (e: any) => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
   return (
-    <div className="rounded-xl border border-border bg-card p-5">
-      {sub.isSuccess ? <Done title={`Ground ${sub.data?.ref} received`} onReset={() => { sub.reset(); setF(blank); }}>We will check the ground and the estimate with you, then list it for backers.</Done> : (
-        <form className="grid gap-3" noValidate onSubmit={e => { e.preventDefault(); sub.mutate({ ...f, users: f.users || null }); }}>
+    <div id="ground-form" className="scroll-mt-24 rounded-xl border border-border bg-card p-5">
+      {sub.isSuccess ? <Done title={`Ground ${sub.data?.ref} received`} onReset={() => { sub.reset(); setF(blank); setErr(null); }}>We will check the ground and the estimate with you, then list it for backers.</Done> : (
+        <form className="grid gap-3" noValidate onSubmit={e => { e.preventDefault(); if (!f.consent) { setErr("Confirm you are authorised by the ground's owner or committee to list it."); return; } setErr(null); /* consent is a client-side gate only — the server schema strips it. */ sub.mutate({ ...f, users: f.users || null }); }}>
           <p className="font-display text-xl font-semibold">List a ground that needs help</p>
           <F label="Ground name"><input className={field} value={f.name} onChange={set("name")} placeholder="Government school ground, Rampur" data-testid="ground-name" /></F>
           <div className="grid gap-3 sm:grid-cols-2"><F label="Village, ward or town"><input className={field} value={f.place} onChange={set("place")} data-testid="ground-place" /></F><F label="District"><input className={field} value={f.district} onChange={set("district")} data-testid="ground-district" /></F></div>
@@ -95,7 +113,11 @@ function GroundForm() {
           <F label="What would change?"><textarea className={cn(field, "h-24 py-2")} value={f.story} onChange={set("story")} placeholder="The ground floods every monsoon, so training stops for three months…" data-testid="ground-story" /></F>
           <div className="grid gap-3 sm:grid-cols-2"><F label="Your name"><input className={field} value={f.contact_name} onChange={set("contact_name")} data-testid="ground-contact" /></F><F label="Phone"><input className={field} value={f.phone} onChange={set("phone")} inputMode="tel" data-testid="ground-phone" /></F></div>
           <F label="Email"><input type="email" className={field} value={f.email} onChange={set("email")} data-testid="ground-email" /></F>
-          <Err msg={sub.errorMsg} /><SubmitBtn busy={sub.isPending} testid="ground-submit">List the ground</SubmitBtn>
+          {/* v1.4.189 (C11): ground-owner consent — the listing goes
+              nowhere without it. Checked client-side before submit;
+              the consent flag itself is not sent to the server. */}
+          <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1 h-4 w-4 accent-[hsl(var(--primary))]" checked={f.consent} onChange={set("consent")} data-testid="ground-consent" /><span>I am authorised by the ground&apos;s owner or committee to list this ground.</span></label>
+          <Err msg={err ?? sub.errorMsg} /><SubmitBtn busy={sub.isPending} testid="ground-submit">List the ground</SubmitBtn>
         </form>
       )}
     </div>
@@ -183,7 +205,7 @@ export function SuccessWall({ dark }: { dark?: boolean }) {
         <SectionHead kicker="Success wall" title="Backed here, now winning" dek="When an athlete we spotlighted, sponsored or kitted out wins, it goes on this wall. That proof is what brings in the next sponsor." />
         {list.length === 0 ? (
           <div className={cn("grid gap-6 rounded-xl border border-dashed p-8 md:grid-cols-[1fr_auto] md:items-center", dark ? "border-white/20" : "border-border")}>
-            <div><Sparkles className="h-7 w-7 text-saffron" /><p className="mt-3 font-display text-2xl font-semibold">The first stories are being written</p><p className={cn("mt-1 max-w-xl", dark ? "text-paper/70" : "text-muted-foreground")}>Every nomination, sponsorship, adopted ground and donated pair of spikes can end up here.</p></div>
+            <div><Trophy className="h-7 w-7 text-saffron" /><p className="mt-3 font-display text-2xl font-semibold">The first stories are being written</p><p className={cn("mt-1 max-w-xl", dark ? "text-paper/70" : "text-muted-foreground")}>Every nomination, sponsorship, adopted ground and donated pair of spikes can end up here.</p></div>
             <div className="flex flex-wrap gap-2"><Link href="/sporting-nation/sponsor" className="inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 font-bold text-primary-foreground">Sponsor an athlete<ArrowRight className="h-4 w-4" /></Link><Link href="/adopt-a-ground" className={cn("inline-flex items-center gap-1.5 rounded-full border px-5 py-2.5 font-bold", dark ? "border-white/30" : "border-border")}>Adopt a ground</Link></div>
           </div>
         ) : (

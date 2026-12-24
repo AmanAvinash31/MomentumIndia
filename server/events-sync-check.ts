@@ -1,3 +1,5 @@
+import { fileURLToPath as __fileURLToPath } from "node:url";
+const __dirname = __fileURLToPath(new URL(".", import.meta.url));
 /**
  * Startup check: the events table must match the verified JSONs
  * (v1.4.141, Phase 1).
@@ -30,7 +32,7 @@ import { eventsStorage } from "./events-storage";
 
 const EXPECTED_FILES = [
   { file: "verified-events-2026.json", expected: 479 },
-  { file: "verified-events-2027.json", expected: 87 },
+  { file: "verified-events-2027.json", expected: 91 },
 ];
 
 function eventsJsonPath(file: string): string | null {

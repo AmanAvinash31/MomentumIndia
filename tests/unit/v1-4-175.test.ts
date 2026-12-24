@@ -50,7 +50,7 @@ describe("v1.4.175 — shared motion layer", () => {
     expect(lib).toContain("prefers-reduced-motion");
   });
 
-  it("defines the motion keyframes and the medals-page body tone", () => {
+  it("defines the motion keyframes; the medals-page body tone and Games-journey styles are gone", () => {
     const css = read("client/src/index.css");
     expect(css).toContain("@keyframes mi-ticker-scroll");
     expect(css).toContain("@keyframes mi-pin-drop");
@@ -59,9 +59,12 @@ describe("v1.4.175 — shared motion layer", () => {
     expect(css).toContain(".mi-ticker-track");
     expect(css).toContain(".mi-gleam.mi-inview::after");
     expect(css).toContain(".mi-tilt");
-    expect(css).toContain("body.medals-page");
-    expect(css).toContain("#0c1226");
-    expect(css).toContain(".gj-line-fill");
+    // /medals removal: the body.medals-page tone block and every
+    // .gj-* Games-journey style were deleted from index.css.
+    expect(css).not.toContain("body.medals-page");
+    expect(css).not.toContain("#0c1226");
+    expect(css).not.toContain(".gj-line-fill");
+    expect(css).not.toContain(".gj-");
   });
 });
 
@@ -100,24 +103,30 @@ describe("v1.4.175 — ticker flashes only on a real wire change", () => {
   });
 });
 
-describe("v1.4.175 — Games journey uses the verified figures only", () => {
-  it("lists Hangzhou 106, Paris 6, Glasgow 39, Aichi 85 and Los Angeles 2028", () => {
-    const journey = read("client/src/components/games-journey.tsx");
-    expect(journey).toContain("total: 106");
-    expect(journey).toContain("total: 6");
-    expect(journey).toContain("total: 39");
-    expect(journey).toContain("total: 85");
-    expect(journey).toContain("Los Angeles");
-    expect(journey).toContain("124 flagged off in Delhi, 122 competed");
-    expect(journey).toContain("4th place");
-    expect(journey).toContain("GamesJourney");
+describe("v1.4.175 — Games journey removed with /medals", () => {
+  it("the Games-journey component and the medals page are deleted", () => {
+    // /medals removal: games-journey.tsx (Hangzhou 106, Paris 6,
+    // Glasgow 39, Aichi 85, Los Angeles 2028) went with the page.
+    for (const rel of [
+      "client/src/components/games-journey.tsx",
+      "client/src/pages/medals.tsx",
+      "client/src/components/tally-hub.tsx",
+      "client/src/components/charts.tsx",
+      "client/src/data/medal-progression.ts",
+    ]) {
+      expect(fs.existsSync(path.resolve(ROOT, rel)), rel).toBe(false);
+    }
+    expect(read("client/src/App.tsx")).not.toContain("GamesJourney");
+    expect(read("client/src/index.css")).not.toContain(".gj-");
   });
 
-  it("is wired into the /medals page with its own body class", () => {
-    const medals = read("client/src/pages/medals.tsx");
-    expect(medals).toContain("GamesJourney");
-    expect(medals).toContain("medals-page");
-    expect(medals).toContain("delayMs={i * 130}");
+  it("is no longer wired anywhere; /medals redirects to /legacy", () => {
+    const app = read("client/src/App.tsx");
+    expect(app).not.toContain("GamesJourney");
+    expect(app).not.toContain("medals-page");
+    expect(app).not.toContain('path="/medals"');
+    expect(app).toContain('path="/legacy"');
+    expect(read("client/src/lib/seo.ts")).toContain('["/medals", "/legacy"]');
   });
 });
 
@@ -193,13 +202,15 @@ describe("v1.4.175 — map pins (events reverted in v1.4.179)", () => {
     expect(css).not.toContain(".ehm-pin--drop");
   });
 
-  it("the homepage map drops its pins and pulses the Next-up chip", () => {
+  it("the homepage map drops its pins; the Next-up chip dot is static (v1.4.186 §11)", () => {
     const home = read("client/src/pages/home.tsx");
     expect(home).toContain("mi-pin-drop");
-    expect(home).toContain("pv-pin-ripple");
+    // The one-shot ripple is gone with the rings in 186 §11 — the
+    // pins drop in once and then sit still.
+    expect(home).not.toContain("pv-pin-ripple");
     expect(home).toContain("mi-svg-pin");
     const css = read("client/src/mi-home-v18.css");
-    expect(css).toContain("mi18-runpulse-saffron");
+    expect(css).not.toContain("mi18-runpulse-saffron");
     expect(css).toContain(".chip.saffron .cdot");
   });
 });

@@ -1,4 +1,5 @@
 import { sqlite } from "./storage";
+import { eventCanonicalSlug, eventHowToReach, type HowToReach } from "../shared/events-directory";
 import {
   REGISTRATION_OVERRIDE_SEED,
   isGoingAllowedForEvent,
@@ -31,8 +32,11 @@ export interface Event2026Record {
   district: string | null;
   venue: string | null;
   venue_address: string | null;
-  latitude: number;
-  longitude: number;
+  /* v1.4.189 (#16): NULL = no coordinates published (see the
+     events_2026 CREATE TABLE note). A (0, 0) pair read from an
+     old row is normalised to NULL before it leaves storage. */
+  latitude: number | null;
+  longitude: number | null;
   /**
    * Where the coordinates came from (v1.4.141): "venue" = the event's
    * own published venue coordinates (verified); "city" = the city
@@ -61,6 +65,8 @@ export interface Event2026Record {
   national_or_international_significance: string | null;
   data_completeness: number;
   last_updated_at: string;
+  how_to_reach_json?: string | null;
+  how_to_reach?: HowToReach | null;
 }
 
 export interface AlertChange {
@@ -206,8 +212,15 @@ CREATE TABLE IF NOT EXISTS events_2026 (
   district TEXT,
   venue TEXT,
   venue_address TEXT,
-  latitude REAL NOT NULL,
-  longitude REAL NOT NULL,
+  /* v1.4.189 (dataset validation #16): nullable — 300 of 634
+     events have no published coordinates, and the old NOT NULL
+     columns forced them to (0, 0), a point in the Gulf of Guinea
+     that no Indian event sits at. NULL means "no coordinates
+     published"; no coordinates are ever invented. The boot
+     migration in ensureEventsSchema() below converts stored
+     (0, 0) rows to NULL on existing databases. */
+  latitude REAL,
+  longitude REAL,
   coordinate_source TEXT,
   organizer TEXT,
   governing_federation TEXT,
@@ -226,10 +239,12 @@ CREATE TABLE IF NOT EXISTS events_2026 (
   expected_participants INTEGER,
   national_or_international_significance TEXT,
   data_completeness REAL NOT NULL DEFAULT 1.0,
-  last_updated_at TEXT NOT NULL
+  last_updated_at TEXT NOT NULL,
+  how_to_reach_json TEXT
 );
 
 CREATE INDEX IF NOT EXISTS idx_events_dates ON events_2026 (start_date, end_date);
+CREATE INDEX IF NOT EXISTS idx_events_verif_start ON events_2026 (verification_status, start_date, event_id);
 CREATE INDEX IF NOT EXISTS idx_events_state ON events_2026 (state_or_union_territory);
 CREATE INDEX IF NOT EXISTS idx_events_sport ON events_2026 (sport);
 CREATE INDEX IF NOT EXISTS idx_events_category ON events_2026 (sport_category);
@@ -385,7 +400,89 @@ export function ensureEventsSchema(): void {
   if (!cols.some((c) => c.name === "coordinate_source")) {
     sqlite.exec("ALTER TABLE events_2026 ADD COLUMN coordinate_source TEXT");
   }
+  if (!cols.some((c) => c.name === "how_to_reach_json")) {
+    sqlite.exec("ALTER TABLE events_2026 ADD COLUMN how_to_reach_json TEXT");
+  }
+  // v1.4.189 (#16): latitude/longitude nullable, (0, 0) → NULL.
+  migrateCoordinatesNullable();
+  sqlite.exec("CREATE INDEX IF NOT EXISTS idx_events_name_date ON events_2026 (LOWER(event_name), start_date)");
   seedRegistrationOverrides();
+}
+
+/**
+ * v1.4.189 (dataset validation #16). SQLite cannot change a
+ * column's NOT NULL-ness in place, so the table is rebuilt: the
+ * stored DDL is re-created with only the two nullability changes,
+ * rows are copied with (0, 0) converted to NULL, the old table is
+ * dropped and its five indexes are re-created — one transaction.
+ * No coordinates are invented: a row that had none still has
+ * none, now honestly NULL instead of (0, 0). Idempotent: a table
+ * whose latitude is already nullable is left alone (fresh DBs
+ * are created nullable by the CREATE TABLE above). No foreign
+ * keys reference this table (verified by grep: no REFERENCES to
+ * events_2026 anywhere in the tree), so no pragma juggling.
+ */
+function migrateCoordinatesNullable(): void {
+  const info = sqlite.prepare("PRAGMA table_info(events_2026)").all() as { name: string; notnull: number }[];
+  const lat = info.find((c) => c.name === "latitude");
+  if (!lat || lat.notnull !== 1) return;
+  const orig = sqlite.prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'events_2026'").get() as { sql: string } | undefined;
+  if (!orig?.sql || !orig.sql.includes("latitude REAL NOT NULL") || !orig.sql.includes("longitude REAL NOT NULL")) return;
+  const newSql = orig.sql
+    .replace("latitude REAL NOT NULL", "latitude REAL")
+    .replace("longitude REAL NOT NULL", "longitude REAL");
+  const names = info.map((c) => c.name);
+  const selectList = names
+    .map((n) =>
+      n === "latitude"
+        ? "CASE WHEN latitude = 0 AND longitude = 0 THEN NULL ELSE latitude END AS latitude"
+        : n === "longitude"
+          ? "CASE WHEN latitude = 0 AND longitude = 0 THEN NULL ELSE longitude END AS longitude"
+          : `"${n}"`,
+    )
+    .join(", ");
+  sqlite.transaction(() => {
+    sqlite.exec("ALTER TABLE events_2026 RENAME TO events_2026_legacy");
+    sqlite.exec(newSql);
+    sqlite.exec(`INSERT INTO events_2026 (${names.map((n) => `"${n}"`).join(", ")}) SELECT ${selectList} FROM events_2026_legacy`);
+    sqlite.exec("DROP TABLE events_2026_legacy");
+    sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_events_dates ON events_2026 (start_date, end_date);
+      CREATE INDEX IF NOT EXISTS idx_events_verif_start ON events_2026 (verification_status, start_date, event_id);
+      CREATE INDEX IF NOT EXISTS idx_events_state ON events_2026 (state_or_union_territory);
+      CREATE INDEX IF NOT EXISTS idx_events_sport ON events_2026 (sport);
+      CREATE INDEX IF NOT EXISTS idx_events_category ON events_2026 (sport_category);
+      CREATE INDEX IF NOT EXISTS idx_events_status ON events_2026 (event_status);`);
+  })();
+}
+
+/**
+ * v1.4.189 (#16): a (0, 0) pair read from a row is "no
+ * coordinates published", never a real location — normalise it
+ * to NULL before the row leaves storage, so no API (directory,
+ * map markers, exports) can ever serve 0, 0 again. Belt and
+ * braces beside the migration: any row written before the
+ * migration ran, or imported with 0, 0 afterwards, is caught
+ * here too.
+ */
+export function normaliseEventRow<T extends Event2026Record>(ev: T): T {
+  if (!ev) return ev;
+  let next: T = ev;
+  if (ev.latitude === 0 && ev.longitude === 0) {
+    next = { ...next, latitude: null, longitude: null };
+  }
+  if (!next.how_to_reach && typeof next.how_to_reach_json === "string" && next.how_to_reach_json.trim()) {
+    try {
+      const parsed = JSON.parse(next.how_to_reach_json) as HowToReach;
+      if (parsed && typeof parsed === "object") {
+        next = { ...next, how_to_reach: parsed };
+      }
+    } catch {}
+  }
+  if (!next.how_to_reach) {
+    const fallback = eventHowToReach(next as never);
+    if (fallback) next = { ...next, how_to_reach: fallback };
+  }
+  return next;
 }
 
 /** INSERT OR IGNORE: the seed never overwrites a row an admin has changed. */
@@ -415,7 +512,7 @@ export const eventsStorage = {
         competition_format, registration_url, official_event_url, source_urls,
         verification_status, last_verified_at, event_status, price_or_registration_fee,
         registration_deadline, follow_or_participate, recurring_event, expected_participants,
-        national_or_international_significance, data_completeness, last_updated_at
+        national_or_international_significance, data_completeness, last_updated_at, how_to_reach_json
       ) VALUES (
         @event_id, @event_name, @official_event_name, @sport, @discipline, @sport_category,
         @event_type, @competition_level, @gender_category, @age_category, @para_sport,
@@ -425,7 +522,7 @@ export const eventsStorage = {
         @competition_format, @registration_url, @official_event_url, @source_urls,
         @verification_status, @last_verified_at, @event_status, @price_or_registration_fee,
         @registration_deadline, @follow_or_participate, @recurring_event, @expected_participants,
-        @national_or_international_significance, @data_completeness, @last_updated_at
+        @national_or_international_significance, @data_completeness, @last_updated_at, @how_to_reach_json
       )
       ON CONFLICT(event_id) DO UPDATE SET
         event_name = excluded.event_name,
@@ -471,15 +568,21 @@ export const eventsStorage = {
         expected_participants = COALESCE(excluded.expected_participants, events_2026.expected_participants),
         national_or_international_significance = COALESCE(excluded.national_or_international_significance, events_2026.national_or_international_significance),
         data_completeness = excluded.data_completeness,
-        last_updated_at = excluded.last_updated_at
+        last_updated_at = excluded.last_updated_at,
+        how_to_reach_json = COALESCE(excluded.how_to_reach_json, events_2026.how_to_reach_json)
     `);
     // Seed rows predate follow_or_participate and coordinate_source:
     // bind both explicitly as NULL rather than leaving the named
-    // parameters unbound.
+    // parameters unbound. v1.4.189 (#16): a (0, 0) pair written
+    // here is "no coordinates", stored as NULL, never as 0, 0.
+    const noCoords = ev.latitude === 0 && ev.longitude === 0;
     stmt.run({
       ...ev,
+      latitude: noCoords ? null : (ev.latitude ?? null),
+      longitude: noCoords ? null : (ev.longitude ?? null),
       follow_or_participate: ev.follow_or_participate ?? null,
       coordinate_source: ev.coordinate_source ?? null,
+      how_to_reach_json: ev.how_to_reach_json ?? (ev.how_to_reach ? JSON.stringify(ev.how_to_reach) : null),
     });
   },
 
@@ -495,8 +598,23 @@ export const eventsStorage = {
     return count;
   },
 
-  getById(eventId: string): Event2026Record | undefined {
-    return sqlite.prepare("SELECT * FROM events_2026 WHERE event_id = ?").get(eventId) as Event2026Record | undefined;
+  getById(eventIdOrSlug: string): Event2026Record | undefined {
+    const key = String(eventIdOrSlug || "").trim();
+    if (!key) return undefined;
+    if (/^v-\d+$/i.test(key)) {
+      const row = sqlite.prepare("SELECT * FROM events_2026 WHERE event_id = ?").get(key) as Event2026Record | undefined;
+      return row ? normaliseEventRow(row) : undefined;
+    }
+    // Prefer the canonical verified v-* record when a slug matches one
+    // (e.g. /events/khelo-india-para-games-2026 resolves to v-322 rather
+    // than the stale seed row with placeholder dates).
+    const vRows = sqlite
+      .prepare("SELECT * FROM events_2026 WHERE event_id LIKE 'v-%'")
+      .all() as Event2026Record[];
+    const slugMatch = vRows.find((r) => eventCanonicalSlug(r.event_name) === key);
+    if (slugMatch) return normaliseEventRow(slugMatch);
+    const row = sqlite.prepare("SELECT * FROM events_2026 WHERE event_id = ?").get(key) as Event2026Record | undefined;
+    return row ? normaliseEventRow(row) : undefined;
   },
 
   list(params: {
@@ -602,7 +720,7 @@ export const eventsStorage = {
       LIMIT ? OFFSET ?
     `).all(...args, limit, offset) as Event2026Record[];
 
-    return { items, total };
+    return { items: items.map(normaliseEventRow), total };
   },
 
   /**
@@ -617,12 +735,13 @@ export const eventsStorage = {
    * rows, not 389. Used by GET /api/events/directory.
    */
   listVerified(): Event2026Record[] {
-    return sqlite.prepare(`
+    const rows = sqlite.prepare(`
       SELECT * FROM events_2026
       WHERE event_id LIKE 'v-%'
         AND verification_status IN ('CROSS-VERIFIED', 'CONFIRMED')
       ORDER BY start_date ASC, event_name ASC
     `).all() as Event2026Record[];
+    return rows.map(normaliseEventRow);
   },
 
   getMapMarkers(params: {

@@ -8,7 +8,7 @@
  * - /my-momentum → /fan-zone
  * - /clubs → /facilities
  * - /golden-moments → /fan-zone
- * - /medal-story → /medals
+ * - /medal-story → /medals (now → /legacy, since /medals is removed)
  *
  * Nothing else changes: no route, component, page or link is re-added;
  * none of the four is in PAGES (sitemap untouched).
@@ -25,7 +25,7 @@ const REDIRECTS: [string, string][] = [
   ["/my-momentum", "/fan-zone"],
   ["/clubs", "/facilities"],
   ["/golden-moments", "/fan-zone"],
-  ["/medal-story", "/medals"],
+  ["/medal-story", "/legacy"],
 ];
 
 describe("v1.4.69 — the four removed pages redirect instead of 404", () => {
@@ -67,7 +67,7 @@ describe("v1.4.69 — the four removed pages redirect instead of 404", () => {
     // The redirect targets stay indexed.
     expect(paths).toContain("/fan-zone");
     expect(paths).toContain("/facilities");
-    expect(paths).toContain("/medals");
+    expect(paths).toContain("/legacy");
   });
 
   it("no LEGACY target is itself a removed page", () => {

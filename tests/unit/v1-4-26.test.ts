@@ -138,16 +138,17 @@ describe("eventDateLine — the Tentative marker", () => {
     ).toBe("Dates TBA");
   });
 
-  it("real directory: exactly the 5 TENTATIVE records, each line marked, no other record marked", () => {
+  it("real directory: exactly the 6 TENTATIVE-marked records (v4.0.8: v-347 MONTH/TENTATIVE joins), each line marked, no other record marked", () => {
     const all = realDirectory();
     expect(all).toHaveLength(566);
     const tentative = all.filter((e) => isTentative(e));
-    expect(tentative.map((e) => e.event_id).sort()).toEqual(["v-336", "v-338", "v-339", "v-358", "v-374"]);
+    expect(tentative.map((e) => e.event_id).sort()).toEqual(["v-336", "v-338", "v-339", "v-347", "v-358", "v-374"]); // v4.0.8: v-347 MONTH/TENTATIVE
     const lines: Record<string, string> = {
       "v-336": "2 – 20 Nov 2026 (Tentative)",
-      "v-338": "1 – 7 Jan 2027 (Tentative)",
-      "v-339": "1 Jan – 20 Feb 2027 (Tentative)",
-      "v-358": "1 Jun – 31 Oct 2027 (Tentative)",
+      "v-338": "1 – 31 Jan 2027 (Tentative)",
+      "v-339": "1 Dec 2026 – 28 Feb 2027 (Tentative)",
+      "v-347": "1 – 31 Mar 2027 (Tentative)",
+      "v-358": "1 Jan – 31 Oct 2027 (Tentative)", // v4.0.8 stage window
       "v-374": "21 Sep – 3 Oct 2027 (Tentative)",
     };
     for (const e of tentative) {

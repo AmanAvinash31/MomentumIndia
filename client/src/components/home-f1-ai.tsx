@@ -350,7 +350,7 @@ export function StartHere({ onSportChosen }: { onSportChosen: (s: PickerSport) =
             </div>
             <p className="f1-glossary"><b>What is a repechage?</b> A second-chance round: athletes who lose early get another route to a medal — common in wrestling, judo and rowing.</p>
             <div className="f1-start-links">
-              <Link href="/medals" className="f1-btn f1-btn-ghost">Medal totals</Link>
+              <Link href="/legacy" className="f1-btn f1-btn-ghost">Medal totals</Link>
               <Link href="/legacy" className="f1-btn f1-btn-ghost">The legacy</Link>
               <Link href="/events" className="f1-btn f1-btn-ghost">Find an event</Link>
             </div>
@@ -403,16 +403,16 @@ export function askAnswer(question: string, events: DirectoryPageEvent[] | undef
   const has = (...words: string[]) => words.some((w) => q.includes(w));
 
   if (has("how many medals", "medal total", "total medals", "how many medal", "medal tally", "tally")) {
-    return { text: "India has won <b>1,507 medals</b> across the three Games — <b>41</b> Olympic, <b>864</b> Asian Games and <b>602</b> Commonwealth Games.", source: "Verified data · Medal totals", href: "/medals" };
+    return { text: "India has won <b>1,507 medals</b> across the three Games — <b>41</b> Olympic, <b>864</b> Asian Games and <b>602</b> Commonwealth Games.", source: "Verified data · Medal totals", href: "/legacy" };
   }
   if (has("olympic")) {
-    return { text: "India has won <b>41 Olympic medals</b>, including Neeraj Chopra's javelin gold at Tokyo 2020 and Manu Bhaker's two bronzes at Paris 2024.", source: "Verified data · Medal totals", href: "/medals" };
+    return { text: "India has won <b>41 Olympic medals</b>, including Neeraj Chopra's javelin gold at Tokyo 2020 and Manu Bhaker's two bronzes at Paris 2024.", source: "Verified data · Medal totals", href: "/legacy" };
   }
   if (has("asian games", "asian")) {
-    return { text: "India has won <b>864 Asian Games medals</b> — 57.3% of the 1,507 total. The latest edition is Aichi-Nagoya 2026.", source: "Verified data · Medal totals", href: "/medals" };
+    return { text: "India has won <b>864 Asian Games medals</b> — 57.3% of the 1,507 total. The latest edition is Aichi-Nagoya 2026.", source: "Verified data · Medal totals", href: "/legacy" };
   }
   if (has("commonwealth", "cwg")) {
-    return { text: "India has won <b>602 Commonwealth Games medals</b> — 39.9% of the 1,507 total. The latest edition is Glasgow 2026 (39 medals).", source: "Verified data · Medal totals", href: "/medals" };
+    return { text: "India has won <b>602 Commonwealth Games medals</b> — 39.9% of the 1,507 total. The latest edition is Glasgow 2026 (39 medals).", source: "Verified data · Medal totals", href: "/legacy" };
   }
   if (has("near miss", "fourth place", "fourth", "what if")) {
     return { text: "India has <b>155 fourth-place finishes</b> across the Games. Count them and the total becomes <b>1,662</b> — the What-If figure, led by Milkha Singh (Rome 1960) and P. T. Usha (Los Angeles 1984).", source: "Verified data · Near misses", href: "/legacy" };

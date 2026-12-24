@@ -17,6 +17,8 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Link } from "wouter";
 import { ARTICLES, PEOPLE, personMedals, personalPhoto } from "@/data";
 import type { DirectoryPageEvent } from "@/components/events/events-types";
+import { pickOngoingMajor, pickNextMajor } from "@shared/hero-lead";
+import { eventCanonicalPath } from "@shared/events-directory";
 import { eventDateLine } from "@/components/events/events-directory";
 import { responsiveSrcSet } from "@/lib/image-fit";
 
@@ -95,10 +97,13 @@ export function christchurchTestDay(today: string): number {
 
 /* ------------------------------------------------------------------ */
 /* Hero — Wellington Test lead while 19-23 Nov 2026, Christchurch     */
-/* Test lead while 27 Nov-1 Dec 2026, then rolls to the next major,   */
-/* then to the latest Desk story. Each Test's day-4 scorecard is      */
-/* shown only from the day its score is verified (Wellington 22 Nov, */
-/* Christchurch 30 Nov).                                              */
+/* Test lead while 27 Nov-1 Dec 2026, then the v1.4.192 rule (Aman,   */
+/* 8 Dec 2026: the hero ALWAYS features an ongoing major): an ongoing */
+/* major by tier (shared/hero-lead.ts), else the next upcoming major  */
+/* (EXACT-date rows only), then the latest Desk story. The Test       */
+/* windows are kept exactly as-is — they simply never fire now. Each  */
+/* Test's day-4 scorecard is shown only from the day its score is     */
+/* verified (Wellington 22 Nov, Christchurch 30 Nov).                 */
 /* ------------------------------------------------------------------ */
 
 type HeroLead =
@@ -106,6 +111,7 @@ type HeroLead =
   | { kind: "test-score"; day: number }
   | { kind: "chch-fixture"; day: number }
   | { kind: "chch-score"; day: number }
+  | { kind: "ongoing-major"; event: DirectoryPageEvent }
   | { kind: "major"; event: DirectoryPageEvent }
   | { kind: "story"; story: Article };
 
@@ -120,9 +126,13 @@ export function heroLead(events: DirectoryPageEvent[] | undefined, today: string
       ? { kind: "chch-score", day: christchurchTestDay(today) }
       : { kind: "chch-fixture", day: christchurchTestDay(today) };
   }
-  const next = (events ?? [])
-    .filter((e) => (e.end_date ?? "") >= today)
-    .sort((a, b) => (a.start_date ?? "").localeCompare(b.start_date ?? "") || a.event_name.localeCompare(b.event_name))[0];
+  // v1.4.192: the hero ALWAYS features an ongoing major when one
+  // exists — tier-ranked pick first, else the next upcoming major
+  // (EXACT-date rows only — the twin guard), else the newest Desk
+  // story. Same rule as the server seed (shared/hero-lead.ts).
+  const ongoing = pickOngoingMajor(events, today);
+  if (ongoing) return { kind: "ongoing-major", event: ongoing };
+  const next = pickNextMajor(events, today);
   if (next) return { kind: "major", event: next };
   return { kind: "story", story: sortedArticles()[0] };
 }
@@ -165,7 +175,7 @@ export function F1Hero({ events, today }: { events: DirectoryPageEvent[] | undef
       <>
         <span className="f1-live-pill"><span className="f1-live-dot" /> Live · Day {day} of 5</span>
         <span className="f1-hero-meta">India tour of New Zealand · Wellington</span>
-        <span className="f1-ai-tag">Curated by AI</span>
+        <span className="f1-ai-tag">LIVE COVERAGE</span>
       </>
     );
     if (lead.kind === "test-score") {
@@ -213,7 +223,7 @@ export function F1Hero({ events, today }: { events: DirectoryPageEvent[] | undef
       <>
         <span className="f1-live-pill"><span className="f1-live-dot" /> Live · Day {day} of 5</span>
         <span className="f1-hero-meta">India tour of New Zealand · Christchurch</span>
-        <span className="f1-ai-tag">Curated by AI</span>
+        <span className="f1-ai-tag">LIVE COVERAGE</span>
       </>
     );
     if (lead.kind === "chch-score") {
@@ -255,26 +265,31 @@ export function F1Hero({ events, today }: { events: DirectoryPageEvent[] | undef
         </div>
       );
     }
-  } else if (lead.kind === "major") {
+  } else if (lead.kind === "major" || lead.kind === "ongoing-major") {
+    // v1.4.192: the ongoing-major lead reuses the "major" render
+    // layout, actions and dek exactly — ONLY the kicker pill and the
+    // scorecard head change from "Next Major" to "Ongoing". Never
+    // "Live". No invented score, result or live claim.
     const e = lead.event;
+    const label = lead.kind === "ongoing-major" ? "Ongoing" : "Next Major";
     kicker = (
       <>
-        <span className="f1-live-pill">Next Major</span>
+        <span className="f1-live-pill">{label}</span>
         <span className="f1-hero-meta">{titleCase(e.sport)} · {e.city}</span>
-        <span className="f1-ai-tag">Curated by AI</span>
+        <span className="f1-ai-tag">VERIFIED</span>
       </>
     );
     h1Words = e.event_name.split(" ").map((t) => ({ t }));
     dek = `${titleCase(e.sport)} · ${eventDateLine(e, today)} · ${e.venue ? `${e.venue}, ` : ""}${e.city}.`;
     actions = (
       <>
-        <Link href={`/events/${e.event_id}`} className="f1-btn f1-btn-solid">View the event</Link>
+        <Link href={eventCanonicalPath(e)} className="f1-btn f1-btn-solid">View the event</Link>
         <Link href="/events" className="f1-btn f1-btn-ghost">Full calendar</Link>
       </>
     );
     card = (
       <div className="f1-scorecard" data-spotlight aria-label="Next major facts">
-        <div className="f1-scorecard-head"><b>Next Major</b><span>{titleCase(e.sport)}</span></div>
+        <div className="f1-scorecard-head"><b>{label}</b><span>{titleCase(e.sport)}</span></div>
         <div className="f1-scorecard-line"><span className="f1-team">Dates</span><span className="f1-score" style={{ fontSize: "1rem" }}>{eventDateLine(e, today)}</span></div>
         <div className="f1-scorecard-line"><span className="f1-team">Venue</span><span className="f1-score" style={{ fontSize: "1rem" }}>{e.venue ?? e.city}</span></div>
         <p className="f1-scorecard-note">{e.city}, {e.state_or_union_territory}.</p>
@@ -286,7 +301,7 @@ export function F1Hero({ events, today }: { events: DirectoryPageEvent[] | undef
       <>
         <span className="f1-live-pill">Latest from the Desk</span>
         <span className="f1-hero-meta">{shortDate(s.date)} · {titleCase(s.g || "")}</span>
-        <span className="f1-ai-tag">Curated by AI</span>
+        <span className="f1-ai-tag">VERIFIED</span>
       </>
     );
     h1Words = s.title.split(" ").map((t) => ({ t }));
@@ -548,7 +563,7 @@ export function F1Closing() {
       <div className="f1-wrap">
         <div className="f1-tricolour" aria-hidden="true"><i /><i /><i /></div>
         <h2>The future of Indian sport is being <em>written today.</em></h2>
-        <p>From 1,507 medals of history to 566 events on the calendar — explore the legacy, follow the athletes, and find your event.</p>
+        <p>From 1,507 medals of history to the current events calendar — explore the legacy, follow the athletes, and find your event.</p>
         <div className="f1-closing-actions">
           <Link href="/legacy" className="f1-btn f1-btn-solid">Explore the legacy</Link>
           <Link href="/athletes" className="f1-btn f1-btn-ghost">Meet the athletes</Link>

@@ -3,6 +3,8 @@ import { sportsAgent, LISTED_SPORTS, getFeedStatusList, isMixedSportHeadline } f
 import { agentStorage } from "./storage";
 import { requireAdmin } from "./auth";
 import { cache, publicCache } from "./cache";
+import { feedRowProvenance } from "../shared/provenance";
+import { indexNowUrl, notifyIndexNow } from "./indexnow";
 import { z } from "zod";
 
 export const Limit = (def: number, max: number) =>
@@ -106,7 +108,12 @@ export function registerAgentRoutes(app: Express) {
 
     const cacheKey = `news:${sport || "all"}:${limit}:${cursor || 0}`;
     const payload = await cache.getOrSet(cacheKey, 10_000, () => {
-      const news = agentStorage.listNews(sport, limit, cursor);
+      /* v1.4.189: each wire item carries its feed provenance —
+         confidence "reported" (wire copy, not Desk-verified) plus
+         the provenance object with the stored publisher name, the
+         stored source URL and the real ingest time. The `url`
+         field itself is untouched. */
+      const news = agentStorage.listNews(sport, limit, cursor).map((n) => ({ ...n, ...feedRowProvenance(n as any) }));
       const nextCursor = news.length === limit && news[news.length - 1]?.id ? news[news.length - 1].id : null;
       return {
         sport: sport || "all",
@@ -158,7 +165,11 @@ export function registerAgentRoutes(app: Express) {
     lastNewsFetchAt = now;
     try {
       const sport = typeof req.body?.sport === "string" ? req.body.sport : undefined;
+      const beforeNews = agentStorage.stats().totalNews;
       const result = await sportsAgent.fetchLatestNews(sport);
+      if (agentStorage.stats().totalNews > beforeNews) {
+        void notifyIndexNow([indexNowUrl("/news"), indexNowUrl("/match-centre")]);
+      }
       res.json({ ok: true, ...result });
     } catch (err: any) {
       res.status(500).json({ error: err?.message || "Failed to fetch news" });
@@ -182,8 +193,12 @@ export function registerAgentRoutes(app: Express) {
     const payload = await cache.getOrSet(cacheKey, 10_000, () => {
       // v1.4.18: mixed-sport garbled headlines never reach a results
       // surface, even if a row was stored between purges.
+      // v1.4.189: each result carries its feed provenance, as the
+      // news items above (confidence "reported", stored source +
+      // source URL + real ingest time).
       const results = agentStorage.listResults(sport, effectiveDate, limit, cursor)
-        .filter(r => !isMixedSportHeadline(r.headline));
+        .filter(r => !isMixedSportHeadline(r.headline))
+        .map((r) => ({ ...r, ...feedRowProvenance(r as any) }));
       const nextCursor = results.length === limit && results[results.length - 1]?.id ? results[results.length - 1].id : null;
       return {
         sport: sport || "all",
@@ -225,7 +240,11 @@ export function registerAgentRoutes(app: Express) {
     }
     lastResultsFetchAt = now;
     try {
+      const beforeResults = agentStorage.stats().totalResults;
       const result = await sportsAgent.fetchLatestResults();
+      if (agentStorage.stats().totalResults > beforeResults) {
+        void notifyIndexNow([indexNowUrl("/match-centre")]);
+      }
       res.json({ ok: true, ...result });
     } catch (err: any) {
       res.status(500).json({ error: err?.message || "Failed to fetch results" });

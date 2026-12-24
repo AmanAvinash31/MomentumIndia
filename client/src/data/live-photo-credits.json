@@ -1,0 +1,155 @@
+[
+  {
+    "sport": "Archery",
+    "file": "/img/sports/archery.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:ArcheryGermanyEarly1980s-2.jpg",
+    "licence": "CC BY-SA 3.0",
+    "author": "RX-Guru, derivative by Saibo",
+    "also_covers": [],
+    "credit_line": "RX-Guru, derivative by Saibo \u00b7 CC BY-SA 3.0"
+  },
+  {
+    "sport": "Badminton",
+    "file": "/img/sports/badminton.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:Olympics_2012_Mixed_Doubles_Final.jpg",
+    "licence": "CC BY-SA 2.0",
+    "author": "Peter",
+    "also_covers": [],
+    "credit_line": "Peter \u00b7 CC BY-SA 2.0"
+  },
+  {
+    "sport": "Boxing Women",
+    "file": "/img/sports/boxing-women.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:Boxing_at_the_2018_Summer_Youth_Olympics_%E2%80%93_Girls%27_flyweight_Gold_Medal_Bout_377.jpg",
+    "licence": "CC BY-SA 3.0",
+    "author": "Marcus Cyron",
+    "also_covers": [],
+    "credit_line": "Marcus Cyron \u00b7 CC BY-SA 3.0"
+  },
+  {
+    "sport": "Boxing",
+    "file": "/img/sports/boxing.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:Boxing_at_the_2018_Summer_Youth_Olympics_%E2%80%93_Boys%27_heavyweight_Bronze_Medal_Bout_145.jpg",
+    "licence": "CC BY-SA 3.0",
+    "author": "Marcus Cyron",
+    "also_covers": [],
+    "credit_line": "Marcus Cyron \u00b7 CC BY-SA 3.0"
+  },
+  {
+    "sport": "Chess",
+    "file": "/img/sports/chess.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:Sahovska_olimpiada_Bled_2002_1.JPG",
+    "licence": "CC BY-SA 3.0",
+    "author": "Andrej Jakob\u010di\u010d",
+    "also_covers": [],
+    "credit_line": "Andrej Jakob\u010di\u010d \u00b7 CC BY-SA 3.0"
+  },
+  {
+    "sport": "Cricket",
+    "file": "/img/sports/cricket.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:Pollock_to_Hussey.jpg",
+    "licence": "CC BY 2.0",
+    "author": "Prescott Pym on Flickr",
+    "also_covers": [],
+    "credit_line": "Prescott Pym on Flickr \u00b7 CC BY 2.0"
+  },
+  {
+    "sport": "Hockey",
+    "file": "/img/sports/hockey.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:Match_Hockey_Grande_Bretagne_x_Espagne_Jeux_Olympiques_2024_Terrain_1_Stade_Yves_Manoir_-_Colombes_%28FR92%29_-_2024-07-27_-_28.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Chabe01",
+    "also_covers": [],
+    "credit_line": "Chabe01 \u00b7 CC BY-SA 4.0"
+  },
+  {
+    "sport": "Ice Hockey",
+    "file": "/img/sports/ice-hockey.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Penguins%2C_Washington_Capitals%2C_Bryan_Rust_%2833744033514%29.jpg",
+    "licence": "CC BY-SA 2.0",
+    "author": "Keith Allison from Hanover, MD, USA",
+    "also_covers": [],
+    "credit_line": "Keith Allison from Hanover, MD, USA \u00b7 CC BY-SA 2.0"
+  },
+  {
+    "sport": "Korfball",
+    "file": "/img/sports/korfball.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:Kvdrachten1.JPG",
+    "licence": "CC BY-SA 3.0",
+    "author": "Knilles",
+    "also_covers": [],
+    "credit_line": "Knilles \u00b7 CC BY-SA 3.0"
+  },
+  {
+    "sport": "Weightlifting",
+    "file": "/img/sports/lifting.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:Weightlifting_at_the_2016_Summer_Olympics_%E2%80%93_Men%27s_105_kg_7.jpg",
+    "licence": "CC BY 4.0",
+    "author": "Javid Nikpour/Tasnimnews",
+    "also_covers": [],
+    "credit_line": "Javid Nikpour/Tasnimnews \u00b7 CC BY 4.0"
+  },
+  {
+    "sport": "Shooting Women",
+    "file": "/img/sports/shooting-women.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:Celine_Goberville_during_Air_Pistol_match_at_London_2012_Summer_Olympic_Games.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Hemmers",
+    "also_covers": [],
+    "credit_line": "Hemmers \u00b7 CC BY-SA 4.0"
+  },
+  {
+    "sport": "Shooting",
+    "file": "/img/sports/shooting.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:KOCIS_London_Korea_Jinjongoh_Shooting_13_%287683323904%29.jpg",
+    "licence": "CC BY-SA 2.0",
+    "author": "Korea.net / KOCIS (Korean Olympic Committee)",
+    "also_covers": [],
+    "credit_line": "Korea.net / KOCIS (Korean Olympic Committee) \u00b7 CC BY-SA 2.0"
+  },
+  {
+    "sport": "Athletics",
+    "file": "/img/sports/sprint.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:100m_women_Golden_League_2007_in_Zurich.jpg",
+    "licence": "CC BY-SA 2.0",
+    "author": "Beat",
+    "also_covers": [],
+    "credit_line": "Beat \u00b7 CC BY-SA 2.0"
+  },
+  {
+    "sport": "Athletics",
+    "file": "/img/sports/track.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:Track_and_field_stadium.jpg",
+    "licence": "CC BY 2.0",
+    "author": "Eija",
+    "also_covers": [],
+    "credit_line": "Eija \u00b7 CC BY 2.0"
+  },
+  {
+    "sport": "Wheelchair Rugby",
+    "file": "/img/sports/wheelchair-rugby.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:Wheelchair_rugby_game_2.jpg",
+    "licence": "CC BY-SA 2.5",
+    "author": "IWRF Eron (source, photographer unlisted)",
+    "also_covers": [],
+    "credit_line": "IWRF Eron (source, photographer unlisted) \u00b7 CC BY-SA 2.5"
+  },
+  {
+    "sport": "Wrestling Women",
+    "file": "/img/sports/wrestling-women.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:2018-10-13_Final_%28Wrestling_Women%27s_Freestyle_65kg%29_at_2018_Summer_Youth_Olympics_by_Sandro_Halank%E2%80%93014.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Sandro Halank, Wikimedia Commons",
+    "also_covers": [],
+    "credit_line": "Sandro Halank, Wikimedia Commons \u00b7 CC BY-SA 4.0"
+  },
+  {
+    "sport": "Wrestling",
+    "file": "/img/sports/wrestling.jpg",
+    "file_url": "https://commons.wikimedia.org/wiki/File:FreestyleWrestling4.jpg",
+    "licence": "Public domain",
+    "author": "Jamie Cameron",
+    "also_covers": [],
+    "credit_line": "Jamie Cameron \u00b7 Public domain"
+  }
+]

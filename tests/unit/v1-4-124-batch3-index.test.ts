@@ -253,7 +253,9 @@ describe("v1.4.124 batch 3 — index copy and data source", () => {
   it("the heading and dek describe the full directory, computed never hardcoded", () => {
     expect(indexSrc).toContain("India's athletes");
     expect(indexSrc).not.toContain("India's medallists");
-    expect(indexSrc).toContain("{athletesList.length} athletes and teams — every Indian who represented India at the Olympics, Paralympics, Asian Games, Asian Para Games or Commonwealth Games, plus senior national-team players and chess grandmasters.");
+    // v1.4.188 (B): the count is gated on athletesLoading so the hero
+    // shows a skeleton while loading — still computed, never hardcoded.
+    expect(indexSrc).toContain("{athletesLoading ? heroLoadingValue : athletesList.length} athletes and teams — every Indian who represented India at the Olympics, Paralympics, Asian Games, Asian Para Games or Commonwealth Games, plus senior national-team players and chess grandmasters.");
     expect(indexSrc).toContain("Athletes and teams");
     expect(indexSrc).toContain('label="more athletes"');
   });

@@ -63,8 +63,10 @@ describe("v1.4.156 — (1) section rhythm: two white bands, one navy band", () =
     expect(page).toContain('<section id="argues" className="mi2030-band mi2030-band-white">');
     expect(page).toContain('<section id="roadmap" className="mi2030-band mi2030-band-white">');
     expect(page).toContain('<section id="start" className="mi2030-band mi2030-band-navy">');
-    // No other section is banded: the other nine stay on the cream base.
-    expect(page.match(/className="mi2030-band/g)?.length).toBe(3);
+    // v1.4.189 added a fourth band: the contents (TOC) section.
+    expect(page).toContain('<section id="contents" className="mi2030-band mi2030-band-white" aria-label="Contents">');
+    // No other section is banded: the rest stay on the cream base.
+    expect(page.match(/className="mi2030-band/g)?.length).toBe(4);
   });
 
   it("bands are full-bleed via the preview's 50vw trick", () => {

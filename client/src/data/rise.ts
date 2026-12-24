@@ -1,5 +1,6 @@
 import fac from "./facilities.json";
 import { IMG } from "./index";
+import { slugify } from "@shared/events-hubs";
 
 /* ---------- extra images ---------- */
 export const RIMG = { youth: "/img/youth-training.webp", celebration: "/img/celebration.webp", academy: "/img/academy.webp" } as const;
@@ -50,6 +51,91 @@ export const KIC_TOTAL = 1066;
 export const KIC_STATES = 36;
 export const FAC_DATE = "8 October 2026";
 
+export const mapsSearch = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+export const mapsDir = (c: SaiCentre) => c.ll ? `https://www.google.com/maps/dir/?api=1&destination=${c.ll[0]},${c.ll[1]}` : mapsSearch(`SAI ${c.n} ${c.s}`);
+
+export function cleanFacilityName(raw: string): string {
+  return String(raw ?? "")
+    .replace(/\s+,/g, ",")
+    .replace(/,\s*,+/g, ",")
+    .replace(/,([^\s])/g, ", $1")
+    .replace(/([^\s(])\((Boys|Girls)/gi, "$1 ($2")
+    .replace(/\s+/g, " ")
+    .replace(/^,\s*|,\s*$/g, "")
+    .trim();
+}
+
+export type FacilityEntry =
+  | { kind: "sai"; slug: string; name: string; state: string; district?: string; type: SaiCentre["t"]; sports: string[]; mapsUrl: string; sai: SaiCentre }
+  | { kind: "academy"; slug: string; name: string; state: string; district: string; sports: string[]; mapsUrl: string; academy: Academy };
+
+/**
+ * Strict quality gate for individual /facilities/:slug pages.
+ * Team decision: keep /facilities as ONE standalone indexed overview page;
+ * child pages stay HTTP 200 with `noindex, follow` and out of sitemap.xml
+ * until a listing holds full address/direct contact, programs/coaches,
+ * coordinates, and linked verified events.
+ */
+export function isIndexableFacility(fac: FacilityEntry): boolean {
+  const extended = fac as FacilityEntry & {
+    address?: string;
+    phone?: string;
+    email?: string;
+    coaches?: string[];
+    linkedEventsCount?: number;
+  };
+  const hasContact = Boolean(extended.address?.trim() && (extended.phone?.trim() || extended.email?.trim()));
+  const hasProgramsOrCoaches = Boolean(extended.coaches?.length);
+  const hasCoords = fac.kind === "sai" && Array.isArray(fac.sai.ll) && fac.sai.ll.length === 2;
+  const hasLinkedEvents = (extended.linkedEventsCount ?? 0) > 0;
+  return hasContact && hasProgramsOrCoaches && hasCoords && hasLinkedEvents;
+}
+
+export const OPEN_FACILITIES: FacilityEntry[] = (() => {
+  const used = new Set<string>();
+  const uniqueSlug = (base: string): string => {
+    const clean = slugify(base) || "facility";
+    if (!used.has(clean)) { used.add(clean); return clean; }
+    let i = 2;
+    while (used.has(`${clean}-${i}`)) i++;
+    const next = `${clean}-${i}`;
+    used.add(next);
+    return next;
+  };
+  const out: FacilityEntry[] = [];
+  const saiOpen = SAI.filter(x => x.st === "open").sort((a, b) => a.t.localeCompare(b.t) || a.s.localeCompare(b.s));
+  for (const x of saiOpen) {
+    out.push({
+      kind: "sai",
+      slug: uniqueSlug(`sai-${x.t}-${x.n}-${x.s}`),
+      name: cleanFacilityName(`${x.n} (${x.t})`),
+      state: x.s,
+      type: x.t,
+      sports: x.d,
+      mapsUrl: mapsDir(x),
+      sai: x,
+    });
+  }
+  for (const x of ACADEMIES) {
+    out.push({
+      kind: "academy",
+      slug: uniqueSlug(`${x.n}-${x.dist}-${x.s}`),
+      name: cleanFacilityName(x.n),
+      state: x.s,
+      district: x.dist,
+      sports: x.d,
+      mapsUrl: mapsSearch(`${x.n.replace(/\(.*?\)/g, "")} ${x.dist} ${x.s}`),
+      academy: x,
+    });
+  }
+  return out;
+})();
+
+export function findFacilityBySlug(slug: string): FacilityEntry | undefined {
+  const clean = String(slug || "").trim().toLowerCase();
+  return OPEN_FACILITIES.find(f => f.slug === clean);
+}
+
 /* ---------- contacts ---------- */
 const RC = "https://sportsauthorityofindia.nic.in/sai_new/";
 export interface Region { name: string; addr: string; states?: string; href: string }
@@ -95,8 +181,6 @@ export const DIRECTORY_TRIALS: DirectoryTrial[] = [
   { sport: "Boxing", t: "Elite Women's National Boxing — Manipur state trials", d: "21–22 Nov 2026", place: "Manipur" },
   { sport: "Roller Sports", t: "Inter-State Roller Skating Championship — trials", d: "5–7 Dec 2026", place: "Tumkur" },
 ];
-export const mapsDir = (c: SaiCentre) => c.ll ? `https://www.google.com/maps/dir/?api=1&destination=${c.ll[0]},${c.ll[1]}` : mapsSearch(`SAI ${c.n} ${c.s}`);
-export const mapsSearch = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
 /* shared hand-off between the sport quiz and the finder */
 export const finderPrefill: { sport?: string; state?: string } = {};
@@ -159,15 +243,15 @@ export const STORIES: Story[] = [
 const yt = (q: string) => `https://www.youtube.com/@Olympics/search?query=${encodeURIComponent(q)}`;
 export interface Moment { y: string; where: string; games: string; t: string; d: string; img: string; href: string; watch?: string }
 export const MOMENTS: Moment[] = [
-  { y: "1928", where: "Amsterdam", games: "Olympics", t: "The first gold", d: "Men's hockey wins India's first Olympic gold, the first for any Asian nation, and starts a run of six straight titles.", img: IMG.hockey, href: "/medals/olympics", watch: yt("India hockey 1928") },
-  { y: "1958", where: "Cardiff", games: "Commonwealth Games", t: "Milkha's 440 yards", d: "Milkha Singh wins India's first Commonwealth Games gold.", img: IMG.relay, href: "/medals/commonwealth" },
-  { y: "1980", where: "Moscow", games: "Olympics", t: "Hockey's eighth crown", d: "Men's hockey wins an eighth Olympic gold, still the most by any team in the sport.", img: IMG.hockey, href: "/medals/olympics", watch: yt("India hockey 1980 Moscow") },
-  { y: "2008", where: "Beijing", games: "Olympics", t: "Bindra stands alone", d: "Abhinav Bindra wins the 10m air rifle, India's first individual Olympic gold.", img: IMG.shooting, href: "/medals/olympics", watch: yt("Abhinav Bindra Beijing 2008") },
-  { y: "2010", where: "Delhi", games: "Commonwealth Games", t: "A century at home", d: "101 medals and second place, India's best Commonwealth Games.", img: IMG.stadium, href: "/medals/commonwealth" },
+  { y: "1928", where: "Amsterdam", games: "Olympics", t: "The first gold", d: "Men's hockey wins India's first Olympic gold, the first for any Asian nation, and starts a run of six straight titles.", img: IMG.hockey, href: "/legacy", watch: yt("India hockey 1928") },
+  { y: "1958", where: "Cardiff", games: "Commonwealth Games", t: "Milkha's 440 yards", d: "Milkha Singh wins India's first Commonwealth Games gold.", img: IMG.relay, href: "/legacy" },
+  { y: "1980", where: "Moscow", games: "Olympics", t: "Hockey's eighth crown", d: "Men's hockey wins an eighth Olympic gold, still the most by any team in the sport.", img: IMG.hockey, href: "/legacy", watch: yt("India hockey 1980 Moscow") },
+  { y: "2008", where: "Beijing", games: "Olympics", t: "Bindra stands alone", d: "Abhinav Bindra wins the 10m air rifle, India's first individual Olympic gold.", img: IMG.shooting, href: "/legacy", watch: yt("Abhinav Bindra Beijing 2008") },
+  { y: "2010", where: "Delhi", games: "Commonwealth Games", t: "A century at home", d: "101 medals and second place, India's best Commonwealth Games.", img: IMG.stadium, href: "/legacy" },
   { y: "2016", where: "Rio de Janeiro", games: "Olympics", t: "Sindhu's silver", d: "PV Sindhu reaches the women's singles final, India's first Olympic badminton silver.", img: IMG.badminton, href: "/athletes/pv-sindhu", watch: yt("PV Sindhu Rio 2016 final") },
   { y: "2021", where: "Tokyo", games: "Olympics", t: "87.58 metres", d: "Neeraj Chopra wins India's first Olympic athletics gold. Men's hockey ends a 41-year wait for an Olympic medal.", img: RIMG.celebration, href: "/athletes/neeraj-chopra", watch: yt("Neeraj Chopra Tokyo gold") },
-  { y: "2022", where: "Birmingham", games: "Commonwealth Games", t: "60 medals at Birmingham", d: "India finishes fourth with 21 golds, led by table tennis legend Sharath Kamal's four medals and Nikhat Zareen's boxing gold.", img: IMG.boxing, href: "/medals/commonwealth" },
-  { y: "2023", where: "Hangzhou", games: "Asian Games", t: "106 medals", d: "India's record Asian Games haul, the first time past 100.", img: IMG.crowd, href: "/medals/asian-games" },
+  { y: "2022", where: "Birmingham", games: "Commonwealth Games", t: "60 medals at Birmingham", d: "India finishes fourth with 21 golds, led by table tennis legend Sharath Kamal's four medals and Nikhat Zareen's boxing gold.", img: IMG.boxing, href: "/legacy" },
+  { y: "2023", where: "Hangzhou", games: "Asian Games", t: "106 medals", d: "India's record Asian Games haul, the first time past 100.", img: IMG.crowd, href: "/legacy" },
   { y: "2024", where: "Paris", games: "Olympics", t: "Manu's double", d: "Manu Bhaker wins two shooting bronzes, and Aman Sehrawat becomes India's youngest Olympic medallist.", img: IMG.shooting, href: "/athletes/manu-bhaker", watch: yt("Manu Bhaker Paris 2024") },
 ];
 

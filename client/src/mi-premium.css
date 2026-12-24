@@ -1,0 +1,452 @@
+/* Premium layer (v1.4.184 §3) — TOKEN-ONLY.
+ *
+ * Every colour, surface and border in this file is a CSS variable
+ * alias (var(--mi-*) or var(--surface) / var(--text) / var(--border)
+ * from the theme blocks in index.css). There are NO raw hex values,
+ * no raw rgb() values and no hard-coded colours anywhere in this
+ * file — a test pins that. The tokens below alias the canonical
+ * palette (index.css, v1.4.74), so light and dark themes both work
+ * and the layer can never drift from the site palette. */
+
+:root, [data-theme="light"] {
+  --mi-premium-card: var(--mi-card);
+  --mi-premium-card-line: var(--mi-card-line);
+  --mi-premium-ink: var(--mi-ink);
+  --mi-premium-muted: var(--mi-muted);
+  --mi-premium-line: var(--mi-line);
+  --mi-premium-surface: var(--mi-surface);
+  --mi-premium-accent: var(--mi-saffron-ui);
+  --mi-premium-accent-text: var(--mi-saffron-text);
+  --mi-premium-green: var(--mi-green-ui);
+  --mi-premium-green-soft: var(--mi-green-soft);
+  --mi-premium-warn-soft: var(--mi-saffron-soft);
+  --mi-premium-muted-soft: var(--mi-surface-2);
+  --mi-premium-focus: var(--mi-saffron-ui);
+}
+
+.dark, [data-theme="dark"] {
+  --mi-premium-card: var(--mi-card);
+  --mi-premium-card-line: var(--mi-card-line);
+  --mi-premium-ink: var(--mi-ink);
+  --mi-premium-muted: var(--mi-muted);
+  --mi-premium-line: var(--mi-line);
+  --mi-premium-surface: var(--mi-surface);
+  --mi-premium-accent: var(--mi-saffron-ui);
+  --mi-premium-accent-text: var(--mi-saffron-text);
+  --mi-premium-green: var(--mi-green-ui);
+  --mi-premium-green-soft: var(--mi-green-soft);
+  --mi-premium-warn-soft: var(--mi-saffron-soft);
+  --mi-premium-muted-soft: var(--mi-surface-2);
+  --mi-premium-focus: var(--mi-saffron-ui);
+}
+
+/* --- card --- */
+.mi-card {
+  background: var(--mi-premium-card);
+  border: 1px solid var(--mi-premium-card-line);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  color: var(--mi-premium-ink);
+}
+
+/* --- tag (status pill) --- */
+.mi-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.mi-tag--live {
+  background: var(--mi-premium-green-soft);
+  color: var(--mi-premium-green);
+  border-color: var(--mi-premium-green);
+}
+.mi-tag--soon {
+  background: var(--mi-premium-green-soft);
+  color: var(--mi-premium-green);
+}
+.mi-tag--neutral {
+  background: var(--mi-premium-muted-soft);
+  color: var(--mi-premium-muted);
+}
+.mi-tag--warn {
+  background: var(--mi-premium-warn-soft);
+  color: var(--mi-premium-accent-text);
+}
+.mi-tag--muted {
+  background: var(--mi-premium-muted-soft);
+  color: var(--mi-premium-muted);
+}
+
+/* --- verification --- */
+.mi-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 999px;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--mi-premium-green-soft);
+  color: var(--mi-premium-green);
+  border: 1px solid var(--mi-premium-green);
+}
+
+/* --- stat --- */
+.mi-stat {
+  min-width: 0;
+}
+.mi-stat-value {
+  font-family: var(--font-sans);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--mi-premium-ink);
+  font-variant-numeric: tabular-nums;
+}
+.mi-stat-label {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mi-premium-muted);
+}
+.mi-stat-sub {
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--mi-premium-muted);
+}
+
+/* --- section --- */
+.mi-section {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.mi-section-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mi-premium-accent-text);
+}
+.mi-section-title {
+  margin-top: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--mi-premium-ink);
+}
+.mi-section-dek {
+  margin-top: 0.5rem;
+  max-width: 42rem;
+  color: var(--mi-premium-muted);
+}
+
+/* --- empty state --- */
+.mi-empty-state {
+  border: 1px dashed var(--mi-premium-line);
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: var(--mi-premium-surface);
+}
+.mi-empty-state-title {
+  font-weight: 700;
+  color: var(--mi-premium-ink);
+}
+.mi-empty-state-sub {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--mi-premium-muted);
+}
+.mi-empty-state-action {
+  margin-top: 1rem;
+}
+
+/* --- grid --- */
+.mi-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+/* --- tabs --- */
+.mi-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.mi-tab {
+  border-radius: 999px;
+  border: 1px solid var(--mi-premium-line);
+  background: var(--mi-premium-surface);
+  color: var(--mi-premium-ink);
+  padding: 0.375rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mi-tab:focus-visible {
+  outline: 2px solid var(--mi-premium-focus);
+  outline-offset: 2px;
+}
+.mi-tab--active {
+  background: var(--mi-premium-accent);
+  border-color: var(--mi-premium-accent);
+  color: var(--mi-ink-on-accent);
+}
+
+/* --- reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .mi-card,
+  .mi-tag,
+  .mi-verified,
+  .mi-tab,
+  .mi-empty-state {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ============================================================
+ * v1.4.186 §1 — layout system.
+ * .mi-wrap 1280, --read 720, --table 1180; 12/8/4 grid; 8px
+ * rhythm. Token-only like the rest of this file: no raw hex, no
+ * raw rgb(), every colour a var(--mi-*) alias. The doubled
+ * .mi-wrap.mi-wrap selector is deliberate: it beats the
+ * max-w-[1320px] utility on Container and any page-local wrap
+ * class regardless of stylesheet order, so adding mi-wrap to a
+ * page is a real width change, not a coin toss. */
+:root {
+  --read: 720px;
+  --table: 1180px;
+  --mi-s1: 8px;
+  --mi-s2: 16px;
+  --mi-s3: 24px;
+  --mi-s4: 32px;
+  --mi-s5: 40px;
+  --mi-s6: 48px;
+}
+.mi-wrap.mi-wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--mi-s2);
+}
+@media (min-width: 640px) {
+  .mi-wrap.mi-wrap {
+    padding-inline: var(--mi-s3);
+  }
+}
+@media (min-width: 1024px) {
+  .mi-wrap.mi-wrap {
+    padding-inline: var(--mi-s5);
+  }
+}
+/* Reading width: article bodies, milestone lists, long-form text. */
+.mi-read {
+  max-width: var(--read);
+}
+/* Table width: the events hub's .eh-wrap already sits at 1180px;
+   this is the same measure for table-heavy pages. */
+.mi-table {
+  max-width: var(--table);
+  margin-inline: auto;
+}
+/* 12/8/4 grid: 12 columns on desktop, 8 on tablet, 4 on phones. */
+.mi-grid-12 {
+  display: grid;
+  gap: var(--mi-s2);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (min-width: 640px) {
+  .mi-grid-12 {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .mi-grid-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+.mi-grid-8 {
+  display: grid;
+  gap: var(--mi-s2);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (min-width: 640px) {
+  .mi-grid-8 {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+.mi-grid-4 {
+  display: grid;
+  gap: var(--mi-s2);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ============================================================
+ * v1.4.186 §2 — motion layer. This merges and extends the 185
+ * §4.1 motion set (score bump, fresh-data sweep, scroll reveal,
+ * countdown tick, medal bar growth, shimmer, page fade, reduced
+ * motion and Lite switches) — it does not rebuild the 185 version
+ * separately. All motion is transform/opacity (plus the bar-width
+ * and sweep-background transitions, which are layout-neutral).
+ * The skeleton itself lives in index.css (.mi-skeleton, one
+ * language site-wide) and is reused by the loading states below;
+ * this layer only adds its Lite override. Reduced motion and the
+ * Lite switch switch every animation here off; Lite also forces
+ * .mi-reveal visible, so Lite visitors never depend on JS reveal. */
+@keyframes mi-page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Page-in: the 140 ms route fade, keyed on pathname in App.tsx. */
+.mi-page-in {
+  animation: mi-page-in 140ms ease-out both;
+}
+/* Reveal: hidden until .mi-in (added by useRevealScope). */
+.mi-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+}
+.mi-reveal.mi-in {
+  opacity: 1;
+  transform: none;
+}
+/* Score bump: a changed score pops once (the element remounts on
+   change, so the animation replays). */
+@keyframes mi-score-bump {
+  0% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.mi-score-bump {
+  display: inline-block;
+  animation: mi-score-bump 320ms ease-out both;
+}
+/* Fresh-data sweep: a soft highlight wash when fresh data lands. */
+@keyframes mi-sweep {
+  from {
+    background-color: var(--mi-premium-warn-soft);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.mi-sweep {
+  animation: mi-sweep 1.2s ease-out both;
+}
+/* Countdown tick: digits roll in from below on change (remount). */
+@keyframes mi-tick-roll {
+  from {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.mi-tick {
+  display: inline-block;
+  animation: mi-tick-roll 320ms ease-out both;
+}
+/* Tally bars: track + fill (the fill grows via width transition). */
+.mi-bar {
+  display: block;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--mi-premium-muted-soft);
+}
+.mi-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--mi-premium-accent);
+  transition: width 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* Hero entrance: fade + rise, once, on the PageHero shell. */
+@keyframes mi-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.mi-hero {
+  animation: mi-hero-in 500ms ease-out both;
+}
+/* Fixture scoreboard: the score column of a fixture row. */
+.mi-fixture-score {
+  font-variant-numeric: tabular-nums;
+}
+/* Story card (news): the premium card shell without padding — the
+   card's own image and body supply their spacing. */
+.mi-card--story {
+  background: var(--mi-premium-card);
+  border: 1px solid var(--mi-premium-card-line);
+  border-radius: 1rem;
+  color: var(--mi-premium-ink);
+  overflow: hidden;
+}
+
+/* --- v1.4.186 reduced motion: every animation above off --- */
+@media (prefers-reduced-motion: reduce) {
+  .mi-page-in,
+  .mi-reveal,
+  .mi-score-bump,
+  .mi-sweep,
+  .mi-tick,
+  .mi-hero {
+    animation: none;
+    transition: none;
+  }
+  .mi-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .mi-bar-fill {
+    transition: none;
+  }
+}
+
+/* --- v1.4.186 Lite switch: the same, via html.lite --- */
+html.lite .mi-page-in,
+html.lite .mi-reveal,
+html.lite .mi-score-bump,
+html.lite .mi-sweep,
+html.lite .mi-tick,
+html.lite .mi-hero {
+  animation: none;
+  transition: none;
+}
+html.lite .mi-reveal {
+  opacity: 1;
+  transform: none;
+}
+html.lite .mi-bar-fill {
+  transition: none;
+}
+html.lite .mi-skeleton::after {
+  animation: none;
+}

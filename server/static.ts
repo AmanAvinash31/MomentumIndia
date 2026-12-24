@@ -1,9 +1,31 @@
+import { fileURLToPath as __fileURLToPath } from "node:url";
+const __dirname = __fileURLToPath(new URL(".", import.meta.url));
 import express from "express";
 import type { Express } from "express";
 import fs from "node:fs";
 import path from "node:path";
 import { registerSeoRoutes, renderPage } from "./seo";
 import { LEGACY } from "../client/src/lib/seo";
+
+/**
+ * Stamps a CSP nonce onto the executable <script> tags in an HTML
+ * shell (v1.4.185 §1.3): the two inline scripts the shell injects
+ * (window.__MI_PATH__ and window.__MI_HERO__) AND the Vite module
+ * entry script — under 'strict-dynamic' a static script without a
+ * nonce is blocked, so the entry needs one too. JSON-LD blocks
+ * (type="application/ld+json") are data, not executable script, and
+ * are left alone. Tags that already carry a nonce are untouched.
+ * With no nonce (CSP_NONCE off, the default) the HTML is returned
+ * unchanged.
+ */
+export function withNonce(html: string, nonce: string | undefined): string {
+  if (!nonce) return html;
+  return html.replace(/<script\b[^>]*>/g, (tag) => {
+    if (/nonce=/.test(tag)) return tag;
+    if (/type\s*=\s*["']application\/ld\+json["']/.test(tag)) return tag;
+    return tag.replace("<script", `<script nonce="${nonce}"`);
+  });
+}
 
 export function serveStatic(app: Express) {
   const distPath = path.resolve(__dirname, "public");
@@ -28,6 +50,15 @@ export function serveStatic(app: Express) {
   }
 
   registerSeoRoutes(app);
+
+  // IndexNow verification key file: serve explicitly with text/plain before
+  // express.static and the SPA catch-all route in production.
+  const indexNowKey = (process.env.INDEXNOW_KEY || "118cdc6f3d2c4adaa7a75278ac0ec62c").trim();
+  if (/^[a-zA-Z0-9-]{8,128}$/.test(indexNowKey)) {
+    app.get(`/${indexNowKey}.txt`, (_req, res) => {
+      res.status(200).type("text/plain; charset=utf-8").send(indexNowKey);
+    });
+  }
 
   // TWA: Digital Asset Links — must come before express.static and
   // the catch-all below, which 404s paths with a file extension.
@@ -61,19 +92,29 @@ export function serveStatic(app: Express) {
     setHeaders: (res, file) => {
       if (file.includes(`${path.sep}assets${path.sep}`)) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
       // White-page fix: the service worker script itself must revalidate on
-      // every navigation, so a new worker version (mi-v2) is picked up
-      // promptly instead of waiting out the browser's up-to-24h worker
-      // update check — that is what purges the old mi-v1 caches.
-      else if (file.endsWith(`${path.sep}sw.js`)) res.setHeader("Cache-Control", "no-cache");
+      // every navigation, so a new worker version is picked up promptly.
+      else if (file.endsWith(`${path.sep}sw.js`)) res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       else if (/\.(webp|png|jpe?g|svg|ico|woff2?)$/.test(file)) res.setHeader("Cache-Control", "public, max-age=604800");
     },
   }));
+
+  // Never let a missing hashed /assets/* file fall through to the SPA HTML catch-all.
+  app.use("/assets", (_req, res) => res.status(404).type("text/plain").set("Cache-Control", "no-store").send("Not found"));
 
   // Every other GET gets the app shell, with page-specific tags and readable content.
   app.get("/{*path}", (req, res) => {
     let p = req.originalUrl.split("?")[0]; try { p = decodeURIComponent(p); } catch { /* malformed escape: use raw */ }
     if (/\.[a-z0-9]{2,5}$/i.test(p)) return res.status(404).type("text/plain").send("Not found");
-    const { html, status } = renderPage(readTemplate(), p, req);
-    res.status(status).set({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" }).send(html);
+    const { html, status, noindex, nofollow } = renderPage(readTemplate(), p, req);
+    const headers: Record<string, string> = {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-cache, no-store, must-revalidate",
+      "Pragma": "no-cache",
+      "Expires": "0",
+    };
+    if (noindex) headers["X-Robots-Tag"] = nofollow ? "noindex, nofollow" : "noindex, follow";
+    // v1.4.185 §1.3: stamp the CSP nonce onto the two inline scripts
+    // (__MI_PATH__ and __MI_HERO__) when CSP_NONCE=on.
+    res.status(status).set(headers).send(withNonce(html, req.cspNonce));
   });
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
-import { Trophy, Flame, Sparkles, CheckCircle2, XCircle, Lightbulb, RotateCcw, ArrowRight, Share2, Award, Zap } from "lucide-react";
+import { Trophy, Flame, CheckCircle2, XCircle, Lightbulb, RotateCcw, ArrowRight, Share2, Award, Zap } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { generateQuizRound, fisherYates, type QuizQuestion } from "@/data/quiz";
@@ -153,7 +153,7 @@ export function DynamicQuiz({ embedded = false }: { embedded?: boolean }) {
         </div>
 
         <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#131926] px-3 py-1 text-xs font-bold text-orange-400 border-none">
-          <Sparkles className="h-3.5 w-3.5" />
+          <Trophy className="h-3.5 w-3.5" />
           Round Completed
         </span>
 

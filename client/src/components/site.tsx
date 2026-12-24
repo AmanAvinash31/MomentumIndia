@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { ChevronUp, Sparkles, Trophy, type LucideIcon, Search, ArrowRight, Check, Loader2, Feather } from "lucide-react";
+import { ChevronUp, Trophy, type LucideIcon, Search, ArrowRight, Check, Loader2, Feather } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { usePrefs } from "@/lib/prefs";
 import { IMG, ATHLETE_PHOTOS, type MedalCode } from "@/data";
@@ -32,8 +32,8 @@ export function Logo({ className, animated = true }: { className?: string; anima
         </linearGradient>
         <clipPath id={`clip-${id}`}><rect x="1" y="1" width="38" height="38" rx="9" /></clipPath>
       </defs>
-      <rect x="1" y="1" width="38" height="38" rx="9" fill="hsl(var(--ink))" />
-      <rect x="1.5" y="1.5" width="37" height="37" rx="8.5" stroke="hsl(var(--paper) / .14)" />
+      <rect x="1" y="1" width="38" height="38" rx="9" fill="#0A1226" />
+      <rect x="1.5" y="1.5" width="37" height="37" rx="8.5" stroke="rgba(255,255,255,0.16)" />
       <g clipPath={`url(#clip-${id})`}>
         <rect className="mi-logo-glint" x="-20" y="-4" width="14" height="48" fill={`url(#glint-${id})`} opacity=".22" transform="skewX(-18)" />
       </g>
@@ -53,7 +53,7 @@ export const TAGLINE = "The pulse of Indian sport.";
 export function Kicker({ children, className, color }: { children: ReactNode; className?: string; color?: string }) {
   return (
     <span className={cn("mi-eyebrow inline-flex items-center gap-2 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.18em]", className)} style={color ? { color } : undefined}>
-      <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <span className="inline-block h-1.5 w-3.5 shrink-0 rounded-full bg-current opacity-85" aria-hidden="true" />
       {children}
     </span>
   );
@@ -99,7 +99,7 @@ export function ScrollButtons() {
   if (y < 600 || scrollingDown) return null;
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 right-4 z-40">
+    <div className="fixed bottom-6 right-5 z-40 hidden lg:block">
       <button
         data-testid="button-scroll-top"
         aria-label="Back to top"
@@ -188,7 +188,7 @@ export function CountUp({ to, className, duration = 900 }: { to: number; classNa
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [inView, scrolledIn, to, duration]);
-  return <span ref={ref} className={cn("tnum", className)} aria-label={to.toLocaleString("en-IN")}>{value.toLocaleString("en-IN")}</span>;
+  return <span ref={ref} className={cn("tnum", className)} aria-label={(Number(to ?? 0) || 0).toLocaleString("en-IN")}>{(Number(value ?? 0) || 0).toLocaleString("en-IN")}</span>;
 }
 
 export function Reveal({ children, className }: { children: ReactNode; className?: string; delay?: number }) {
@@ -264,10 +264,11 @@ export function Img({
       alt={alt}
       width={width}
       height={height}
+      {...(eager ? { fetchpriority: "high" } : {})}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       onError={() => setError(true)}
-      className={cn(fit === "contain" ? "h-full w-full object-contain" : "h-full w-full object-cover", className)}
+      className={cn(fit === "contain" ? "h-full w-full object-contain object-center" : "h-full w-full object-cover object-center", className)}
     />
   );
 }
@@ -284,25 +285,35 @@ export function ThemeToggle({ compact, className }: { compact?: boolean; classNa
   return <ThemeToggle3Way compact={compact} className={className} />;
 }
 
-export function Header({ onSearch }: { onSearch: () => void }) {
+export function Header({ onSearch, miniTitle }: {
+  onSearch: () => void;
+  miniTitle?: string;
+}) {
   const { t } = usePrefs();
   const brandRef = useRef<HTMLAnchorElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const [loc] = useLocation();
 
-  const isActive = (href: string) => loc === href || loc.startsWith(href + "/");
-  const visionActive = isActive("/india-sports-vision-2030") || isActive("/facilities");
-  const nextMajorActive = isActive("/next-major") || isActive("/games/ahmedabad-2030");
-  const funActive = isActive("/fan-zone") || isActive("/faq");
-  // v1.4.166: Archives is active on either 2026 Games recap page.
-  const archivesActive = isActive("/games/asian-games/aichi-nagoya-2026") || isActive("/games/commonwealth-games/glasgow-2026");
+  const isActive = (href: string) =>
+    href === "/" ? loc === "/" : loc === href || loc.startsWith(href + "/");
 
-  // The preview's dropdowns are native <details>: close any open one when the route changes.
+  const majorEventsActive =
+    isActive("/major-events") || isActive("/next-major") || isActive("/games/ahmedabad-2030");
+  const eventsActive = isActive("/events") || isActive("/local-events");
+  const newsActive = isActive("/news") || isActive("/match-centre");
+  const athletesActive = isActive("/athletes");
+  const moreActive =
+    isActive("/legacy") ||
+    isActive("/india-sports-vision-2030") ||
+    isActive("/facilities") ||
+    isActive("/fan-zone") ||
+    isActive("/faq") ||
+    isActive("/games");
+
   useEffect(() => {
     document.querySelectorAll<HTMLDetailsElement>("[data-nav-drop][open]").forEach((d) => { d.open = false; });
   }, [loc]);
 
-  // One open at a time; tap-outside and Escape close (the preview's dropdown behaviour).
   useEffect(() => {
     const drops = Array.from(document.querySelectorAll<HTMLDetailsElement>("[data-nav-drop]"));
     const onToggle = (e: Event) => {
@@ -313,11 +324,6 @@ export function Header({ onSearch }: { onSearch: () => void }) {
     const onClick = (e: MouseEvent) => {
       drops.forEach((d) => { if (d.open && !d.contains(e.target as Node)) d.open = false; });
     };
-    // v1.4.172: arrow-key navigation inside a dropdown — ArrowDown /
-    // ArrowUp move between the summary and the panel links (wrapping),
-    // Home / End jump to the first / last. ArrowDown on a closed
-    // dropdown's summary opens it and focuses the first link. Escape,
-    // tap-outside and one-open-at-a-time are unchanged.
     const focusables = (d: HTMLDetailsElement): HTMLElement[] => {
       const summary = d.querySelector<HTMLElement>("summary");
       const links = Array.from(d.querySelectorAll<HTMLElement>(".drop-panel a[href]"));
@@ -359,56 +365,6 @@ export function Header({ onSearch }: { onSearch: () => void }) {
     };
   }, []);
 
-  // Phone/tablet dropdown anchoring (v1.4.74): at <=1024px the nav is a
-  // horizontally scrolling strip, and an absolutely-positioned panel
-  // inside that scroll container would be clipped by it (overflow-x:auto
-  // forces overflow-y:auto). So an open panel is repositioned as
-  // position:fixed, anchored to its summary's viewport rect — it escapes
-  // the scroll container entirely. Scrolling the strip closes any open
-  // panel so the anchor can never go stale; above 1024px the panels stay
-  // absolute (CSS) and this effect only clears the inline styles.
-  useEffect(() => {
-    const nav = navRef.current;
-    if (!nav) return;
-    const drops = Array.from(nav.querySelectorAll<HTMLDetailsElement>("[data-nav-drop]"));
-    const anchor = (d: HTMLDetailsElement) => {
-      const panel = d.querySelector<HTMLElement>(".drop-panel");
-      const summary = d.querySelector<HTMLElement>("summary");
-      if (!panel || !summary) return;
-      if (window.innerWidth > 1024 || !d.open) {
-        panel.classList.remove("is-fixed");
-        panel.style.top = "";
-        panel.style.left = "";
-        panel.style.right = "";
-        panel.style.width = "";
-        panel.style.minWidth = "";
-        return;
-      }
-      const r = summary.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const width = Math.min(320, vw - 24);
-      const left = Math.max(12, Math.min(r.left, vw - width - 12));
-      panel.classList.add("is-fixed");
-      panel.style.top = `${Math.round(r.bottom + 8)}px`;
-      panel.style.left = `${Math.round(left)}px`;
-      panel.style.right = "auto";
-      panel.style.width = `${Math.round(width)}px`;
-      panel.style.minWidth = "0";
-    };
-    const onToggle = (e: Event) => anchor(e.target as HTMLDetailsElement);
-    const closeAll = () => drops.forEach((d) => { d.open = false; });
-    const onResize = () => drops.forEach(anchor);
-    drops.forEach((d) => d.addEventListener("toggle", onToggle));
-    nav.addEventListener("scroll", closeAll, { passive: true });
-    window.addEventListener("resize", onResize);
-    return () => {
-      drops.forEach((d) => d.removeEventListener("toggle", onToggle));
-      nav.removeEventListener("scroll", closeAll);
-      window.removeEventListener("resize", onResize);
-    };
-  }, []);
-
-  // Replay the mI seam animation on logo tap (the preview's logo-play behaviour).
   const replayLogo = () => {
     const brand = brandRef.current;
     if (!brand || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -418,80 +374,84 @@ export function Header({ onSearch }: { onSearch: () => void }) {
     window.setTimeout(() => brand.classList.remove("logo-play"), 1300);
   };
 
+  const hoverOpen = (e: React.MouseEvent<HTMLDetailsElement>) => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !e.currentTarget.open) {
+      e.currentTarget.open = true;
+    }
+  };
+  const hoverClose = (e: React.MouseEvent<HTMLDetailsElement>) => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && e.currentTarget.open) {
+      e.currentTarget.open = false;
+    }
+  };
+
   return (
     <header className="site mi-site-v18 sticky top-0 z-50">
       <div className="wrap header-in">
-        <Link href="/" ref={brandRef} data-testid="link-home" className="brand" aria-label="MomentumIndia home" id="brand-logo" onClick={replayLogo}>
+        <Link href="/" ref={brandRef} data-testid="link-home" className="brand" aria-label="The Momentum India home" id="brand-logo" onClick={replayLogo}>
           <Logo className="h-9 w-9" />
           <span className="wordmark">
-            <span className="wm-name" aria-label="MomentumIndia">
+            <span className="wm-name" aria-label="The Momentum India">
+              <span className="wm-part">The</span>
+              <span className="wm-gap" aria-hidden="true"> </span>
               <span className="wm-part">Momentu</span>
-              <span className="wm-seam"><span className="wm-m">m</span><span className="wm-I">I</span></span>
+              <span className="wm-seam"><span className="wm-m">m</span><span className="wm-gap" aria-hidden="true"> </span><span className="wm-I">I</span></span>
               <span className="wm-part wm-part--rest">ndia</span>
             </span>
             <span className="wm-tag">{TAGLINE}</span>
           </span>
-          <span className="dot" aria-hidden="true" />
         </Link>
+
+        {miniTitle && (
+          <span className="mi-196-mini-title" aria-hidden="true">{miniTitle}</span>
+        )}
+
         <nav className="primary" aria-label="Primary" ref={navRef}>
-          <Link href="/legacy" data-testid="nav-legacy" className={cn(isActive("/legacy") && "is-active")}><span className="nav-ico nav-ico--legacy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 5H4.5a2.5 2.5 0 0 0 2.6 4.5M17 5h2.5a2.5 2.5 0 0 1-2.6 4.5" /><path d="M12 14v3M8.5 20h7M10 17h4l.6 3H9.4L10 17Z" /></svg></span>Legacy</Link>
-          <Link href="/events" data-testid="nav-events" className={cn(isActive("/events") && "is-active")}><span className="nav-ico nav-ico--events" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5" /><path d="M3 10h18M8 3v4M16 3v4" /><circle cx="8.2" cy="14.2" r=".9" fill="#fff" stroke="none" /><circle cx="12" cy="14.2" r=".9" fill="#fff" stroke="none" /><circle cx="15.8" cy="14.2" r=".9" fill="#fff" stroke="none" /></svg></span>Events</Link>
-          <Link href="/news" data-testid="nav-news" className={cn(isActive("/news") && "is-active")}><span className="nav-ico nav-ico--news" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5H18v13.5H5.5A1.5 1.5 0 0 1 4 17V6.5Z" /><path d="M18 15.5H20a1 1 0 0 0 1-1V7" /><path d="M7.5 8.5h6M7.5 12h6M7.5 15.5h4" /></svg></span>News</Link>
-          <details className={cn("nav-drop", visionActive && "is-active")} data-nav-drop>
-            <summary><span className="nav-ico nav-ico--vision" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round"><circle cx="12" cy="12" r="8.2" /><circle cx="12" cy="12" r="4.6" /><circle cx="12" cy="12" r="1.15" fill="#fff" stroke="none" /></svg></span>Vision2030 <span className="chev" aria-hidden="true">▾</span></summary>
+          <Link href="/" data-testid="nav-home" className={cn(isActive("/") && "is-active")}>Home</Link>
+
+          <Link href="/live" data-testid="nav-live" className={cn(isActive("/live") && "is-active")}>Live</Link>
+          <Link href="/major-events" data-testid="nav-events-major" className={cn(majorEventsActive && "is-active")}>Major Events</Link>
+
+          <Link href="/events" data-testid="nav-events" className={cn(eventsActive && "is-active")}>Events</Link>
+
+          <Link href="/athletes" data-testid="nav-athletes" className={cn(athletesActive && "is-active")}>Athletes</Link>
+
+          <details className={cn("nav-drop", newsActive && "is-active")} data-nav-drop onMouseEnter={hoverOpen} onMouseLeave={hoverClose}>
+            <summary data-testid="nav-news">News <span className="chev" aria-hidden="true">▾</span></summary>
             <div className="drop-panel">
-              <p className="drop-cat">Build a sporting nation</p>
-              <Link href="/india-sports-vision-2030">Vision 2030 research<span className="drop-sub">India Sports Vision 2030 — the short version</span></Link>
-              <Link href="/facilities">Facilities<span className="drop-sub">SAI centres &amp; Khelo India academies</span></Link>
+              <p className="drop-cat">Desk &amp; Live</p>
+              <Link href="/news" data-testid="nav-news-latest">Latest News<span className="drop-sub">Momentum India Desk stories</span></Link>
+              <Link href="/match-centre" data-testid="nav-news-match-centre">Match Centre<span className="drop-sub">Live results, fixtures &amp; the Desk board</span></Link>
             </div>
           </details>
-          {/* v1.4.95: "Next Major" is a dropdown (same native <details>
-              pattern as Vision2030 and Fun): Road to LA 2028 and
-              Ahmedabad 2030. The top-level title stays "Next Major".
-              Hover opens it on fine-pointer devices only — touch stays
-              click-to-toggle like the other dropdowns, so a tap can
-              never open-then-close it in one gesture. */}
-          <details className={cn("nav-drop", nextMajorActive && "is-active")} data-nav-drop data-testid="nav-next-major-drop"
-            onMouseEnter={(e) => { if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !e.currentTarget.open) e.currentTarget.open = true; }}
-            onMouseLeave={(e) => { if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && e.currentTarget.open) e.currentTarget.open = false; }}>
-            <summary><span className="nav-ico nav-ico--next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5Z" /></svg></span>Next Major <span className="chev" aria-hidden="true">▾</span></summary>
-            <div className="drop-panel">
-              <p className="drop-cat">The next big Games</p>
-              <Link href="/next-major" data-testid="nav-next-major">Road to LA 2028<span className="drop-sub">India’s road to LA28 · countdown &amp; fixtures</span></Link>
-              <Link href="/games/ahmedabad-2030" data-testid="nav-next-major-ahmedabad">Ahmedabad 2030<span className="drop-sub">Commonwealth Games · October 2030</span></Link>
-            </div>
-          </details>
-          <details className={cn("nav-drop", funActive && "is-active")} data-nav-drop>
-            <summary><span className="nav-ico nav-ico--fun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M6.5 8.5h11a4.5 4.5 0 0 1 4.4 5.4l-.5 2.4a3 3 0 0 1-5.2 1.3L14.6 15h-5.2l-1.6 2.6a3 3 0 0 1-5.2-1.3l-.5-2.4A4.5 4.5 0 0 1 6.5 8.5Z" /><path d="M7.8 11.8v3.4M6.1 13.5h3.4" /><circle cx="16.2" cy="12.4" r=".85" fill="#fff" stroke="none" /><circle cx="18" cy="14.6" r=".85" fill="#fff" stroke="none" /></svg></span>Fun <span className="chev" aria-hidden="true">▾</span></summary>
-            <div className="drop-panel drop-right">
-              <p className="drop-cat">Play along</p>
-              <Link href="/fan-zone">Funzone<span className="drop-sub">Medal quiz, polls &amp; on this day</span></Link>
-              <Link href="/faq">Sports Desk Q&amp;A<span className="drop-sub">Your questions, answered by the Desk</span></Link>
-            </div>
-          </details>
-          {/* v1.4.166: "Archives" is a dropdown (same native <details>
-              pattern as Next Major): a "2026" year group listing the
-              two 2026 Games recaps. The top-level title stays
-              "Archives"; future years add another year group under it.
-              URLs unchanged — no route changes, no redirects. */}
-          <details className={cn("nav-drop", archivesActive && "is-active")} data-nav-drop data-testid="nav-archives-drop"
-            onMouseEnter={(e) => { if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !e.currentTarget.open) e.currentTarget.open = true; }}
-            onMouseLeave={(e) => { if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && e.currentTarget.open) e.currentTarget.open = false; }}>
-            <summary><span className="nav-ico nav-ico--archives" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="4" rx="1" /><path d="M5 8v11a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8" /><path d="M10 12h4" /></svg></span>Archives <span className="chev" aria-hidden="true">▾</span></summary>
-            <div className="drop-panel drop-right">
-              <p className="drop-cat">2026</p>
-              <Link href="/games/asian-games/aichi-nagoya-2026" data-testid="nav-archives-aichi">Aichi-Nagoya 2026 Asian Games<span className="drop-sub">Asian Games · Aichi-Nagoya 2026</span></Link>
-              <Link href="/games/commonwealth-games/glasgow-2026" data-testid="nav-archives-glasgow">Glasgow 2026 Commonwealth Games<span className="drop-sub">Commonwealth Games · Glasgow 2026</span></Link>
+
+          <Link href="/funzone" data-testid="nav-funzone" className={cn(isActive("/funzone") && "is-active")}>Funzone</Link>
+          <details className={cn("nav-drop nav-more relative", moreActive && "is-active")} data-nav-drop onMouseEnter={hoverOpen} onMouseLeave={hoverClose}>
+            <summary data-testid="nav-more">More <span className="chev" aria-hidden="true">▾</span></summary>
+            <div className="drop-panel drop-right right-0 top-[calc(100%+10px)] z-50 shadow-2xl">
+              <p className="drop-cat">Discover</p>
+              <Link href="/khelo-india-medal-tally" data-testid="nav-kiyg-tally">KIYG 2026 Medal Tally<span className="drop-sub">Live state &amp; sport standings</span></Link>
+              <Link href="/legacy" data-testid="nav-legacy">Legacy<span className="drop-sub">India's Olympic, Asian &amp; CWG medal history</span></Link>
+              <Link href="/india-sports-vision-2030">Vision 2030<span className="drop-sub">Research &amp; India's sporting roadmap</span></Link>
+              <Link href="/facilities">Training Facilities<span className="drop-sub">SAI centres &amp; Khelo India academies</span></Link>
+              <Link href="/faq">Sports Desk Q&amp;A<span className="drop-sub">Your questions, answered</span></Link>
+              <div className="drop-sep" aria-hidden="true" />
+              <p className="drop-cat">Past Games &amp; Archives</p>
+              <Link href="/games/asian-games/aichi-nagoya-2026" data-testid="nav-archives-aichi">Aichi-Nagoya 2026<span className="drop-sub">Asian Games archive</span></Link>
+              <Link href="/games/commonwealth-games/glasgow-2026" data-testid="nav-archives-glasgow">Glasgow 2026<span className="drop-sub">Commonwealth Games archive</span></Link>
+              <Link href="/games/ahmedabad-2030" data-testid="nav-next-major-ahmedabad">Ahmedabad 2030<span className="drop-sub">Commonwealth Games · Oct 2030</span></Link>
             </div>
           </details>
         </nav>
-        <button type="button" data-testid="header-search-bar" onClick={onSearch} className="hidden h-9 w-44 flex-none items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 text-left text-sm text-[var(--text-muted)] transition hover:border-[var(--accent)] hover:text-[var(--text)] xl:flex">
-          <Search className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+
+        <button type="button" data-testid="header-search-bar" onClick={onSearch} className="mi-hdr-search hidden xl:flex">
+          <Search className="h-4 w-4 shrink-0 text-[var(--mi-saffron-text)]" />
           <span className="min-w-0 flex-1 truncate">{t("search")}</span>
-          <kbd className="hidden rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-muted)] 2xl:inline">⌘K</kbd>
+          <kbd className="mi-hdr-kbd hidden 2xl:inline">⌘K</kbd>
         </button>
-        <div className="ml-auto flex items-center gap-1">
-          <button type="button" data-testid="button-search" onClick={onSearch} aria-label={t("search")} className="grid h-9 w-9 place-items-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white xl:hidden">
+
+        <div className="ml-auto flex items-center gap-1.5 lg:ml-2">
+          <button type="button" data-testid="button-search" onClick={onSearch} aria-label={t("search")} className="mi-hdr-iconbtn xl:hidden">
             <Search className="h-[18px] w-[18px]" />
           </button>
           <ThemeToggle />
@@ -522,7 +482,12 @@ export function NewsletterForm({ tone = "dark", id = "nl" }: { tone?: "dark" | "
           localStorage.setItem(`mi_manage_token_${j.email.toLowerCase()}`, j.manage_token);
         } catch {}
       }
-      setState({ s: "ok", msg: j.existed ? `${j.email} was already subscribed. We've updated your preferences.` : `You're in. The next briefing goes to ${j.email}.` });
+      setState({
+        s: "ok",
+        msg: j.existed
+          ? `${j.email} was already subscribed — preferences updated. Check your inbox — confirmation sent from hello@themomentumindia.com.`
+          : `You're in (${j.email}). Check your inbox — confirmation sent from hello@themomentumindia.com.`,
+      });
     } catch (err) {
       const m = String((err as Error).message);
       setState({ s: "err", msg: m.startsWith("400") ? "That email doesn't look right. Check it and try again." : "We couldn't reach the newsletter service. Try again in a moment." });
@@ -557,7 +522,7 @@ export function NewsletterForm({ tone = "dark", id = "nl" }: { tone?: "dark" | "
              tone it uses #f97316 (5.53:1) for border, tint and text; the
              light tone keeps text-primary (5.18:1 on white). */
           return <button type="button" key={k} aria-pressed={on} data-testid={`toggle-${id}-${k}`} onClick={() => setPicks(on ? picks.filter(x => x !== k) : [...picks, k])}
-            className={cn("rounded-full border px-3 py-1.5 text-xs font-bold transition", on ? (dark ? "border-[#f97316] bg-[#f97316]/15 text-[#f97316]" : "border-primary bg-primary/15 text-primary") : dark ? "border-white/20 text-paper/70" : "border-border text-muted-foreground")}>{on && "✓ "}{l}</button>;
+            className={cn("min-h-[38px] rounded-full border px-3.5 py-1.5 text-xs font-bold transition", on ? (dark ? "border-[#f97316] bg-[#f97316]/15 text-[#f97316]" : "border-primary bg-primary/15 text-primary") : dark ? "border-white/20 text-paper/70" : "border-border text-muted-foreground")}>{on && "✓ "}{l}</button>;
         })}
       </fieldset>
       <p id={`${id}-msg`} role={state.s === "err" ? "alert" : undefined} className={cn("min-h-5 text-sm", state.s === "err" ? "text-[hsl(2_80%_62%)]" : dark ? "text-paper/60" : "text-muted-foreground")}>
@@ -596,32 +561,57 @@ export function LiteToggle({ dark }: { dark?: boolean }) {
 /* ---------------- footer ---------------- */
 export function Footer() {
   return (
-    // B54: bottom padding below lg so the Lite mode toggle clears the
-    // 56px fixed MobileTabBar (lg:hidden) at max scroll — 72px = 56px
-    // nav + 16px clearance. Footer bottom spacing only; no restyle.
-    <footer className="site mi-site-v18 pb-[72px] lg:pb-0">
+    <footer className="site mi-site-v18 pb-[96px] lg:pb-0">
       <div className="tricolour" aria-hidden="true" />
-      <div className="wrap foot-in">
-        <span className="wordmark">
-          <span className="wm-name">Momentum <em>India</em></span>
-          <span className="wm-tag">{TAGLINE}</span>
-        </span>
-        <nav aria-label="Footer">
-          <Link href="/legacy">Legacy</Link>
-          <Link href="/events">Events</Link>
-          <Link href="/news">News</Link>
-          <Link href="/india-sports-vision-2030">Vision2030</Link>
-          <Link href="/next-major">Next Major</Link>
-          <Link href="/fan-zone">Fun</Link>
-          <Link href="/guide">New to Indian sport?</Link>
-          <Link href="/sporting-nation">Sporting Nation</Link>
+      <div className="wrap foot-grid">
+        <div className="foot-brand">
+          <span className="wordmark">
+            <span className="wm-name">The Momentum <em>India</em></span>
+            <span className="wm-tag">{TAGLINE}</span>
+          </span>
+          <p className="foot-desc">
+            Verified Indian sports directory, athlete profiles, major tournament coverage, and live Desk reporting.
+          </p>
+        </div>
+
+        <nav className="foot-col" aria-label="Core sections">
+          <p className="foot-col-head">Core</p>
+          <Link href="/">Home</Link>
+          <Link href="/major-events">Major Tournaments</Link>
+          <Link href="/events">City &amp; Local Events</Link>
+          <Link href="/athletes">Athletes</Link>
+          <Link href="/news">Latest News</Link>
+          <Link href="/match-centre">Match Centre</Link>
+        </nav>
+
+        <nav className="foot-col" aria-label="Explore Indian sport">
+          <p className="foot-col-head">Explore</p>
+          <Link href="/legacy">Legacy &amp; Medals</Link>
+          <Link href="/india-sports-vision-2030">Vision 2030</Link>
+          <Link href="/facilities">Training Facilities</Link>
+          <Link href="/sports">Sports Directory</Link>
+          <Link href="/fan-zone">Funzone</Link>
+          <Link href="/faq">Sports Desk Q&amp;A</Link>
+          <Link href="/guide">New to Indian Sport?</Link>
+        </nav>
+
+        <nav className="foot-col" aria-label="Archives and info">
+          <p className="foot-col-head">Archives</p>
+          <Link href="/games/asian-games/aichi-nagoya-2026">Aichi-Nagoya 2026</Link>
+          <Link href="/games/commonwealth-games/glasgow-2026">Glasgow 2026</Link>
           <Link href="/games/ahmedabad-2030">Ahmedabad 2030</Link>
+          <Link href="/sporting-nation">Sporting Nation</Link>
+          <p className="foot-col-head foot-col-head--sub">Info</p>
+          <Link href="/submit-event">Submit an event</Link>
+          <Link href="/support">Support grassroots sport</Link>
+          <Link href="/funzone">Funzone</Link>
+          <Link href="/about/standards">Editorial standards</Link>
+          <Link href="/about/sources">Data Sources</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/contact">Contact</Link>
-          <Link href="/about/sources">Data Sources</Link>
         </nav>
-        <span className="foot-tag">Legacy · Events · News · Vision2030 · Next Major · Fun</span>
       </div>
+
       <div className="wrap">
         <div className="foot-news">
           <div className="foot-news-copy">
@@ -633,17 +623,14 @@ export function Footer() {
           </div>
         </div>
         <div className="h-px bg-white/10" aria-hidden="true" />
-        <div className="flex flex-col gap-4 py-5 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 py-5 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
           <p className="max-w-2xl">Independent reporting &amp; archival records on Indian sport. Sourced from the Sports Authority of India (SAI), Indian Olympic Association (IOA), and official federation records; medal history is archival and is updated when a Games concludes.</p>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
             <div className="w-full max-w-md"><LiteToggle dark /></div>
           </div>
         </div>
-        {/* v1.4.82 — athlete photo attribution (one small footer note; no credit line on cards). Full per-photo credits on /about/sources.
-            v1.4.125 — the library grew from 60 to 1,100 verified photos (1,097 athletes + 3 teams), so the note no longer names photographers: the count is computed from
-            ATHLETE_PHOTOS (distinct files; alias keys share a file) and the per-photo credits live on /about/sources. */}
         <p className="pb-5 text-xs leading-relaxed text-white/50">
-          Athlete photos: {new Set(Object.values(ATHLETE_PHOTOS)).size.toLocaleString("en-IN")} verified photos from Wikimedia Commons — Press Information Bureau and Government of India photographs and individual photographers under free licences (GODL-India / CC BY / CC BY-SA / CC0 / public domain).{" "}
+          Athlete photos: {(Number(new Set(Object.values(ATHLETE_PHOTOS)).size ?? 0) || 0).toLocaleString("en-IN")} verified photos from Wikimedia Commons — Press Information Bureau and Government of India photographs and individual photographers under free licences (GODL-India / CC BY / CC BY-SA / CC0 / public domain).{" "}
           <Link href="/about/sources" className="underline hover:text-white">Full photo credits</Link>
         </p>
       </div>
@@ -655,14 +642,14 @@ export function Footer() {
 export function PageHero({ kicker, title, dek, img, children, accent }: { kicker: string; title: ReactNode; dek?: ReactNode; img: string; children?: ReactNode; accent?: string }) {
   return (
     <section className="grain mi-hero relative isolate overflow-hidden bg-ink text-paper">
-      <div className="absolute inset-0 -z-10"><Img src={img} alt="" eager className="scale-105" /></div>
+      <div className="absolute inset-0 -z-10 overflow-hidden"><Img src={img} alt="" eager className="object-center scale-105" /></div>
       <div className="scrim-l absolute inset-0 -z-10" /><div className="scrim-b absolute inset-0 -z-10 opacity-80" />
       <div className="mi-hero-glow absolute inset-0 -z-10" aria-hidden="true" />
-      <Container className="flex min-h-[380px] flex-col justify-end pb-12 pt-24 md:min-h-[480px] md:pb-16">
+      <Container className="flex min-h-[320px] flex-col justify-end pb-10 pt-20 sm:min-h-[380px] md:min-h-[480px] md:pb-16 md:pt-24">
         <span className="mi-glass inline-flex w-fit max-w-full items-center rounded-2xl px-3.5 py-1.5 sm:rounded-full"><Kicker color={accent ?? "hsl(var(--gold-bright))"} className="text-[0.66rem] leading-snug sm:text-[0.72rem]">{kicker}</Kicker></span>
-        <h1 className="mt-5 max-w-4xl text-balance font-display text-[clamp(2.5rem,1.2rem+4.4vw,5.4rem)] font-bold leading-[0.94]">{title}</h1>
-        <span className="mi-swoosh mt-5 block h-[3px] w-28 rounded-full" aria-hidden="true" />
-        {dek && <p className="mt-5 max-w-2xl text-pretty text-lg text-paper/80">{dek}</p>}
+        <h1 className="mt-4 max-w-4xl text-balance font-display text-[clamp(1.9rem,1.05rem+4vw,5.2rem)] font-bold leading-[1.02] sm:mt-5 sm:leading-[0.95]">{title}</h1>
+        <span className="mi-swoosh mt-4 block h-[3px] w-28 rounded-full sm:mt-5" aria-hidden="true" />
+        {dek && <p className="mt-4 max-w-2xl text-pretty text-base text-paper/85 sm:mt-5 sm:text-lg">{dek}</p>}
         {children}
       </Container>
     </section>

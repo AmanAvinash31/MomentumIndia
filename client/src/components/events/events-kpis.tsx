@@ -94,7 +94,7 @@ export function EventsKPIsSection({ kpis, statesCount, loading }: KPIProps) {
                 className="font-['Barlow_Condensed'] text-[2rem] font-bold leading-none"
                 style={{ color: c.text }}
               >
-                {t.value.toLocaleString()}
+                {(Number(t.value ?? 0) || 0).toLocaleString()}
               </p>
               <p className="mt-1.5 text-[0.78rem] font-bold uppercase tracking-[0.06em] text-[var(--mi-muted)]">
                 {t.label}

@@ -7,7 +7,11 @@
 // ~/workspace/sports-desk-qa-weekly/. Approved sets are pushed through
 // the admin panel (POST /api/admin/qa-submit, v1.4.142) — the page reads
 // the active set from GET /api/qa-weekly and falls back to this file.
-// Week of Sunday 29 November 2026; next update Sunday 6 December 2026 6am IST.
+// Week of Sunday 29 November 2026; that set's scheduled next update was
+// Sunday 6 December 2026 6am IST. The live "Next update" line no longer
+// renders this fixed date (it went stale on 7 Dec) — see
+// resolveQaNextRefresh below, which computes the coming Sunday once the
+// stored date has passed.
 // v1.4.142 swapped in this 29 Nov set, refreshed 30 Nov ~02:05 SGT after
 // the Syed Modi finals and the Qatar GP (see PATCH_NOTES.md section 142).
 
@@ -22,6 +26,26 @@ export const QA_WEEK_OF = "2026-11-29";
 export const QA_WEEK_LABEL = "Week of Sunday 29 November 2026";
 export const QA_NEXT_REFRESH = "2026-12-06T06:00:00+05:30";
 export const QA_PER_PAGE = 10;
+
+/* v1.4.188 — the "Next update" date shown on the FAQ page, computed from
+   the visitor's date so it can never go stale. The stored nextRefresh is
+   the active set's scheduled refresh: while it is still in the future it
+   is shown as-is; once it has passed without a new set landing, the next
+   refresh is the coming Sunday at 6am IST (the weekly cadence — refreshed
+   every Sunday at 6am IST). Never returns a past date, and never invents
+   a check date: it only states the next scheduled Sunday refresh. */
+export function resolveQaNextRefresh(storedIso: string, now: Date = new Date()): string {
+  const stored = new Date(storedIso);
+  if (!Number.isNaN(stored.getTime()) && stored.getTime() > now.getTime()) return storedIso;
+  // IST is UTC+5:30; do the weekday arithmetic in IST.
+  const ist = new Date(now.getTime() + 5.5 * 60 * 60 * 1000);
+  const day = ist.getUTCDay(); // 0 = Sunday
+  const daysUntilSunday = (7 - day) % 7;
+  const istMinutes = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  const addDays = daysUntilSunday === 0 ? (istMinutes < 360 ? 0 : 7) : daysUntilSunday;
+  const targetIstMs = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + addDays, 6, 0, 0);
+  return new Date(targetIstMs - 5.5 * 60 * 60 * 1000).toISOString();
+}
 
 // Categories in the order the set lists them.
 export const QA_CATEGORIES = ["Cricket", "Badminton", "Hockey", "Football", "Formula 1", "Chess", "Boxing", "Olympics", "Games & History"] as const;

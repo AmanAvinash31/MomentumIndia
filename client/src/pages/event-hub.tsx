@@ -30,8 +30,10 @@ import { EventsDirectory } from "@/components/events/events-directory";
 import { EventModal } from "@/components/events/events-modal";
 import {
   parseHubPath,
+  parseLocalPlacePath,
   resolveHubSlugs,
   filterHubEvents,
+  localPlaceSummary,
   hubTitle,
   hubDescription,
   focusedHubPath,
@@ -39,9 +41,13 @@ import {
   hubSportOf,
   monthsOverlapped,
   formatMonth,
+  slugify,
 } from "@shared/events-hubs";
-import { todayIstIso, DATA_SNAPSHOT_DATE } from "@shared/events-directory";
-import { withSite } from "@/lib/seo";
+import { todayIstIso, DATA_SNAPSHOT_DATE, eventCanonicalPath, formatTitleWithCap } from "@shared/events-directory";
+import { withSite, readSsrData, updateClientSeo } from "@/lib/seo";
+import { hubSportImage } from "@/components/events/events-hub-model";
+import { SportEditorialBanner, isSpecificSportPhoto } from "@/components/events/sport-editorial-card";
+import { sportImage } from "@/data";
 import NotFound from "@/pages/not-found";
 
 export function EventHubPage() {
@@ -52,6 +58,7 @@ export function EventHubPage() {
   const [activeModalEvent, setActiveModalEvent] = useState<(SportingEvent & { live_status?: string }) | null>(null);
 
   const parsed = useMemo(() => parseHubPath(loc), [loc]);
+  const localParsed = useMemo(() => parseLocalPlacePath(loc), [loc]);
 
   const { data: directoryData, isLoading: directoryLoading, isError: directoryError } = useQuery<{
     events: DirectoryPageEvent[];
@@ -64,22 +71,69 @@ export function EventHubPage() {
       if (!res.ok) throw new Error("Failed to fetch events directory");
       return res.json();
     },
+    initialData: () => {
+      const ssr = readSsrData<{ kind?: string; directory?: { events: DirectoryPageEvent[]; total: number; today: string } }>();
+      return ssr?.directory?.events?.length ? ssr.directory : undefined;
+    },
     staleTime: 1000 * 60 * 5,
   });
 
   const events = directoryData?.events ?? [];
+  const effectiveToday = directoryData?.today || today;
+  const localSummary = useMemo(
+    () => (localParsed ? localPlaceSummary(events, effectiveToday) : null),
+    [localParsed, events, effectiveToday],
+  );
+  const localEntry = useMemo(() => {
+    if (!localParsed || !localSummary) return null;
+    return localParsed.kind === "state"
+      ? localSummary.states.find((s) => s.slug === localParsed.slug) ?? null
+      : localSummary.cities.find((c) => c.slug === localParsed.slug) ?? null;
+  }, [localParsed, localSummary]);
+
   const hub = useMemo(() => (parsed ? resolveHubSlugs(parsed, events) : null), [parsed, events]);
-  const hubEvents = useMemo(() => (hub ? filterHubEvents(events, hub) : []), [events, hub]);
+  const hubEvents = useMemo(
+    () => (localEntry ? localEntry.events : hub ? filterHubEvents(events, hub) : []),
+    [localEntry, hub, events],
+  );
   const loaded = !directoryLoading && !directoryError;
-  const valid = !!hub && hubEvents.length > 0;
+  const valid = Boolean(localEntry || (hub && hubEvents.length > 0));
 
   // Counted title once the data is in (ScrollTop sets the generic
   // seoFor() title on navigation; this refines it with the count).
   // A non-hub URL gets the plain 404 title.
+  const isMonthArchive = !!parsed?.month && !parsed.sport && !parsed.state && !parsed.city;
   useEffect(() => {
     if (!loaded) return;
-    document.title = valid ? withSite(hubTitle(hub!)) : withSite("Page not found");
-  }, [loaded, valid, hub]);
+    if (localEntry) {
+      const h1Text = `Sports Events & Tournaments in ${localEntry.name} (2026–27)`;
+      const pageTitle = formatTitleWithCap(
+        h1Text,
+        [localEntry.topSports.length ? `: ${localEntry.topSports.join(", ")}` : "", ""],
+        "| The Momentum India",
+        105,
+      );
+      const pageDesc = `${localEntry.events.length} verified sports events & tournaments in ${localEntry.name} (2026–27) — ${localEntry.topSports.join(", ") || "Indian sports"}.${localEntry.nextDate ? ` Next scheduled date: ${localEntry.nextDate}.` : ""}`;
+      document.title = pageTitle;
+      updateClientSeo(localEntry.path, {
+        path: localEntry.path,
+        title: pageTitle,
+        description: pageDesc,
+        h1: h1Text,
+        type: "website",
+        status: 200,
+        body: [pageDesc],
+        image: "/img/hero-javelin.webp",
+        noindex: !localEntry.indexable,
+      });
+    } else if (valid && hub) {
+      document.title = withSite(hubTitle(hub));
+    } else if (isMonthArchive && parsed) {
+      document.title = withSite(hubTitle(hubParamsFromSlugs(parsed)));
+    } else {
+      document.title = withSite("Page not found");
+    }
+  }, [loaded, valid, localEntry, hub, isMonthArchive, parsed]);
 
   const chipSports = useMemo(
     () => [...new Set(hubEvents.map((e) => hubSportOf(e.sport)))].sort((a, b) => a.localeCompare(b)),
@@ -122,15 +176,21 @@ export function EventHubPage() {
   const metaChips = useMemo(() => {
     if (!valid) return [];
     const chips = [`${hubEvents.length} ${hubEvents.length === 1 ? "event" : "events"}`];
+    if (localEntry) {
+      if (localEntry.activeCount > 0) chips.push(`${localEntry.activeCount} live now`);
+      if (localEntry.upcomingCount > 0) chips.push(`${localEntry.upcomingCount} upcoming`);
+      if (localEntry.topSports.length) chips.push(...localEntry.topSports);
+      return chips;
+    }
     if (!hub!.sport) chips.push(`${chipSports.length} ${chipSports.length === 1 ? "sport" : "sports"}`);
     if (!hub!.state) chips.push(`${chipStates.length} ${chipStates.length === 1 ? "state" : "states"} & UTs`);
     if (!hub!.city) chips.push(`${chipCities.length} ${chipCities.length === 1 ? "city" : "cities"}`);
     if (!hub!.month) chips.push(`${chipMonths.length} ${chipMonths.length === 1 ? "month" : "months"}`);
     chips.push("100% verified only", `Researched ${DATA_SNAPSHOT_DATE}`);
     return chips;
-  }, [valid, hub, hubEvents.length, chipSports.length, chipStates.length, chipCities.length, chipMonths.length]);
+  }, [valid, localEntry, hub, hubEvents.length, chipSports.length, chipStates.length, chipCities.length, chipMonths.length]);
 
-  if (loaded && !valid) {
+  if (loaded && !valid && !isMonthArchive) {
     return (
       <div data-theme="light" className="pv-events min-h-screen overflow-x-clip">
         <div className="pv-tricolour" aria-hidden="true" />
@@ -139,24 +199,43 @@ export function EventHubPage() {
     );
   }
 
-  const title = valid ? hubTitle(hub!) : parsed ? hubTitle(hubParamsFromSlugs(parsed)) : "Events hub";
-  const description = valid ? hubDescription(hub!, hubEvents.length) : parsed ? hubDescription(hubParamsFromSlugs(parsed)) : "";
+  const title = localEntry
+    ? `Sports Events & Tournaments in ${localEntry.name} (2026–27)`
+    : valid
+      ? hubTitle(hub!)
+      : parsed
+        ? hubTitle(hubParamsFromSlugs(parsed))
+        : "Events hub";
+  const description = localEntry
+    ? `${localEntry.events.length} verified sports events & tournaments in ${localEntry.name} — ${localEntry.topSports.join(", ") || "Indian sports"}.${localEntry.nextDate ? ` Next scheduled date: ${localEntry.nextDate}.` : ""}`
+    : valid
+      ? hubDescription(hub!, hubEvents.length)
+      : parsed
+        ? hubDescription(hubParamsFromSlugs(parsed), isMonthArchive ? 0 : undefined)
+        : "";
 
   return (
     <div data-theme="light" className="pv-events min-h-screen overflow-x-clip">
       <div className="pv-tricolour" aria-hidden="true" />
 
-      {/* Dark hero, same language as /events — Phase 2 tokens only. */}
+      {/* Dark hero, matching /events sport visual language (no generic stadium wallpaper). */}
       <div className="relative isolate overflow-hidden bg-[var(--mi-navy)]">
-        <img
-          src="/img/stadium.webp"
-          alt=""
-          aria-hidden="true"
-          width={1536}
-          height={1024}
-          loading="eager"
-          className="absolute inset-0 h-full w-full object-cover opacity-55"
-        />
+        {(() => {
+          const hubPhoto = hub?.sport ? (hubSportImage(hub.sport) ?? sportImage(hub.sport)) : "/img/multi-sport.webp";
+          return isSpecificSportPhoto(hubPhoto) ? (
+            <img
+              src={hubPhoto}
+              alt=""
+              aria-hidden="true"
+              width={1536}
+              height={1024}
+              loading="eager"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_25%] opacity-50"
+            />
+          ) : (
+            <SportEditorialBanner sport={hub?.sport ?? "Multi-sport"} city={hub?.city} variant="hero" />
+          );
+        })()}
         <div
           className="absolute inset-0"
           style={{ background: "linear-gradient(to right, var(--mi-navy) 0%, rgba(var(--mi-navy-rgb), 0.85) 55%, rgba(var(--mi-navy-rgb), 0.30) 100%)" }}
@@ -164,11 +243,17 @@ export function EventHubPage() {
         />
         <div className="pv-wrap relative py-[52px] pb-9">
           <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-white/70">
-            {/* M13: the text "←" glyph half-clipped at the 390px left edge —
-                a real icon with its own box, never a bare glyph. */}
-            <Link href="/events" className="inline-flex items-center gap-1.5 text-white/70 underline decoration-white/40 underline-offset-2 hover:text-white">
-              <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> All events
+            <Link href={localEntry ? "/local-events" : "/events"} className="inline-flex items-center gap-1.5 text-white/70 underline decoration-white/40 underline-offset-2 hover:text-white">
+              <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {localEntry ? "All local events" : "All events"}
             </Link>
+            {localEntry?.kind === "city" && localEntry.state && (
+              <>
+                {" · "}
+                <Link href={`/local-events/state/${slugify(localEntry.state)}`} className="text-white/80 underline decoration-white/40 underline-offset-2 hover:text-white">
+                  {localEntry.state}
+                </Link>
+              </>
+            )}
             {" · "}India Sports Events 2026–27
           </p>
           {directoryLoading ? (
@@ -182,7 +267,7 @@ export function EventHubPage() {
             <>
               <h1 className="pv-h1 mt-3 text-white">{title}</h1>
               <p className="mt-3 max-w-[34rem] text-base leading-relaxed text-[var(--mi-navy-soft)]">{description}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2" data-nosnippet>
                 {metaChips.map((chip) => (
                   <span
                     key={chip}
@@ -217,7 +302,42 @@ export function EventHubPage() {
           from any hub, and a visitor can narrow (or widen) from here.
           v1.4.60: only focused hubs are linked (see linked* above);
           a row with no focused target hides itself. */}
-      {valid && (
+      {valid && localEntry && localSummary && (
+        <section aria-label="Browse related local hubs" className="pv-wrap pv-section">
+          <div className="space-y-3">
+            {localEntry.kind === "state" && (
+              (() => {
+                const stateCities = localSummary.cities.filter((c) => c.state?.toLowerCase() === localEntry.name.toLowerCase());
+                if (!stateCities.length) return null;
+                return (
+                  <div>
+                    <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--mi-muted)]">Top cities in {localEntry.name}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {stateCities.map((c) => (
+                        <Link key={c.slug} href={c.path} className="rounded-full border border-[var(--mi-events-line)] bg-white px-3 py-1.5 text-xs font-bold text-[var(--mi-ink)] transition-colors hover:border-[var(--mi-saffron-ui)] hover:text-[var(--mi-saffron-text)]">
+                          {c.name} ({c.events.length})
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()
+            )}
+            <div>
+              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--mi-muted)]">Featured events in {localEntry.name}</p>
+              <div className="flex flex-wrap gap-2">
+                {localEntry.events.slice(0, 10).map((ev) => (
+                  <Link key={ev.event_id} href={eventCanonicalPath(ev)} className="rounded-full border border-[var(--mi-events-line)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--mi-ink)] transition-colors hover:border-[var(--mi-saffron-ui)] hover:text-[var(--mi-saffron-text)]">
+                    {ev.event_name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {valid && !localEntry && hub && (
         <section aria-label="Browse related hubs" className="pv-wrap pv-section">
           <div className="space-y-3">
             {hub!.sport === undefined && linkedSports.length > 0 && (

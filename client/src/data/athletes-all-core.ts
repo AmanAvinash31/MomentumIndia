@@ -41,6 +41,7 @@
  * count. `verification_status` is data, not display copy: no "needs-check"
  * label may appear in visitor-facing strings built from this module.
  */
+import { cleanSportLabel } from "@shared/events-directory";
 import type { Person } from "./index";
 
 export interface RosterAthlete {
@@ -87,7 +88,7 @@ export interface RosterCounts {
 
 /** Split a ";"-separated sport list into its parts. */
 export const sportsList = (r: RosterAthlete): string[] =>
-  r.sport ? r.sport.split(";").map((s) => s.trim()).filter(Boolean) : [];
+  r.sport ? r.sport.split(";").map((s) => cleanSportLabel(s)).filter(Boolean) : [];
 
 /**
  * Resolved primary sport (see header). `siteSport` is the site Person's
@@ -112,7 +113,7 @@ export const allSports = (r: RosterAthlete, siteSport?: string): string[] => {
   const out: string[] = [];
   const seen = new Set<string>();
   const push = (s: string) => {
-    const t = s.trim();
+    const t = cleanSportLabel(s);
     if (!t) return;
     const key = t.toLowerCase();
     if (!seen.has(key)) {
@@ -137,7 +138,8 @@ export const allSports = (r: RosterAthlete, siteSport?: string): string[] => {
  */
 export const mergedAthleteSports = (m: MergedAthlete): string[] => {
   if (m.roster) return allSports(m.roster, m.sport);
-  return m.sport ? [m.sport] : [];
+  const sp = cleanSportLabel(m.sport);
+  return sp ? [sp] : [];
 };
 
 /**

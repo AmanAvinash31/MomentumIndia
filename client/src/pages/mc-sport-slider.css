@@ -1,0 +1,76 @@
+/* Slim sport-filter row (v1.4.208; ample spacing v1.4.206).
+ *
+ * Aman felt the 53-sport paged slider redundant next to the trend
+ * filter and a ~21-card board, and chose slimming over removal:
+ * ALL first, then only the sports with a derived board card right
+ * now, in palette order, in one horizontally scrollable row. No
+ * paging arrows, no "Page 1 of 11", no zero-count dimmed sports.
+ * The glossy bubble styling, counts, follow stars and rings are
+ * untouched — this sheet only lays the row out around them.
+ *
+ * v1.4.206 ample spacing is kept: row gap 28px and ALL-to-row gap
+ * 28px on desktop; on phones row gap 10px and ALL-to-row 12px,
+ * with 52px sport bubbles and a 48px ALL bubble, so every tap
+ * target stays above the 44px floor.
+ *
+ * Edges use inset box-shadow, never border (match-centre.css
+ * convention: the global sheet forces border-color transparent).
+ * Colours are the --mc-* tokens, so light and dark both work. */
+.mc-sport-row { flex-wrap: wrap; }
+.mc-sport-row-main { display: flex; align-items: center; gap: 28px; flex: 1 1 0; min-width: 0; }
+.mc-sport-row-track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 6px 4px 26px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.mc-sport-row-track::-webkit-scrollbar { display: none; }
+.mc-sport-row-track .mc-orb-wrap { flex: none; width: 84px; display: flex; justify-content: center; }
+.mc-sport-row-track .mc-orb { width: 76px; height: 76px; flex: none; }
+/* The row wraps are wider than the bubble, so the ring / fresh dot /
+ * follow star — all positioned against the wrap — are re-anchored
+ * to the centred bubble instead of the wrap edge. (The count badge
+ * and code sit inside the button, so they need no override.) */
+.mc-sport-row-track .mc-orb-ring {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: 86px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.mc-sport-row-track .mc-orb-marks { left: calc(50% - 38px); }
+.mc-sport-row-track .mc-orb-follow { right: auto; left: calc(50% + 38px - 19px); }
+
+/* Below 720px the longest names ("Table tennis") would collide on
+ * one line, so names wrap. */
+@media (max-width: 720px) {
+  .mc-sport-row .mc-orb-name { white-space: normal; width: 64px; text-align: center; line-height: 1.15; }
+}
+
+/* Below 600px the title takes its own top row (description hidden),
+ * the ALL bubble shrinks and its name hides (it would collide with
+ * the first row bubble's name), sport bubbles are 52px in 60px
+ * wraps, and the count badge scales down with the bubbles. */
+@media (max-width: 600px) {
+  .mc-sport-row .mc-sportfield-title { flex: 1 1 100%; width: auto; padding-left: 0; }
+  .mc-sport-row .mc-sportfield-title span,
+  .mc-sport-row .mc-sportfield-title strong { display: inline; }
+  .mc-sport-row .mc-sportfield-title em { display: none; }
+  .mc-sport-row-main { gap: 12px; }
+  .mc-sport-row-track { gap: 10px; padding: 6px 2px 26px; }
+  .mc-sport-row-track .mc-orb-wrap { width: 60px; }
+  .mc-sport-row-track .mc-orb { width: 52px; height: 52px; }
+  .mc-sport-row-track .mc-orb-ring { width: 62px; }
+  .mc-sport-row-track .mc-orb-marks { left: calc(50% - 26px); }
+  .mc-sport-row-track .mc-orb-follow { left: calc(50% + 26px - 19px); }
+  .mc-sport-row-main > .mc-orb-wrap .mc-orb { width: 48px; height: 48px; }
+  .mc-sport-row-main > .mc-orb-wrap .mc-orb-name { display: none; }
+  .mc-sport-row .mc-orb-count { min-width: 16px; height: 16px; font-size: 10px; }
+  .mc-sport-row .mc-orb-name { width: 56px; font-size: 9.5px; }
+}

@@ -84,15 +84,16 @@ describe("v1.4.75 — 50-tester QA fixes (B56, B46, B54, M16)", () => {
     expect(read("client/src/mi-site-v18.css")).toContain("footer.mi-site-v18.site{margin-top:44px;");
   });
 
-  it("B54: the site footer clears the 56px bottom nav below lg and adds no padding at lg+", () => {
+  it("B54: the site footer clears the bottom nav below lg and adds no padding at lg+ (v1.4.203: 96px for the tab bar)", () => {
     const site = read("client/src/components/site.tsx");
     // Only the footer's bottom spacing is touched: the footer element
-    // carries 72px bottom padding (56px nav + 16px clearance) below lg.
-    expect(site).toContain('<footer className="site mi-site-v18 pb-[72px] lg:pb-0">');
-    // The breakpoint matches the MobileTabBar, which renders lg:hidden.
-    const nav = read("client/src/components/mobile-nav.tsx");
+    // carries 96px bottom padding below lg (v1.4.203 tab bar: 68px
+    // tall at a 14px offset = 82px, + 14px clearance).
+    expect(site).toContain('<footer className="site mi-site-v18 pb-[96px] lg:pb-0">');
+    // The breakpoint matches the tab bar, which renders lg:hidden.
+    const nav = read("client/src/components/tab-bar.tsx") + read("client/src/lib/tab-bar-203.ts");
     expect(nav).toContain("lg:hidden");
-    expect(nav).toContain("grid grid-cols-5 h-14");
+    expect(nav).toContain("mi-203-pill");
     // The toggle itself and the header/nav are untouched.
     expect(site).toContain('data-testid="button-lite"');
     expect(site).toContain("<b className=\"block\">Lite mode</b>");
@@ -108,6 +109,6 @@ describe("v1.4.75 — 50-tester QA fixes (B56, B46, B54, M16)", () => {
       '<div className="mi2030-foot"><div className="mi2030-wrap">Momentum India Research &amp; Intelligence · Research cut-off 13 November 2026 · All proposed targets are scenarios, not forecasts or commitments.</div></div>',
     );
     // The standard site footer is untouched and still the page's one footer.
-    expect(read("client/src/components/site.tsx")).toContain('<footer className="site mi-site-v18 pb-[72px] lg:pb-0">');
+    expect(read("client/src/components/site.tsx")).toContain('<footer className="site mi-site-v18 pb-[96px] lg:pb-0">');
   });
 });

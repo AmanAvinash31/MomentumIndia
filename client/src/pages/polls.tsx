@@ -41,7 +41,6 @@ import {
   LA28_POLL,
   LA28_POLL_MATCH,
   POLL_FILTERS,
-  activePollCount,
   formatClosedDate,
   formatShareOneDecimal,
   isEventPollClosed,
@@ -134,6 +133,10 @@ export default function PollsPage() {
 
   const { data, isLoading, isError, refetch } = useQuery<{
     polls: ApiPoll[];
+    /** v1.4.189 (#24): the server's real-poll count — demo event
+        polls are rendered client-side and are never counted here. */
+    active_real_polls?: number;
+    demo_polls?: number;
   }>({
     queryKey: ["/api/fan/polls"],
     queryFn: async () => (await apiRequest("GET", "/api/fan/polls")).json(),
@@ -217,7 +220,14 @@ export default function PollsPage() {
   // join the archive. Standing polls (featured, LA28) never close here.
   const liveEventPolls = EVENT_POLLS.filter((p) => !isEventPollClosed(p.endDate));
   const closedEventPolls = EVENT_POLLS.filter((p) => isEventPollClosed(p.endDate));
-  const activeCount = activePollCount(liveEventPolls.length);
+  // v1.4.189 (#24): the hero "Active polls" count is the server's
+  // active_real_polls (2 — the featured poll and the LA 2028 poll).
+  // The demo event polls are illustrative and are never counted as
+  // active polls; the old sum added the open demo polls on top.
+  // While the fetch is in flight the stat shows "…" like the votes
+  // stat beside it; activePollCount() in data/polls.ts is kept for
+  // its unit tests but no longer drives this count.
+  const activeCount = data?.active_real_polls;
 
   const gridCards: (
     | { kind: "event"; poll: EventPoll }
@@ -295,17 +305,17 @@ export default function PollsPage() {
           <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-wrap gap-2.5">
               <div className="min-w-[125px] rounded-xl border border-white/10 bg-white/[0.055] px-4 py-3">
-                <strong className="block text-[22px] leading-[1.2]">{activeCount}</strong>
+                <strong className="block text-[22px] leading-[1.2]">{activeCount ?? "…"}</strong>
                 <span className="text-[11px] text-[#9fb0c7]">Active polls</span>
               </div>
               <div className="min-w-[125px] rounded-xl border border-white/10 bg-white/[0.055] px-4 py-3">
                 <strong className="block text-[22px] leading-[1.2]">
-                  {isLoading ? "…" : realTotal.toLocaleString("en-IN")}
+                  {isLoading ? "…" : (Number(realTotal ?? 0) || 0).toLocaleString("en-IN")}
                 </strong>
                 <span className="text-[11px] text-[#9fb0c7]">Real votes on the two site polls</span>
               </div>
               <div className="min-w-[125px] rounded-xl border border-white/10 bg-white/[0.055] px-4 py-3">
-                <strong className="block text-[22px] leading-[1.2]">08</strong>
+                <strong className="block text-[22px] leading-[1.2]">8</strong>
                 <span className="text-[11px] text-[#9fb0c7]">Sports covered</span>
               </div>
             </div>
@@ -441,7 +451,7 @@ export default function PollsPage() {
               <div className="rounded-[18px] border border-[#294365] bg-[#122743] p-5">
                 <p className="text-[10px] font-extrabold tracking-[1.4px] text-[#9fb0c7]">COMMUNITY PARTICIPATION</p>
                 <p className="mt-[7px] text-[32px] font-extrabold leading-none text-[#ff9254]">
-                  {isLoading ? "…" : featuredTotalShown.toLocaleString("en-IN")}
+                  {isLoading ? "…" : (Number(featuredTotalShown ?? 0) || 0).toLocaleString("en-IN")}
                 </p>
                 <h4 className="mt-[7px] text-[16px] font-bold">voices and counting</h4>
                 <p className="mt-1 text-[12px] text-[#a8b7cb]">Every vote adds to the conversation. Real votes on this poll.</p>
@@ -551,7 +561,7 @@ export default function PollsPage() {
               <span className="text-[10px] text-[#a8b7cb]">Options debated</span>
             </div>
             <div className="flex-1 rounded-xl bg-white/5 p-[14px]">
-              <strong className="block text-[22px]">{isLoading ? "…" : featuredTotalShown.toLocaleString("en-IN")}</strong>
+              <strong className="block text-[22px]">{isLoading ? "…" : (Number(featuredTotalShown ?? 0) || 0).toLocaleString("en-IN")}</strong>
               <span className="text-[10px] text-[#a8b7cb]">Votes recorded</span>
             </div>
           </div>
@@ -806,7 +816,7 @@ function La28Card({
       <p className="mb-3 text-[11px] text-[#9fb0c7]">{LA28_POLL.closeLine}</p>
       <div className="flex items-center justify-between text-[11px] text-[#a8b7cb]">
         <span>
-          <strong className="text-white">{loading ? "…" : total.toLocaleString("en-IN")}</strong> real votes
+          <strong className="text-white">{loading ? "…" : (Number(total ?? 0) || 0).toLocaleString("en-IN")}</strong> real votes
         </span>
         <button type="button" onClick={onToggle} className="bg-none p-0 font-extrabold text-[#ff9a65]" aria-expanded={open}>
           {open ? "Hide poll ↑" : "View poll ↗"}

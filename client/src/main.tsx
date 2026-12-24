@@ -3,6 +3,14 @@ import App from "./App";
 import { ErrorBoundary } from "./components/error-boundary";
 import "./fonts.css";
 import "./index.css";
+// v1.4.184 §3: the premium layer loads AFTER the base stylesheet so
+// its component classes win over base rules; fonts stay first so
+// @font-face is registered before any text renders.
+import "./mi-premium.css";
+// Momentum India V3.0: unified editorial, interaction and responsive quality layer.
+import "./mi-v3.css";
+// V3.0 editorial refinement: calmer spacing and more legible typography.
+import "./mi-v3-editorial.css";
 import { initWebVitals } from "./lib/vitals";
 
 // Initialize anonymous web vitals beaconing — after the first paint, never
@@ -29,13 +37,13 @@ if (typeof window !== "undefined" && "serviceWorker" in navigator) {
 
 // The production server injects window.__MI_PATH__ and serves real paths (/news/...).
 // Static previews (no server) fall back to hash addresses (#/news/...).
-export const PATH_MODE = typeof window !== "undefined" && !!(window as any).__MI_PATH__;
+export const PATH_MODE = typeof window !== "undefined" && (Boolean((window as any).__MI_PATH__) || /^https?:$/i.test(window.location.protocol));
 
 if (PATH_MODE) {
   // Old shared links like /#/news/story move to /news/story.
   if (window.location.hash.startsWith("#/")) window.history.replaceState(null, "", window.location.hash.slice(1) || "/");
 } else if (!window.location.hash) {
-  window.location.hash = "#/";
+  // keep path-based routing without forcing #/
 }
 
 createRoot(document.getElementById("root")!).render(

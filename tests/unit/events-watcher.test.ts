@@ -252,17 +252,18 @@ describe("verified-events import mapping", () => {
     for (const m of mapped) counts[m.verification_status] = (counts[m.verification_status] || 0) + 1;
     // v1.4.141 re-tag (rubric: two independent sources AND an official
     // URL): 136 of the 328 CROSS-VERIFIED rows were honestly downgraded.
-    expect(counts["CROSS-VERIFIED"]).toBe(248);
-    expect(counts["CONFIRMED"]).toBe(231);
+    expect(counts["CROSS-VERIFIED"]).toBe(243); // v4.0.12 downgrades
+    expect(counts["CONFIRMED"]).toBe(236); // v4.0.12
     // 246 rows still have no coordinates (v1.4.141 enriched 127 from
     // CITY_COORDS; the v1.4.146 fold adds 85 more city-coordinated rows
     // to the 2026 file; the rest stay null, never invented).
-    expect(log.defaultedCoordinates.length).toBe(246);
+    expect(log.defaultedCoordinates.length).toBe(261); // v4.0.12 seed corrections: 261 rows carry no coordinates (null lat/lng in JSON)
     // follow_or_participate IS imported since v1.3.45 (it drives the going
     // rule); merged_from / notes are still JSON-only and never leak in.
     const tagCounts: Record<string, number> = {};
     for (const m of mapped) tagCounts[String(m.follow_or_participate)] = (tagCounts[String(m.follow_or_participate)] || 0) + 1;
-    expect(tagCounts).toEqual({ follow: 275, both: 124, participate: 80 });
+    // v4.0.5: v-315 postponed, lane both -> follow (276/123/80).
+    expect(tagCounts).toEqual({ follow: 300, both: 113, participate: 66 }); // v4.0.12 lane corrections (canEnter both+participate = 179)
     expect(log.unmappedFollowOrParticipate).toHaveLength(0);
     expect((mapped[0] as any).merged_from).toBeUndefined();
     expect((mapped[0] as any).notes).toBeUndefined();

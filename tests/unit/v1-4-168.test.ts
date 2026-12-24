@@ -133,10 +133,14 @@ describe("v1.4.168 — fix B: breadcrumb stripe removed, both pages", () => {
     expect(seo).toContain('"@type": "BreadcrumbList"');
   });
 
-  it("the crumbs data itself is untouched (only the rendering hides)", () => {
+  it("the crumbs data points at /legacy (only the rendering hides)", () => {
+    // /medals removal: both Games pages' crumbs are now the single
+    // Legacy crumb; the old Medal history /medals crumbs are gone.
     const clientSeo = read("client/src/lib/seo.ts");
-    expect(clientSeo).toContain('[["Medal history", "/medals"], ["Asian Games", "/medals/asian-games"]');
-    expect(clientSeo).toContain('[["Medal history", "/medals"], ["Commonwealth Games", "/medals/commonwealth"]');
+    expect(clientSeo.match(/crumbs: \[\["Legacy", "\/legacy"\]\]/g)).toHaveLength(2);
+    expect(clientSeo).not.toContain('["Medal history", "/medals"]');
+    expect(clientSeo).not.toContain('["Asian Games", "/medals/asian-games"]');
+    expect(clientSeo).not.toContain('["Commonwealth Games", "/medals/commonwealth"]');
   });
 });
 

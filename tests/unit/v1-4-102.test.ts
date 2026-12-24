@@ -49,8 +49,10 @@ describe("v1.4.102 — A2 + B3: the two redirect targets", () => {
     expect(map.get("/live")).toBe("/match-centre");
   });
 
-  it("/medals-table goes to the medals overview, not one Games' table", () => {
-    expect(map.get("/medals-table")).toBe("/medals");
+  it("/medals-table goes to /legacy, not one Games' table", () => {
+    // /medals is removed; the medal history lives on /legacy now.
+    expect(map.get("/medals-table")).toBe("/legacy");
+    expect(map.get("/medals")).toBe("/legacy");
   });
 
   it("no LEGACY target is itself a removed page", () => {

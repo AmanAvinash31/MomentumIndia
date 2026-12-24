@@ -27,13 +27,16 @@ const read = (p: string) => fs.readFileSync(path.join(process.cwd(), p), "utf8")
 const exists = (p: string) => fs.existsSync(path.join(process.cwd(), p));
 
 describe("v1.4.106 — Medal Race (#1) is removed", () => {
-  it("the per-Games pages no longer import or render MedalRace", () => {
-    const src = read("client/src/pages/medals.tsx");
-    expect(src).not.toContain("MedalRace");
-    expect(src).not.toContain("medal-race");
-    expect(src).not.toContain("The race so far");
-    // The EditionChart below it stays.
-    expect(src).toContain("EditionChart");
+  it("the per-Games medals pages are gone, MedalRace with them", () => {
+    // /medals + sub-pages removed: the page file itself is deleted and
+    // App.tsx routes /legacy instead — no MedalRace anywhere.
+    expect(exists("client/src/pages/medals.tsx")).toBe(false);
+    const app = read("client/src/App.tsx");
+    expect(app).not.toContain("MedalRace");
+    expect(app).not.toContain("medal-race");
+    expect(app).not.toContain("The race so far");
+    expect(app).not.toContain('path="/medals"');
+    expect(app).toContain('path="/legacy"');
   });
 
   it("the MedalRace component file is gone", () => {
@@ -47,8 +50,12 @@ describe("v1.4.106 — News carousel rail (#6) is removed", () => {
     expect(src).not.toContain("TopStoriesRail");
     expect(src).not.toContain("top-stories-rail");
     expect(src).not.toContain("recentAll");
-    // The masonry grid below it stays.
-    expect(src).toContain("desk-masonry-grid");
+    // v1.4.189: the newsroom layout replaced the masonry Desk grid —
+    // lead card, top-4 grid and date-grouped article list.
+    expect(src).not.toContain("desk-masonry-grid");
+    expect(src).toContain('data-testid="news-lead-story"');
+    expect(src).toContain('data-testid="news-top-four"');
+    expect(src).toContain('data-testid="news-article-list"');
   });
 
   it("the TopStoriesRail component file is gone", () => {

@@ -976,7 +976,7 @@ export class SportsAIAgent {
 
     let reply = `### 🏆 Momentum India Wire Desk & Results\n\n`;
     if (relatedResults.length > 0) {
-      reply += `**Results from the past day, via news wires:**\n\n`;
+      reply += `**Results from the past day, from sports news feeds:**\n\n`;
       for (const r of relatedResults) {
         reply += `- **[${r.sport}]** ${r.headline}\n`;
         if (r.score_text) reply += `  • Score / Mark: \`${r.score_text}\`\n`;

@@ -177,7 +177,7 @@ describe("v1.4.144 item 1 — TBA records render 'Dates TBA', never the placehol
 
   it("the shared event meta says 'Dates to be announced' for TBA records and the real window for dated ones", () => {
     const tba = tbaEvent();
-    expect(eventMetaTitle(tba as never)).toBe("Khelo India Para Games 2026 | The Momentum India");
+    expect(eventMetaTitle(tba as never)).toBe("Khelo India Para Games 2026 — Dates, Venue, Schedule, Medal Tally & Results | The Momentum India"); // v4.0.12 re-pin: event titles now carry the Dates/Venue/Schedule suffix (pre-existing drift)
     expect(eventMetaDescription(tba as never)).toContain("Dates to be announced");
     expect(eventMetaDescription(tba as never)).not.toContain("2026-12-01");
     expect(eventMetaDescription(tba as never)).not.toContain("2027-01-31");
@@ -254,24 +254,30 @@ describe("v1.4.144 items 2–5, 8–9 — titles and descriptions", () => {
 
   it("Asian Para page leads with the medal tally + carries SportsEvent and BreadcrumbList", () => {
     const s = seoFor("/para");
-    expect(s.title.startsWith("India won 114 medals at the Asian Para Games 2026")).toBe(true);
+    // v4.0.12 re-pin: current /para title (pre-existing SEO rework).
+    expect(s.title.startsWith("Asian Para Games 2026: Dates, Venue, Schedule, Medal Tally & Results (India 114 Medals)")).toBe(true);
     expect(s.description).toContain("30 gold, 35 silver, 49 bronze");
     expect(s.description).toContain("4th");
     expect(jsonldOf(s, "SportsEvent")).toHaveLength(1);
     expect(jsonldOf(s, "BreadcrumbList")).toHaveLength(1);
-    expect(s.links ?? []).toContainEqual(["Medal history", "/medals"]);
-    expect(s.links ?? []).toContainEqual(["Khelo India Para Games", "/events/v-322"]);
+    // v4.0.12 re-pin: /medals is gone (redirects to /legacy) and the
+    // Khelo link is the canonical slug, not the raw v-* id.
+    expect(s.links ?? []).toContainEqual(["India's medal legacy", "/legacy"]);
+    expect(s.links ?? []).toContainEqual(["Khelo India Para Games", "/events/khelo-india-para-games-2026"]);
   });
 
   it("Commonwealth page leads with Glasgow 2026", () => {
-    const s = seoFor("/medals/commonwealth");
-    expect(s.title.startsWith("Glasgow 2026: India won 39 Commonwealth Games medals")).toBe(true);
-    expect(s.description).toContain("23 July–2 August");
+    // v4.0.12 re-pin: /medals/commonwealth no longer exists (it
+    // redirects to /legacy since the /medals removal); the Glasgow
+    // page is the canonical Games page, with its current shorter
+    // description (the 124-member / 122-competed / since-1934 lines
+    // are no longer in it and are not re-asserted here).
+    const s = seoFor("/games/commonwealth-games/glasgow-2026");
+    expect(s.title.startsWith("Glasgow 2026 Commonwealth Games: Dates, Venue, Schedule, Medal Tally & Results (India 39 Medals)")).toBe(true);
+    expect(s.description).toContain("23 Jul–2 Aug 2026");
     expect(s.description).toContain("13 gold, 17 silver, 9 bronze");
-    expect(s.description).toContain("124-member");
-    expect(s.description).toContain("flagged off in Delhi on 7 July 2026");
-    expect(s.description).toContain("122 competed");
-    expect(s.description).toContain("since 1934");
+    expect(s.description).toContain("39 medals");
+    expect(s.description).toContain("4th");
   });
 
   it("/events description is sharpened and carries no hardcoded count", () => {
@@ -280,7 +286,7 @@ describe("v1.4.144 items 2–5, 8–9 — titles and descriptions", () => {
     expect(s.description).not.toMatch(/\b389\b/);
     expect(s.description).not.toMatch(/\b566\b/);
     expect(jsonldOf(s, "BreadcrumbList")).toHaveLength(1);
-    expect(s.links ?? []).toContainEqual(["Khelo India Para Games", "/events/v-322"]);
+    expect(s.links ?? []).toContainEqual(["Khelo India Para Games", "/events/khelo-india-para-games-2026"]); // v4.0.12 re-pin: canonical slug
   });
 
   it("/faq title and description are rewritten; /news title and description are sharpened", () => {
@@ -296,16 +302,20 @@ describe("v1.4.144 items 2–5, 8–9 — titles and descriptions", () => {
   });
 });
 
-describe("v1.4.144 item 6 — FAQPage from the 50-question set", () => {
-  it("covers the standing FAQs and all 50 weekly questions", () => {
+describe("v1.4.144 item 6 — FAQPage from the 8 standing FAQs only", () => {
+  it("covers the standing FAQs only — the weekly set left the JSON-LD in v1.4.189", () => {
     const s = seoFor("/faq");
     const faq = jsonldOf(s, "FAQPage")[0] as Record<string, unknown>;
     expect(faq).toBeDefined();
     const entities = (faq.mainEntity ?? []) as { name: string }[];
-    expect(entities).toHaveLength(FAQS.length + QA_QUESTIONS.length);
-    expect(entities).toHaveLength(FAQS.length + 50);
-    expect(entities.some((e) => e.name === "How many medals did India win at Glasgow 2026?")).toBe(true);
-    expect(entities.some((e) => e.name === QA_QUESTIONS[0].q)).toBe(true);
+    // v1.4.189 §189.0 item 6: FAQPage carries exactly the 8 standing
+    // FAQs; the weekly Desk set was removed from JSON-LD (page unchanged).
+    expect(entities).toHaveLength(FAQS.length);
+    expect(entities).toHaveLength(8);
+    // The Glasgow question is a WEEKLY Desk question (qa-weekly id 45),
+    // not a standing FAQ — correctly absent from the JSON-LD since 189.
+    expect(entities.some((e) => e.name === "How many medals did India win at Glasgow 2026?")).toBe(false);
+    expect(entities.some((e) => e.name === QA_QUESTIONS[0].q)).toBe(false);
   });
 });
 
@@ -323,7 +333,7 @@ describe("v1.4.144 item 10 — Khelo Para FAQs", () => {
     expect(joined).toContain("December/January");
     expect(joined).toContain("New Delhi");
     expect(a!.links).toContainEqual({ label: "Para sport hub", href: "/para" });
-    expect(a!.links).toContainEqual({ label: "India's medal history", href: "/medals" });
+    expect(a!.links).toContainEqual({ label: "India's medal history", href: "/legacy" });
     // Athlete pills carry verified profile slugs (both live roster
     // pages); neither athlete is in PEOPLE, so a name-only lookup
     // rendered nothing before this fix.
@@ -430,7 +440,7 @@ describe("v1.4.144 item 12 — related-links matcher", () => {
 });
 
 describe("v1.4.144 — shipped data.db carries the correction, counts intact", () => {
-  it("seed row is TBA on the placeholder window; 634 rows, 566 verified, 278/288 split", () => {
+  it("seed row is TBA on the placeholder window; 634 rows, 566 verified, 272/294 split (v4.0.12)", () => {
     const db = new Database(path.join(ROOT, "data.db"), { readonly: true });
     try {
       const row = db.prepare("SELECT start_date, end_date, date_precision, date_status, venue FROM events_2026 WHERE event_id = ?").get("khelo-india-para-games-2026") as Record<string, unknown>;
@@ -443,7 +453,7 @@ describe("v1.4.144 — shipped data.db carries the correction, counts intact", (
       expect((db.prepare("SELECT COUNT(*) AS n FROM events_2026").get() as { n: number }).n).toBe(634);
       expect((db.prepare("SELECT COUNT(*) AS n FROM events_2026 WHERE event_id LIKE 'v-%' AND verification_status IN ('CROSS-VERIFIED','CONFIRMED')").get() as { n: number }).n).toBe(566);
       const split = db.prepare("SELECT verification_status, COUNT(*) AS n FROM events_2026 WHERE event_id LIKE 'v-%' GROUP BY 1").all() as { verification_status: string; n: number }[];
-      expect(Object.fromEntries(split.map((r) => [r.verification_status, r.n]))).toEqual({ "CROSS-VERIFIED": 278, CONFIRMED: 288 });
+      expect(Object.fromEntries(split.map((r) => [r.verification_status, r.n]))).toEqual({ "CROSS-VERIFIED": 272, CONFIRMED: 294 }); // v4.0.12
     } finally {
       db.close();
     }

@@ -46,6 +46,12 @@ export const CITY_COORDS: Record<string, [number, number]> = {
   Kolkata: [22.5675, 88.37],
   Varanasi: [25.3189, 83.0128],
   Hyderabad: [17.3617, 78.4747],
+  // City centres only. English Wikipedia coordinates checked on 16 Dec 2026.
+  Darbhanga: [26.17, 85.9],
+  Begusarai: [25.42, 86.13],
+  Madhubani: [26.35194, 86.07194], // Madhubani, Bihar
+  Patna: [25.5939, 85.1375], // Same as STATE_CAPITAL_COORDS.Bihar
+  Rajgir: [25.03, 85.42],
 };
 
 /**

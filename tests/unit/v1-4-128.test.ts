@@ -102,15 +102,17 @@ describe("v1.4.128 — live-data ground truth (26 Nov 2026 snapshot)", () => {
     expect(loadRealHubEvents()).toHaveLength(566);
   });
 
-  it("Insights computed from live data: Total 566, Live now 12, This week 28, Top sport Athletics 129", () => {
+  it("Insights computed from live data: Total 566, Live now 13, This week 30, Top sport Athletics 124 (v4.0.12)", () => {
     const events = loadRealHubEvents();
     const insights = computeHubInsights(events, TODAY);
     expect(insights.total).toBe(566);
-    expect(insights.live).toBe(12);
-    expect(insights.week).toBe(28);
+    expect(insights.live).toBe(13); // v4.0.12
+    // v4.0.5: v-339 tentative window now starts 1 Dec 2026, inside
+    // the snapshot week from 26 Nov (28 -> 29).
+    expect(insights.week).toBe(30); // v4.0.12
     expect(insights.top).toEqual([
-      ["Athletics", 129],
-      ["Running", 38],
+      ["Athletics", 124], // v4.0.12 // v4.0.10: v-034 Running
+      ["Running", 43], // v4.0.12
       ["Cricket", 30],
     ]);
   });
@@ -118,7 +120,7 @@ describe("v1.4.128 — live-data ground truth (26 Nov 2026 snapshot)", () => {
   it("hero meta is computed from live data, never hardcoded", () => {
     const events = loadRealHubEvents();
     const meta = hubHeroMeta(events);
-    expect(meta).toEqual({ total: 566, sports: 86, states: 36 });
+    expect(meta).toEqual({ total: 566, sports: 86, states: 36 }); // v4.0.12: back to 36 after v-188/v-206/v-224 state null
     const page = read("client/src/pages/events.tsx");
     expect(page).toContain("hubHeroMeta(hubEvents)");
     expect(page).not.toContain("389 events ·");
@@ -134,12 +136,12 @@ describe("v1.4.128 — live-data ground truth (26 Nov 2026 snapshot)", () => {
 });
 
 describe("v1.4.128 — AI search + verified queries", () => {
-  it("'Women's cricket in Maharashtra' → 4", () => {
+  it("'Women's cricket in Maharashtra' → 3 (v4.0.12)", () => {
     const events = loadRealHubEvents();
     const vocab = buildHubVocabulary(events);
     const parsed = parseHubQuery("Women's cricket in Maharashtra", vocab);
     const results = filterHubEvents(events, parsed, TODAY);
-    expect(results).toHaveLength(4);
+    expect(results).toHaveLength(3); // v4.0.12
     for (const e of results) {
       expect(e.sport).toBe("Cricket");
       expect(e.state).toBe("Maharashtra");
@@ -158,13 +160,14 @@ describe("v1.4.128 — AI search + verified queries", () => {
     expect(results[0].name).toContain("Syed Modi");
   });
 
-  it("'Events closing soon' → 3", () => {
+  it("'Events closing soon' → 2", () => {
     const events = loadRealHubEvents();
     const vocab = buildHubVocabulary(events);
     const parsed = parseHubQuery("Events closing soon", vocab);
     expect(parsed.registration).toEqual(["Closing soon"]);
     const results = filterHubEvents(events, parsed, TODAY);
-    expect(results).toHaveLength(3);
+    // v4.0.5: v-315 postponed, its 1 Dec deadline cleared (3 -> 2).
+    expect(results).toHaveLength(2);
     for (const e of results) expect(e.registration).toBe("Closing soon");
   });
 
@@ -194,7 +197,7 @@ describe("v1.4.128 — AI search + verified queries", () => {
     const events = loadRealHubEvents();
     const vocab = buildHubVocabulary(events);
     expect(vocab.sports).toHaveLength(86);
-    expect(vocab.states).toHaveLength(38); // 37 host regions + "Not published"
+    expect(vocab.states).toHaveLength(38); // v4.0.12: 36 Indian + Chungcheong + "Not published"
     const page = read("client/src/pages/events.tsx");
     expect(page).toContain("buildHubVocabulary(hubEvents)");
     // v1.4.133: the sport chip tiles are GONE (replaced by the row
@@ -221,7 +224,7 @@ describe("v1.4.128 — relevance ranking and sorts", () => {
       parsedQuery: parsed,
       filters: parsed,
     });
-    expect(ranked).toHaveLength(4);
+    expect(ranked).toHaveLength(3); // v4.0.12
     // Every result matches all three intent dimensions here, so the
     // tie-break is earliest start — and no result outranks another on
     // score. The ranking is stable and score-ordered:
@@ -325,8 +328,8 @@ describe("v1.4.128 — shared filters across views", () => {
     // the filtered total — the map shows the same set as Discover.
     const map = resolveHubMapPoints(filtered, vocab);
     expect(map.points.length + map.unplotted.length).toBe(filtered.length);
-    expect(map.points.length).toBe(26);
-    expect(map.unplotted.length).toBe(4);
+    expect(map.points.length).toBe(24); // v4.0.12
+    expect(map.unplotted.length).toBe(6); // v4.0.12
   });
 
   it("the page wires all three views to the one filtered + sorted list", () => {

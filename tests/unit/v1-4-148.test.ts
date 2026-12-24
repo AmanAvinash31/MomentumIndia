@@ -122,7 +122,10 @@ describe("v1.4.148 — FAQPage JSON-LD and the weekly set", () => {
     const faq = jsonldOf(s, "FAQPage")[0] as Record<string, unknown>;
     expect(faq).toBeDefined();
     const entities = (faq.mainEntity ?? []) as { name: string; acceptedAnswer: { text: string } }[];
-    expect(entities).toHaveLength(FAQS.length + 50);
+    // v1.4.189 §189.0 item 6: the weekly Desk set left the JSON-LD —
+    // exactly the 8 standing FAQs remain.
+    expect(entities).toHaveLength(FAQS.length);
+    expect(entities).toHaveLength(8);
     for (const [q, a] of BRAND) {
       const hit = entities.find((e) => e.name === q);
       expect(hit).toBeDefined();

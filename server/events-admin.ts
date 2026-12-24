@@ -30,6 +30,7 @@
  */
 import { sqlite, auditLog } from "./storage";
 import { eventsStorage, type Event2026Record } from "./events-storage";
+import { indexNowUrl, notifyIndexNow } from "./indexnow";
 import {
   COMPETITION_LEVEL_VALUES,
   DATE_PRECISION_VALUES,
@@ -54,7 +55,7 @@ import {
  * the actual JSON files: bump this when a later import extends the
  * range, or the pin fails loudly instead of colliding quietly.
  */
-export const DATASET_MAX_V_NUMBER = 566;
+export const DATASET_MAX_V_NUMBER = 570;
 
 export const VERIFICATION_STATUSES = ["CROSS-VERIFIED", "CONFIRMED"] as const;
 export const DATE_STATUSES = ["CONFIRMED", "TENTATIVE", "TBA"] as const;
@@ -412,6 +413,7 @@ export function addEvent(input: Record<string, unknown>, actor = "admin", role =
           verification_status: record.verification_status,
         }),
       });
+      void notifyIndexNow([indexNowUrl(`/events/${record.event_id}`), indexNowUrl("/events")]);
       return { event: record };
     } catch (e: any) {
       lastErr = e;
@@ -638,7 +640,7 @@ export function getDataQuality(): DataQualitySummary {
     venue: rows.filter((r) => r.coordinate_source === "venue").length,
     city: rows.filter((r) => r.coordinate_source === "city").length,
     none: rows.filter((r) => r.coordinate_source == null).length,
-    withCoords: rows.filter((r) => r.latitude !== 0 || r.longitude !== 0).length,
+    withCoords: rows.filter((r) => r.latitude != null && r.longitude != null && (r.latitude !== 0 || r.longitude !== 0)).length,
   };
 
   let oneSource = 0;

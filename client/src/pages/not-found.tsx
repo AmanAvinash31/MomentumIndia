@@ -9,7 +9,7 @@ export default function NotFound() {
       <p className="mt-3 max-w-md text-muted-foreground">The link may be old or mistyped. Try the medal history or the latest news instead.</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href="/" data-testid="link-404-home" className="inline-flex h-11 items-center rounded-full bg-primary px-5 font-bold text-primary-foreground">Back to home</Link>
-        <Link href="/medals" className="inline-flex h-11 items-center rounded-full border border-border px-5 font-bold">Medal history</Link>
+        <Link href="/legacy" className="inline-flex h-11 items-center rounded-full border border-border px-5 font-bold">Legacy</Link>
       </div>
     </Container>
   );

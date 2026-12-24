@@ -54,10 +54,26 @@ describe("v1.4.111 — the static ticker is gone from the homepage", () => {
 });
 
 describe("v1.4.111 — the Match Centre results strip is untouched", () => {
-  it("LatestScoresStrip still exists and still renders on the Match Centre page", () => {
-    expect(exists("client/src/components/latest-scores-strip.tsx")).toBe(true);
+  it("v1.4.194 replaced the wire-results board with the Desk board (approved Final design)", () => {
+    // v1.4.194: the board is the Desk wire, not the October RSS feed,
+    // so the Reported heading is the Desk-board heading now (recomputed
+    // at the same strength — the strip and the five tabs are unchanged).
     const agent = AGENT();
-    expect(agent).toContain('from "@/components/latest-scores-strip"');
-    expect(agent).toContain("<LatestScoresStrip");
+    expect(agent).not.toContain("LatestScoresStrip");
+    expect(agent).not.toContain('from "@/components/latest-scores-strip"');
+    expect(agent).toContain('data-testid="match-centre-strip"');
+    for (const [tab, label] of [
+      ["live", "Live"],
+      ["soon", "Starting soon"],
+      ["final", "Final"],
+      ["reported", "Reported"],
+      ["news", "News"],
+    ] as const) {
+      expect(agent).toContain(`["${tab}", "${label}"]`);
+    }
+    // v1.4.200: the board is results only, so the panel sub drops
+    // "and fixtures" (the fixtures-feed tabs and the six-days panel
+    // keep their own copy elsewhere).
+    expect(agent).toContain("Results verified by the Momentum India Desk.");
   });
 });

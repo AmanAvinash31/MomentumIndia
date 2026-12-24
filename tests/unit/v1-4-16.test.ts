@@ -20,7 +20,11 @@ describe("v1.4.16 — /sources, WebP, breadcrumbs", () => {
   it("article and event-detail pages carry breadcrumb data", () => {
     expect(seoFor("/news/lakshya-sen-wins-kumamoto-masters-title-2026").crumbs).toEqual([["News", "/news"]]);
     expect(seoFor("/events/v-254").crumbs).toEqual([["Events", "/events"]]);
-    expect(seoFor("/medals/olympics").crumbs).toEqual([["Medal history", "/medals"]]);
+    // /medals is removed: its breadcrumb is gone (404) and the Games
+    // story page crumbs to /legacy instead.
+    expect(seoFor("/medals/olympics").status).toBe(404);
+    expect(seoFor("/medals/olympics").crumbs).toBeUndefined();
+    expect(seoFor("/games/asian-games/aichi-nagoya-2026").crumbs).toEqual([["Legacy", "/legacy"]]);
     expect(seoFor("/").crumbs).toBeUndefined();
   });
 

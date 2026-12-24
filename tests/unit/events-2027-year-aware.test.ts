@@ -187,7 +187,7 @@ describe("insightsNumbers() includes 2027 rows", () => {
     expect(n.heatmap.get("Delhi")![12]).toBe(1); // Jan 2027 in the heatmap
   });
 
-  it("the 2026-only dataset still reconciles: monthly 473, state 475, heatmap 474, 12 slots", () => {
+  it("the 2026-file dataset still reconciles: monthly 471, state 468, heatmap 466 (v4.0.12)", () => {
     // Mapped exactly as the one-time import maps them. (Pre-v1.4.141
     // the raw JSON carried one case-only placeholder the import
     // corrected — v-252's lowercase "exact" precision read as
@@ -200,14 +200,16 @@ describe("insightsNumbers() includes 2027 rows", () => {
     const log = { defaultedCoordinates: [], defaultedStateCity: [], defaultedDates: [], mappedGender: [], mappedCompleteness: [], unmappedFollowOrParticipate: [] };
     const raw = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../server/data/verified-events-2026.json"), "utf8")) as any[];
     const n = insightsNumbers(raw.map((r) => mapVerifiedEvent(r, log)) as DirectoryEventInput[]);
-    expect(n.years).toEqual([2026]);
-    expect(n.monthly).toHaveLength(12);
-    expect(n.monthlyTotal).toBe(473);
+    expect(n.years).toEqual([2026, 2027]); // v4.0.9: v-205/v-203/v-246 rolled to Sep/Oct 2027
+    expect(n.monthly).toHaveLength(24); // v4.0.9
+    // v4.0.5: v-315 postponed (no dates/state) and v-298 February
+    // 2027 month window leave the fixed-start set.
+    expect(n.monthlyTotal).toBe(471);
     expect(n.pre2026Starts).toBe(5);
-    expect(n.noFixedStart).toBe(1);
-    expect(n.nationwide).toBe(4);
-    expect(n.stateTotal).toBe(475);
-    expect(n.heatmapTotal).toBe(474);
+    expect(n.noFixedStart).toBe(3);
+    expect(n.nationwide).toBe(11); // v4.0.12 seed corrections (incl. v-188/v-206/v-224 state null → Multiple)
+    expect(n.stateTotal).toBe(468); // v4.0.12: 479 − 11 nationwide
+    expect(n.heatmapTotal).toBe(466); // v4.0.12
   });
 });
 
@@ -229,7 +231,7 @@ describe("buildStateSummaries() keeps 2026 and 2027 months apart", () => {
 });
 
 describe("combined 566-event directory reconciles (2026 + landed 2027 rows)", () => {
-  it("Insights denominators derive from the mapped data: monthly 551, state 523, heatmap 519", () => {
+  it("Insights denominators derive from the mapped data: monthly 552, state 516, heatmap 513 (v4.0.12)", () => {
     const freshLog = () => ({ defaultedCoordinates: [], defaultedStateCity: [], defaultedDates: [], mappedGender: [], mappedCompleteness: [], unmappedFollowOrParticipate: [] });
     const raw26 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../server/data/verified-events-2026.json"), "utf8")) as any[];
     const raw27 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../server/data/verified-events-2027.json"), "utf8")) as any[];
@@ -240,8 +242,8 @@ describe("combined 566-event directory reconciles (2026 + landed 2027 rows)", ()
     expect(all).toHaveLength(566);
     // v1.4.141 re-tag (rubric: two independent sources AND an official
     // URL): 163 rows honestly downgraded across both files.
-    expect(all.filter((e) => e.verification_status === "CROSS-VERIFIED")).toHaveLength(278);
-    expect(all.filter((e) => e.verification_status === "CONFIRMED")).toHaveLength(288);
+    expect(all.filter((e) => e.verification_status === "CROSS-VERIFIED")).toHaveLength(272); // v4.0.12: 243 (2026 file) + 29 (2027 file)
+    expect(all.filter((e) => e.verification_status === "CONFIRMED")).toHaveLength(294); // v4.0.12: 236 + 58
     const n = insightsNumbers(all);
     expect(n.years).toEqual([2026, 2027]);
     expect(n.monthly).toHaveLength(24);
@@ -250,14 +252,16 @@ describe("combined 566-event directory reconciles (2026 + landed 2027 rows)", ()
     // v1.4.131: monthly 371 -> 374 (v-323 Jun + v-324 Dec in 2026;
     // v-338 Jan + v-387 Jul in 2027; v-351 out of Apr 2027),
     // no-fixed-start 13 -> 10, heatmap 342 -> 344 (v-323, v-324).
-    expect(n.monthlyTotal).toBe(551);
-    expect(n.monthly.slice(12).reduce((a, b) => a + b, 0)).toBe(74);
-    expect(n.monthly[12]).toBe(18); // Jan 2027
+    // v4.0.5: monthly 551 -> 550 (v-315/v-298 out, v-351 Sep 2027 in;
+    // v-339 Dec 2026 start), Jan 2027 18 -> 17.
+    expect(n.monthlyTotal).toBe(552); // v4.0.12: 566 − 9 no-fixed-start − 5 pre-2026 starts
+    expect(n.monthly.slice(12).reduce((a, b) => a + b, 0)).toBe(87); // v4.0.12 seed corrections roll two more starts into 2027
+    expect(n.monthly[12]).toBe(23); // Jan 2027 (v4.0.12)
     expect(n.monthly[22]).toBe(0); // Nov 2027 — no dated event starts that month
     expect(n.pre2026Starts).toBe(5);
-    expect(n.noFixedStart).toBe(10); // 1 (2026) + 9 TBA (2027)
-    expect(n.nationwide).toBe(43); // 4 (2026) + 39 abroad (2027)
-    expect(n.stateTotal).toBe(523);
-    expect(n.heatmapTotal).toBe(519);
+    expect(n.noFixedStart).toBe(9); // v4.0.8: v-347 fixed start
+    expect(n.nationwide).toBe(50); // v4.0.12: 11 (2026 file) + 39 (2027 file) with no host state
+    expect(n.stateTotal).toBe(516); // v4.0.12: 566 − 50 nationwide
+    expect(n.heatmapTotal).toBe(513); // v4.0.12: state total − 3 no-fixed-start with a state
   });
 });

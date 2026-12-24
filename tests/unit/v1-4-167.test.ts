@@ -262,8 +262,14 @@ describe("v1.4.167 — consolidated corrections", () => {
   });
 
   it("Shaili CAS flag on Aichi only", () => {
-    expect(AICHI.slider.warn).toContain("appealed to CAS (pending on 9 Oct 2026)");
-    expect(AICHI.slider.warn).toContain("Re-check before publishing");
+    // v1.4.189 (H18): the "re-check before publishing" strings were
+    // rewritten into public wording with a last-checked date.
+    expect(AICHI.slider.warn).toContain("Disputed: the Indian camp says officials measured the wrong mark.");
+    expect(AICHI.slider.warn).toContain("appealed to the Court of Arbitration for Sport");
+    expect(AICHI.slider.warn).toContain("pending on 9 Oct 2026");
+    expect(AICHI.slider.warn).toContain("Tan Mengyi took bronze at 6.46 m");
+    expect(AICHI.slider.warn).toContain("Status last checked 9 Oct 2026");
+    expect(AICHI.slider.warn).not.toContain("Re-check before publishing");
     expect(GLASGOW.slider.warn).not.toContain("CAS");
     expect(GLASGOW.slider.warn).not.toContain("Re-check before publishing");
     expect(GLASGOW.nearMisses.map((x) => x.name)).not.toContain("Shaili Singh");

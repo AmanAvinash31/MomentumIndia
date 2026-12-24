@@ -1,0 +1,145 @@
+/**
+ * v1.4.196 — mobile nav port (Worker C), pruned in v1.4.203.
+ *
+ * The v1.4.203 tab bar (client/src/components/tab-bar-203.css)
+ * replaced the floating pill, the + FAB, the pop cards, the
+ * push-over drawer and the old search-sheet restyle. What survives
+ * from 196 in this file: the shrinking header + gold mini-title,
+ * the collapsing page titles, and the Match Centre board-tab
+ * swipe affordance. Imported from client/src/components/tab-bar.tsx.
+ *
+ * Breakpoint: lg (1024px). Everything below applies ONLY below lg;
+ * desktop keeps the existing top nav.
+ */
+
+:root {
+  --mi196-gold: hsl(var(--gold));
+}
+
+@media (max-width: 1023px) {
+  /* ---- header: mini-title (site.tsx Header) ---- */
+  .mi-196-mini-title {
+    /* Absolute so it never pushes the theme/search controls onto a
+       second row (the in-flow version wrapped the header to 103px at
+       390px). It sits between the brand and the controls; long titles
+       ellipsize. pointer-events:none so the invisible (opacity 0)
+       label can never intercept taps on the controls beneath it. */
+    position: absolute;
+    right: 98px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mi196-gold);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 110px;
+    pointer-events: none;
+  }
+  @media (max-width: 380px) {
+    .mi-196-mini-title {
+      max-width: 60px;
+    }
+  }
+  /* When scrolled, the header search icon steps aside for the
+     mini-title — search already lives in the tab bar, so nothing is
+     lost. (The search pill button is xl:flex; this only bites <lg.) */
+  /* Search stays visible in the header on scroll now that Athletes holds the 3rd dock slot. */
+  /* The desktop horizontal nav strip is replaced by the tab bar
+     below lg. The strip stays in the DOM; only its presentation
+     changes. */
+  .mi-site-v18 nav.primary {
+    display: none;
+  }
+
+  /* ---- shrinking header on scroll (body.scrolled, scrollY > 24) ----
+     Measured site header-in (brand row only, nav strip hidden):
+     expanded 60px, collapsed 46px — the preview's 60->46px exactly.
+     (The <header> element itself runs +3px in both states from its
+     pre-existing ::after tricolour strip — site chrome, not the bar.)
+     Wordmark 1.22rem (~19.5px) -> 0.95rem (~15px), preview 19->15px. */
+  body.scrolled .mi-site-v18 .header-in {
+    min-height: 46px;
+    /* The tallest control (theme toggle) is 44px, so 1px padding
+       lands the bar on 46px exactly; 4px measured 52px. */
+    padding-top: 1px;
+    padding-bottom: 1px;
+  }
+  .mi-site-v18 .header-in {
+    transition: min-height 0.25s ease, padding 0.25s ease;
+  }
+  .mi-site-v18 .brand svg {
+    transition: width 0.25s ease, height 0.25s ease;
+  }
+  body.scrolled .mi-site-v18 .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  .mi-site-v18 .wordmark .wm-name {
+    transition: font-size 0.25s ease;
+  }
+  body.scrolled .mi-site-v18 .wordmark .wm-name {
+    font-size: 0.95rem;
+  }
+  .mi-site-v18 .wordmark .wm-tag {
+    transition: opacity 0.2s ease;
+  }
+  body.scrolled .mi-site-v18 .wordmark .wm-tag {
+    opacity: 0;
+  }
+  body.scrolled .mi-196-mini-title {
+    opacity: 1;
+  }
+
+  /* ---- collapsing page title (body.scrolled) ----
+     Generic rule: 32px-scale titles -> ~22px (preview 32->20px).
+     Specificity (0,2,2) beats the per-page rules it covers
+     (.eh-hero h1, .mc-hero h1, .mi-home-v18 .hero-title, and the
+     Tailwind clamp classes on the news h1). */
+  h1.mi-196-collapse-title {
+    transition: font-size 0.25s ease;
+  }
+  body.scrolled h1.mi-196-collapse-title {
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  /* ---- board tabs: horizontal swipe needs vertical panning ----
+     user-select:none stops a mouse drag from starting a text
+     selection (which fires pointercancel and kills the swipe);
+     real touch swipes were already fine, mouse drags were not. */
+  #mc-board-tabs.mc-tabs-row {
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Bottom clearance: .pb-safe-bottom (84px + safe-area) clears the
+     v1.4.203 tab bar (68px tall at a 14px offset = 82px from the
+     bottom); the footer carries its own 96px mobile clearance. */
+}
+
+/* Desktop: the mini-title never renders. */
+@media (min-width: 1024px) {
+  .mi-196-mini-title {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mi-site-v18 .header-in,
+  .mi-site-v18 .brand svg,
+  .mi-site-v18 .wordmark .wm-name,
+  .mi-site-v18 .wordmark .wm-tag,
+  .mi-196-mini-title,
+  h1.mi-196-collapse-title {
+    transition: none;
+  }
+}
+
+/* Keep mini-title hidden cleanly so it never collides with header search or controls */
+.mi-196-mini-title { display: none !important; }

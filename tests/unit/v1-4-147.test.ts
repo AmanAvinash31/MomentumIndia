@@ -162,19 +162,22 @@ describe("v1.4.147 — static descriptions on real landing pages", () => {
     "/sports",
     "/schedule",
     "/stories",
-    "/medals/olympics",
     "/women",
     "/contact",
     "/games/ahmedabad-2030",
     "/about",
-    "/medals/asian-games",
     "/facilities",
     "/about/sources",
     "/pathway",
     "/leagues",
   ];
 
-  it("all 14 lengthened descriptions clear 120 characters", () => {
+  it("all 12 lengthened descriptions clear 120 characters", () => {
+    // The 2 lengthened /medals descriptions left with the removed
+    // pages: those paths are 404s now, not landing pages.
+    expect(LENGTHENED).toHaveLength(12);
+    expect(seoFor("/medals/olympics").status).toBe(404);
+    expect(seoFor("/medals/asian-games").status).toBe(404);
     for (const p of LENGTHENED) {
       const d = seoFor(p).description;
       expect(d.length).toBeGreaterThanOrEqual(120);

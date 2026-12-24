@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import "./next-major.css";
+import { StatusTag } from "@/components/design-system";
 
 /* Next Major — Road to LA28 (v1.4.28).
    Ported from the approved Road to the Games master-template preview
@@ -49,7 +50,8 @@ const OVERVIEW = [
 
 const KPIS = [
   { icon: "trophy", dynamic: "days", label: "Days Left" },
-  { icon: "globe", value: "TBA", tba: true, label: "Countries" },
+  // v1.4.188: no "Countries" stat — LA28 has not published a confirmed
+  // NOC count, so no number is shown rather than a TBA placeholder.
   { icon: "activity", value: "36", label: "Sports" },
   { icon: "medal", value: "351", label: "Medal Events" },
   { icon: "flag", value: "TBA", tba: true, label: "Indian Athletes" },
@@ -309,7 +311,7 @@ export default function NextMajor() {
   }, []);
 
   const scrollToRoadmap = () => {
-    document.getElementById("sec-roadmap")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("sec-qual")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -347,14 +349,20 @@ export default function NextMajor() {
           </div>
         </div>
 
-        {/* 01 Event identity */}
-        <section className="block" id="sec-identity" aria-labelledby="h-identity">
+        {/* 01 What is confirmed */}
+        <section className="block" id="sec-confirmed" aria-labelledby="h-confirmed">
           <div className="sec-head">
             <span className="sec-num">01</span>
             <div>
-              <h2 id="h-identity">Event identity</h2>
-              <p className="sec-sub">Countdown · Dates · Venue · Host city</p>
+              <h2 id="h-confirmed">What is confirmed</h2>
+              <p className="sec-sub">Dates, venues and programme — confirmed by the IOC and LA28</p>
             </div>
+          </div>
+          {/* v1.4.189 — confidence badge + per-section last verified
+              (review). The date is the page's verified date. */}
+          <div className="nm-sec-meta">
+            <StatusTag status="verified" label="Confirmed by IOC" />
+            <span className="src">Last verified: 16 Nov 2026</span>
           </div>
           <div className="kpi-strip" id="kpiStrip">
             {KPIS.map(k => (
@@ -381,65 +389,18 @@ export default function NextMajor() {
           </div>
         </section>
 
-        {/* 02 India's roadmap */}
-        <section className="block" id="sec-roadmap" aria-labelledby="h-roadmap">
+        {/* 02 India qualification tracker */}
+        <section className="block" id="sec-qual" aria-labelledby="h-qual">
           <div className="sec-head">
             <span className="sec-num">02</span>
             <div>
-              <h2 id="h-roadmap">India’s roadmap</h2>
-              <p className="sec-sub">Qualification journey · key milestones</p>
-            </div>
-          </div>
-          <div className="next-up" aria-label="Next up">
-            <div className="next-up-label" aria-hidden="true">★ Next up — nearest date ahead</div>
-            <div className="next-up-top">
-              <span className="next-up-chip qual">Qualification Event</span>
-              <span className="next-up-chip sport">Cricket</span>
-              <span className="next-up-date">31 Dec 2026</span>
-            </div>
-            <div className="next-up-title">Men’s T20I rankings cut-off</div>
-            <div className="next-up-text">Decides Asia’s men’s place at LA28</div>
-            <div><span className="next-up-days" id="nextUpDays">{nextUpDays}</span></div>
-          </div>
-          <div className="nm-panel pad" data-stepper>
-            <h3>The journey so far — and what’s next</h3>
-            <div className="stepper-progress" aria-label={`${roadmapDone} of ${ROADMAP.length} milestones done, ${roadmapNow} in progress`}>
-              <div className="stepper-track" aria-hidden="true">
-                <span className="stepper-fill done" style={{ width: `${(roadmapDone / ROADMAP.length) * 100}%` }} />
-                <span className="stepper-fill now" style={{ width: `${(roadmapNow / ROADMAP.length) * 100}%` }} />
-              </div>
-              <p className="stepper-count"><strong>{roadmapDone} done</strong> · {roadmapNow} in progress · {ROADMAP.length - roadmapDone - roadmapNow} upcoming</p>
-            </div>
-            <ol className="steps" id="roadmapSteps">
-              {ROADMAP.map((r, i) => (
-                <li key={r.when + r.title} hidden={!roadmapExpanded && i >= ROADMAP_VISIBLE} className={activeStep === i ? "active" : ""}>
-                  <button type="button" className="step-btn" aria-expanded={activeStep === i} aria-controls={`roadmap-step-${i}`} onClick={() => setActiveStep(activeStep === i ? -1 : i)}>
-                    <span className={"dot " + r.status} />
-                    <span className="step-text">
-                      <span className="st-when">{r.when}</span>
-                      <span className={"pill " + r.status}>{r.label}</span>
-                      <span className="st-title">{r.title}</span>
-                      <span className="st-desc" id={`roadmap-step-${i}`} hidden={activeStep !== i}>{r.desc}</span>
-                    </span>
-                    <span className="step-chev" aria-hidden="true">{activeStep === i ? "−" : "+"}</span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-            <div className="roadmap-more-wrap" id="roadmapMoreWrap" hidden={ROADMAP.length <= ROADMAP_VISIBLE}>
-              <button type="button" className="roadmap-more-btn" id="roadmapMoreBtn" aria-expanded={roadmapExpanded ? "true" : "false"} aria-controls="roadmapSteps" onClick={() => setRoadmapExpanded(v => !v)}>{roadmapExpanded ? "Less" : "More"}</button>
-            </div>
-          </div>
-        </section>
-
-        {/* 03 Qualification and squads */}
-        <section className="block" id="sec-qual" aria-labelledby="h-qual">
-          <div className="sec-head">
-            <span className="sec-num">03</span>
-            <div>
-              <h2 id="h-qual">Qualification and squads</h2>
+              <h2 id="h-qual">India qualification tracker</h2>
               <p className="sec-sub">Sport-wise tracker · Teams · Individual athletes — quota places belong to India, not to the athlete</p>
             </div>
+          </div>
+          <div className="nm-sec-meta">
+            <StatusTag status="reported" label="Federation-published" />
+            <span className="src">Last verified: 16 Nov 2026</span>
           </div>
           <div className="filters" id="trackerFilters">
             <label><span>Sport</span>
@@ -516,6 +477,10 @@ export default function NextMajor() {
                     </div>
                     <div className="t-foot">
                       <span className="src">Source: {t.src}</span>
+                      {/* v1.4.189 — confidence badge (review): the
+                          qualification route is published by the
+                          federation named beside it. */}
+                      <StatusTag status="reported" label="Federation-published" />
                       <span style={{ fontSize: ".78rem", fontWeight: 700, color: "var(--ink-3)" }}>
                         {isQ ? "Place secured" : t.status === "selection" ? "Quota won · athletes to be decided" : "Route open — see pathway"}
                       </span>
@@ -524,6 +489,61 @@ export default function NextMajor() {
                 </article>
               );
             })}
+          </div>
+          <div className="next-up" aria-label="Next up">
+            <div className="next-up-label" aria-hidden="true">★ Next up — nearest date ahead</div>
+            <div className="next-up-top">
+              <span className="next-up-chip qual">Qualification Event</span>
+              <span className="next-up-chip sport">Cricket</span>
+              <span className="next-up-date">31 Dec 2026</span>
+            </div>
+            <div className="next-up-title">Men’s T20I rankings cut-off</div>
+            <div className="next-up-text">Decides Asia’s men’s place at LA28</div>
+            <div><span className="next-up-days" id="nextUpDays">{nextUpDays}</span></div>
+          </div>
+          <div className="nm-panel pad" data-stepper>
+            <h3>The journey so far — and what’s next</h3>
+            <div className="stepper-progress" aria-label={`${roadmapDone} of ${ROADMAP.length} milestones done, ${roadmapNow} in progress`}>
+              <div className="stepper-track" aria-hidden="true">
+                <span className="stepper-fill done" style={{ width: `${(roadmapDone / ROADMAP.length) * 100}%` }} />
+                <span className="stepper-fill now" style={{ width: `${(roadmapNow / ROADMAP.length) * 100}%` }} />
+              </div>
+              <p className="stepper-count"><strong>{roadmapDone} done</strong> · {roadmapNow} in progress · {ROADMAP.length - roadmapDone - roadmapNow} upcoming</p>
+            </div>
+            <ol className="steps" id="roadmapSteps">
+              {ROADMAP.map((r, i) => (
+                <li key={r.when + r.title} hidden={!roadmapExpanded && i >= ROADMAP_VISIBLE} className={activeStep === i ? "active" : ""}>
+                  <button type="button" className="step-btn" aria-expanded={activeStep === i} aria-controls={`roadmap-step-${i}`} onClick={() => setActiveStep(activeStep === i ? -1 : i)}>
+                    <span className={"dot " + r.status} />
+                    <span className="step-text">
+                      <span className="st-when">{r.when}</span>
+                      <span className={"pill " + r.status}>{r.label}</span>
+                      <span className="st-title">{r.title}</span>
+                      <span className="st-desc" id={`roadmap-step-${i}`} hidden={activeStep !== i}>{r.desc}</span>
+                    </span>
+                    <span className="step-chev" aria-hidden="true">{activeStep === i ? "−" : "+"}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <div className="roadmap-more-wrap" id="roadmapMoreWrap" hidden={ROADMAP.length <= ROADMAP_VISIBLE}>
+              <button type="button" className="roadmap-more-btn" id="roadmapMoreBtn" aria-expanded={roadmapExpanded ? "true" : "false"} aria-controls="roadmapSteps" onClick={() => setRoadmapExpanded(v => !v)}>{roadmapExpanded ? "Less" : "More"}</button>
+            </div>
+          </div>
+        </section>
+
+        {/* 03 Athletes and teams to watch */}
+        <section className="block" id="sec-watch" aria-labelledby="h-watch">
+          <div className="sec-head">
+            <span className="sec-num">03</span>
+            <div>
+              <h2 id="h-watch">Athletes and teams to watch</h2>
+              <p className="sec-sub">Form guide, not a prediction — every name is a verified profile or a named squad</p>
+            </div>
+          </div>
+          <div className="nm-sec-meta">
+            <StatusTag status="provisional" label="Watchlist" />
+            <span className="src">Last verified: 16 Nov 2026</span>
           </div>
           <div id="watchlistWrap">
             <h3 style={{ margin: "26px 0 4px", fontSize: "1.15rem", fontWeight: 800 }}>Watchlist — India’s medal hopes</h3>
@@ -536,6 +556,9 @@ export default function NextMajor() {
                   </div>
                   <div className="nm-watch-body">
                     <div className="w-sport">{w.sport}</div>
+                    {/* v1.4.189 — confidence badge (review): the watchlist
+                        is a form guide, not a confirmed squad. */}
+                    <div style={{ margin: "6px 0 2px" }}><StatusTag status="provisional" label="Watchlist" /></div>
                     <h4>{w.slug ? <Link href={`/athletes/${w.slug}`}>{w.names}</Link> : w.names}</h4>
                     <p>{w.note}</p>
                   </div>
@@ -560,6 +583,11 @@ export default function NextMajor() {
               <h2 id="h-comp">Competition centre</h2>
               <p className="sec-sub">Fixtures · Results · Rankings — the Games have not started; this is the confirmed programme</p>
             </div>
+          </div>
+          <div className="nm-sec-meta">
+            <StatusTag status="verified" label="Confirmed by IOC" />
+            <StatusTag status="provisional" label="TBA" />
+            <span className="src">Last verified: 16 Nov 2026</span>
           </div>
           <div id="compBody">
             <div className="nm-panel pad" style={{ marginBottom: 14 }}>
@@ -667,12 +695,26 @@ export default function NextMajor() {
                 <p className="fix-note">Competition has not begun. TBA means LA28 and the federations have not yet published the day-by-day schedule. Venues are listed only where confirmed. Medal outcomes fill in from 14 Jul 2028.</p>
               </div>
             </div>
-            <div className="grid-2">
-              <div className="nm-panel pad">
-                <h3>Results</h3>
+            <div className="nm-panel pad">
+              <h3>Results</h3>
                 <p>Results: <strong>competition has not begun.</strong> No results, rankings or standings exist for LA28 yet — they appear in the fixtures table above once the Games start on 14 July 2028.</p>
-                <p className="src">LA28 · IOC</p>
-              </div>
+              <p className="src">LA28 · IOC</p>
+            </div>
+          </div>
+        </section>
+        {/* 05 Programme changes */}
+        <section className="block" id="sec-programme" aria-labelledby="h-programme">
+          <div className="sec-head">
+            <span className="sec-num">05</span>
+            <div>
+              <h2 id="h-programme">Programme changes</h2>
+              <p className="sec-sub">New and returning sports at LA28</p>
+            </div>
+          </div>
+          <div className="nm-sec-meta">
+            <StatusTag status="verified" label="Confirmed by IOC" />
+            <span className="src">Last verified: 16 Nov 2026</span>
+          </div>
               <div className="nm-panel pad nm-prog">
                 <span className="p-when">Programme</span>
                 <h3>New and returning sports</h3>
@@ -701,18 +743,20 @@ export default function NextMajor() {
                 <p className="nr-note">Cricket returns after more than a century — India hold both Asian Games T20 golds from Aichi-Nagoya 2026. Squash makes its Olympic debut after India won 5 squash medals at Aichi-Nagoya 2026.</p>
                 <p className="src">IOC</p>
               </div>
-            </div>
-          </div>
         </section>
 
-        {/* 05 Medal tracker */}
+        {/* 06 Medal tracker */}
         <section className="block" id="sec-medal" aria-labelledby="h-medal">
           <div className="sec-head">
-            <span className="sec-num">05</span>
+            <span className="sec-num">06</span>
             <div>
               <h2 id="h-medal">Medal tracker</h2>
               <p className="sec-sub">India medal tally · Winners · Records</p>
             </div>
+          </div>
+          <div className="nm-sec-meta">
+            <StatusTag status="provisional" label="Locked until the Games start" />
+            <span className="src">Last verified: 16 Nov 2026</span>
           </div>
           <div id="medalBody">
             <div className="grid-2">
@@ -743,7 +787,10 @@ export default function NextMajor() {
           </div>
         </section>
 
-        <div className="nm-pagefoot">
+        {/* v1.4.189 — section 8, Sources (review). The page-level
+            "Last verified: 16 Nov 2026" stays; each section above now
+            carries its own. */}
+        <div className="nm-pagefoot" id="sec-sources">
           <p className="src">Sources: LA28 · IOC · IPC · FIH · ICC · World Archery · ISSF · SAI</p>
           <p>Last verified: 16 Nov 2026</p>
         </div>

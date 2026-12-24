@@ -168,7 +168,10 @@ describe("v1.4.98 — /faq page (explore.tsx Faq)", () => {
     expect(src).toContain("Your questions, answered by the Desk — the 50 sports questions India is asking this week.");
     expect(src).toContain("Updated every Sunday at 6am IST");
     expect(src).toContain("{activeWeekLabel}");
-    expect(src).toContain("formatQaNextUpdate(activeNextRefresh)");
+    // v1.4.188 (A): "Next update" is computed from the visitor's date
+    // so it can never go stale — resolveQaNextRefresh rolls the stored
+    // date forward to the next Sunday 6am IST once it has passed.
+    expect(src).toContain("formatQaNextUpdate(resolveQaNextRefresh(activeNextRefresh))");
   });
 
   it("has the exact search placeholder and a clear button that resets everything", () => {
@@ -295,11 +298,13 @@ describe("v1.4.98 — SEO and weekly job", () => {
     // v1.4.144 rewrote the /faq title and description (approved,
     // 30 Nov 2026) and extended the FAQPage to the 8 standing FAQs
     // AND the 50 weekly Desk questions — the 1.4.98 title is
-    // superseded, the Sunday refresh and both entity sets stay.
+    // superseded, the Sunday refresh and the standing set stay.
+    // v1.4.189: the weekly Desk set left the FAQPage JSON-LD — exactly
+    // the 8 standing FAQs remain.
     expect(seo).toContain('"/faq": { t: "Indian sports questions, answered: cricket, badminton, hockey, F1, chess and the Olympics"');
     expect(seo).toContain("Refreshed every Sunday at 6am IST");
     expect(seo).toContain("...FAQS.map(([q, ans])");
-    expect(seo).toContain("...QA_QUESTIONS.map((item)");
+    expect(seo).not.toContain("...QA_QUESTIONS.map((item)");
   });
 
   it("documents the Sunday 6am cron job (draft-for-approval, no auto-publish) in PATCH_NOTES §98", () => {

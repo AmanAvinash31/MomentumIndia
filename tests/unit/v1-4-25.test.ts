@@ -168,19 +168,19 @@ describe("v1.4.25 — Desk + DB merge and dedupe", () => {
     const got = recentNewsItems(newsSitemapArticles(), [], farFuture);
     expect(got).toHaveLength(10);
     expect(got.map(a => a.slug)).toEqual([
-      "hong-kong-beat-india-8-4-ittf-mixed-team-world-cup-2026",
-      "jyoti-poonam-saneh-alfiya-world-boxing-cup-finals-2026",
-      "korea-republic-beat-india-8-5-ittf-mixed-team-world-cup-2026",
-      "naina-harsh-choudhary-bronze-world-boxing-cup-finals-2026",
-      "northeast-united-beat-punjab-fc-3-0-isl-2026",
-      "pvl-season-5-day-2-goa-delhi-wins-2026",
-      "samara-shankar-tianna-crasto-youth-gymnastics-nationals-grade-10-2026",
-      "sethu-fc-beat-juba-sangha-6-0-iwl-sushmita-hat-trick-2026",
-      "chennai-blitz-beat-ahmedabad-defenders-pvl-season-5-opener-2026",
-      "gukesh-loses-sindarov-world-chess-championship-game-6-2026",
-    ]); // v1.4.169: the sixteen 1–2 Dec stories take the newest 10 (2 Dec first, then 1 Dec; same-date stories sort by slug) — the 25 Nov U19 preview leaves the 10. v1.4.114: the Sooryavanshi story (24 Nov) joins the newest 10 and the India A loss (22 Nov) drops off it. v1.4.127: the two previews join the 24 Nov group, so the newest item is now the 25 Nov U19 preview.
-    expect(got[0].date).toBe("2026-12-02");
-    expect(got[9].date).toBe("2026-12-01"); // v1.4.169: the 10th item is now the Gukesh story (1 Dec).
+      "india-golden-double-youth-hockey5s-world-cup-cairo-2026",
+      "india-women-draw-one-off-test-south-africa-gqeberha-2026",
+      "ispl-december-12-hyderabad-delhi-seven-wicket-wins-2026",
+      "kiyg-day-two-sahu-second-gold-baggu-goutham-telangana-first-gold-2026",
+      "lakshya-sen-loses-antonsen-world-tour-finals-semi-final-2026",
+      "mane-sakshi-sheoran-aashima-mixed-team-golds-shooting-nationals-2026",
+      "northeast-united-beat-inter-kashi-4-0-isl-2026",
+      "pvl-day-13-mumbai-meteors-beat-telugu-black-hawks-2026",
+      "sarthak-joshi-lyosha-korukonda-double-crowns-u13-badminton-nationals-2026",
+      "sethu-beat-garhwal-united-1-0-top-iwl-2026",
+    ]); // v1.4.190: the 43 new Desk stories (5–8 Dec, as corrected by v1.4.191) take the newest 10 (8 Dec first, then 7 Dec; same-date stories sort by slug) — the sixteen 1–2 Dec stories leave the 10. v1.4.191: the SMAT semi (now 6 Dec) leaves the 10 and the esha-simranpreet story (7 Dec) joins it as the 10th. v1.4.169: the sixteen 1–2 Dec stories take the newest 10 (2 Dec first, then 1 Dec; same-date stories sort by slug) — the 25 Nov U19 preview leaves the 10. v1.4.114: the Sooryavanshi story (24 Nov) joins the newest 10 and the India A loss (22 Nov) drops off it. v1.4.127: the two previews join the 24 Nov group, so the newest item is now the 25 Nov U19 preview. v1.4.196: the 20 new 9 Dec stories take the newest 10 (same-date stories sort by slug); all ten are 9 Dec.
+    expect(got[0].date).toBe("2026-12-12"); // v4.0.11 // v1.4.190: was 2026-12-02. // v1.4.196: now 2026-12-09. // v1.4.202: now 2026-12-11 (the Game 13 final).
+    expect(got[9].date).toBe("2026-12-12"); // v4.0.11 // v1.4.191: the 10th item is now the esha-simranpreet story (7 Dec); the SMAT semi (now 6 Dec) leaves the 10. // v1.4.196: the 10th item is now the india-drawn story (9 Dec). // v1.4.202: the 10th item is now the india-basketball story (9 Dec).
   });
 
   it("an empty pool still yields an empty list — there is nothing to list", () => {

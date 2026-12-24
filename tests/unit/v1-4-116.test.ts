@@ -112,9 +112,13 @@ describe("v1.4.116 — images wired with srcset / lazy / fetchpriority", () => {
 
   it("news cards use srcset, lazy below the fold, high priority on the first (LCP) card", () => {
     const src = read("client/src/pages/news.tsx");
-    expect(src).toContain("srcSet={responsiveSrcSet(img)}");
-    expect(src).toContain('loading={i === 0 ? "eager" : "lazy"}');
-    expect(src).toContain('fetchPriority={i === 0 ? "high" : undefined}');
+    // v1.4.189: the newsroom lead card is the LCP image (eager + high)
+    // and the date-grouped list rows are lazy — the per-index ternary
+    // form is gone, the eager/lazy split is not.
+    expect(src).toContain("srcSet={responsiveSrcSet(");
+    expect(src).toContain('loading="eager"');
+    expect(src).toContain('fetchPriority="high"');
+    expect(src).toContain('loading="lazy"');
   });
 
   it("the home hero background is the LCP: srcset + high fetch priority", () => {

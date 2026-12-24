@@ -34,6 +34,8 @@
  * or scoreline.
  */
 
+import { todayIst } from "@shared/time-ist";
+
 export type PollFilterId =
   | "All"
   | "Olympics"
@@ -255,7 +257,7 @@ export interface ArchiveRow {
   eventResult: string;
   /** DEMO fan-vote winner — no fan poll ever ran on these questions. */
   fanResult: string;
-  /** Where the row links: /medals for events outside the directory,
+  /** Where the row links: /legacy for events outside the directory,
    *  the event detail page for directory events. */
   href: string;
   /** Directory event id, when the row is a directory event. */
@@ -271,7 +273,7 @@ export const ARCHIVE_ROWS: ArchiveRow[] = [
     eventResult:
       "India 85 medals — 21 gold, 27 silver, 37 bronze — 4th place.",
     fanResult: "'70–84 medals' led (demo votes)",
-    href: "/medals",
+    href: "/legacy",
   },
   {
     id: "asian-para-games-2026",
@@ -281,7 +283,7 @@ export const ARCHIVE_ROWS: ArchiveRow[] = [
     eventResult:
       "India 114 medals — 30 gold, 35 silver, 49 bronze — 4th place, a record haul.",
     fanResult: "'100+ medals' led (demo votes)",
-    href: "/medals",
+    href: "/legacy",
   },
   {
     id: "mens-act-2026",
@@ -330,14 +332,12 @@ export function activePollCount(openEventPolls: number): number {
 
 /* ------------------------------------------------ lifecycle */
 
-/** Today's date (YYYY-MM-DD) in Asia/Kolkata — the site's clock. */
+/** Today's date (YYYY-MM-DD) in Asia/Kolkata — the site's clock.
+ * v1.4.185 §2.6 / B2: the local copy is deleted; this is the shared
+ * helper from shared/time-ist.ts, kept under the old name so existing
+ * imports do not change. */
 export function istToday(now: Date = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Kolkata",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now);
+  return todayIst(now);
 }
 
 /**

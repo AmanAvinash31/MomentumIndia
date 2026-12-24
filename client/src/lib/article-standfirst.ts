@@ -27,3 +27,42 @@ export function articleStandfirst(a: {
   if ((a.paras ?? []).join(" ") === text) return null;
   return text;
 }
+
+/** Labels for the metadata list. The source links are rendered separately. */
+export function articleSourceNames(sources: unknown): string[] {
+  if (sources === null || sources === undefined) return [];
+  let items: unknown[] = [];
+  if (typeof sources === "string") {
+    const text = sources.trim();
+    if (!text) return [];
+    try {
+      const parsed: unknown = JSON.parse(text);
+      items = Array.isArray(parsed) ? parsed : [parsed];
+    } catch {
+      // Plain text: comma / semicolon / newline separated names.
+      items = text.split(/[,;\n]+/);
+    }
+  } else if (Array.isArray(sources)) {
+    items = sources;
+  } else {
+    items = [sources];
+  }
+  const names: string[] = [];
+  for (const item of items) {
+    let name = "";
+    if (typeof item === "string") name = item;
+    else if (item && typeof item === "object") {
+      const o = item as Record<string, unknown>;
+      const v = o.name ?? o.source ?? o.title;
+      if (typeof v === "string") name = v;
+    }
+    // Avoid repeating URLs in the label.
+    name = name
+      .replace(/https?:\/\/\S+/g, "")
+      .replace(/www\.\S+/g, "")
+      .replace(/[()]/g, "")
+      .trim();
+    if (name) names.push(name);
+  }
+  return [...new Set(names)];
+}

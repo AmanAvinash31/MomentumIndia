@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useParams } from "wouter";
 import { Search, MapPin, ChevronDown } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { formatDateRangeIST } from "@shared/lifecycle";
+import { slugify } from "@shared/events-hubs";
 import { FAQS, CAL, COUNTDOWNS, SPORTS, COMMONWEALTH_ALL, NOC, TALLY26, TALLYALL, GLASGOW_TOP, flag, sportImage } from "@/data";
-import { QA_QUESTIONS, QA_CATEGORIES, QA_PER_PAGE, QA_WEEK_OF, QA_WEEK_LABEL, QA_NEXT_REFRESH, type QaQuestion } from "@/data/qa-weekly";
+import { QA_QUESTIONS, QA_CATEGORIES, QA_PER_PAGE, QA_WEEK_OF, QA_WEEK_LABEL, QA_NEXT_REFRESH, resolveQaNextRefresh, type QaQuestion } from "@/data/qa-weekly";
 import { Container, Kicker, SectionHead, Img, Tabs, useCountdown } from "@/components/site";
 import { cn } from "@/lib/utils";
 import { StandardsBody, CalButton, KEY_EVENTS } from "@/components/action-buttons";
@@ -16,13 +17,35 @@ const Title = ({ k, t, d }: { k: string; t: string; d?: string }) => (
   <div className="mb-10"><Kicker className="text-gold-ink">{k}</Kicker><h1 className="mt-3 font-display text-[clamp(2.4rem,1.2rem+4vw,4.5rem)] font-semibold leading-[0.95]">{t}</h1>{d && <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{d}</p>}</div>
 );
 
-function Row({ c }: { c: typeof COUNTDOWNS[number] }) {
+type CountdownLifecycle = "upcoming" | "ongoing" | "completed" | "tba";
+
+interface CountdownRow {
+  t: string;
+  where: string;
+  d: string;
+  img: string;
+  at: string | null;
+  lifecycle: CountdownLifecycle;
+  endDate: string | null;
+}
+
+function Row({ c }: { c: CountdownRow }) {
   const cd = useCountdown(c.at);
   return (
     <li className="grid gap-4 rounded-lg border border-border bg-card p-4 sm:grid-cols-[8rem_1fr_auto] sm:items-center">
       <div className="h-28 overflow-hidden rounded-md sm:h-20"><Img src={c.img} alt="" /></div>
       <div><p className="font-display text-2xl font-semibold">{c.t}</p><p className="text-sm text-muted-foreground">{c.where} · {c.d}</p></div>
-      {cd ? <div className="flex gap-2 tnum">{[["d", cd.d], ["h", cd.h], ["m", cd.m], ["s", cd.s]].map(([l, v]) => <span key={l as string} className="min-w-14 rounded-md bg-muted px-2 py-1.5 text-center"><b className="font-display text-xl">{String(v).padStart(2, "0")}</b><span className="ml-0.5 text-xs text-muted-foreground">{l as string}</span></span>)}</div>
+      {/* v1.4.189 (#22): the lifecycle comes from
+          GET /api/schedule/countdowns (server-computed from the
+          published dates). A completed event shows as completed —
+          never as upcoming at zero days — and an ongoing one as
+          "Under way" (never LIVE, 27 Nov rule). Only an upcoming
+          event gets countdown digits. */}
+      {c.lifecycle === "completed" ? (
+        <span className="rounded-full bg-muted px-3 py-1.5 text-sm text-muted-foreground">Completed{c.endDate ? ` · ended ${c.endDate}` : ""}</span>
+      ) : c.lifecycle === "ongoing" ? (
+        <span className="rounded-full bg-muted px-3 py-1.5 text-sm text-muted-foreground">Under way</span>
+      ) : cd ? <div className="flex gap-2 tnum">{[["d", cd.d], ["h", cd.h], ["m", cd.m], ["s", cd.s]].map(([l, v]) => <span key={l as string} className="min-w-14 rounded-md bg-muted px-2 py-1.5 text-center"><b className="font-display text-xl">{String(v).padStart(2, "0")}</b><span className="ml-0.5 text-xs text-muted-foreground">{l as string}</span></span>)}</div>
         : <span className="rounded-full bg-muted px-3 py-1.5 text-sm text-muted-foreground">Dates to be announced</span>}
     </li>
   );
@@ -80,7 +103,95 @@ function ComingUpCard({ ev }: { ev: ComingUpEvent }) {
   );
 }
 
+/* v1.4.189 §B — Schedule, Option A (review): the page leads with a
+   real day-by-day fixture schedule (Today | Tomorrow | This week | All,
+   date groups, calendar export), and the major-Games countdowns move
+   below it. Nothing is deleted: Coming up, the countdown cards and
+   Key dates all stay, lower on the page. */
+const SCHEDULE_WINDOWS = [
+  { value: "today", label: "Today" },
+  { value: "tomorrow", label: "Tomorrow" },
+  { value: "week", label: "This week" },
+  { value: "all", label: "All" },
+] as const;
+type ScheduleWindow = (typeof SCHEDULE_WINDOWS)[number]["value"];
+const fmtScheduleDay = (d: string) =>
+  new Date(`${d}T00:00:00+05:30`).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
+const fmtScheduleUpdated = (ts?: string | null): string | null => {
+  if (!ts) return null;
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) return null;
+  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+};
+
 export function Schedule() {
+  /* v1.4.189 §B2 (approved preview): the day tabs open on Today —
+     the preview shows Today active. */
+  const [windowF, setWindowF] = useState<ScheduleWindow>("today");
+  const [leagueF, setLeagueF] = useState("all");
+  /* v1.4.189 §B2 (approved preview): Sport and Status filters
+     beside the league select, wired to the schedule API's sport
+     and status params. */
+  const [sportF, setSportF] = useState("all");
+  const [statusF, setStatusF] = useState("all");
+  const todayIst = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+
+  // Day-by-day fixture schedule from the 188 schedule API.
+  const { data: schedData, isLoading: schedLoading } = useQuery<{
+    window: string; from: string; to: string;
+    dates: { date: string; fixtures: any[] }[];
+    count: number; updated_at: string | null; note?: string;
+  }>({
+    queryKey: ["/api/schedule", windowF, leagueF, sportF, statusF],
+    queryFn: async () => {
+      const params = new URLSearchParams({ window: windowF });
+      if (leagueF !== "all") params.set("league", leagueF);
+      if (sportF !== "all") params.set("sport", sportF);
+      if (statusF !== "all") params.set("status", statusF);
+      const res = await apiRequest("GET", `/api/schedule?${params.toString()}`);
+      return res.json();
+    },
+    staleTime: 60000,
+  });
+  const schedDates = schedData?.dates ?? [];
+  const schedCount = schedData?.count ?? 0;
+  /* Sport options are derived from the fixtures actually shown —
+     the schedule API carries each fixture's sport (derived from its
+     league: isl → football, pkl → kabaddi, hil → hockey). */
+  const sportOptions = useMemo(
+    () => [...new Set(schedDates.flatMap(g => g.fixtures).map((f: any) => String(f.sport ?? "")).filter(Boolean))].sort(),
+    [schedDates],
+  );
+  const capSport = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  /* v1.4.189 §B2 (approved preview): the first upcoming fixture in
+     the view carries the green "Next fixture" tag. */
+  const nextFixtureId = useMemo(() => {
+    for (const g of schedDates) {
+      for (const f of g.fixtures) {
+        if (f.date >= todayIst && (f.status === "scheduled" || f.status === "live")) return f.id;
+      }
+    }
+    return null;
+  }, [schedDates, todayIst]);
+  // Calendar export: fixtures with a confirmed date and time only —
+  // a fixture with no published start time is listed, never exported
+  // with a guessed time.
+  const exportEvents = useMemo(
+    () =>
+      schedDates
+        .flatMap(g => g.fixtures)
+        .filter(f => f.time)
+        .map(f => ({
+          id: `sch-${f.id}`,
+          title: `${f.home} vs ${f.away}`,
+          start: `${f.date}T${f.time}:00+05:30`,
+          end: new Date(new Date(`${f.date}T${f.time}:00+05:30`).getTime() + 2 * 36e5).toISOString(),
+          where: f.venue ?? "",
+          note: `${f.league_name ?? f.league}.`,
+        })),
+    [schedDates],
+  );
+
   const { data: calData } = useQuery<{ events: ComingUpEvent[]; source: string }>({
     queryKey: ["/api/calendar/coming-up"],
     queryFn: async () => {
@@ -90,13 +201,193 @@ export function Schedule() {
     staleTime: 60000,
   });
 
+  // v1.4.189 (#22): the Multi-Sport Editions countdowns read their
+  // lifecycle from GET /api/schedule/countdowns (server-computed
+  // from the published dates), merged onto the local COUNTDOWNS
+  // list, which still supplies the title, display dates and image.
+  // While the fetch is in flight (or if it fails) the local list
+  // renders with its previous behaviour — dated entries as upcoming
+  // — so the page never blanks; the API state replaces it as soon
+  // as it arrives. Order is upcoming first, then ongoing, then TBA,
+  // completed last, so a finished Games never sits first.
+  const { data: countdownsData } = useQuery<{
+    today: string;
+    countdowns: {
+      title: string;
+      where: string;
+      dates_display: string;
+      start_date: string | null;
+      end_date: string | null;
+      lifecycle: CountdownLifecycle;
+      days_to_start: number | null;
+      days_since_end: number | null;
+      note?: string;
+    }[];
+    upcoming: string[];
+    completed: string[];
+  }>({
+    queryKey: ["/api/schedule/countdowns"],
+    queryFn: async () => {
+      const res = await apiRequest("GET", "/api/schedule/countdowns");
+      return res.json();
+    },
+    staleTime: 60000,
+  });
+  const countdownRows: CountdownRow[] = useMemo(() => {
+    const byTitle = new Map((countdownsData?.countdowns ?? []).map((c) => [c.title, c]));
+    const rows: CountdownRow[] = COUNTDOWNS.map((c) => {
+      const api = byTitle.get(c.t);
+      return {
+        t: c.t,
+        where: c.where,
+        d: c.d,
+        img: c.img,
+        at: c.at,
+        lifecycle: api?.lifecycle ?? (c.at ? "upcoming" : "tba"),
+        endDate: api?.end_date ?? null,
+      };
+    });
+    const rank: Record<CountdownLifecycle, number> = { upcoming: 0, ongoing: 1, tba: 2, completed: 3 };
+    return [...rows].sort((a, b) => rank[a.lifecycle] - rank[b.lifecycle]);
+  }, [countdownsData]);
+
   const comingEvents = calData?.events?.length ? calData.events.slice(0, 6) : [];
 
   return (
     <Container className="py-12 md:py-16">
-      <Title k="Schedule" t="The road ahead" d="Countdowns to India's next multi-sport Games." />
+      <Title k="Schedule" t="Schedule" d="India in action, in IST." />
 
-      {/* Section: Coming up (Next events from Calendar Data) */}
+      {/* Section: day-by-day fixture schedule */}
+      <div className="mb-12" data-testid="schedule-fixtures">
+        <SectionHead
+          kicker="Fixtures"
+          title="Day by day"
+          dek="League fixtures from the schedule feed, grouped by IST date."
+        />
+        {/* v1.4.189 §B2 (approved preview): the day tabs are a
+            tablist with aria-selected; the active day tab stays
+            saffron (the preview's active day tab IS saffron). */}
+        <div className="mt-6 flex flex-wrap items-center gap-2" role="tablist" aria-label="Schedule day" data-testid="schedule-window-filters">
+          {SCHEDULE_WINDOWS.map(w => (
+            <button
+              key={w.value}
+              type="button"
+              role="tab"
+              onClick={() => setWindowF(w.value)}
+              aria-selected={windowF === w.value}
+              data-testid={`schedule-window-${w.value}`}
+              className={cn("rounded-full border px-3 py-1.5 text-sm font-bold", windowF === w.value ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-foreground")}
+            >
+              {w.label}
+            </button>
+          ))}
+          <label className="text-sm"><span className="sr-only">Sport</span>
+            <select value={sportF} onChange={e => setSportF(e.target.value)} data-testid="schedule-filter-sport" className="h-10 rounded-full border border-input bg-background px-3 text-sm font-semibold">
+              <option value="all">Sport</option>
+              {sportOptions.map(s => <option key={s} value={s}>{capSport(s)}</option>)}
+            </select></label>
+          <label className="text-sm"><span className="sr-only">Status</span>
+            <select value={statusF} onChange={e => setStatusF(e.target.value)} data-testid="schedule-filter-status" className="h-10 rounded-full border border-input bg-background px-3 text-sm font-semibold">
+              <option value="all">Status</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="live">Live</option>
+              <option value="final">Final</option>
+            </select></label>
+          <label className="text-sm"><span className="sr-only">League</span>
+            <select value={leagueF} onChange={e => setLeagueF(e.target.value)} data-testid="schedule-filter-league" className="h-10 rounded-full border border-input bg-background px-3 text-sm font-semibold">
+              <option value="all">All leagues</option>
+              <option value="isl">Indian Super League</option>
+              <option value="pkl">Pro Kabaddi League</option>
+              <option value="hil">Hockey India League</option>
+            </select></label>
+          {/* v1.4.189 §B2 (approved preview): the export row — a
+              dark "Export calendar (.ics)" button and a ghost "Add to
+              calendar" button, both over the same confirmed fixtures.
+              Calendar export covers confirmed fixtures only. */}
+          {exportEvents.length > 0 && (
+            <span className="ml-auto flex flex-wrap items-center gap-2">
+              <CalButton evs={exportEvents} name="momentum-india-schedule" label="Export calendar (.ics)" className="bg-foreground text-background border-foreground hover:bg-foreground/90" />
+              <CalButton evs={exportEvents} name="momentum-india-schedule-add" label="Add to calendar" />
+            </span>
+          )}
+        </div>
+        {exportEvents.length > 0 && (
+          <p className="mt-2 text-xs text-muted-foreground">Calendar export covers confirmed fixtures only.</p>
+        )}
+        <p className="mt-3 text-xs text-muted-foreground">
+          {schedLoading ? "Loading fixtures…" : `${schedCount} ${schedCount === 1 ? "fixture" : "fixtures"} in this view`}
+          {schedData?.updated_at && fmtScheduleUpdated(schedData.updated_at) ? ` · Last updated ${fmtScheduleUpdated(schedData.updated_at)}` : ""}
+        </p>
+        {schedLoading ? (
+          <div className="mt-4 grid gap-4" aria-busy="true">
+            {[0, 1, 2].map(i => <div key={i} className="mi-skeleton h-16" aria-hidden="true">&nbsp;</div>)}
+          </div>
+        ) : schedDates.length === 0 ? (
+          <div className="mi-empty mt-4" role="status">
+            {/* v1.4.189 §B2 (approved preview): the empty state —
+                "No confirmed fixtures published for {today/tomorrow/
+                this week}." — fixtures appear only once a date and
+                time are published. */}
+            <p>
+              {windowF === "today" ? "No confirmed fixtures published for today."
+                : windowF === "tomorrow" ? "No confirmed fixtures published for tomorrow yet."
+                : windowF === "week" ? "No confirmed fixtures published for this week."
+                : "No confirmed fixtures published."}
+            </p>
+            <span className="mi-empty--sub">Fixtures appear here only once a date and time are published.</span>
+            {windowF !== "all" && (
+              <button type="button" onClick={() => setWindowF("all")} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:brightness-105">
+                Show all fixtures
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="mt-4 space-y-8">
+            {schedDates.map(g => (
+              <section key={g.date} aria-label={fmtScheduleDay(g.date)}>
+                <h3 className="font-display text-lg font-bold">{fmtScheduleDay(g.date)} <span className="text-sm font-semibold text-muted-foreground">· {g.fixtures.length} {g.fixtures.length === 1 ? "fixture" : "fixtures"}</span></h3>
+                <ul className="mt-3 divide-y divide-border rounded-lg border border-border">
+                  {g.fixtures.map(f => {
+                    const done = f.status === "final" && f.score_display;
+                    const noResult = !done && f.date < todayIst;
+                    return (
+                      <li key={f.id} className="grid grid-cols-[3.5rem_1fr_auto] items-center gap-3 p-3 sm:grid-cols-[4rem_1fr_auto_auto]" data-testid={`schedule-fixture-${f.id}`}>
+                        <span className="font-bold tnum">{f.time ?? "TBC"}</span>
+                        <div className="min-w-0">
+                          <p className="font-bold">{f.home} <span className="font-normal text-muted-foreground">{done ? <b className="text-foreground tnum">{f.score_display}</b> : "vs"}</span> {f.away}</p>
+                          <p className="truncate text-xs text-muted-foreground">{f.league_name ?? f.league} · {f.venue ?? "Venue to be confirmed"}</p>
+                        </div>
+                        {/* v1.4.189 §B2 (approved preview): the first
+                            upcoming fixture in the view carries the
+                            green "Next fixture" tag, beside its
+                            action (Remind me / Full time / ...). */}
+                        <span className="flex items-center gap-2">
+                          {f.id === nextFixtureId && (
+                            <span className="whitespace-nowrap rounded-full bg-[var(--mi-green-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--mi-green-text)]">Next fixture</span>
+                          )}
+                          {done ? (
+                            <span className="text-xs font-bold text-muted-foreground">Full time</span>
+                          ) : noResult ? (
+                            <span className="text-xs font-bold text-muted-foreground">Result not published</span>
+                          ) : f.time ? (
+                            <CalButton evs={[{ id: `sch-${f.id}`, title: `${f.home} vs ${f.away}`, start: `${f.date}T${f.time}:00+05:30`, end: new Date(new Date(`${f.date}T${f.time}:00+05:30`).getTime() + 2 * 36e5).toISOString(), where: f.venue ?? "", note: `${f.league_name ?? f.league}.` }]} name={`schedule-fixture-${f.id}`} label="Remind me" className="hidden px-3 py-1.5 text-xs sm:inline-flex" />
+                          ) : (
+                            <span className="text-xs font-bold text-muted-foreground">Time to be confirmed</span>
+                          )}
+                        </span>
+                        <span className="hidden sm:block" />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Section: Coming up (Next events from Calendar Data) — moved
+          below the fixture schedule (v1.4.189 §B, Option A). */}
       <div className="mb-12">
         <SectionHead
           kicker="Coming up"
@@ -121,14 +412,14 @@ export function Schedule() {
         <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5 font-medium">
             <span className="h-2 w-2 rounded-full bg-indgreen animate-pulse" />
-            Source: {calData?.source ?? "Wikidata & Wikipedia Open Telemetry"}
+            <Link className="underline" href="/about/sources">Calendar data sources</Link>
           </span>
           <span>Updated daily at 04:00 IST</span>
         </div>
       </div>
 
       <SectionHead kicker="Countdown Cards" title="Multi-Sport Editions" />
-      <ul className="space-y-3">{COUNTDOWNS.map(c => <Row key={c.t} c={c} />)}</ul>
+      <ul className="space-y-3">{countdownRows.map(c => <Row key={c.t} c={c} />)}</ul>
       <p className="mt-4 text-sm"><Link href="/watch" className="font-bold text-primary hover:underline">Where to watch: channels, apps and match times in IST</Link> · <Link href="/leagues" className="font-bold text-primary hover:underline">League fixtures</Link></p>
       <SectionHead className="mt-16" kicker="Calendar" title="Key dates" action={<CalButton evs={KEY_EVENTS} name="momentum-india-key-dates" />} />
       <ul className="divide-y divide-border rounded-lg border border-border">{CAL.map(([d, t]) => <li key={t} className="flex flex-col gap-1 p-4 sm:flex-row sm:gap-6"><span className="w-40 shrink-0 font-bold tnum">{d}</span><span className="text-muted-foreground">{t}</span></li>)}</ul>
@@ -152,11 +443,16 @@ export function Sports() {
       <p className="mt-4 text-sm text-[var(--mi-muted)]">
         {list.length} {list.length === 1 ? "sport" : "sports"} · <Link href="/events" className="font-bold text-[var(--mi-saffron-text)] hover:underline">Browse them in the events directory →</Link>
       </p>
+      {/* v1.4.189 (C8): the "recent podium" date rule, stated on the
+          page — a recent podium means a medal at the latest completed
+          edition of the Games listed for the sport (Paris 2024,
+          Aichi-Nagoya 2026 or Glasgow 2026). */}
+      <p className="mt-2 text-sm text-[var(--mi-muted)]" data-testid="sports-date-rule">“Recent podium” means a medal at the latest completed edition of the Games listed for the sport — Paris 2024, Aichi-Nagoya 2026 or Glasgow 2026.</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{paginatedSports.map(s => (
-        <div key={s.n} className="group overflow-hidden rounded-[var(--mi-radius-card)] border border-[var(--mi-line)] bg-[var(--mi-card)] transition-colors hover:border-[var(--mi-saffron-ui)]">
+        <Link key={s.n} href={`/sports/${slugify(s.n)}`} data-testid={`sport-card-${slugify(s.n)}`} className="group block overflow-hidden rounded-[var(--mi-radius-card)] border border-[var(--mi-line)] bg-[var(--mi-card)] transition-colors hover:border-[var(--mi-saffron-ui)]">
           <div className="h-36 overflow-hidden"><img src={sportImage(s.n)} alt={s.n} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" /></div>
-          <div className="p-5"><p className="font-display text-2xl font-semibold">{s.n}</p><div className="mt-2 flex flex-wrap gap-1.5">{s.gm.map(g => <span key={g} className="rounded-full bg-[var(--mi-surface-2)] px-2 py-0.5 text-xs font-bold text-[var(--mi-muted)]">{g}</span>)}</div><p className="mt-3 text-sm text-[var(--mi-muted)]">{s.t}</p></div>
-        </div>))}</div>
+          <div className="p-5"><p className="font-display text-2xl font-semibold">{s.n}</p><div className="mt-2 flex flex-wrap gap-1.5">{s.gm.map(g => <span key={g} className="rounded-full bg-[var(--mi-surface-2)] px-2 py-0.5 text-xs font-bold text-[var(--mi-muted)]">{g}</span>)}</div><p className="mt-3 text-sm text-[var(--mi-muted)]">{s.t}</p><p className="mt-3 text-sm font-bold text-[var(--mi-saffron-text)]">View sport hub →</p></div>
+        </Link>))}</div>
       <PaginationControl
         page={page}
         setPage={setPage}
@@ -266,7 +562,7 @@ export function Nations() {
 
       <SectionHead kicker="Asian Games 2026 · Aichi-Nagoya" title="The table India finished 4th in" dek={india26 ? `India took ${india26.g} gold, ${india26.s} silver and ${india26.b} bronze — ${india26.total} medals, 4th behind China, Japan and South Korea.` : undefined} />
       <MedalTable rows={asia26.slice(0, 10)} maxGold={asia26[0].g} highlight="India" />
-      <p className="mt-2 text-xs text-muted-foreground">Top 10 of 46 nations. Full table on the <Link href="/medals/asian-games" className="font-bold text-primary hover:underline">Asian Games medals page →</Link></p>
+      <p className="mt-2 text-xs text-muted-foreground">Top 10 of 46 nations. India's full medal record is on the <Link href="/legacy" className="font-bold text-primary hover:underline">Legacy page →</Link></p>
 
       <SectionHead className="mt-14" kicker="All time · Asian Games" title="A century of Asian Games medals" dek="India sits 5th all time, behind China, Japan, South Korea and Iran." />
       <MedalTable rows={asiaAll.slice(0, 10)} maxGold={asiaAll[0].g} highlight="India" />
@@ -274,7 +570,7 @@ export function Nations() {
 
       <SectionHead className="mt-14" kicker="Commonwealth Games 2026 · Glasgow" title="The Glasgow 2026 top six" dek="India finished 4th with 13 gold, 17 silver and 9 bronze — 39 medals." />
       <MedalTable rows={glasgowRows} maxGold={glasgowRows[0].g} highlight="India" />
-      <p className="mt-2 text-xs text-muted-foreground">Full table on the <Link href="/medals/commonwealth" className="font-bold text-primary hover:underline">Commonwealth medals page →</Link></p>
+      <p className="mt-2 text-xs text-muted-foreground">India's full medal record is on the <Link href="/legacy" className="font-bold text-primary hover:underline">Legacy page →</Link></p>
 
       <SectionHead className="mt-14" kicker="Browse nations" title="Every nation, by region" dek="Tap a nation to see its verified record in the tables above." />
       <Tabs tabs={[["asia", `Asian Games (${asia.length})`], ["cw", `Commonwealth (${Object.values(COMMONWEALTH_ALL).flat().length})`]]} value={tab} onChange={v => { setTab(v); setSel(null); }} />
@@ -324,9 +620,9 @@ export function Nations() {
             </div>
           </dl>
           <p className="mt-4 text-sm">
-            {selCode && <Link href="/medals/asian-games" className="font-bold text-primary hover:underline">Full Asian Games table →</Link>}
+            {selCode && <Link href="/legacy" className="font-bold text-primary hover:underline">India's medal legacy →</Link>}
             {selCode && selIsCw && <span className="mx-2 text-muted-foreground">·</span>}
-            {selIsCw && <Link href="/medals/commonwealth" className="font-bold text-primary hover:underline">Full Commonwealth table →</Link>}
+            {selIsCw && <Link href="/legacy" className="font-bold text-primary hover:underline">India's medal legacy →</Link>}
           </p>
         </section>
       )}
@@ -337,7 +633,7 @@ export function Nations() {
 // M83 / B62: answers name two pages in plain text — render them as
 // links on the page. The FAQPage JSON-LD (lib/seo.ts) keeps the plain
 // text from FAQS, so search engines still get the full answer.
-const FAQ_LINKS: [string, string][] = [["See Data sources", "/about/sources"], ["Commonwealth Games medals page", "/medals/commonwealth"]];
+const FAQ_LINKS: [string, string][] = [["See Data sources", "/about/sources"], ["India's medal legacy", "/legacy"]];
 function FaqAnswer({ a }: { a: string }) {
   let out: ReactNode[] = [a];
   for (const [text, href] of FAQ_LINKS) {
@@ -403,6 +699,26 @@ function isValidQaSet(d: unknown): d is QaSetResponse {
 // it instead of rendering an "undefined" testid.
 const qaChipSlug = (c: string) => QA_CHIP_SLUGS[c] ?? (c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "other");
 
+// v1.4.189 (C6): topic filters for the Q&A cards — the review's
+// seven topics. "Momentum India" is the 8 standing FAQs in the About
+// section below (an anchor, not a filter on the weekly set);
+// "Current week" is the whole 50-question set; the other five match
+// the question and answer text, and the page says so.
+export const QA_TOPICS = ["Momentum India", "Olympics", "Asian Games", "Commonwealth Games", "Pathway", "Rules and jargon", "Current week"] as const;
+export type QaTopic = (typeof QA_TOPICS)[number];
+const QA_TOPIC_MATCH: Record<Exclude<QaTopic, "Momentum India" | "Current week">, RegExp> = {
+  Olympics: /olympic|paris 2024|tokyo 2020|la 2028|los angeles 2028/i,
+  "Asian Games": /asian games|aichi|hangzhou|nagoya/i,
+  "Commonwealth Games": /commonwealth|glasgow|birmingham/i,
+  Pathway: /khelo|tops|pathway|trial|academ|junior|youth game|under-1[678]|u-1[678]/i,
+  "Rules and jargon": /rule|repechage|quota|format|scor|offside|tie-break|seed/i,
+};
+export const qaTopicMatch = (item: QaQuestion, topic: QaTopic) => {
+  if (topic === "Current week" || topic === "Momentum India") return true;
+  return QA_TOPIC_MATCH[topic].test(`${item.q} ${item.a}`);
+};
+const qaTopicSlug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
 function formatQaNextUpdate(iso: string): string {
   const d = new Date(iso);
   const weekday = d.toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", weekday: "long" });
@@ -423,6 +739,7 @@ export function Faq() {
 
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>("All");
+  const [topic, setTopic] = useState<QaTopic>("Current week");
   const [page, setPage] = useState(1);
   const [openId, setOpenId] = useState<number | null>(null);
   const [aboutOpen, setAboutOpen] = useState<ReadonlySet<number>>(new Set([0]));
@@ -455,6 +772,7 @@ export function Faq() {
   const q = query.trim().toLowerCase();
   const filtered = activeQuestions.filter((item) => {
     if (category !== "All" && item.category !== category) return false;
+    if (!qaTopicMatch(item, topic)) return false;
     if (!q) return true;
     return `${item.q} ${item.a} ${item.category}`.toLowerCase().includes(q);
   });
@@ -462,10 +780,17 @@ export function Faq() {
   const safePage = Math.min(page, totalPages);
   const start = (safePage - 1) * activePerPage;
   const pageItems = filtered.slice(start, start + activePerPage);
-  const isFiltered = q !== "" || category !== "All";
+  const isFiltered = q !== "" || category !== "All" || topic !== "Current week";
   const showingEnd = Math.min(start + activePerPage, filtered.length);
+  // v1.4.189 (C6): stale warning if the current set is overdue — the
+  // stored refresh date has passed without a new set landing. Uses
+  // the existing next-Sunday resolver from 188; the Sunday 06:00 IST
+  // schedule itself is unchanged.
+  const storedNext = new Date(activeNextRefresh);
+  const overdue = !Number.isNaN(storedNext.getTime()) && storedNext.getTime() < Date.now();
+  const nextRefreshLabel = formatQaNextUpdate(resolveQaNextRefresh(activeNextRefresh));
 
-  const resetAll = () => { setQuery(""); setCategory("All"); setPage(1); setOpenId(null); };
+  const resetAll = () => { setQuery(""); setCategory("All"); setTopic("Current week"); setPage(1); setOpenId(null); };
   const goPage = (p: number) => {
     setPage(p);
     setOpenId(null);
@@ -492,12 +817,32 @@ export function Faq() {
           <dl className="qa-meta">
             <div><dt>Refresh</dt><dd>Updated every Sunday at 6am IST</dd></div>
             <div><dt>Current set</dt><dd>{activeWeekLabel}</dd></div>
-            <div><dt>Next update</dt><dd>{formatQaNextUpdate(activeNextRefresh)}</dd></div>
+            <div><dt>Next update</dt><dd>{formatQaNextUpdate(resolveQaNextRefresh(activeNextRefresh))}</dd></div>
           </dl>
         </div>
       </div>
 
       <Container className="max-w-[1060px] pb-12 md:pb-16">
+        {overdue && (
+          <p className="qa-stale" role="status" data-testid="qa-stale-warning">
+            This set is overdue — it was due for refresh on {formatQaNextUpdate(activeNextRefresh)}. The next update is {nextRefreshLabel}. The questions below are the latest set we have.
+          </p>
+        )}
+        {/* v1.4.189 (C6): category anchors — the seven topics. The five
+            Games/pathway/rules topics filter the weekly set by question
+            text; "Momentum India" jumps to the standing FAQs below;
+            "Current week" shows the whole set. */}
+        <nav className="qa-topics" aria-label="Browse by topic" data-testid="qa-topics">
+          {QA_TOPICS.map((t) => t === "Momentum India" ? (
+            <a key={t} href="#qa-about" className="qa-topic" data-testid={`qa-topic-${qaTopicSlug(t)}`}>{t}</a>
+          ) : (
+            <button key={t} type="button" className="qa-topic" data-testid={`qa-topic-${qaTopicSlug(t)}`} aria-pressed={topic === t}
+              onClick={() => { setTopic(t); setPage(1); setOpenId(null); listHeadRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+              {t}{t !== "Current week" ? ` ${activeQuestions.filter((item) => qaTopicMatch(item, t)).length}` : ` ${activeQuestions.length}`}
+            </button>
+          ))}
+        </nav>
+        <p className="qa-topics-note">Topics match the question and answer text. “Momentum India” is the standing set about the site itself, below.</p>
         <div className="qa-toolbar">
           <div className="qa-search">
             <Search className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -527,7 +872,7 @@ export function Faq() {
           </div>
         </div>
 
-        <div className="qa-list-head" ref={listHeadRef}>
+        <div className="qa-list-head" ref={listHeadRef} id="qa-list">
           <h2>{isFiltered ? "Matching questions" : "This week's 50"}</h2>
           <p className="qa-showing" aria-live="polite" data-testid="qa-showing">
             {filtered.length === 0 ? "Showing 0 of 0" : `Showing ${start + 1}–${showingEnd} of ${filtered.length}`}
@@ -617,14 +962,32 @@ export function About() {
       <Tabs tabs={[["about", "About"], ["standards", "Standards and corrections"], ["legal", "Privacy and terms"]]} value={t} onChange={setT} />
       <div className="mt-8 space-y-5 text-lg leading-relaxed">
         {t === "about" && <>
-          <p>Momentum India is an independent fan publication covering India at the Olympic Games, the Asian Games and the Commonwealth Games. We bring results, medal history and athlete stories together in one place. The site is currently published in English; Hindi and Gujarati editions are planned but not yet switched on, so we no longer claim them as live.</p>
-          <p>Corrections and feedback: use the Report button on any news or feed card, or the correction form linked from the Standards tab. We do not currently publish a contact email address.</p>
-          <p>We are not affiliated with the Indian Olympic Association, the Olympic Council of Asia, Commonwealth Sport or the International Olympic Committee.</p>
-          <p className="text-base text-muted-foreground">News photography on this site is real photography, sourced from Wikimedia Commons and the Press Information Bureau — not AI-generated illustration. Artwork elsewhere on the site that is illustrative is labelled as such.</p>
+          {/* v1.4.189 (C13): About is the canonical source for
+              independence, non-affiliation, language status,
+              photography policy and the corrections route — the five
+              sections below. Every statement matches the Standards tab
+              and the privacy policy; nothing here claims a feature
+              that is not live. */}
+          <section><h2 className="font-display text-2xl font-semibold">What we cover</h2>
+            <p className="mt-2 text-base">Momentum India is an independent fan publication covering India at the Olympic Games, the Asian Games and the Commonwealth Games. We bring results, medal history and athlete stories together in one place — plus the national events directory, athlete profiles and Desk news through the week.</p></section>
+          <section><h2 className="font-display text-2xl font-semibold">How we verify</h2>
+            <p className="mt-2 text-base">Every number links to its source. We prefer official records: SAI, the Ministry of Youth Affairs and Sports, PIB, Parliament answers, and the IOC, OCA and Commonwealth Sport. Where official data is missing, we use two independent reports and say so. We say what we don&apos;t know — anything not published is shown as &ldquo;Not published&rdquo;, never guessed. The full method is on the <button type="button" onClick={() => setT("standards")} className="font-bold text-primary hover:underline">Standards and corrections tab</button>.</p></section>
+          <section><h2 className="font-display text-2xl font-semibold">What we do not claim</h2>
+            <ul className="mt-2 list-disc space-y-2 pl-6 text-base">
+              <li>We are not affiliated with the Indian Olympic Association, the Olympic Council of Asia, Commonwealth Sport or the International Olympic Committee.</li>
+              <li>The site is currently published in English; Hindi and Gujarati editions are planned but not yet switched on, so we do not claim them as live.</li>
+              <li>We do not currently publish a contact email address — the <Link href="/contact" className="font-bold text-primary hover:underline">contact form</Link> is the way to reach us.</li>
+              <li>News photography on this site is real photography, sourced from Wikimedia Commons and the Press Information Bureau — not AI-generated illustration. Artwork elsewhere that is illustrative is labelled as such.</li>
+              <li>The email briefing and WhatsApp alerts are not switched on yet, so we do not claim them as live features. When they are, the <Link href="/privacy" className="font-bold text-primary hover:underline">privacy policy</Link> will say so.</li>
+            </ul></section>
+          <section><h2 className="font-display text-2xl font-semibold">Corrections</h2>
+            <p className="mt-2 text-base">Corrections and feedback: use the Report button on any news or feed card, or the correction form linked from the Standards tab. Every published correction is listed with its date, category and changed page in the <Link href="/about/corrections" className="font-bold text-primary hover:underline">corrections log</Link>. If we get something wrong, we fix it and say so.</p></section>
+          <section><h2 className="font-display text-2xl font-semibold">Privacy and contact</h2>
+            <p className="mt-2 text-base">What we collect, why, and how to ask us to delete what you sent is in the <Link href="/privacy" className="font-bold text-primary hover:underline">privacy policy</Link> (plain-text version: <a href="/privacy.txt" className="font-bold text-primary hover:underline">/privacy.txt</a>). To reach us, use the <Link href="/contact" className="font-bold text-primary hover:underline">contact form</Link>.</p></section>
         </>}
         {t === "standards" && <StandardsBody />}
         {t === "legal" && <>
-          <p><b>Privacy.</b> If you subscribe to the briefing, we store your email address, chosen topics and language on our server, only to send the newsletter. If you follow athletes or sports, we store your email, what you follow and, if you choose WhatsApp alerts, your mobile number, only to send those alerts. We do not sell or share it. To stop following something, or to ask us to delete everything, use the <Link href="/contact" className="font-bold text-primary hover:underline">contact form</Link>.</p>
+          <p><b>Privacy.</b> The email briefing and WhatsApp alerts are not switched on yet. When they are: if you subscribe to the briefing, we store your email address, chosen topics and language on our server, only to send the newsletter. If you follow athletes or sports, we store your email, what you follow and, if you choose WhatsApp alerts, your mobile number, only to send those alerts. We do not sell or share it. To stop following something, or to ask us to delete everything, use the <Link href="/contact" className="font-bold text-primary hover:underline">contact form</Link>.</p>
           <p><b>Terms.</b> Content is provided for information. Medal data may contain errors; official sources take precedence. Team and event names belong to their respective owners.</p>
         </>}
       </div>

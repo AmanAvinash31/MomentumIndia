@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "wouter";
 import { Bell, CalendarPlus, Check, Loader2, ShieldCheck } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
@@ -146,7 +147,7 @@ export function StandardsBody() {
           "Every number links to its source. We prefer official records: SAI, the Ministry of Youth Affairs and Sports, PIB, Parliament answers, and the IOC, OCA and Commonwealth Sport.",
           "Where official data is missing, we use two independent reports and say so.",
           "We say what we don't know. For example, SAI does not publish a phone number for each centre, so we show the regional office instead.",
-          "Photographs are illustrative and AI-generated. They never stand in for a named athlete.",
+          "News photographs are real photography, sourced from Wikimedia Commons and the Press Information Bureau — never AI-generated illustration. Illustrative artwork elsewhere is labelled as such, and no illustration stands in for a named athlete.",
           "Watchlists show current form. They are not predictions or betting advice.",
         ].map(x => <li key={x} className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-indgreen" />{x}</li>)}</ul></section>
       <section><h2 className="font-display text-2xl font-semibold">Verified listings</h2>
@@ -156,7 +157,13 @@ export function StandardsBody() {
         <CorrectionForm />
         <ul className="mt-3 divide-y divide-border rounded-lg border border-border text-sm" data-testid="corrections">{[
           ["8 Oct 2026", "Facilities", "Clarified that SAI does not publish per-centre contacts. Added regional offices, helplines and sanctioned places."],
-        ].map(([d, p, t]) => <li key={t} className="grid gap-1 p-3 sm:grid-cols-[7rem_8rem_1fr]"><span className="font-bold tnum">{d}</span><span className="text-muted-foreground">{p}</span><span>{t}</span></li>)}</ul></section>
+        ].map(([d, p, t]) => <li key={t} className="grid gap-1 p-3 sm:grid-cols-[7rem_8rem_1fr]"><span className="font-bold tnum">{d}</span><span className="text-muted-foreground">{p}</span><span>{t}</span></li>)}</ul>
+        {/* v1.4.189 (C14): the full corrections log lives at
+            /about/corrections (built in 185) — this section links to
+            it instead of building a parallel log. The log shows every
+            published correction with its date, category and changed
+            page. */}
+        <p className="mt-3 text-sm">See the full <Link href="/about/corrections" className="font-bold text-primary hover:underline" data-testid="standards-corrections-log-link">corrections log</Link> — every published correction, with its date, category and changed page.</p></section>
       <section><h2 className="font-display text-2xl font-semibold">Data and methods</h2>
         <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
           <li><b className="text-foreground">Facilities.</b> SAI's 2025–26 centre list, matched to its centre-finder data for regions, coordinates and sanctioned places. Khelo India academies come from the ministry's state-wise list.</li>
@@ -204,7 +211,7 @@ export function ReportButton({ page, className }: { page: string; className?: st
   };
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} data-testid="button-report" className={cn("inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-primary hover:underline", className)}>
+      <button type="button" onClick={() => setOpen(true)} data-testid="button-report" className={cn("inline-flex min-h-[36px] items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:text-primary hover:underline", className)}>
         Report an error
       </button>
       <Dialog open={open} onOpenChange={setOpen}>

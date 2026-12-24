@@ -1,8 +1,11 @@
 import { subscribers } from "@shared/schema";
+import { PENDING_DRAFT_STATUS_WHERE, PUBLIC_ARTICLE_WHERE } from "@shared/article-guards";
 import type { Subscriber, InsertSubscriber } from "@shared/schema";
 import { drizzle } from "drizzle-orm/better-sqlite3";
 import { eq, count } from "drizzle-orm";
 import { liveEvents } from "./events";
+import { ensureAdminTokenTables } from "./admin-tokens";
+import { ensureQuarantineTables } from "./quarantine";
 
 import fs from "node:fs";
 import path from "node:path";
@@ -231,7 +234,28 @@ sqlite.exec(`CREATE TABLE IF NOT EXISTS corrections (
   status TEXT NOT NULL DEFAULT 'open', created TEXT NOT NULL DEFAULT (datetime('now'))
 )`);
 export const corrections = {
-  add: (c: { page: string; detail: string; source: string | null; email: string }) => Number(sqlite.prepare("INSERT INTO corrections (page, detail, source, email) VALUES (@page, @detail, @source, @email)").run(c).lastInsertRowid),
+  add: (c: { page: string; detail: string; source: string | null; email: string; target_type?: string }) => Number(sqlite.prepare("INSERT INTO corrections (page, detail, source, email, target_type) VALUES (@page, @detail, @source, @email, @target_type)").run({ ...c, target_type: c.target_type ?? "page" }).lastInsertRowid),
+  /** Public corrections log (§185 B10): resolved reports only, and
+   * never the reporter's email — the public page shows what was
+   * fixed, not who reported it. */
+  listPublic: (limit = 100) => q("SELECT id, page, target_type, detail, source, resolution, status, created FROM corrections WHERE status = 'resolved' ORDER BY created DESC, id DESC LIMIT ?").all(limit) as { id: number; page: string; target_type: string | null; detail: string; source: string | null; resolution: string | null; status: string; created: string }[],
+  /** Admin corrections queue (§188 H): every report, newest first,
+   * reporter email included — admin only, never public. */
+  listAdmin: (status?: string, limit = 200) => (status
+    ? q("SELECT id, page, target_type, detail, source, email, resolution, status, created, resolved_at, resolved_by FROM corrections WHERE status = ? ORDER BY created DESC, id DESC LIMIT ?").all(status, limit)
+    : q("SELECT id, page, target_type, detail, source, email, resolution, status, created, resolved_at, resolved_by FROM corrections WHERE 1 ORDER BY created DESC, id DESC LIMIT ?").all(limit)) as { id: number; page: string; target_type: string | null; detail: string; source: string | null; email: string; resolution: string | null; status: string; created: string; resolved_at: string | null; resolved_by: string | null }[],
+  /** Admin resolve (§188 H): open -> resolved, with the resolution
+   * text, who resolved it and when. A report is resolved at most
+   * once; resolving an already-resolved (or missing) id is not a
+   * silent success. */
+  resolve: (id: number, resolution: string | null, by: string): "ok" | "not_found" | "already_resolved" => {
+    const row = q("SELECT status FROM corrections WHERE id = ?").get(id) as { status: string } | undefined;
+    if (!row) return "not_found";
+    if (row.status === "resolved") return "already_resolved";
+    q("UPDATE corrections SET status = 'resolved', resolution = ?, resolved_at = datetime('now'), resolved_by = ? WHERE id = ?").run(resolution, by, id);
+    auditLog.record({ actor: by, role: "admin", action: "resolve_correction", target_table: "corrections", target_id: id, details: resolution });
+    return "ok";
+  },
 };
 
 /* ---------- contact form messages (v1.4.15) ---------- */
@@ -299,6 +323,21 @@ CREATE TABLE IF NOT EXISTS admin_users (
 CREATE INDEX IF NOT EXISTS idx_audit_log_target ON audit_log(target_table, target_id);
 `);
 
+/* ---------- v1.4.185 §1.2 / §1.5 / §5.1b / §5.4 ----------
+   Hashed admin tokens (table shape in server/admin-tokens.ts),
+   feed quarantine (shape in server/quarantine.ts), one-vote-per-IP
+   poll votes, and real ingest timestamps. Tables are created here,
+   the same pattern as the rest of this file. */
+ensureAdminTokenTables(sqlite);
+ensureQuarantineTables(sqlite);
+sqlite.exec(`CREATE TABLE IF NOT EXISTS poll_votes (
+  poll_id INTEGER NOT NULL,
+  ip_hash TEXT NOT NULL,
+  option_index INTEGER NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (poll_id, ip_hash)
+);`);
+
 export const auditLog = {
   record: (entry: { actor: string; role?: string; action: string; target_table: string; target_id?: number | null; details?: string | null }): number => {
     try {
@@ -318,6 +357,32 @@ export const auditLog = {
 
 
 export const q = (sql: string) => sqlite.prepare(sql);
+
+/**
+ * Real ingest time (v1.4.185 §5.1b / B6): the newest ingested_at
+ * across every ingest table, falling back per-table to that table's
+ * own timestamp column when ingested_at is NULL (rows written
+ * before the migration, or by an ingest path that does not set it).
+ * /api/site-status reads this instead of a request-time stamp.
+ */
+export const ingestMeta = {
+  lastIngestAt(): string | null {
+    try {
+      const row = q(`SELECT MAX(t) AS t FROM (
+        SELECT MAX(COALESCE(ingested_at, created_at)) AS t FROM agent_news UNION ALL
+        SELECT MAX(COALESCE(ingested_at, created_at)) AS t FROM results UNION ALL
+        SELECT MAX(COALESCE(ingested_at, created)) AS t FROM live_medals UNION ALL
+        SELECT MAX(COALESCE(ingested_at, created)) AS t FROM fixtures UNION ALL
+        SELECT MAX(COALESCE(ingested_at, published_at)) AS t FROM articles UNION ALL
+        SELECT MAX(COALESCE(ingested_at, created)) AS t FROM feed_log UNION ALL
+        SELECT MAX(COALESCE(ingested_at, created_at)) AS t FROM agent_logs
+      )`).get() as { t: string | null };
+      return row?.t ?? null;
+    } catch {
+      return null;
+    }
+  },
+};
 export const nation = {
   pledge: (role: string, actions: string[], state: string | null) => Number(q("INSERT INTO nation_pledges (role, actions, state) VALUES (?, ?, ?)").run(role, JSON.stringify(actions), state).lastInsertRowid),
   nominate: (n: Record<string, string | null>) => Number(q(`INSERT INTO nation_nominations (athlete, sport, district, state, age_band, achievement, link, nominator, email)
@@ -426,7 +491,7 @@ sqlite.exec(`CREATE TABLE IF NOT EXISTS live_medals (
 );
 CREATE TABLE IF NOT EXISTS fixtures (
   id INTEGER PRIMARY KEY AUTOINCREMENT, league TEXT NOT NULL, date TEXT NOT NULL, time TEXT, home TEXT NOT NULL, away TEXT NOT NULL, venue TEXT,
-  home_score INTEGER, away_score INTEGER, status TEXT NOT NULL DEFAULT 'scheduled', ext_id TEXT UNIQUE, created TEXT NOT NULL DEFAULT (datetime('now'))
+  home_score INTEGER, away_score INTEGER, score_json TEXT, status TEXT NOT NULL DEFAULT 'scheduled', ext_id TEXT UNIQUE, created TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE TABLE IF NOT EXISTS predictions (
   id INTEGER PRIMARY KEY AUTOINCREMENT, question TEXT NOT NULL, options TEXT NOT NULL, closes_at TEXT NOT NULL, answer TEXT, points INTEGER NOT NULL DEFAULT 10,
@@ -475,11 +540,27 @@ CREATE TABLE IF NOT EXISTS articles (
   lead INTEGER NOT NULL DEFAULT 0,
   status TEXT NOT NULL DEFAULT 'published',
   image TEXT,
+  /* v1.4.189 (dataset validation #17): article schema columns.
+     All nullable; existing rows stay NULL — no values are ever
+     invented. standfirst: the one-line summary; sport: the
+     article's sport; reporting_mode: how it was reported;
+     sources: the reporting sources (JSON or text); image_type:
+     photo / illustration / graphic; image_credit: the photo
+     credit; correction_state: none / corrected, with the
+     correction itself in the corrections log. */
+  standfirst TEXT,
+  sport TEXT,
+  reporting_mode TEXT,
+  sources TEXT,
+  image_type TEXT,
+  image_credit TEXT,
+  correction_state TEXT,
   published_at TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at TEXT NOT NULL DEFAULT (datetime('now')),
   deleted_at TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_articles_slug ON articles(slug);
+CREATE INDEX IF NOT EXISTS idx_articles_title_lower ON articles (LOWER(title));
 CREATE INDEX IF NOT EXISTS idx_articles_status_pub ON articles(status, published_at DESC);
 /* v1.4.142: Sports Desk Q&A weekly sets. One row per weekly set; the
    active set is the latest row. A submit replaces the whole table, so
@@ -623,23 +704,32 @@ const splitOpts = (s: string) => s.split("|").map(x => x.trim()).filter(Boolean)
 
 export const live = {
   medals: (games: string) => {
-    const rows = q("SELECT id, date, athlete, sport, event, medal, state, link FROM live_medals WHERE games = ? AND status = 'published' ORDER BY date DESC, id DESC").all(games) as { medal: string }[];
+    // v1.4.189: the feed provenance columns ride along — source /
+    // source_url where the ingest stored them, ingested_at (COALESCE
+    // with created, the 185 migration's backfill column) — so
+    // /api/live/:games can annotate each medal with them. The
+    // tally and the `updated` stamp are unchanged.
+    const rows = q("SELECT id, date, athlete, sport, event, medal, state, link, source, source_url, COALESCE(ingested_at, created) AS ingested_at FROM live_medals WHERE games = ? AND status = 'published' ORDER BY date DESC, id DESC").all(games) as { medal: string }[];
     const tally = { G: 0, S: 0, B: 0 } as Record<string, number>; rows.forEach(r => tally[r.medal]++);
     const last = q("SELECT MAX(created) t FROM live_medals WHERE games = ?").get(games) as { t: string | null };
     return { tally, medals: rows, updated: last.t };
   },
-  fixtures: (league?: string) => (league ? q("SELECT id, league, date, time, home, away, venue, home_score, away_score, status FROM fixtures WHERE league = ? ORDER BY date, time").all(league)
-    : q("SELECT id, league, date, time, home, away, venue, home_score, away_score, status FROM fixtures WHERE date >= date('now', '-1 day') ORDER BY date, time LIMIT 60").all()),
+  fixtures: (league?: string) => (league ? q("SELECT id, league, date, time, home, away, venue, home_score, away_score, score_json, status, source, source_url, COALESCE(ingested_at, created) AS ingested_at FROM fixtures WHERE league = ? ORDER BY date, time").all(league)
+    : q("SELECT id, league, date, time, home, away, venue, home_score, away_score, score_json, status, source, source_url, COALESCE(ingested_at, created) AS ingested_at FROM fixtures WHERE date >= date('now', '-1 day') ORDER BY date, time LIMIT 60").all()),
+  /** Every fixture row, for the schedule / leagues APIs (§188 D):
+   * no date window, no limit — the callers filter and group in
+   * server/schedule-data.ts. Same extended columns as fixtures(). */
+  allFixtures: () => q("SELECT id, league, date, time, home, away, venue, home_score, away_score, score_json, status, ext_id, source, source_url, COALESCE(ingested_at, created) AS ingested_at FROM fixtures ORDER BY date, time, id").all(),
   ingest: (data: { medals?: any[]; fixtures?: any[] }, source: string) => {
     let m = 0, f = 0;
-    const um = q(`INSERT INTO live_medals (games, date, athlete, sport, event, medal, state, link, ext_id) VALUES (@games, @date, @athlete, @sport, @event, @medal, @state, @link, @ext_id)
-      ON CONFLICT(ext_id) DO UPDATE SET date = excluded.date, athlete = excluded.athlete, sport = excluded.sport, event = excluded.event, medal = excluded.medal, state = excluded.state, link = excluded.link`);
-    const uf = q(`INSERT INTO fixtures (league, date, time, home, away, venue, home_score, away_score, status, ext_id) VALUES (@league, @date, @time, @home, @away, @venue, @home_score, @away_score, @status, @ext_id)
-      ON CONFLICT(ext_id) DO UPDATE SET date = excluded.date, time = excluded.time, venue = excluded.venue, home_score = excluded.home_score, away_score = excluded.away_score, status = excluded.status`);
+    const um = q(`INSERT INTO live_medals (games, date, athlete, sport, event, medal, state, link, ext_id, ingested_at) VALUES (@games, @date, @athlete, @sport, @event, @medal, @state, @link, @ext_id, datetime('now'))
+      ON CONFLICT(ext_id) DO UPDATE SET date = excluded.date, athlete = excluded.athlete, sport = excluded.sport, event = excluded.event, medal = excluded.medal, state = excluded.state, link = excluded.link, ingested_at = datetime('now')`);
+    const uf = q(`INSERT INTO fixtures (league, date, time, home, away, venue, home_score, away_score, score_json, status, ext_id, ingested_at) VALUES (@league, @date, @time, @home, @away, @venue, @home_score, @away_score, @score_json, @status, @ext_id, datetime('now'))
+      ON CONFLICT(ext_id) DO UPDATE SET date = excluded.date, time = excluded.time, venue = excluded.venue, home_score = excluded.home_score, away_score = excluded.away_score, score_json = excluded.score_json, status = excluded.status, ingested_at = datetime('now')`);
     const key = (...p: unknown[]) => p.map(x => String(x ?? "")).join("-").toLowerCase().replace(/[^a-z0-9]+/g, "-");
     sqlite.transaction(() => {
       for (const x of data.medals ?? []) { um.run({ games: x.games ?? "apg2026", date: x.date, athlete: x.athlete, sport: x.sport, event: x.event, medal: x.medal, state: x.state ?? null, link: x.link ?? null, ext_id: x.ext_id ?? key(x.games ?? "apg2026", x.event, x.athlete, x.medal) }); m++; }
-      for (const x of data.fixtures ?? []) { uf.run({ league: x.league, date: x.date, time: x.time ?? null, home: x.home, away: x.away, venue: x.venue ?? null, home_score: x.home_score ?? null, away_score: x.away_score ?? null, status: x.status ?? "scheduled", ext_id: x.ext_id ?? key(x.league, x.date, x.home, x.away) }); f++; }
+      for (const x of data.fixtures ?? []) { uf.run({ league: x.league, date: x.date, time: x.time ?? null, home: x.home, away: x.away, venue: x.venue ?? null, home_score: x.home_score ?? null, away_score: x.away_score ?? null, score_json: x.score_json ?? null, status: x.status ?? "scheduled", ext_id: x.ext_id ?? key(x.league, x.date, x.home, x.away) }); f++; }
     })();
     q("INSERT INTO feed_log (source, medals, fixtures) VALUES (?, ?, ?)").run(source, m, f);
     return { medals: m, fixtures: f };
@@ -658,9 +748,15 @@ export const fan = {
   pick: (qid: number, nickname: string, email: string, choice: string) =>
     q("INSERT INTO picks (qid, nickname, email, choice) VALUES (?, ?, ?, ?) ON CONFLICT(qid, email) DO UPDATE SET choice = excluded.choice, nickname = excluded.nickname").run(qid, nickname, email, choice),
   mine: (email: string) => q("SELECT qid, choice FROM picks WHERE email = ?").all(email),
+  /* v1.4.184 §13: every leaderboard row carries demo_data. All rows
+     here come from real picks in the picks table — there are no demo
+     or illustrative rows in the data — so the flag is false for every
+     current row. It exists so a future illustrative row is labelled
+     Demo in the UI instead of silently mixing into a real board. */
   leaderboard: () => q(`SELECT (SELECT nickname FROM picks p2 WHERE p2.email = p.email ORDER BY p2.id DESC LIMIT 1) nickname,
       SUM(CASE WHEN pr.answer IS NOT NULL AND pr.answer = p.choice THEN pr.points ELSE 0 END) points, SUM(CASE WHEN pr.answer IS NOT NULL AND pr.answer = p.choice THEN 1 ELSE 0 END) correct, COUNT(*) picks
-    FROM picks p JOIN predictions pr ON pr.id = p.qid GROUP BY p.email ORDER BY points DESC, correct DESC, MIN(p.id) ASC LIMIT 25`).all(),
+    FROM picks p JOIN predictions pr ON pr.id = p.qid GROUP BY p.email ORDER BY points DESC, correct DESC, MIN(p.id) ASC LIMIT 25`).all()
+    .map((r: any) => ({ ...r, demo_data: false })),
   players: () => n("SELECT COUNT(DISTINCT email) n FROM picks"),
 };
 
@@ -707,10 +803,13 @@ export const fanZone = {
    *  replayed game completion awards nothing. */
   awardPoints: (identityId: string, action: string, points: number, weekStart: string, ref = ""): boolean =>
     q("INSERT OR IGNORE INTO fan_points (identity_id, action, points, week_start, ref) VALUES (?, ?, ?, ?, ?)").run(identityId, action, points, weekStart, ref).changes > 0,
-  leaderboard: (limit = 20): { name: string; points: number }[] =>
-    q(`SELECT i.name AS name, COALESCE(SUM(p.points), 0) AS points
+  /* v1.4.184 §13: demo_data, as on fan.leaderboard above — every row
+     is real points earned by a member, so the flag is false. */
+  leaderboard: (limit = 20): { name: string; points: number; demo_data: boolean }[] =>
+    (q(`SELECT i.name AS name, COALESCE(SUM(p.points), 0) AS points
        FROM fan_identities i JOIN fan_points p ON p.identity_id = i.id
-       GROUP BY i.id, i.name ORDER BY points DESC, MIN(p.id) ASC LIMIT ?`).all(limit) as { name: string; points: number }[],
+       GROUP BY i.id, i.name ORDER BY points DESC, MIN(p.id) ASC LIMIT ?`).all(limit) as { name: string; points: number }[])
+      .map((r) => ({ ...r, demo_data: false })),
   savePrediction: (identityId: string, fixtureId: string, choice: string, weekStart: string) =>
     q(`INSERT INTO fan_predictions (identity_id, fixture_id, choice, week_start) VALUES (?, ?, ?, ?)
        ON CONFLICT(identity_id, fixture_id) DO UPDATE SET choice = excluded.choice, week_start = excluded.week_start, updated_at = datetime('now')`)
@@ -785,20 +884,26 @@ export const community = {
 export const articlesStorage = {
   list: (status = "published", limit = 50) => {
     if (status === "all") {
-      return q(`SELECT id, slug, g, title, dek, body, paras, author, lead, status, image, published_at, updated_at, deleted_at FROM articles WHERE deleted_at IS NULL ORDER BY published_at DESC LIMIT ?`).all(limit);
+      return q(`SELECT id, slug, g, title, dek, body, paras, author, lead, status, image, standfirst, sport, reporting_mode, sources, image_type, image_credit, correction_state, published_at, updated_at, deleted_at FROM articles WHERE deleted_at IS NULL ORDER BY published_at DESC LIMIT ?`).all(limit);
     }
-    return q(`SELECT id, slug, g, title, dek, body, paras, author, lead, status, image, published_at, updated_at FROM articles WHERE status = ? AND deleted_at IS NULL ORDER BY published_at DESC LIMIT ?`).all(status, limit);
+    if (status === "published") {
+      return q(`SELECT id, slug, g, title, dek, body, paras, author, lead, status, image, standfirst, sport, reporting_mode, sources, image_type, image_credit, correction_state, published_at, updated_at FROM articles WHERE ${PUBLIC_ARTICLE_WHERE} ORDER BY published_at DESC LIMIT ?`).all(limit);
+    }
+    if (status === "pending") {
+      return q(`SELECT id, slug, g, title, dek, body, paras, author, lead, status, image, standfirst, sport, reporting_mode, sources, image_type, image_credit, correction_state, published_at, updated_at FROM articles WHERE ${PENDING_DRAFT_STATUS_WHERE} AND deleted_at IS NULL ORDER BY published_at DESC LIMIT ?`).all(limit);
+    }
+    return q(`SELECT id, slug, g, title, dek, body, paras, author, lead, status, image, standfirst, sport, reporting_mode, sources, image_type, image_credit, correction_state, published_at, updated_at FROM articles WHERE status = ? AND deleted_at IS NULL ORDER BY published_at DESC LIMIT ?`).all(status, limit);
   },
   get: (slug: string) => {
-    return q(`SELECT id, slug, g, title, dek, body, paras, author, lead, status, image, published_at, updated_at FROM articles WHERE slug = ? AND deleted_at IS NULL`).get(slug);
+    return q(`SELECT id, slug, g, title, dek, body, paras, author, lead, status, image, standfirst, sport, reporting_mode, sources, image_type, image_credit, correction_state, published_at, updated_at FROM articles WHERE slug = ? AND deleted_at IS NULL`).get(slug);
   },
   getById: (id: number) => {
-    return q(`SELECT id, slug, g, title, dek, body, paras, author, lead, status, image, published_at, updated_at FROM articles WHERE id = ? AND deleted_at IS NULL`).get(id);
+    return q(`SELECT id, slug, g, title, dek, body, paras, author, lead, status, image, standfirst, sport, reporting_mode, sources, image_type, image_credit, correction_state, published_at, updated_at FROM articles WHERE id = ? AND deleted_at IS NULL`).get(id);
   },
   sitemap: () => {
     // v1.4.25: title is selected too — the news sitemap needs it, and the
     // main sitemap's merge only used slug/updated_at before.
-    return q(`SELECT slug, title, updated_at FROM articles WHERE status = 'published' AND deleted_at IS NULL ORDER BY updated_at DESC`).all() as { slug: string; title: string; updated_at: string }[];
+    return q(`SELECT slug, title, updated_at FROM articles WHERE ${PUBLIC_ARTICLE_WHERE} ORDER BY updated_at DESC`).all() as { slug: string; title: string; updated_at: string }[];
   },
   create: (a: Record<string, unknown>, actor = "admin", role = "admin") => {
     const values = {
@@ -812,6 +917,15 @@ export const articlesStorage = {
       lead: a.lead ? 1 : 0,
       status: a.status ?? "published",
       image: (typeof a.image === "string" && a.image) ? a.image : null,
+      /* v1.4.189 (#17): the seven schema columns, accepted when
+         supplied, NULL otherwise — never defaulted or invented. */
+      standfirst: (typeof a.standfirst === "string" && a.standfirst) ? a.standfirst : null,
+      sport: (typeof a.sport === "string" && a.sport) ? a.sport : null,
+      reporting_mode: (typeof a.reporting_mode === "string" && a.reporting_mode) ? a.reporting_mode : null,
+      sources: (typeof a.sources === "string" && a.sources) ? a.sources : null,
+      image_type: (typeof a.image_type === "string" && a.image_type) ? a.image_type : null,
+      image_credit: (typeof a.image_credit === "string" && a.image_credit) ? a.image_credit : null,
+      correction_state: (typeof a.correction_state === "string" && a.correction_state) ? a.correction_state : null,
     };
     // v1.3.69: a soft-deleted row still occupies its slug — the UNIQUE
     // constraint on articles.slug is unfiltered, while get() only sees live
@@ -827,18 +941,18 @@ export const articlesStorage = {
       // node:sqlite rejects objects carrying named parameters the statement
       // does not use, so drop `slug` (it is the lookup key, not a SET column).
       const { slug: _slug, ...updateValues } = values;
-      q(`UPDATE articles SET g = @g, title = @title, dek = @dek, body = @body, paras = @paras, author = @author, lead = @lead, status = @status, image = @image, published_at = datetime('now'), updated_at = datetime('now'), deleted_at = NULL WHERE id = @id`).run({ ...updateValues, id: deleted.id });
+      q(`UPDATE articles SET g = @g, title = @title, dek = @dek, body = @body, paras = @paras, author = @author, lead = @lead, status = @status, image = @image, standfirst = @standfirst, sport = @sport, reporting_mode = @reporting_mode, sources = @sources, image_type = @image_type, image_credit = @image_credit, correction_state = @correction_state, published_at = datetime('now'), updated_at = datetime('now'), deleted_at = NULL WHERE id = @id`).run({ ...updateValues, id: deleted.id });
       auditLog.record({ actor, role, action: "create_article", target_table: "articles", target_id: deleted.id, details: String(a.slug) });
       return Number(deleted.id);
     }
-    const res = q(`INSERT INTO articles (slug, g, title, dek, body, paras, author, lead, status, image, published_at, updated_at)
-      VALUES (@slug, @g, @title, @dek, @body, @paras, @author, @lead, @status, @image, datetime('now'), datetime('now'))`).run(values);
+    const res = q(`INSERT INTO articles (slug, g, title, dek, body, paras, author, lead, status, image, standfirst, sport, reporting_mode, sources, image_type, image_credit, correction_state, published_at, updated_at)
+      VALUES (@slug, @g, @title, @dek, @body, @paras, @author, @lead, @status, @image, @standfirst, @sport, @reporting_mode, @sources, @image_type, @image_credit, @correction_state, datetime('now'), datetime('now'))`).run(values);
     const id = Number(res.lastInsertRowid);
     auditLog.record({ actor, role, action: "create_article", target_table: "articles", target_id: id, details: String(a.slug) });
     return id;
   },
   update: (id: number, a: Record<string, unknown>, actor = "admin", role = "admin") => {
-    const fields = Object.keys(a).filter(k => ["title", "dek", "body", "paras", "author", "status", "lead", "g", "image", "published_at"].includes(k));
+    const fields = Object.keys(a).filter(k => ["title", "dek", "body", "paras", "author", "status", "lead", "g", "image", "published_at", "standfirst", "sport", "reporting_mode", "sources", "image_type", "image_credit", "correction_state"].includes(k));
     if (!fields.length) return false;
     const sets = fields.map(f => `${f} = @${f}`).join(", ") + ", updated_at = datetime('now')";
     const res = q(`UPDATE articles SET ${sets} WHERE id = @id AND deleted_at IS NULL`).run({ ...a, id });
@@ -922,7 +1036,7 @@ Object.assign(ADMIN_TABLES, {
     { name: "date", label: "Date", type: "date", required: true }, { name: "time", label: "Start (IST, HH:MM)", type: "text", max: 5 },
     { name: "home", label: "Home team", type: "text", required: true, max: 80 }, { name: "away", label: "Away team", type: "text", required: true, max: 80 },
     { name: "venue", label: "Venue", type: "text", max: 120 },
-  ], edit: [{ name: "home_score", label: "Home score", type: "number" }, { name: "away_score", label: "Away score", type: "number" }, { name: "time", label: "Start (IST)", type: "text", max: 5 }, { name: "venue", label: "Venue", type: "text", max: 120 }] },
+  ], edit: [{ name: "home_score", label: "Home score", type: "number" }, { name: "away_score", label: "Away score", type: "number" }, { name: "score_json", label: "Sport score (JSON)", type: "text", max: 2000, hint: "Optional sport-specific score JSON (see shared/score-templates.ts); leave blank for the generic score" }, { name: "time", label: "Start (IST)", type: "text", max: 5 }, { name: "venue", label: "Venue", type: "text", max: 120 }] },
   predictions: { table: "predictions", label: "Fan zone predictions", statuses: ["open", "settled", "hidden"], content: true, create: [
     { name: "question", label: "Question", type: "text", required: true, max: 200 },
     { name: "options", label: "Options, separated by |", type: "text", required: true, max: 400, hint: "For example: Yes | No" },
@@ -1020,7 +1134,10 @@ CREATE TABLE IF NOT EXISTS results (
 );
 CREATE INDEX IF NOT EXISTS idx_results_sport ON results(sport);
 CREATE INDEX IF NOT EXISTS idx_results_date ON results(date_ist);
+CREATE INDEX IF NOT EXISTS idx_results_order ON results (date_ist DESC, published_at DESC, id DESC);
+CREATE INDEX IF NOT EXISTS idx_results_sport_order ON results (LOWER(sport), date_ist DESC, published_at DESC, id DESC);
 CREATE INDEX IF NOT EXISTS idx_results_pub ON results(published_at);
+CREATE INDEX IF NOT EXISTS idx_agent_news_sport_id ON agent_news (LOWER(sport), id DESC);
 CREATE INDEX IF NOT EXISTS idx_agent_news_pub_desc ON agent_news(published_at DESC);
 CREATE INDEX IF NOT EXISTS idx_agent_news_sport_pub ON agent_news(sport, published_at);
 CREATE INDEX IF NOT EXISTS idx_agent_news_url ON agent_news(url);
@@ -1033,7 +1150,8 @@ CREATE TABLE IF NOT EXISTS agent_logs (
   event TEXT NOT NULL,
   details TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
-);`);
+);
+CREATE INDEX IF NOT EXISTS idx_agent_logs_event_id ON agent_logs (event, id DESC);`);
 
 // Additive column migrations & indexes for fast title/headline normalization and real data providers
 try {
@@ -1067,6 +1185,70 @@ try { sqlite.exec("ALTER TABLE live_medals ADD COLUMN fetched_at TEXT;"); } catc
 try { sqlite.exec("ALTER TABLE fixtures ADD COLUMN source TEXT;"); } catch {}
 try { sqlite.exec("ALTER TABLE fixtures ADD COLUMN source_url TEXT;"); } catch {}
 try { sqlite.exec("ALTER TABLE fixtures ADD COLUMN fetched_at TEXT;"); } catch {}
+
+/* v1.4.188 §189.7: sport-specific score detail lives in score_json
+   (NULL on every existing row — no backfill of invented scores). */
+try { sqlite.exec("ALTER TABLE fixtures ADD COLUMN score_json TEXT;"); } catch {}
+
+/* v1.4.188 §188.10 (H): corrections-log admin shape on the existing
+   corrections table — target type enum, resolution text, and who
+   resolved it and when. No `confidence` column: a public correction
+   report carries no verifiable confidence value (confidence in this
+   tree lives only in the events-watcher's alert flow), so none is
+   stored or invented. */
+try { sqlite.exec("ALTER TABLE corrections ADD COLUMN target_type TEXT;"); } catch {}
+try { sqlite.exec("ALTER TABLE corrections ADD COLUMN resolution TEXT;"); } catch {}
+try { sqlite.exec("ALTER TABLE corrections ADD COLUMN resolved_at TEXT;"); } catch {}
+
+/* ingested_at (§5.1b, moved v1.4.189): the real ingest time per
+   ingest table, replacing the request-time updated_at
+   /api/site-status used to show. Added idempotently — a second boot
+   is a no-op — as a nullable column (SQLite fills a NOT NULL DEFAULT
+   column with the boot time on existing rows, which would defeat
+   the backfill), then backfilled from each table's own timestamp
+   column. New rows get ingested_at set by the ingest paths that
+   know they are ingesting (live.ingest, articles create); every
+   other row is read through COALESCE(ingested_at, <timestamp
+   column>) in lastIngestAt(), so a NULL never surfaces as
+   "unknown". Runs at boot; on the shipped data.db this changes the
+   file once (the suite restores data.db from base afterwards).
+   v1.4.189: this block MUST sit after every CREATE TABLE above —
+   it used to sit before the live_medals / fixtures / agent_news /
+   results CREATEs, so on a fresh database the ALTERs failed
+   silently (no table yet) and the columns were never added, which
+   broke every later query that selects ingested_at (live.medals,
+   live.ingest). After the move the columns exist on a fresh DB too. */
+const INGESTED_AT_TABLES: [string, string][] = [
+  ["agent_news", "created_at"],
+  ["results", "created_at"],
+  ["live_medals", "created"],
+  ["fixtures", "created"],
+  ["articles", "published_at"],
+  ["feed_log", "created"],
+  ["agent_logs", "created_at"],
+];
+for (const [table, backfillCol] of INGESTED_AT_TABLES) {
+  try {
+    sqlite.exec(`ALTER TABLE ${table} ADD COLUMN ingested_at TEXT`);
+  } catch {
+    // Column already exists — the migration ran on an earlier boot.
+  }
+  try {
+    sqlite.prepare(`UPDATE ${table} SET ingested_at = ${backfillCol} WHERE ingested_at IS NULL`).run();
+  } catch {
+    // Backfill is best-effort; a missing column above means the
+    // table predates the migration and the ALTER already failed.
+  }
+}
+try { sqlite.exec("ALTER TABLE corrections ADD COLUMN resolved_by TEXT;"); } catch {}
+
+/* v1.4.189 (dataset validation #17): article schema columns on
+   databases created by an older build — the CREATE TABLE above
+   carries them for fresh DBs; these ALTERs add them to existing
+   ones. All nullable, no backfill: existing rows stay NULL. */
+for (const col of ["standfirst", "sport", "reporting_mode", "sources", "image_type", "image_credit", "correction_state"]) {
+  try { sqlite.exec(`ALTER TABLE articles ADD COLUMN ${col} TEXT;`); } catch {}
+}
 
 try { sqlite.exec("ALTER TABLE results ADD COLUMN source_url TEXT;"); } catch {}
 try { sqlite.exec("ALTER TABLE results ADD COLUMN fetched_at TEXT;"); } catch {}
@@ -1129,6 +1311,7 @@ CREATE TABLE IF NOT EXISTS athletes (
   source_url TEXT NOT NULL DEFAULT 'https://olympics.com',
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE INDEX IF NOT EXISTS idx_athletes_featured_name ON athletes (featured DESC, name ASC);
 CREATE TABLE IF NOT EXISTS hall_of_fame (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   athlete_slug TEXT NOT NULL,
@@ -1175,7 +1358,10 @@ CREATE TABLE IF NOT EXISTS fan_polls (
   votes_json TEXT NOT NULL DEFAULT '{}',
   closes_at TEXT,
   status TEXT NOT NULL DEFAULT 'active',
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  /* v1.4.189 (#26): last vote or poll edit. In the CREATE for
+     fresh DBs; the ALTER + backfill below covers older DBs. */
+  updated_at TEXT
 );
 CREATE TABLE IF NOT EXISTS paralympic_telemetry (
   id TEXT PRIMARY KEY,
@@ -1242,6 +1428,16 @@ try {
 } catch (err) {
   console.warn("[storage] fan polls/quizzes dedupe + unique index skipped:", err);
 }
+
+/* v1.4.189 (dataset validation #26): fan_polls.updated_at on
+   databases created by an older build — the CREATE TABLE above
+   carries it for fresh DBs. MUST sit after the CREATE TABLE
+   (the ingested_at lesson): an ALTER before the table exists
+   fails silently and the column is never added. Backfilled from
+   created_at, so a poll that never changed reports its creation
+   time, never a request time. */
+try { sqlite.exec("ALTER TABLE fan_polls ADD COLUMN updated_at TEXT;"); } catch {}
+try { sqlite.exec("UPDATE fan_polls SET updated_at = created_at WHERE updated_at IS NULL;"); } catch {}
 
 /* ---------- Fan Zone (membership, games, fantasy, predictor) ----------
    Tables are created here by migration/boot code (CREATE TABLE IF NOT
@@ -1356,6 +1552,12 @@ export interface AgentNewsItem {
   sentiment?: "positive" | "neutral" | "caution";
   key_points?: string[];
   created_at?: string;
+  /** v1.4.189: feed provenance — ingested_at is added by the 185
+      migration at boot (COALESCE with created_at at read time);
+      source_url is the migration-added column, usually NULL (the
+      row's `url` is the source URL). */
+  ingested_at?: string | null;
+  source_url?: string | null;
 }
 
 export interface ResultItem {
@@ -1368,6 +1570,9 @@ export interface ResultItem {
   url: string;
   published_at: string;
   created_at?: string;
+  /** v1.4.189: as AgentNewsItem above. */
+  ingested_at?: string | null;
+  source_url?: string | null;
 }
 
 export interface AgentScorecardItem {
@@ -1971,6 +2176,9 @@ export const athletesStorage = {
   count: (): number => {
     const row = q("SELECT COUNT(*) as count FROM athletes").get() as { count: number } | undefined;
     return row?.count || 0;
+  },
+  sitemap: (): { slug: string; updated_at: string }[] => {
+    return q("SELECT slug, updated_at FROM athletes").all() as { slug: string; updated_at: string }[];
   }
 };
 
@@ -2076,6 +2284,9 @@ export interface StoredFanPoll {
   closes_at?: string | null;
   status: string;
   created_at?: string;
+  /* v1.4.189 (#26): last vote or poll edit — the value the polls
+     endpoint reports as updatedAt, never the request time. */
+  updated_at?: string | null;
 }
 
 export const fanInteractiveStorage = {
@@ -2119,21 +2330,50 @@ export const fanInteractiveStorage = {
     } catch {}
     const key = String(optionIndex);
     votes[key] = (votes[key] || 0) + 1;
-    q("UPDATE fan_polls SET votes_json = ? WHERE id = ?").run(JSON.stringify(votes), id);
+    q("UPDATE fan_polls SET votes_json = ?, updated_at = datetime('now') WHERE id = ?").run(JSON.stringify(votes), id);
     return true;
+  },
+  /** §1.5 — one vote per IP per poll. The IP is stored only as a
+   * salted SHA-256 hash (see server/poll-votes.ts); the UNIQUE
+   * constraint on (poll_id, ip_hash) is the second line of defence.
+   * recordVote inserts the voter row AND increments the count in
+   * one transaction, so a duplicate can never inflate the total. */
+  hasVoted: (pollId: number, ipHash: string): boolean => {
+    const row = q("SELECT 1 AS x FROM poll_votes WHERE poll_id = ? AND ip_hash = ?").get(pollId, ipHash) as { x: number } | undefined;
+    return !!row;
+  },
+  recordVote: (pollId: number, ipHash: string, optionIndex: number): boolean => {
+    try {
+      sqlite.transaction(() => {
+        q("INSERT INTO poll_votes (poll_id, ip_hash, option_index) VALUES (?, ?, ?)").run(pollId, ipHash, optionIndex);
+        const poll = q("SELECT votes_json FROM fan_polls WHERE id = ?").get(pollId) as { votes_json: string } | undefined;
+        if (!poll) throw new Error("Poll not found");
+        let votes: Record<string, number> = {};
+        try {
+          votes = JSON.parse(poll.votes_json || "{}");
+        } catch {}
+        const key = String(optionIndex);
+        votes[key] = (votes[key] || 0) + 1;
+        q("UPDATE fan_polls SET votes_json = ?, updated_at = datetime('now') WHERE id = ?").run(JSON.stringify(votes), pollId);
+      })();
+      return true;
+    } catch {
+      return false;
+    }
   },
   upsertPoll: (p: StoredFanPoll) => {
     // Real upsert on the unique title index. votes_json is deliberately
     // NOT overwritten: the seed carries the original seed totals, and
     // updating it here would reset real votes to the seed on every boot.
     q(`
-      INSERT INTO fan_polls (title, category, options_json, votes_json, closes_at, status, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
+      INSERT INTO fan_polls (title, category, options_json, votes_json, closes_at, status, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
       ON CONFLICT(title) DO UPDATE SET
         category = excluded.category,
         options_json = excluded.options_json,
         closes_at = excluded.closes_at,
-        status = excluded.status
+        status = excluded.status,
+        updated_at = datetime('now')
     `).run(p.title, p.category, p.options_json, p.votes_json || "{}", p.closes_at || null, p.status || "active");
   }
 };

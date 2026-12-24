@@ -44,35 +44,33 @@ const read = (p: string) => fs.readFileSync(path.join(ROOT, p), "utf8");
 
 const BUILD = "2026-11-22";
 
-describe("v1.4.90 sitemap — athlete lastmod is per-athlete", () => {
-  it("athleteLastmod uses 31 Dec of the latest career year, capped at the build date", () => {
-    const mk = (years: number[]) => ({
+describe("v1.4.90 sitemap — athlete lastmod uses DB timestamps or build date (never pre-2020 career years)", () => {
+  it("athleteLastmod uses updatedAt/createdAt when present and falls back to buildIso instead of career years", () => {
+    const mk = (years: number[], extra: Record<string, unknown> = {}) => ({
       slug: "test-athlete", name: "Test Athlete", sport: "Shooting", gender: "",
       games: [], career: years.map(y => ({ games: "Olympics", year: y, medal: null as const, event: "Test" })),
       honours: [], isTeam: false, featured: false, img: "",
+      ...extra,
     });
-    expect(athleteLastmod(mk([2014, 2018]) as any, BUILD)).toBe("2018-12-31");
-    expect(athleteLastmod(mk([1960]) as any, BUILD)).toBe("1960-12-31");
-    // Latest result in the build year: 31 Dec would be in the future, so the build date caps it.
+    expect(athleteLastmod(mk([2014, 2018]) as any, BUILD)).toBe(BUILD);
+    expect(athleteLastmod(mk([1960]) as any, BUILD)).toBe(BUILD);
+    expect(athleteLastmod(mk([1960], { updatedAt: "2026-10-30T19:48:59Z" }) as any, BUILD)).toBe("2026-10-30");
+    expect(athleteLastmod(mk([1960], { createdAt: "2026-10-15 12:00:00" }) as any, BUILD)).toBe("2026-10-15");
     expect(athleteLastmod(mk([2026]) as any, BUILD)).toBe(BUILD);
-    expect(athleteLastmod(mk([2024, 2026]) as any, BUILD)).toBe(BUILD);
-    // No career record: the build date.
     expect(athleteLastmod(mk([]) as any, BUILD)).toBe(BUILD);
   });
 
-  it("athlete lastmods vary across the directory (not one shared date)", () => {
+  it("all athlete lastmods are valid dates >= 2020-01-01 and not in the future", () => {
     const entries = sitemapEntries();
-    const athleteMods = new Set(
-      entries.filter(e => e.path.startsWith("/athletes/")).map(e => e.lastmod),
-    );
-    // 114 athletes' latest result is 2026 (build date); 24 have an older
-    // latest result year, so at least two distinct athlete lastmods exist.
-    expect(athleteMods.size).toBeGreaterThan(1);
-    // No athlete lastmod is in the future relative to the build date.
-    const buildIso = entries.find(e => e.path === "/")!.lastmod;
-    for (const m of athleteMods) expect(m <= buildIso).toBe(true);
-    // Some athlete lastmod is strictly older than the build date.
-    expect([...athleteMods].some(m => m < buildIso)).toBe(true);
+    const todayIso = new Date().toISOString().split("T")[0];
+    const athleteMods = entries.filter(e => e.path.startsWith("/athletes/")).map(e => e.lastmod);
+    // +1: the /athletes/compare page (v1.4.185 §3.1) matches the /athletes/
+    // prefix and carries the build-date lastmod from the P map.
+    expect(athleteMods.length).toBe(PEOPLE.length + 1);
+    for (const m of athleteMods) {
+      expect(m >= "2020-01-01").toBe(true);
+      expect(m <= todayIso).toBe(true);
+    }
   });
 
   it("article lastmods are their publication dates, not the build date", () => {
@@ -114,8 +112,10 @@ describe("v1.4.90 sitemap — no removed pages, no duplicates, latest stories", 
     }
     // The sitemap carries every Desk article.
     expect(entries.filter(e => e.path.startsWith("/news/")).length).toBe(ARTICLES.length);
-    // And every athlete page.
-    expect(entries.filter(e => e.path.startsWith("/athletes/")).length).toBe(PEOPLE.length);
+    // And every athlete page, plus the compare page (v1.4.185 §3.1),
+    // which is a page under /athletes/, not a profile.
+    expect(entries.filter(e => e.path.startsWith("/athletes/")).length).toBe(PEOPLE.length + 1);
+    expect(paths.has("/athletes/compare")).toBe(true);
   });
 
   it("the server sitemap route still lists the event directory and the focused hubs", () => {

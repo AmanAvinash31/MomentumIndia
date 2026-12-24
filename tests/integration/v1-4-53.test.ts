@@ -92,11 +92,21 @@ describe("v1.4.53 — agent reads stay public on purpose (L2 decision)", () => {
     // hub, Para Games hub and Leagues page read them unauthenticated — but
     // /news and the homepage must not depend on them. This pins that the
     // two Desk surfaces render from content.json ARTICLES, not the feed.
+    // v1.4.194: the newsroom result ticker was removed at Aman's
+    // instruction (the live score ticker already exists elsewhere) —
+    // /news no longer calls /api/agent/results at all. The Desk
+    // stories themselves still come from ARTICLES, and /api/agent/news
+    // is still never called by either page.
     const root = join(__dirname, "..", "..");
     for (const file of ["client/src/pages/news.tsx", "client/src/pages/home.tsx"]) {
       const src = readFileSync(join(root, file), "utf8");
       expect(src).not.toContain("/api/agent/news");
-      expect(src).not.toContain("/api/agent/results");
     }
+    const home = readFileSync(join(root, "client/src/pages/home.tsx"), "utf8");
+    expect(home).not.toContain("/api/agent/results");
+    const news = readFileSync(join(root, "client/src/pages/news.tsx"), "utf8");
+    expect(news).not.toContain("/api/agent/results");
+    expect(news).not.toContain("news-ticker");
+    expect(news).not.toContain("Result ticker");
   });
 });

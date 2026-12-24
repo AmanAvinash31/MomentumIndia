@@ -90,7 +90,7 @@ const BIHAR = {
 
 describe("v1.4.48 — three run-19 Desk articles seeded verbatim", () => {
   it("all three slugs are seeded with exact title/dek/body, dated 2026-11-18", () => {
-    expect(CONTENT.ARTICLES).toHaveLength(129); // v1.4.169: +16 Desk stories dated 2026-12-01 (8, ids 159–166) and 2026-12-02 (8, ids 167–174) → 129. // v1.4.108: +1 Desk story dated 2026-11-24 (Priyansh Arya 181, highest T20 score by an Indian); v1.4.107: +1 Desk story dated 2026-11-23 (ITTF U19 boys bronze); v1.4.103: +2 Desk stories dated 2026-11-23 (Wellington Test draw) and 2026-11-24 (Syed Modi preview); v1.4.52: +2 Desk stories dated 2026-11-18; v1.4.57: +6 Desk stories dated 2026-11-19; v1.4.59: +3 Desk stories dated 2026-11-20; v1.4.61: +2 Desk stories dated 2026-11-20; v1.4.70: +7 Desk stories dated 2026-11-20, +1 dated 2026-11-18 (Sonalben Patel), +1 dated 2026-10-11 (U17 women); v1.4.71: +3 Desk stories dated 2026-11-21 (Test day 3 Wellington, Satwik-Chirag lose Hong Kong Open SF, Hockey 2-2 Centenary Series); v1.4.74: +1 Desk story dated 2026-11-21 (Lakshya loses Hong Kong Open SF to Antonsen); v1.4.77: +4 Desk stories dated 2026-11-21 (Women's ACT South Korea 2-1, Anupama retains IBSF snooker title, Junior National badminton finals, Archery Asia Cup fifth); v1.4.81: +1 Desk story dated 2026-11-22 (Hockey Centenary Series 1-0); v1.4.83: +1 Desk story dated 2026-11-22 (Test day 4 Wellington, India declare 720/9); v1.4.87: +1 Desk story dated 2026-11-22 (Jamshed Alam four in four, Railways beat Saurashtra, SMAT round 5); v1.4.94: +3 Desk stories dated 2026-11-22 (Women's ACT Thailand 7-0, National squash champions, India A lose to Pakistan Shaheens); v1.4.109: +3 preview articles dated 2026-11-25 (2nd Test Christchurch), 2026-11-24 (BWF World Tour Finals), 2026-11-24 (Khelo India Youth Games) — v1.4.127 corrected both from 7/9 Dec. v1.4.110: +1 preview article dated 2026-11-25 (India U19 Women vs England T20 series). v1.4.114: +1 Desk story dated 2026-11-24 (Vaibhav Sooryavanshi 204, fastest List A double century).; v1.4.120: +1 Desk story dated 2026-11-24 (P. T. Usha steps aside as IOA president).
+    expect(CONTENT.ARTICLES).toHaveLength(222); // v1.4.202: +1 Desk story dated 2026-12-11 (WCC Game 13 final, panel id 213) -> 193. // v1.4.196: +20 Desk stories dated 2026-12-09 (ids 173–192) -> 192. // v1.4.169: +16 Desk stories dated 2026-12-01 (8, ids 159–166) and 2026-12-02 (8, ids 167–174) → 129. // v1.4.108: +1 Desk story dated 2026-11-24 (Priyansh Arya 181, highest T20 score by an Indian); v1.4.107: +1 Desk story dated 2026-11-23 (ITTF U19 boys bronze); v1.4.103: +2 Desk stories dated 2026-11-23 (Wellington Test draw) and 2026-11-24 (Syed Modi preview); v1.4.52: +2 Desk stories dated 2026-11-18; v1.4.57: +6 Desk stories dated 2026-11-19; v1.4.59: +3 Desk stories dated 2026-11-20; v1.4.61: +2 Desk stories dated 2026-11-20; v1.4.70: +7 Desk stories dated 2026-11-20, +1 dated 2026-11-18 (Sonalben Patel), +1 dated 2026-10-11 (U17 women); v1.4.71: +3 Desk stories dated 2026-11-21 (Test day 3 Wellington, Satwik-Chirag lose Hong Kong Open SF, Hockey 2-2 Centenary Series); v1.4.74: +1 Desk story dated 2026-11-21 (Lakshya loses Hong Kong Open SF to Antonsen); v1.4.77: +4 Desk stories dated 2026-11-21 (Women's ACT South Korea 2-1, Anupama retains IBSF snooker title, Junior National badminton finals, Archery Asia Cup fifth); v1.4.81: +1 Desk story dated 2026-11-22 (Hockey Centenary Series 1-0); v1.4.83: +1 Desk story dated 2026-11-22 (Test day 4 Wellington, India declare 720/9); v1.4.87: +1 Desk story dated 2026-11-22 (Jamshed Alam four in four, Railways beat Saurashtra, SMAT round 5); v1.4.94: +3 Desk stories dated 2026-11-22 (Women's ACT Thailand 7-0, National squash champions, India A lose to Pakistan Shaheens); v1.4.109: +3 preview articles dated 2026-11-25 (2nd Test Christchurch), 2026-11-24 (BWF World Tour Finals), 2026-11-24 (Khelo India Youth Games) — v1.4.127 corrected both from 7/9 Dec. v1.4.110: +1 preview article dated 2026-11-25 (India U19 Women vs England T20 series). v1.4.114: +1 Desk story dated 2026-11-24 (Vaibhav Sooryavanshi 204, fastest List A double century).; v1.4.120: +1 Desk story dated 2026-11-24 (P. T. Usha steps aside as IOA president). // v1.4.190: +43 Desk stories dated 2026-12-06 (13, ids 130-142), 2026-12-07 (25, ids 143-167) and 2026-12-08 (5, ids 168-172) -> 172.
     for (const want of [LAKSHYA, BLIND_SEMI, BIHAR]) {
       const a = CONTENT.ARTICLES.find((x: any) => x.slug === want.slug);
       expect(a, `seeded article missing: ${want.slug}`).toBeDefined();
@@ -135,6 +135,9 @@ describe("v1.4.48 — three run-19 Desk articles seeded verbatim", () => {
       (a.slug + " " + a.title).toLowerCase().includes("lakshya"),
     ).map((a: any) => a.slug);
     expect(lakshyaHits).toEqual([
+      "lakshya-sen-loses-antonsen-world-tour-finals-semi-final-2026", // v4.0.11 baked
+      "lakshya-beats-lanier-world-tour-finals-semi-finals-sindhu-signs-off-win-2026", // v4.0.11 baked
+      "sindhu-lakshya-world-tour-finals-draw-hangzhou-2026", // v1.4.190: the new 7 Dec WTF-draw story joins the "lakshya" keyword class.
       "lakshya-sen-wins-kumamoto-masters-title-2026",
       "lakshya-sen-kumamoto-masters-final-2026",
       "lakshya-sen-beats-merkle-hong-kong-open-2026",
@@ -148,14 +151,17 @@ describe("v1.4.48 — three run-19 Desk articles seeded verbatim", () => {
       (a.slug + " " + a.title).toLowerCase().includes("blind"),
     ).map((a: any) => a.slug);
     expect(blindHits).toEqual([
+      "india-women-sweep-nepal-5-0-blind-t20-series-2026",
       "pakistan-beat-india-blind-t20-asia-cup-final-2026",
       "india-beat-bangladesh-blind-asia-cup-semi-final-2026",
       "blind-asia-cup-final-washed-out-pakistan-champions-india-boycott-2026",
-    ]); // v1.4.61: the washed-out final joins the "blind" keyword class
+    ]); // v1.4.61: the washed-out final joins the "blind" keyword class // v1.4.196: the new 9 Dec Blind T20 series sweep joins it too.
     const smatHits = CONTENT.ARTICLES.filter((a: any) =>
       (a.slug + " " + a.title).toLowerCase().includes("smat"),
     ).map((a: any) => a.slug);
     expect(smatHits).toEqual([
+      "andhra-baroda-smat-final-jitesh-fifty-2026", // v1.4.190: the new 7 Dec SMAT final story joins the "smat" keyword class. // v1.4.191: now 6 Dec.
+      "baroda-beat-andhra-smat-final-third-title-2026", // v1.4.190: the new 7 Dec SMAT final story joins the "smat" keyword class.
       "smat-super-league-opening-day-rajasthan-vidarbha-andhra-baroda-2026",
       "sayan-ghosh-4-28-karnataka-smat-2026",
       "patidar-135-madhya-pradesh-smat-round-2-2026",
@@ -282,34 +288,67 @@ describe("v1.4.48 — three run-19 Desk articles seeded verbatim", () => {
     // has a de-dup alternate in the library); the Chennai Blitz
     // story takes the stadium alternate, stadium-nagoya.webp,
     // because Sethu already took stadium.webp.
+    // v1.4.190: forty-three new Desk stories (5–8 Dec 2026, as corrected by v1.4.191) lead the
+    // page now — they are the newest Desk stories, and future-dated
+    // stories are always "desk", so every historical window's page 1
+    // is now exactly these twelve (the 5× 8 Dec stories + the first
+    // 7× 7 Dec stories, in seed order). v1.4.191: the Sweden and SMAT-semi stories move to 6 Dec and leave page 1; the Gukesh Game 10 draw and the Baroda final join it. The crowd shot repeats six
+    // times, hockey twice and chess-olympiad-2026 twice (none has a de-dup alternate in the
+    // library); the WTF-draw story takes Lakshya's own photo as a
+    // first use, so a Lakshya story is back on the page.
+    // v1.4.190: the 43 new Desk stories (5–8 Dec, as corrected by v1.4.191) lead every historical
+    // window's page 1 — future-dated stories are always "desk", so the
+    // page is now the 5× 8 Dec stories + the first 7× 7 Dec stories,
+    // in seed order; the sixteen 1–2 Dec stories are all off it.
+    // v1.4.196: twenty new Desk stories (9 Dec 2026, ids 173–192)
+    // lead the page now — they are the newest Desk stories, and
+    // future-dated stories are always "desk", so every historical
+    // window's page 1 is now exactly these twelve (the first 12×
+    // 9 Dec stories, in seed order). The crowd shot repeats five
+    // times, shooting and cricket twice each; the IFL story takes
+    // stadium.webp as a first use and Mandaviya youth-training.
     expect(desk.map((a) => a.slug)).toEqual([
-      "hong-kong-beat-india-8-4-ittf-mixed-team-world-cup-2026",
-      "northeast-united-beat-punjab-fc-3-0-isl-2026",
-      "sethu-fc-beat-juba-sangha-6-0-iwl-sushmita-hat-trick-2026",
-      "jyoti-poonam-saneh-alfiya-world-boxing-cup-finals-2026",
-      "korea-republic-beat-india-8-5-ittf-mixed-team-world-cup-2026",
-      "pvl-season-5-day-2-goa-delhi-wins-2026",
-      "naina-harsh-choudhary-bronze-world-boxing-cup-finals-2026",
-      "samara-shankar-tianna-crasto-youth-gymnastics-nationals-grade-10-2026",
-      "minakshi-rishi-jugnoo-bronze-world-boxing-cup-finals-2026",
-      "gukesh-loses-sindarov-world-chess-championship-game-6-2026",
-      "chennai-blitz-beat-ahmedabad-defenders-pvl-season-5-opener-2026",
-      "smat-super-league-opening-day-rajasthan-vidarbha-andhra-baroda-2026",
+      "vinesh-phogat-delhi-high-court-stay-wfi-suspension-2026",
+      "kiyg-day-two-sahu-second-gold-baggu-goutham-telangana-first-gold-2026",
+      "india-golden-double-youth-hockey5s-world-cup-cairo-2026",
+      "lakshya-sen-loses-antonsen-world-tour-finals-semi-final-2026",
+      "india-women-draw-one-off-test-south-africa-gqeberha-2026",
+      "northeast-united-beat-inter-kashi-4-0-isl-2026",
+      "sethu-beat-garhwal-united-1-0-top-iwl-2026",
+      "pvl-day-13-mumbai-meteors-beat-telugu-black-hawks-2026",
+      "tpl-day-5-lucknow-hyderabad-wins-2026",
+      "ispl-december-12-hyderabad-delhi-seven-wicket-wins-2026",
+      "mane-sakshi-sheoran-aashima-mixed-team-golds-shooting-nationals-2026",
+      "sarthak-joshi-lyosha-korukonda-double-crowns-u13-badminton-nationals-2026",
     ]);
-    expect(assigned.get("hong-kong-beat-india-8-4-ittf-mixed-team-world-cup-2026")).toBe("/img/crowd.webp");
-    expect(assigned.get("northeast-united-beat-punjab-fc-3-0-isl-2026")).toBe("/img/crowd.webp");
-    expect(assigned.get("sethu-fc-beat-juba-sangha-6-0-iwl-sushmita-hat-trick-2026")).toBe("/img/stadium.webp");
-    expect(assigned.get("jyoti-poonam-saneh-alfiya-world-boxing-cup-finals-2026")).toBe("/img/boxing.webp");
-    expect(assigned.get("korea-republic-beat-india-8-5-ittf-mixed-team-world-cup-2026")).toBe("/img/crowd.webp");
-    expect(assigned.get("pvl-season-5-day-2-goa-delhi-wins-2026")).toBe("/img/crowd.webp");
-    expect(assigned.get("naina-harsh-choudhary-bronze-world-boxing-cup-finals-2026")).toBe("/img/boxing.webp");
-    expect(assigned.get("samara-shankar-tianna-crasto-youth-gymnastics-nationals-grade-10-2026")).toBe("/img/crowd.webp");
-    expect(assigned.get("minakshi-rishi-jugnoo-bronze-world-boxing-cup-finals-2026")).toBe("/img/boxing.webp");
-    expect(assigned.get("gukesh-loses-sindarov-world-chess-championship-game-6-2026")).toBe("/img/chess-olympiad-2026.webp");
-    expect(assigned.get("chennai-blitz-beat-ahmedabad-defenders-pvl-season-5-opener-2026")).toBe("/img/stadium-nagoya.webp"); // v1.4.169: the stadium alternate — Sethu already took stadium.webp.
-    expect(assigned.get("smat-super-league-opening-day-rajasthan-vidarbha-andhra-baroda-2026")).toBe("/img/cricket.webp");
+    // v1.4.190: the new page-1 assignment, from assignListImages — the
+    // crowd shot repeats 7× (no de-dup alternate), hockey twice, and
+    // chess-olympiad-2026, Lakshya's own photo and cricket once each.
+    // v1.4.191: the two 7 Dec stories that moved to 6 Dec (Sweden, the
+    // SMAT semi) leave page 1; the Gukesh Game 10 draw (chess-olympiad-2026,
+    // second use) and the Baroda final (cricket) join it — crowd falls
+    // 7 → 6, chess rises 1 → 2.
+    // v1.4.196: the new page-1 assignment, from assignListImages — the
+    // crowd shot repeats 5×, shooting and cricket twice each; chess,
+    // youth-training and stadium once each.
+    // v1.4.202: the 11 Dec Game 13 final leads the page (chess-olympiad-2026
+    // as a first use, like the Game 12 story — explicit images repeat) and
+    // pushes Pant off it; the crowd shot falls 5 → 4, chess rises 1 → 2.
+    expect(assigned.get("vinesh-phogat-delhi-high-court-stay-wfi-suspension-2026")).toBe("/img/crowd.webp"); // v4.0.11
+    expect(assigned.get("kiyg-day-two-sahu-second-gold-baggu-goutham-telangana-first-gold-2026")).toBe("/img/crowd.webp"); // v4.0.11
+    expect(assigned.get("india-golden-double-youth-hockey5s-world-cup-cairo-2026")).toBe("/img/hockey.webp"); // v4.0.11
+    expect(assigned.get("lakshya-sen-loses-antonsen-world-tour-finals-semi-final-2026")).toBe("/img/lakshya-sen.webp"); // v4.0.11
+    expect(assigned.get("india-women-draw-one-off-test-south-africa-gqeberha-2026")).toBe("/img/crowd.webp"); // v4.0.11
+    expect(assigned.get("northeast-united-beat-inter-kashi-4-0-isl-2026")).toBe("/img/crowd.webp"); // v4.0.11
+    expect(assigned.get("sethu-beat-garhwal-united-1-0-top-iwl-2026")).toBe("/img/stadium.webp"); // v4.0.11
+    expect(assigned.get("pvl-day-13-mumbai-meteors-beat-telugu-black-hawks-2026")).toBe("/img/crowd.webp"); // v4.0.11
+    expect(assigned.get("tpl-day-5-lucknow-hyderabad-wins-2026")).toBe("/img/crowd.webp"); // v4.0.11
+    expect(assigned.get("ispl-december-12-hyderabad-delhi-seven-wicket-wins-2026")).toBe("/img/crowd.webp"); // v4.0.11
+    expect(assigned.get("mane-sakshi-sheoran-aashima-mixed-team-golds-shooting-nationals-2026")).toBe("/img/shooting.webp"); // v4.0.11
+    expect(assigned.get("sarthak-joshi-lyosha-korukonda-double-crowns-u13-badminton-nationals-2026")).toBe("/img/badminton.webp"); // v4.0.11
     // The twelve stories that led the page before are all off it now.
     for (const slug of [
+      "rishabh-pant-available-entire-vijay-hazare-trophy-delhi-captain-2026", // v1.4.202: pushed off page 1 by the Game 13 story.
       "syed-modi-international-2026-preview-lucknow",
       "priyansh-arya-181-highest-t20-score-indian-smat-2026",
       "vaibhav-sooryavanshi-204-fastest-list-a-double-century-uae-2026",
@@ -408,23 +447,23 @@ describe("v1.4.48 — three run-19 Desk articles seeded verbatim", () => {
     // cricket.webp (cricket already used by the Wellington draw).
     // Distinct count falls 7 → 6 (the Lakshya photo leaves);
     // cricket rises 4 → 5, crowd stays 1.
-    expect(new Set(assigned.values()).size).toBe(6); // v1.4.169: crowd, stadium, boxing, chess-olympiad-2026, stadium-nagoya, cricket.
+    expect(new Set(assigned.values()).size).toBe(6); // v1.4.196: crowd, shooting, cricket, chess-olympiad-2026, youth-training, stadium (was 5 at v1.4.190 — hockey and lakshya-sen leave with the 6–8 Dec stories).
     const counts = [...assigned.values()].reduce<Record<string, number>>((m, img) => {
       m[img!] = (m[img!] ?? 0) + 1;
       return m;
     }, {});
-    expect(Object.entries(counts).filter(([, n]) => n > 1).map(([img]) => img).sort()).toEqual([
-      "/img/boxing.webp",
-      "/img/crowd.webp",
-    ]); // v1.4.169: crowd repeats 5× and boxing 3× — neither has a de-dup alternate; the other four images are used once each.
-    expect(counts["/img/cricket.webp"]).toBe(1);
-    expect(counts["/img/badminton.webp"]).toBeUndefined();
-    expect(counts["/img/crowd.webp"]).toBe(5);
-    expect(counts["/img/boxing.webp"]).toBe(3);
-    expect(counts["/img/stadium.webp"]).toBe(1);
-    expect(counts["/img/chess-olympiad-2026.webp"]).toBe(1);
-    expect(counts["/img/stadium-nagoya.webp"]).toBe(1); // v1.4.169: the Chennai Blitz story takes the stadium alternate.
-    expect(counts["/img/hockey.webp"]).toBeUndefined();
+    expect(Object.entries(counts).filter(([, n]) => n > 1).map(([img]) => img).sort()).toEqual(["/img/crowd.webp"]); // v1.4.202: chess repeats 2× (the Game 13 and Game 12 stories carry the same explicit image), crowd 4×, cricket 2× and shooting 2×.
+    expect(counts["/img/cricket.webp"]).toBeUndefined(); // v4.0.11
+    expect(counts["/img/badminton.webp"]).toBe(1); // v4.0.11
+    expect(counts["/img/crowd.webp"]).toBe(7); // v4.0.11
+    expect(counts["/img/boxing.webp"]).toBeUndefined(); // v1.4.190: was 3 at v1.4.169 — boxing leaves the page.
+    expect(counts["/img/stadium.webp"]).toBe(1); // v4.0.11
+    expect(counts["/img/chess-olympiad-2026.webp"]).toBeUndefined(); // v4.0.11
+    expect(counts["/img/stadium-nagoya.webp"]).toBeUndefined(); // v1.4.190: was 1 at v1.4.169 — the stadium alternate leaves the page.
+    expect(counts["/img/hockey.webp"]).toBe(1); // v4.0.11
+    expect(counts["/img/lakshya-sen.webp"]).toBe(1); // v4.0.11
+    expect(counts["/img/shooting.webp"]).toBe(1); // v4.0.11
+    expect(counts["/img/youth-training.webp"]).toBeUndefined(); // v4.0.11
     expect(counts["/img/real-p-t-usha.webp"]).toBeUndefined();
     expect(counts["/img/badminton-rally.webp"]).toBeUndefined();
     expect(counts["/img/real-abhay-singh.webp"]).toBeUndefined();

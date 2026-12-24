@@ -127,8 +127,8 @@ describe("v1.4.133 — the Popular-5 / Main-50 / Other-27 partition is GONE (v1.
     expect(pages).toHaveLength(11);
     expect(pages.flat()).toHaveLength(86);
     expect(pages[0].map((r) => `${r.name} ${r.count}`)).toEqual([
-      "Athletics 129",
-      "Running 38",
+      "Athletics 124", // v4.0.12
+      "Running 43", // v4.0.12
       "Cricket 30",
       "Chess 20",
       "Football 18",

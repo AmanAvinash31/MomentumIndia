@@ -26,11 +26,8 @@
  * - Countdown: the site's useCountdown + LA_OPEN, the same target the
  *   /next-major page counts down to (opening ceremony 14 July
  *   2028); para athletes count to the LA 2028 Paralympics instead.
- * - FIFA template rows: qualification path is always labelled as the
- *   ROUTE to LA 2028, never a qualification; coach/base is "Not
- *   published" — no per-athlete coach data exists anywhere in the
- *   site; history and memorable moment come only from the verified
- *   career record.
+ * - The qualification pathway is displayed only when provided. It does
+ *   not imply participation. Career highlights come from verified results.
  * - Results table: every row is a verified major-championship result
  *   from the career record, plus the extras' extraResults (World U20
  *   and Diamond League Final for Neeraj; Youth Olympics for Manu) —
@@ -38,11 +35,7 @@
  * - Moments rail: the site's curated MOMENTS entries for the athlete
  *   plus the top verified career results, all linking to /legacy#moments
  *   (the legacy page's Defining Moments anchor).
- * - Follow: the Fan Zone Name + Email membership — useFanIdentity and
- *   the mi_fan_identity localStorage key from @/components/fan-zone.
- *   No identity yet: Follow opens the join form. Joined: Follow toggles
- *   a per-browser followed-athletes list (mi_followed_athletes) tied
- *   to that identity. No new server endpoint.
+ * - Follow: the shared device-only follow list and sports calendar.
  *
  * The preview's athlete switcher was a demo device only and is NOT
  * built: each athlete has their own /athletes/:slug page.
@@ -50,19 +43,21 @@
  * verified meaning, so it is NOT carried over — the ID card shows the
  * 3-letter code derived from the surname instead.
  */
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "wouter";
 import {
-  ArrowLeft, ArrowRight, Bell, Check, Loader2,
+  ArrowLeft, ArrowRight,
   Bike, Brain, Dumbbell, Flag, Footprints, Mountain, Target, Trophy, Waves, Zap,
   type LucideIcon,
 } from "lucide-react";
 import { Container, MedalTriplet, StackBar, useCountdown } from "@/components/site";
+import { Verified } from "@/components/premium";
 import { groupCareer, personMedals, personalPhoto, type CareerItem, type Person } from "@/data";
 import { sportHeroColor } from "@/components/events/event-detail-helpers";
 import { LA_OPEN, MOMENTS, STORIES, type Story } from "@/data/rise";
 import { NEXT_EVENTS, PARA_NAMES } from "@/data/live";
-import { useFanIdentity } from "@/components/fan-zone/fan-api";
+import { AthleteFollow } from "./athlete-follow";
+import { AthleteCalendar } from "./athlete-calendar";
 import {
   athleteCode,
   awardSubtitle,
@@ -78,169 +73,6 @@ import {
 import { cn } from "@/lib/utils";
 import { useInViewOnce } from "@/lib/motion";
 import { responsiveSrcSet } from "@/lib/image-fit";
-
-/* ------------------------------------------------------------------ */
-/* follow — Fan Zone identity + per-browser followed list              */
-/* ------------------------------------------------------------------ */
-
-const FOLLOWED_KEY = "mi_followed_athletes";
-
-function loadFollowed(): string[] {
-  try {
-    const raw = localStorage.getItem(FOLLOWED_KEY);
-    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
-    return Array.isArray(parsed) ? parsed.filter((s): s is string => typeof s === "string") : [];
-  } catch {
-    return [];
-  }
-}
-
-function storeFollowed(slugs: string[]) {
-  try {
-    localStorage.setItem(FOLLOWED_KEY, JSON.stringify(slugs));
-  } catch {
-    /* storage unavailable — follow lives for this session only */
-  }
-}
-
-function AthleteFollow({ p }: { p: Person }) {
-  const { identity, loading, join } = useFanIdentity();
-  const first = p.name.split(" ").filter(Boolean).slice(0, -1).join(" ") || p.name;
-  const [followed, setFollowed] = useState(() => loadFollowed().includes(p.slug));
-  const [showJoin, setShowJoin] = useState(false);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  // Another tab / the Fan Zone form joining must refresh this button.
-  useEffect(() => {
-    const onChange = () => setFollowed(loadFollowed().includes(p.slug));
-    window.addEventListener("mi-fan-identity-changed", onChange);
-    return () => window.removeEventListener("mi-fan-identity-changed", onChange);
-  }, [p.slug]);
-
-  const toggle = (next: boolean) => {
-    const list = loadFollowed();
-    const updated = next ? [...new Set([...list, p.slug])] : list.filter((s) => s !== p.slug);
-    storeFollowed(updated);
-    setFollowed(next);
-  };
-
-  const handleFollowClick = () => {
-    if (followed) {
-      toggle(false);
-      return;
-    }
-    if (identity) {
-      toggle(true);
-      return;
-    }
-    setError(null);
-    setShowJoin((v) => !v);
-  };
-
-  const handleJoin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const em = email.trim().toLowerCase();
-    if (!/^\S+@\S+\.\S+$/.test(em)) {
-      setError("Enter a valid email address, like name@example.com.");
-      return;
-    }
-    // Name + Email membership. A visitor who only types an email (the
-    // e2e flow does exactly that) still joins, under the mailbox name.
-    const nm = name.trim() || em.split("@")[0];
-    setBusy(true);
-    setError(null);
-    try {
-      await join(nm, em);
-      toggle(true);
-      setShowJoin(false);
-    } catch {
-      setError("Membership sign-up isn't reachable right now — try again shortly.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <div>
-      <button
-        type="button"
-        onClick={handleFollowClick}
-        disabled={loading || busy}
-        aria-pressed={followed}
-        data-testid={`button-follow-athlete-${p.slug}`}
-        className={cn(
-          "inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors disabled:opacity-60",
-          /* v1.4.116 (contrast): the unfollowed state's #ff6712 was 2.92:1
-             under white text; #c2410c is 5.18:1 (hover #9a3412, 7.31:1).
-             The followed state's #12805c (4.92:1) already passes. */
-          followed ? "bg-[#12805c] text-white" : "bg-[#c2410c] text-white hover:bg-[#9a3412]",
-        )}
-      >
-        {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : followed ? <Check className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
-        {followed ? `Following ${first}` : `Follow ${first}`}
-      </button>
-      {identity && followed && (
-        <p className="mt-2 text-xs text-white/70" role="status">
-          Following as {identity.name}
-        </p>
-      )}
-      {showJoin && !identity && (
-        <form
-          onSubmit={handleJoin}
-          noValidate
-          data-testid="athlete-follow-join"
-          className="mt-3 max-w-md rounded-xl border border-white/20 bg-white/10 p-4 text-left"
-        >
-          <p className="font-bold text-white">Join to follow {first}</p>
-          <p className="mt-1 text-sm text-white/70">
-            Just a name and an email ID — no password, no account. Your email is only used to keep your follows; it is never shown.
-          </p>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            <label className="text-sm font-bold text-white">
-              Name
-              <input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                maxLength={40}
-                placeholder="Your name"
-                data-testid="input-follow-name"
-                className="mt-1 w-full rounded-lg border border-white/30 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-white"
-              />
-            </label>
-            <label className="text-sm font-bold text-white">
-              Email ID
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                data-testid="input-follow-email"
-                className="mt-1 w-full rounded-lg border border-white/30 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-white"
-              />
-            </label>
-          </div>
-          {error && (
-            <p className="mt-2 text-sm font-bold text-amber-300" role="alert">
-              {error}
-            </p>
-          )}
-          <button
-            type="submit"
-            disabled={busy}
-            data-testid="button-follow-submit"
-            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#0b1226] disabled:opacity-60"
-          >
-            {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-            Join free &amp; follow
-          </button>
-        </form>
-      )}
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* derived content                                                     */
@@ -499,7 +331,7 @@ export function AthleteIdCard({ p, sportLabel }: { p: Person; sportLabel: string
           it edge to edge and melts into the dark base through a long
           fade, so the name sits on the base, not on the photo. */}
       <div
-        className="relative min-h-[360px] flex-1 overflow-hidden"
+        className="relative aspect-[4/5] w-full flex-1 overflow-hidden sm:aspect-auto sm:min-h-[380px]"
         style={{ background: `${glow}, ${checker}`, backgroundSize: "auto, 26px 26px" }}
       >
         {photo && (
@@ -514,9 +346,9 @@ export function AthleteIdCard({ p, sportLabel }: { p: Person; sportLabel: string
             loading="eager"
             alt={p.name}
             data-testid="athlete-photo"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_20%]"
             style={{
-              objectPosition: p.slug === "vijay-kumar" ? "20% 15%" : "50% 35%",
+              objectPosition: p.slug === "vijay-kumar" ? "20% 15%" : "50% 20%",
               WebkitMaskImage: "linear-gradient(to bottom, black 42%, transparent 94%)",
               maskImage: "linear-gradient(to bottom, black 42%, transparent 94%)",
             }}
@@ -560,7 +392,7 @@ export function AthleteIdCard({ p, sportLabel }: { p: Person; sportLabel: string
         </div>
       </div>
       <div className="border-t border-white/10 px-4 pb-3.5 pt-3 text-center">
-        <p className="font-display text-[11px] font-bold uppercase tracking-[0.32em] text-white/55">Momentum India</p>
+        <p className="font-display text-[11px] font-bold uppercase tracking-[0.32em] text-white/55">The Momentum India</p>
       </div>
       <div aria-hidden="true" className="h-1.5 shrink-0" style={{ background: TRICOLOUR_BAR }} />
     </div>
@@ -616,8 +448,8 @@ function PbHonours({ p, pbHonours }: { p: Person; pbHonours: AthletePbHonours })
       <section data-testid="athlete-honours" aria-label="Honours and felicitation" className="mt-10 md:mt-12">
         <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-primary">Honours &amp; felicitation</p>
         <h2 className="mt-2 font-display text-2xl font-semibold md:text-3xl">Honours &amp; felicitation</h2>
-        <p className="mt-2 max-w-[65ch] text-muted-foreground">
-          Two blocks, kept apart on purpose — what {first} won in competition, and what the country conferred.
+        <p className="mt-2 max-w-[65ch] text-slate-600 dark:text-slate-300">
+          Competition honours won on the field alongside national awards conferred by India.
         </p>
         <div className="mt-4 grid gap-3.5 md:grid-cols-2">
           {/* Results — site honours */}
@@ -747,7 +579,7 @@ export function AthleteRedesign({ p, fullName }: { p: Person; fullName?: string 
   const memorable = extra?.memorable ?? memorableGeneric(p);
   const rows = resultRows(p, extra);
   const moments = momentCards(p);
-  const qualBody = extra?.qualBody ?? "Via international rankings and national selection";
+  const qualBody = extra?.qualBody;
 
   return (
     <>
@@ -773,15 +605,15 @@ export function AthleteRedesign({ p, fullName }: { p: Person; fullName?: string 
                 "linear-gradient(105deg, transparent 58%, rgba(255,103,18,.22) 58.2%, rgba(255,103,18,.22) 61%, transparent 61.2%), radial-gradient(600px 300px at 85% 10%, rgba(255,103,18,.28), transparent 60%)",
             }}
           />
-          <div className="relative grid gap-0 lg:grid-cols-[1.25fr_.75fr]">
+          <div className="relative grid grid-cols-1 gap-0 lg:grid-cols-[1.25fr_.75fr]">
             <div className="px-6 py-7 md:px-8">
               <p className="flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.14em] text-[#ffb37f]">
                 <span aria-hidden="true" className="inline-block h-[3px] w-7 -skew-x-[18deg] bg-[#ff6712]" />
                 {kicker}
               </p>
-              <h1 className="mt-3 font-display text-[clamp(2.75rem,1.2rem+7vw,4.75rem)] font-black uppercase italic leading-[0.92] tracking-[-0.02em]">
+              <h1 aria-label={p.name} className="mt-3 [overflow-wrap:anywhere] font-display text-[clamp(2.25rem,1.2rem+7vw,4.75rem)] font-black uppercase italic leading-[0.92] tracking-[-0.02em]">
                 <span className="block text-transparent" style={{ WebkitTextStroke: "1.5px rgba(255,255,255,.85)" }}>
-                  {firstName}
+                  {firstName}{" "}
                 </span>
                 <span className="block">{lastName}</span>
               </h1>
@@ -801,6 +633,9 @@ export function AthleteRedesign({ p, fullName }: { p: Person; fullName?: string 
               )}
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <AthleteFollow p={p} />
+                <a href="#sport-calendar" className="inline-flex min-h-11 items-center rounded-full border border-white/40 px-5 py-2.5 text-sm font-bold text-white hover:border-white">
+                  Sport calendar ↓
+                </a>
                 {chapters && (
                   <a
                     href="#story"
@@ -812,6 +647,13 @@ export function AthleteRedesign({ p, fullName }: { p: Person; fullName?: string 
               </div>
               <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-4">
                 <MedalTriplet g={m.G} s={m.S} b={m.B} size="lg" className="text-white" />
+                {/* v1.4.184 §28: the Verified label on the profile medal
+                    counts. The rendered check found the Personal Best row
+                    pill was the profile's only Verified label — the counts
+                    themselves carried none. One label here, at the home of
+                    the counts; the ID card and stats strip are not
+                    re-labelled (no repeat). */}
+                <Verified />
                 <div className="flex flex-wrap gap-2">
                   {Array.from(new Set(p.games)).map((g) => (
                     <span key={g} className="rounded-full border border-white/30 px-3 py-1 text-xs font-bold">
@@ -824,7 +666,7 @@ export function AthleteRedesign({ p, fullName }: { p: Person; fullName?: string 
                 <div className="mt-6 max-w-md">
                   <StackBar g={m.G} s={m.S} b={m.B} className="bg-white/15" />
                   <p className="mt-2 text-xs text-white/70">
-                    {totalMedals.toLocaleString("en-IN")} career medals in this profile — Olympics, Asian Games, Commonwealth Games and World
+                    {(Number(totalMedals ?? 0) || 0).toLocaleString("en-IN")} career medals in this profile — Olympics, Asian Games, Commonwealth Games and World
                     Championships, including team events. The Legacy explorer counts individual medals at the three Games only.
                   </p>
                 </div>
@@ -853,11 +695,17 @@ export function AthleteRedesign({ p, fullName }: { p: Person; fullName?: string 
         </Container>
       )}
 
+      <AthleteCalendar
+        sports={[p.sport]}
+        region={extra?.state}
+        historyTerms={p.career.map((c) => c.event)}
+      />
+
       {/* Story chapters */}
       {chapters && (
         <Container className="pt-10 md:pt-12">
           <section id="story" data-testid="athlete-story" aria-label="Story">
-            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-primary">First, the story. Stats come after.</p>
+            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-primary">Athlete story</p>
             <h2 className="mt-2 font-display text-2xl font-semibold md:text-3xl">Origin → Breakthrough → Defining moment</h2>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row" role="group" aria-label="Story chapters">
               {chapters.map((c, i) => (
@@ -902,12 +750,11 @@ export function AthleteRedesign({ p, fullName }: { p: Person; fullName?: string 
       {/* Countdown + FIFA template */}
       <Container className="pt-10 md:pt-12">
         <div className="grid gap-4 lg:grid-cols-2">
-          <section className="rounded-2xl border border-border bg-card p-5 md:p-6" data-testid="athlete-countdown" aria-label="Next up">
-            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-primary">Next up: Road to LA 2028</p>
+          <section className="rounded-2xl border border-border bg-card p-5 md:p-6" data-testid="athlete-countdown" aria-label="Games countdown">
+            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-primary">Games countdown</p>
             <h2 className="mt-2 font-display text-2xl font-semibold">{target.label}</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Every athlete page carries the countdown to their next Games — so the page never feels frozen between tournaments.
-              {para ? " Paralympic Games." : ""}
+              Time until the opening ceremony in Los Angeles.
             </p>
             {cd && !cd.done ? (
               <div className="mt-4 flex flex-wrap gap-2.5">
@@ -924,7 +771,7 @@ export function AthleteRedesign({ p, fullName }: { p: Person; fullName?: string 
                 ))}
               </div>
             ) : (
-              <p className="mt-4 font-display text-2xl font-semibold">The Games are on.</p>
+              <p className="mt-4 font-display text-2xl font-semibold">The opening ceremony date has passed.</p>
             )}
             <p className="mt-3 text-[13px] text-muted-foreground">
               {para
@@ -937,20 +784,16 @@ export function AthleteRedesign({ p, fullName }: { p: Person; fullName?: string 
             </Link>
           </section>
 
-          <section className="rounded-2xl border border-border bg-card p-5 md:p-6" data-testid="athlete-template" aria-label="Athlete profile template">
-            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-primary">The FIFA template, filled in</p>
-            <h2 className="mt-2 font-display text-2xl font-semibold">The same four rows, every athlete</h2>
+          <section className="rounded-2xl border border-border bg-card p-5 md:p-6" data-testid="athlete-template" aria-label="Career highlights">
+            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-primary">Profile</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold">Career highlights</h2>
             <dl className="mt-4">
-              <div className="flex justify-between gap-4 border-t border-border py-3 first:border-t-0">
-                <dt className="shrink-0 text-sm text-muted-foreground">Qualification path</dt>
-                <dd className="text-right text-sm font-bold">
-                  {qualBody} — route to LA 2028, not yet qualified
-                </dd>
-              </div>
-              <div className="flex justify-between gap-4 border-t border-border py-3">
-                <dt className="shrink-0 text-sm text-muted-foreground">Coach / base</dt>
-                <dd className="text-right text-sm font-bold">Not published</dd>
-              </div>
+              {qualBody && (
+                <div className="flex flex-wrap justify-between gap-4 border-t border-border py-3 first:border-t-0">
+                  <dt className="shrink-0 text-sm text-muted-foreground">Qualification path</dt>
+                  <dd className="text-sm font-bold">{qualBody}</dd>
+                </div>
+              )}
               {history && (
                 <div className="flex justify-between gap-4 border-t border-border py-3">
                   <dt className="shrink-0 text-sm text-muted-foreground">History</dt>
@@ -964,9 +807,6 @@ export function AthleteRedesign({ p, fullName }: { p: Person; fullName?: string 
                 </div>
               )}
             </dl>
-            <p className="mt-1 text-xs text-muted-foreground">
-              No verified coach or training-base information is published for this athlete, so that row reads “Not published” rather than guessing.
-            </p>
           </section>
         </div>
       </Container>
@@ -975,8 +815,8 @@ export function AthleteRedesign({ p, fullName }: { p: Person; fullName?: string 
       {rows.length > 0 && (
         <Container className="pt-10 md:pt-12">
           <section aria-label="Career results">
-            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-primary">Career results — the table fans actually scan</p>
-            <h2 className="mt-2 font-display text-2xl font-semibold md:text-3xl">Every major-championship medal</h2>
+            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-primary">Career results</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold md:text-3xl">Major championship results</h2>
             <p className="mt-2 max-w-[65ch] text-muted-foreground">
               Every row is a verified major-championship result from this athlete&apos;s career record. Marks are shown where officially published.
             </p>
@@ -1042,8 +882,8 @@ export function AthleteRedesign({ p, fullName }: { p: Person; fullName?: string 
           <section aria-label="Moments">
             <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-primary">Moments, not just medals</p>
             <h2 className="mt-2 font-display text-2xl font-semibold md:text-3xl">Moments, not just medals</h2>
-            <p className="mt-2 max-w-[65ch] text-muted-foreground">
-              Year-labelled moments from this athlete&apos;s career. Each one opens Legacy — the athlete page becomes a doorway into history.
+            <p className="mt-2 max-w-[65ch] text-slate-600 dark:text-slate-300">
+              Career-defining highlights across Olympics, Asian Games, and Commonwealth Games.
             </p>
             <div className="mt-4 grid gap-3.5 md:grid-cols-3">
               {moments.map((mo, i) => (

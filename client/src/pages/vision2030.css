@@ -329,3 +329,9 @@ html.dark .mi2030-sprocket { background-color: #0f0d0b; }
    passes. The orange frame number is large bold text and passes. */
 .mi2030-band-navy .mi2030-flab { color: rgba(255, 255, 255, .65); }
 @media (max-width: 699px) { .mi2030-fhead .mi2030-fno { font-size: 28px; } .mi2030-act { padding: 20px; } }
+/* v1.4.189 (C10): table of contents list. */
+.mi2030-toc { list-style: none; margin: 12px 0 0; padding: 0; columns: 2; column-gap: 24px; }
+.mi2030-toc li { margin-bottom: 6px; font-size: 15px; break-inside: avoid; }
+.mi2030-toc a { color: var(--mi-ink); text-decoration: none; font-weight: 600; }
+.mi2030-toc a:hover { color: var(--mi-or); text-decoration: underline; }
+@media (max-width: 699px) { .mi2030-toc { columns: 1; } }

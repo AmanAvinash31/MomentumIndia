@@ -1,4 +1,6 @@
 export interface SportingEvent {
+  coverage_json?: string | null;
+  coverage?: import("@shared/coverage").Coverage;
   event_id: string;
   event_name: string;
   official_event_name: string | null;
@@ -6,7 +8,7 @@ export interface SportingEvent {
   discipline: string | null;
   sport_category: string;
   event_type: string | null;
-  competition_level: "International" | "National" | "State" | "Zonal" | "Mass-Participation";
+  competition_level: "International" | "National" | "Regional" | "State" | "District" | "Zonal" | "Mass-Participation";
   gender_category: "Open" | "Men" | "Women" | "Mixed" | null;
   age_category: "Senior" | "Junior" | "Youth" | "Sub-Junior" | "Masters" | "Open" | null;
   para_sport: number;
@@ -21,6 +23,7 @@ export interface SportingEvent {
   state_or_union_territory: string;
   city: string;
   district: string | null;
+  city_tier?: string | null;
   venue: string | null;
   venue_address: string | null;
   latitude: number;
@@ -38,12 +41,17 @@ export interface SportingEvent {
   competition_format: string | null;
   registration_url: string | null;
   official_event_url: string | null;
+  watch_url?: string | null;
   source_urls: string;
   verification_status: "CONFIRMED" | "CROSS-VERIFIED" | "PARTIALLY VERIFIED" | "UNCONFIRMED";
   last_verified_at: string;
+  data_verified_at?:string|null;
+  links_json?:string;
   event_status: "UPCOMING" | "ONGOING" | "COMPLETED" | "POSTPONED" | "CANCELLED";
   price_or_registration_fee: string | null;
+  prize_pool?: string | null;
   registration_deadline: string | null;
+  eligibility?: string | null;
   follow_or_participate?: "follow" | "participate" | "both" | null;
   recurring_event: number;
   expected_participants: number | null;

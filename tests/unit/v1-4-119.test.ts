@@ -190,9 +190,11 @@ describe("v1.4.119 — the Leaflet marker carries a city-name pill", () => {
     expect(line).toContain('aria-hidden="true"');
   });
 
-  it("the green pin + rings are unchanged", () => {
+  it("the green pin keeps its core and label, rings removed (v1.4.186 §11)", () => {
     expect(home).toContain("pv-pin-onnow");
-    expect(home).toContain("pv-pin-ring");
+    // The pulsing rings are gone by design in 186 §11 — the pin is a
+    // static marker now.
+    expect(home).not.toContain("pv-pin-ring");
     expect(home).toContain("pv-pin-core");
     expect(home).toContain("pv-pin-dot");
   });

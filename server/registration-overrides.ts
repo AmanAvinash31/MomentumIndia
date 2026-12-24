@@ -146,18 +146,17 @@ export const REGISTRATION_OVERRIDE_SEED: RegistrationOverrideSeed[] = [
   },
 ];
 
-/** Today's date (YYYY-MM-DD) in Asia/Kolkata, the site's timezone. */
-export function todayIst(d = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Kolkata",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(d);
-}
+/** Today's date (YYYY-MM-DD) in Asia/Kolkata, the site's timezone.
+ * v1.4.185 §2.6 / B2: the local copy is deleted; this re-exports the
+ * shared helper from shared/time-ist.ts (server/events-storage.ts
+ * imports it from here, so the name stays). */
+export { todayIst } from "../shared/time-ist";
+
+import { getEventProfile, profileGoingAllowed } from "../shared/event-profiles";
 
 /** The fields the going rule reads off an event record. */
 export interface GoingRuleEvent {
+  event_id?: string;
   follow_or_participate?: string | null;
   event_status: string;
   // v1.4.161: nullable — a TBA record (v-322) stores NULL dates.
@@ -173,6 +172,7 @@ export type GoingNotAllowedReason =
   | "postponed_or_cancelled"
   | "ended"
   | "override_closed"
+  | "profile_closed"
   | "deadline_passed";
 
 /**
@@ -186,13 +186,29 @@ export type GoingNotAllowedReason =
  *      always refuses, an "open" override allows subject to its deadline;
  *   4. otherwise the registration deadline decides (null = no deadline
  *      published, treated as open while the event is live).
+ * v4.0.3: an amplified event profile (shared/event-profiles.ts) is the
+ * newest researched layer and wins over both the override table and the
+ * directory deadline — e.g. v-314's on-ground deadline has passed but
+ * its Virtual Run route is genuinely open to 18 Dec, while v-310's
+ * district registration day has passed. Entry state is computed from
+ * the profile's category deadlines, so Going closes by itself.
  * Dates are compared as YYYY-MM-DD strings (lexicographic = chronological).
  */
 export function isGoingAllowedForEvent(
   ev: GoingRuleEvent,
   override: RegistrationOverride | null | undefined,
   todayIso: string,
-): { allowed: boolean; reason: GoingNotAllowedReason | "open" | "override_open" } {
+): { allowed: boolean; reason: GoingNotAllowedReason | "open" | "override_open" | "profile_open" } {
+  // v4.0.10: a researched profile whose entry is genuinely open wins
+  // over the lane/completed field checks — v-034's template record is
+  // the completed 2026 edition while charity/virtual entry for 2027
+  // is open, and v-006's directory lane is follow while its 17th
+  // edition entry is publicly open. Refusals are unchanged: a closed
+  // profile still falls through to the field rule below.
+  const openProfile = getEventProfile(ev.event_id);
+  if (openProfile && profileGoingAllowed(openProfile, todayIso).allowed) {
+    return { allowed: true, reason: "profile_open" };
+  }
   if (ev.follow_or_participate !== "participate" && ev.follow_or_participate !== "both") {
     return { allowed: false, reason: "not_participate" };
   }
@@ -204,6 +220,13 @@ export function isGoingAllowedForEvent(
   }
   if (ev.end_date && todayIso > ev.end_date) {
     return { allowed: false, reason: "ended" };
+  }
+  const profile = getEventProfile(ev.event_id);
+  if (profile) {
+    const going = profileGoingAllowed(profile, todayIso);
+    return going.allowed
+      ? { allowed: true, reason: "profile_open" }
+      : { allowed: false, reason: "profile_closed" };
   }
   if (override) {
     if (override.status === "closed" || override.status === "not_announced") {

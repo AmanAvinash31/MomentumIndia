@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { Link } from "wouter";
+import { Link, useParams } from "wouter";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowRight, Building2, CalendarDays, ExternalLink, List, Mail, Map as MapIcon, MapPin, Navigation, Phone, RotateCcw, Search } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -13,8 +13,10 @@ import { PaginationControl } from "@/components/pagination-control";
 import { ClaimDialog, FollowButton } from "@/components/action-buttons";
 import {
   RIMG, SRC, SAI, ACADEMIES, STATES, FAC_SPORTS, stateCounts, sportCount, baseSport, KIC_TOTAL, KIC_STATES, FAC_DATE, finderPrefill, storyPrefill,
+  OPEN_FACILITIES, cleanFacilityName, findFacilityBySlug,
   STORIES, REGIONS, HELPLINES, TRIALS, TRIALS_PAGE, TRIALS_DATE, DIRECTORY_TRIALS, SAI_DATA, mapsDir, mapsSearch, type SaiCentre, LADDER, SCHEMES, PARENT_FAQ, QUIZ, scoreQuiz, type Trait,
 } from "@/data/rise";
+import NotFound from "@/pages/not-found";
 
 const Src = ({ href, children }: { href: string; children: string }) => (
   <a href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline decoration-border underline-offset-2 hover:text-primary">{children}<ExternalLink className="h-3 w-3" /></a>
@@ -30,6 +32,10 @@ function SportQuiz() {
   const res = useMemo(() => (done ? scoreQuiz(ans as Trait[]) : []), [ans, done]);
   return (
     <div className="rounded-xl border border-border bg-card p-5 md:p-8" data-testid="sport-quiz">
+      {/* v1.4.189 (C1): under-18 safeguards — guardian note before any
+          contact collection (this tool collects no contact details at
+          all), and the answers stay local. */}
+      <p className="mb-4 text-sm text-muted-foreground">If you are under 18, do this with a parent or guardian. Your answers are saved locally in this browser — they are never sent to us or stored on our servers, and this tool has no submit button.</p>
       <div className="grid gap-6 md:grid-cols-2">
         {QUIZ.map((q, i) => (
           <fieldset key={q.q}><legend className="mb-2 font-bold">{i + 1}. {q.q}</legend>
@@ -52,11 +58,24 @@ function SportQuiz() {
                   {sportCount(s.fac)} facilities offer it<ArrowRight className="h-4 w-4" /></span>
               </Link>))}</div>
             <p className="mt-4 text-xs text-muted-foreground">This is a starting point for a conversation, not a talent test. Ask a qualified coach to assess your child.</p>
+            <p className="mt-2 text-xs text-muted-foreground">Saved locally: your answers stay in this browser unless you choose to share them — nothing here is sent to us.</p>
           </>)}
       </div>
     </div>
   );
 }
+
+/* v1.4.189 (C1): source dates for the scheme cards, taken only from
+   each scheme's own description in client/src/data/rise.ts — TOPS has
+   run since September 2014, Khelo Bharat Niti launched 10 July 2025,
+   the Khelo India Games card cites the 2025 youth edition. The two
+   Khelo India cards carry no date in their description or source, so
+   they say so rather than carrying a guessed date. */
+const SCHEME_DATES: Record<string, string> = {
+  "Khelo India Games": "2025 youth edition",
+  "Target Olympic Podium Scheme": "Running since September 2014",
+  "Khelo Bharat Niti 2025": "Launched 10 July 2025",
+};
 
 export function Pathway() {
   return (
@@ -85,7 +104,19 @@ export function Pathway() {
             <div key={s.t} className="flex flex-col rounded-lg border border-border bg-card p-5">
               <p className="font-display text-xl font-semibold">{s.t}</p><p className="mt-1 text-xs font-bold uppercase tracking-[0.12em] text-primary">{s.who}</p>
               <p className="mt-3 flex-1 text-muted-foreground">{s.what}</p><p className="mt-4 text-xs text-muted-foreground"><Src href={s.href}>{s.src}</Src></p>
+              {/* v1.4.189 (C1): a source date beside every scheme card.
+                  Dates come only from the scheme's own description or
+                  its linked source — where the source gives no date the
+                  card says so instead of guessing one. */}
+              <p className="mt-1 text-xs text-muted-foreground" data-testid={`scheme-date-${s.t.replace(/\W+/g, "-").toLowerCase()}`}>Source date: {SCHEME_DATES[s.t] ?? "Not stated in the source"}</p>
             </div>))}
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">Scheme details are as published in the sources linked on each card. Dates are taken from the scheme&apos;s own description; where the source gives no date, the card says so.</p>
+
+        <div className="mt-10 rounded-xl border border-border bg-card p-5 md:p-6" data-testid="find-a-centre-cta">
+          <p className="font-display text-2xl font-semibold">Find a centre near you</p>
+          <p className="mt-1 max-w-2xl text-muted-foreground">Every SAI centre and Khelo India academy in one place, with directions, regional contacts and open selection trials.</p>
+          <div className="mt-4"><MoreLink href="/facilities">Find facilities in your state</MoreLink></div>
         </div>
 
         <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.4fr]" id="parents">
@@ -100,7 +131,29 @@ export function Pathway() {
             </Accordion>
           </div>
         </div>
+        <div className="mt-14 rounded-xl border border-border bg-card p-5 md:p-8" data-testid="pathway-safety-checklist">
+          <Kicker className="text-gold-ink">Safety checklist</Kicker>
+          <h2 className="mt-2 font-display text-[clamp(1.6rem,1.1rem+1.8vw,2.6rem)] font-semibold leading-tight">Before your child joins a centre</h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">Ask these five questions at any academy or centre — and walk away from one that cannot answer them. The full safe-sport guidance, including what to do if something goes wrong, is on the <Link href="/women" className="font-bold text-primary hover:underline">Women in sport page</Link>.</p>
+          <ul className="mt-4 space-y-2 text-sm">{[
+            "Is there a woman coach or chaperone at training, in the hostel and on trips?",
+            "Are changing rooms and hostel floors separate for girls?",
+            "Does the academy have an internal complaints committee, and do athletes know who sits on it?",
+            "Is one-to-one coaching held in open, visible spaces?",
+            "Does the academy share travel plans and rooming lists with parents before tournaments?",
+          ].map(q => <li key={q} className="flex gap-2"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-indgreen/15 text-xs font-bold text-indgreen">✓</span>{q}</li>)}</ul>
+        </div>
         <div className="mt-14 flex flex-wrap gap-4"><MoreLink href="/facilities">Find facilities in your state</MoreLink><MoreLink href="/stories">Read how champions started</MoreLink></div>
+        <section className="mt-14 border-t border-border pt-8" aria-label="Sources">
+          <SectionHead kicker="Sources" title="Where the pathway figures come from" />
+          <ul className="space-y-2 text-sm text-muted-foreground">
+            <li><Src href={SRC.kiHow}>Khelo India guide — how to become a Khelo India athlete</Src></li>
+            <li><Src href={SRC.kiScholar}>Lok Sabha reply on Khelo India support</Src></li>
+            <li><Src href={SRC.topsLs}>Lok Sabha reply on TOPS</Src></li>
+            <li><Src href={SRC.tops}>Sports Authority of India — Target Olympic Podium Scheme</Src></li>
+            <li><Src href={SAI_DATA}>SAI centre data, 2025</Src> — centres, regions and sanctioned places on the <Link href="/facilities" className="font-bold text-primary hover:underline">Facilities page</Link></li>
+          </ul>
+        </section>
       </Container>
     </>
   );
@@ -163,6 +216,7 @@ function CentreSheet({ c, onClose }: { c: SaiCentre | null; onClose: () => void 
             <span className="w-fit rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white" style={{ background: TYPE_COLOR[c.t] }}>{TYPE_LABEL[c.t]}</span>
             <SheetTitle className="font-display text-3xl">{c.n}</SheetTitle>
             <SheetDescription className="flex items-center gap-1"><MapPin className="h-4 w-4" />{c.s}</SheetDescription>
+            <p className="mt-2 text-xs text-muted-foreground">Confirm before you travel — check with the regional centre that this centre is open and running your sport.</p>
           </SheetHeader>
           <div className="mt-6 grid grid-cols-2 gap-2">
             <a href={mapsDir(c)} target="_blank" rel="noreferrer" data-testid="link-directions" className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground"><Navigation className="h-4 w-4" />Directions</a>
@@ -238,20 +292,23 @@ export function TrialsPanel({ compact }: { compact?: boolean }) {
   const shown = TRIALS.slice(0, compact ? 3 : undefined);
   return (
     <div className="rounded-xl border border-border bg-card p-4" data-testid="trials-panel">
-      <div className="flex items-center justify-between gap-2"><h3 className="font-display text-xl font-semibold">Selection trial notices</h3><span className="rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-bold text-primary">{compact ? `${shown.length} of ${TRIALS.length} notices` : `${TRIALS.length} notices`}</span></div>
-      <p className="mt-1 text-xs text-muted-foreground">Notices posted 3–7 October 2026. SAI does not publish closing dates in these notices, so open each one to check whether it is still accepting athletes.</p>
-      <ul className="mt-3 divide-y divide-border">{shown.map(t => (
-        <li key={t.href} className="py-2.5"><a href={t.href} target="_blank" rel="noreferrer" className="group block">
-          <span className="flex items-center justify-between gap-2"><span className="text-sm font-bold group-hover:text-primary">{t.sport}</span><span className="text-xs text-muted-foreground tnum">{t.d}</span></span>
-          <span className="block text-xs text-muted-foreground">{t.t}</span></a></li>))}</ul>
-      {compact && <p className="mt-2 text-xs"><Link href="/facilities" className="font-bold text-primary hover:underline">See all {TRIALS.length} SAI notices on the Facilities page →</Link></p>}
-      <p className="mt-2 text-xs text-muted-foreground">From <Src href={TRIALS_PAGE}>SAI selection trials</Src>, checked {TRIALS_DATE}. Open each notice for dates, venues and age limits.</p>
-      <div className="mt-4 border-t border-border pt-4">
-        <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">Trials noted in the events directory</p>
-        <ul className="mt-2 space-y-2">{DIRECTORY_TRIALS.map(t => (
-          <li key={t.t} className="text-sm"><span className="font-bold">{t.sport}</span><span className="text-muted-foreground"> — {t.t}</span><span className="block text-xs text-muted-foreground tnum">{t.d} · {t.place}</span></li>))}</ul>
-        <p className="mt-2 text-xs text-muted-foreground">From the verified events directory notes, counted 16 November 2026. The directory holds no standalone trial events — these are the only two upcoming dated trial mentions. <Link href="/events" className="font-bold text-primary hover:underline">Browse the events directory →</Link></p>
-      </div>
+      <div className="flex items-center justify-between gap-2"><h3 className="font-display text-xl font-semibold">Selection trial notices</h3><span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-bold text-muted-foreground">Archived · Oct–Dec 2026</span></div>
+      <p className="mt-1.5 text-xs text-muted-foreground">The Oct–Dec 2026 notices below have passed. Check <Src href={TRIALS_PAGE}>SAI&apos;s official selection trials portal</Src> for new 2027 windows before travelling.</p>
+      <details className="mt-3">
+        <summary className="cursor-pointer text-xs font-bold text-primary hover:underline">View archived Oct–Dec 2026 notices ({TRIALS.length + DIRECTORY_TRIALS.length})</summary>
+        <ul className="mt-2 divide-y divide-border">{shown.map(t => (
+          <li key={t.href} className="py-2"><a href={t.href} target="_blank" rel="noreferrer" className="group block">
+            <span className="flex items-center justify-between gap-2"><span className="text-sm font-bold group-hover:text-primary">{t.sport}</span><span className="text-xs text-muted-foreground tnum">{t.d}</span></span>
+            <span className="block text-xs text-muted-foreground">{t.t}</span></a></li>))}</ul>
+        {compact && <p className="mt-2 text-xs"><Link href="/facilities" className="font-bold text-primary hover:underline">See all {TRIALS.length} archived SAI notices on Facilities →</Link></p>}
+        <p className="mt-2 text-xs text-muted-foreground">From <Src href={TRIALS_PAGE}>SAI selection trials</Src>, last checked {TRIALS_DATE}.</p>
+        <div className="mt-3 border-t border-border pt-3">
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">Past trials noted in the directory</p>
+          <ul className="mt-2 space-y-2">{DIRECTORY_TRIALS.map(t => (
+            <li key={t.t} className="text-sm"><span className="font-bold">{t.sport}</span><span className="text-muted-foreground"> — {t.t}</span><span className="block text-xs text-muted-foreground tnum">{t.d} · {t.place} · Past window</span></li>))}</ul>
+          <p className="mt-2 text-xs text-muted-foreground"><Link href="/events" className="font-bold text-primary hover:underline">Browse upcoming 2027 events →</Link></p>
+        </div>
+      </details>
     </div>
   );
 }
@@ -267,6 +324,46 @@ export function Facilities() {
   const [saiPage, setSaiPage] = useState(1);
   const [kiPage, setKiPage] = useState(1);
   useEffect(() => { finderPrefill.sport = undefined; finderPrefill.state = undefined; }, []);
+  /* v1.4.189 (C2): filter URL state, mirroring the /athletes pattern
+     (replaceState — no history spam): a shared link re-applies the
+     same filters. Values are validated against the live lists;
+     invalid values are dropped, never applied. */
+  const [urlRestored, setUrlRestored] = useState(false);
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const st = params.get("state");
+      if (st && STATES.includes(st)) setState(st);
+      const sp = params.get("sport");
+      if (sp && FAC_SPORTS.includes(sp)) setSport(sp);
+      const k = params.get("kind");
+      if (k === "sai" || k === "ki") setKind(k);
+      const v = params.get("view");
+      if (v === "map" || v === "list") setView(v);
+      const qq = params.get("q");
+      if (qq) setQ(qq);
+    } catch {
+      /* unreadable URL — start unfiltered */
+    }
+    setUrlRestored(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!urlRestored) return;
+    try {
+      const params = new URLSearchParams();
+      if (state !== "all") params.set("state", state);
+      if (sport !== "all") params.set("sport", sport);
+      if (kind !== "all") params.set("kind", kind);
+      if (view !== "list") params.set("view", view);
+      if (q.trim()) params.set("q", q.trim());
+      const qs = params.toString();
+      const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+      window.history.replaceState(null, "", url);
+    } catch {
+      /* history unavailable — filters still work in-memory */
+    }
+  }, [state, sport, kind, view, q, urlRestored]);
   const hasSport = (d: string[]) => sport === "all" || d.some(x => baseSport(x) === sport);
   const match = (s: string) => !q || s.toLowerCase().includes(q.toLowerCase());
   /* M71 (v1.4.75): search used to match name/state only. A sport term now
@@ -290,29 +387,62 @@ export function Facilities() {
   const champs = STORIES.filter(s => state === "all" || s.state === state);
   const c = state === "all" ? null : stateCounts(state);
   const onPick = useCallback((x: SaiCentre) => setPick(x), []);
+  /* v1.4.189 (C2): data-quality report, computed from the same data
+     the lists render — never hardcoded. Open SAI centres without
+     coordinates (Cooch Behar), academies without coordinates (the
+     official list publishes none), and listings without sports. The
+     data carries no per-listing last_verified field, so no
+     last-verified date is shown on a listing — the list-level check
+     date (FAC_DATE) is the only date the data supports. */
+  const saiOpen = SAI.filter(x => x.st === "open");
+  /* v1.4.189 (#15): the open-SAI split, computed from the same data
+     — 25 NCOE + 64 STC + 10 extension = 99. Never hardcoded: a
+     list change moves these with it. */
+  const ncoeOpen = saiOpen.filter(x => x.t === "NCOE").length;
+  const stcOpen = saiOpen.filter(x => x.t === "STC").length;
+  const extOpen = saiOpen.filter(x => x.t === "Extension").length;
+  const dq = useMemo(() => ({
+    openSai: saiOpen.length,
+    academies: ACADEMIES.length,
+    noCoordSai: saiOpen.filter(x => !x.ll),
+    noCoordAcad: ACADEMIES.length,
+    noSportSai: saiOpen.filter(x => !x.d.length),
+    noSportAcad: ACADEMIES.filter(x => !x.d.length),
+  }), []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>
       <PageHero kicker="Facilities" img={RIMG.academy} title="Find a training centre near you"
         dek={`Every SAI centre and Khelo India academy in one place, with directions, regional contacts and open selection trials. Official lists as of ${FAC_DATE}.`} />
       <Container className="py-10 md:py-14">
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat v={SAI.filter(x => x.t === "NCOE" && x.st === "open").length} l="SAI National Centres of Excellence open" />
-          <Stat v={SAI.filter(x => x.t !== "NCOE" && x.st === "open").length} l="SAI training and extension centres open" />
+          <Stat v={ncoeOpen} l="SAI National Centres of Excellence open" />
+          <Stat v={stcOpen + extOpen} l={`SAI training and extension centres open (${stcOpen} Training Centres + ${extOpen} extension centres)`} />
           <Stat v={ACADEMIES.length} l="Khelo India academies (state-wise list)" />
-          <Stat v={KIC_TOTAL.toLocaleString("en-IN")} l={`Khelo India Centres across ${KIC_STATES} states and UTs`} />
+          <Stat v={(Number(KIC_TOTAL ?? 0) || 0).toLocaleString("en-IN")} l={`Khelo India Centres — programme count, not listings — across ${KIC_STATES} states and UTs`} />
+        </div>
+        {/* v1.4.189 (#15): the 313 directory listings are the 99 open
+            SAI centres plus the 214 Khelo India academies. The 1,066
+            Khelo India Centres are a programme-wide count from the
+            Khelo India scheme, NOT individual listings on this page —
+            they must never be added to the 313. */}
+        <p className="mt-4 text-sm text-muted-foreground" data-testid="facility-totals">{(dq.openSai + (Number(dq.academies) ?? 0) || 0).toLocaleString("en-IN")} verified listings — {saiOpen.length} open SAI centres ({ncoeOpen} National Centres of Excellence, {stcOpen} Training Centres, {extOpen} extension centres) + {ACADEMIES.length} Khelo India academies. The {(Number(KIC_TOTAL ?? 0) || 0).toLocaleString("en-IN")} Khelo India Centres are a programme count, not listings on this page. · Official lists checked {FAC_DATE}</p>
+
+        <div className="sticky top-16 z-20 mt-8 grid min-w-0 gap-3 rounded-xl border border-border bg-background/95 p-3 backdrop-blur md:grid-cols-2 xl:grid-cols-[1fr_1fr_1.2fr_auto_auto]">
+          <label className="min-w-0 text-sm"><span className="sr-only">State</span>
+            <select data-testid="select-state" value={state} onChange={e => setState(e.target.value)} className="h-10 min-w-0 w-full rounded-md border border-border bg-card px-3"><option value="all">All states and UTs</option>{STATES.map(s => <option key={s}>{s}</option>)}</select></label>
+          <label className="min-w-0 text-sm"><span className="sr-only">Sport</span>
+            <select data-testid="select-sport" value={sport} onChange={e => setSport(e.target.value)} className="h-10 min-w-0 w-full rounded-md border border-border bg-card px-3"><option value="all">All sports</option>{FAC_SPORTS.map(s => <option key={s}>{s}</option>)}</select></label>
+          <label className="relative min-w-0 text-sm"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><span className="sr-only">Search by city, sport or name</span>
+            <input data-testid="input-facility" value={q} onChange={e => setQ(e.target.value)} placeholder="City, sport or centre" className="h-10 min-w-0 w-full rounded-md border border-border bg-card pl-9 pr-3" /></label>
+          <div className="flex gap-1 rounded-md bg-muted p-1 text-sm">{([["all", "All"], ["sai", "SAI"], ["ki", "Khelo India"]] as const).map(([k, l]) => (
+            <button key={k} onClick={() => setKind(k)} aria-pressed={kind === k} className={cn("min-h-[38px] flex-1 whitespace-nowrap rounded px-3 py-1.5 font-bold", kind === k ? "bg-background shadow-sm" : "text-muted-foreground")}>{l}</button>))}</div>
+          <div className="flex gap-1 rounded-md bg-muted p-1 text-sm">{([["list", "List", List], ["map", "Map", MapIcon]] as const).map(([k, l, I]) => (
+            <button key={k} data-testid={`view-${k}`} onClick={() => setView(k)} aria-pressed={view === k} className={cn("inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded px-3 py-1.5 font-bold", view === k ? "bg-background shadow-sm" : "text-muted-foreground")}><I className="h-4 w-4" />{l}</button>))}</div>
         </div>
 
-        <div className="sticky top-16 z-20 mt-8 grid gap-3 rounded-xl border border-border bg-background/95 p-3 backdrop-blur md:grid-cols-2 xl:grid-cols-[1fr_1fr_1.2fr_auto_auto]">
-          <label className="text-sm"><span className="sr-only">State</span>
-            <select data-testid="select-state" value={state} onChange={e => setState(e.target.value)} className="h-10 w-full rounded-md border border-border bg-card px-3"><option value="all">All states and UTs</option>{STATES.map(s => <option key={s}>{s}</option>)}</select></label>
-          <label className="text-sm"><span className="sr-only">Sport</span>
-            <select data-testid="select-sport" value={sport} onChange={e => setSport(e.target.value)} className="h-10 w-full rounded-md border border-border bg-card px-3"><option value="all">All sports</option>{FAC_SPORTS.map(s => <option key={s}>{s}</option>)}</select></label>
-          <label className="relative text-sm"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><span className="sr-only">Search by city, sport or name</span>
-            <input data-testid="input-facility" value={q} onChange={e => setQ(e.target.value)} placeholder="City, sport or centre" className="h-10 w-full rounded-md border border-border bg-card pl-9 pr-3" /></label>
-          <div className="flex gap-1 rounded-md bg-muted p-1 text-sm">{([["all", "All"], ["sai", "SAI"], ["ki", "Khelo India"]] as const).map(([k, l]) => (
-            <button key={k} onClick={() => setKind(k)} aria-pressed={kind === k} className={cn("flex-1 whitespace-nowrap rounded px-3 py-1.5 font-bold", kind === k ? "bg-background shadow-sm" : "text-muted-foreground")}>{l}</button>))}</div>
-          <div className="flex gap-1 rounded-md bg-muted p-1 text-sm">{([["list", "List", List], ["map", "Map", MapIcon]] as const).map(([k, l, I]) => (
-            <button key={k} data-testid={`view-${k}`} onClick={() => setView(k)} aria-pressed={view === k} className={cn("inline-flex flex-1 items-center justify-center gap-1.5 rounded px-3 py-1.5 font-bold", view === k ? "bg-background shadow-sm" : "text-muted-foreground")}><I className="h-4 w-4" />{l}</button>))}</div>
+        <div className="mt-6 rounded-xl border border-border bg-card p-5" data-testid="before-you-go">
+          <p className="font-display text-xl font-semibold">Before you go</p>
+          <p className="mt-1 text-sm text-muted-foreground">Confirm before you travel: check with the regional centre that the centre is still open and running your sport, check trial dates on SAI&apos;s selection trials page, and check the address — map pins may mark the city rather than the exact gate, and details change without notice.</p>
         </div>
 
         {c && <div className="mt-6 flex flex-wrap gap-2 text-sm" data-testid="state-summary"><span className="font-bold">{state}:</span>
@@ -332,13 +462,14 @@ export function Facilities() {
                 return (
                 <li key={x.t + x.n + x.s} className="flex flex-col rounded-lg border border-border bg-card p-4">
                   <span className="w-fit rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white" style={{ background: TYPE_COLOR[x.t] }}>{TYPE_LABEL[x.t]}</span>
-                  <p className="mt-2 font-display text-lg font-semibold">{x.n}</p><p className="flex items-center gap-1 text-sm text-muted-foreground"><MapPin className="h-3.5 w-3.5" />{x.s}{x.rg && REGIONS[x.rg] && <> · {REGIONS[x.rg].name.replace(/^(Netaji Subhash |SAI )/, "")}</>}</p>
+                  <p className="mt-2 font-display text-lg font-semibold"><button type="button" onClick={() => setPick(x)} className="text-left hover:text-primary hover:underline">{cleanFacilityName(x.n)}</button></p><p className="flex items-center gap-1 text-sm text-muted-foreground"><MapPin className="h-3.5 w-3.5" />{x.s}{x.rg && REGIONS[x.rg] && <> · {REGIONS[x.rg].name.replace(/^(Netaji Subhash |SAI )/, "")}</>}</p>
                   <div className="mt-2 flex flex-wrap gap-1">{x.d.map(d => <span key={d} className={cn("rounded px-1.5 py-0.5 text-xs", baseSport(d) === sport ? "bg-primary/15 font-bold text-foreground" : "bg-muted text-muted-foreground")}>{d}</span>)}</div>
-                  <div className="mt-auto flex items-center justify-between gap-2 pt-4 text-sm">
+                  <p className="mt-2 text-xs text-muted-foreground">Confirm before you travel — check with the regional centre.</p>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3 text-sm">
                     {seats ? <span className="text-xs text-muted-foreground tnum">{seats} sanctioned places</span> : <span />}
-                    <span className="flex gap-3">
-                      <a href={mapsDir(x)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold hover:text-primary"><Navigation className="h-3.5 w-3.5" />Directions</a>
-                      <button data-testid={`contact-${x.n.replace(/\W+/g, "-")}`} onClick={() => setPick(x)} className="inline-flex items-center gap-1 font-bold text-primary hover:underline"><Phone className="h-3.5 w-3.5" />Contact</button>
+                    <span className="flex items-center gap-3">
+                      <a href={mapsDir(x)} target="_blank" rel="noreferrer" className="inline-flex min-h-[38px] items-center gap-1 px-1.5 font-bold hover:text-primary"><Navigation className="h-3.5 w-3.5" />Directions</a>
+                      <button data-testid={`contact-${x.n.replace(/\W+/g, "-")}`} onClick={() => setPick(x)} className="inline-flex min-h-[38px] items-center gap-1 px-2 font-bold text-primary hover:underline"><Phone className="h-3.5 w-3.5" />Contact</button>
                     </span>
                   </div>
                 </li>); })}</ul>
@@ -347,8 +478,9 @@ export function Facilities() {
               <h3 className="mb-3 mt-8 font-display text-xl font-semibold">Khelo India academies</h3>
               <ul className="divide-y divide-border rounded-lg border border-border bg-card">{kiPageList.map(x => (
                 <li key={x.s + x.dist + x.n} className="grid gap-2 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
-                  <div><p className="font-bold">{x.n}</p><p className="text-sm text-muted-foreground">{x.dist}, {x.s}</p>
-                    <div className="mt-1.5 flex flex-wrap gap-1">{x.d.map(d => <span key={d} className={cn("rounded px-1.5 py-0.5 text-xs", baseSport(d) === sport ? "bg-primary/15 font-bold" : "bg-muted text-muted-foreground")}>{d}</span>)}</div></div>
+                  <div><p className="font-bold">{cleanFacilityName(x.n)}</p><p className="text-sm text-muted-foreground">{x.dist}, {x.s}</p>
+                    <div className="mt-1.5 flex flex-wrap gap-1">{x.d.map(d => <span key={d} className={cn("rounded px-1.5 py-0.5 text-xs", baseSport(d) === sport ? "bg-primary/15 font-bold" : "bg-muted text-muted-foreground")}>{d}</span>)}</div>
+                    <p className="mt-1.5 text-xs text-muted-foreground">Confirm before you travel — check with the academy first.</p></div>
                   <a href={mapsSearch(`${x.n.replace(/\(.*?\)/g, "")} ${x.dist} ${x.s}`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-bold hover:text-primary sm:justify-self-end"><Navigation className="h-3.5 w-3.5" />Find on map</a>
                   <span className="sm:col-span-2"><ClaimCta inline listing={`Khelo India academy: ${x.n}, ${x.dist}, ${x.s}`} kind="academy" /></span>
                 </li>))}</ul>
@@ -357,6 +489,22 @@ export function Facilities() {
             {sai.length + ki.length === 0 && <div className="mi-empty" role="status"><p>No listed centre matches. Try another sport, or ask about your nearest Khelo India Centre at the district sports office.</p></div>}
             </>}
             <p className="mt-6 text-xs text-muted-foreground">Sources: <Src href={SRC.saiList}>SAI centres list 2025–26</Src> · <Src href={SAI_DATA}>SAI centre finder data</Src> · <Src href={SRC.kiAcademies}>Khelo India state-wise academies</Src> · <Src href={SRC.kic}>Khelo India Centres</Src> · <Src href={SRC.kiTalent}>Khelo India contact</Src>. Inactive centres are hidden. Map pins use SAI's coordinates and may mark the city rather than the exact gate, so confirm before you travel.</p>
+            {/* v1.4.189 (C2): data-quality report, computed from the data.
+                The data carries no per-listing last_verified field, so
+                no last-verified date is shown on a listing; the
+                list-level check date above is the only date the data
+                supports. */}
+            <section className="mt-8 rounded-xl border border-border bg-card p-5" data-testid="facilities-data-quality" aria-label="Data quality report">
+              <p className="font-display text-xl font-semibold">Data quality report</p>
+              <p className="mt-1 text-sm text-muted-foreground">What is missing from the official lists, counted from the data on this page. Official lists checked {FAC_DATE}.</p>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li><b>{dq.noCoordSai.length} of {dq.openSai} open SAI centres</b> have no coordinates in SAI&apos;s data{dq.noCoordSai.length > 0 && <> — {dq.noCoordSai.map(x => `${x.n} (${x.s})`).join(", ")} — so {dq.noCoordSai.length === 1 ? "it is" : "they are"} not plotted on the map</>}.</li>
+                <li><b>All {dq.noCoordAcad} Khelo India academies</b> have no coordinates — the official state-wise list publishes none, so academies are listed, never plotted.</li>
+                <li><b>{dq.noSportSai.length} open SAI centre{dq.noSportSai.length === 1 ? "" : "s"}</b> {dq.noSportSai.length === 1 ? "has" : "have"} no sports listed.</li>
+                <li><b>{dq.noSportAcad.length} Khelo India academy</b> has no sports listed{dq.noSportAcad.length > 0 && <> — {dq.noSportAcad.map(x => `${x.n}, ${x.dist}, ${x.s}`).join("; ")}</>}.</li>
+                <li>Per-listing verification dates are not published by SAI, so no last-verified date is shown on a listing.</li>
+              </ul>
+            </section>
           </div>
           <aside className="space-y-8">
             <TrialsPanel />
@@ -374,6 +522,115 @@ export function Facilities() {
       </Container>
       <CentreSheet c={pick} onClose={() => setPick(null)} />
     </>
+  );
+}
+
+export function FacilityDetail() {
+  const { slug } = useParams<{ slug: string }>();
+  const fac = useMemo(() => findFacilityBySlug(slug ?? ""), [slug]);
+  if (!fac) return <NotFound />;
+
+  const sai = fac.kind === "sai" ? fac.sai : null;
+  const reg = sai?.rg ? REGIONS[sai.rg] : undefined;
+  const seats = sai?.seats?.filter(([, b, g]) => b > 0 || g > 0) ?? [];
+
+  return (
+    <Container className="py-12 md:py-16">
+      <Kicker className="text-gold-ink">
+        {fac.kind === "sai" ? TYPE_LABEL[fac.type] : "Khelo India Academy"}
+      </Kicker>
+      <h1 className="mt-3 font-display text-[clamp(2rem,1.1rem+3vw,3.4rem)] font-semibold leading-[1.02]">
+        {cleanFacilityName(fac.name)}
+      </h1>
+      <p className="mt-2 flex items-center gap-1.5 text-base text-muted-foreground">
+        <MapPin className="h-4 w-4" />
+        {fac.district ? `${fac.district}, ` : ""}{fac.state}
+      </p>
+
+      <div className="mt-6 flex flex-wrap gap-3">
+        <a
+          href={fac.mapsUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground"
+        >
+          <Navigation className="h-4 w-4" />
+          Open in Google Maps
+        </a>
+        <Link
+          href="/facilities"
+          className="inline-flex items-center gap-1.5 rounded-full border border-border px-5 py-2.5 text-sm font-bold hover:border-foreground"
+        >
+          ← All {OPEN_FACILITIES.length} facilities
+        </Link>
+      </div>
+
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <section className="rounded-xl border border-border bg-card p-5">
+          <h2 className="font-display text-xl font-semibold">Sports offered</h2>
+          {fac.sports.length > 0 ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {fac.sports.map((sp) => (
+                <span key={sp} className="rounded-full bg-muted px-3 py-1 text-sm font-semibold">
+                  {sp}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-2 text-sm text-muted-foreground">
+              Sports disciplines are not listed in the official registry snapshot ({FAC_DATE}). Confirm directly before visiting.
+            </p>
+          )}
+          {seats.length > 0 && (
+            <div className="mt-6">
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">Sanctioned places</h3>
+              <table className="mt-2 w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border text-left text-xs text-muted-foreground">
+                    <th className="py-2 font-bold">Sport</th>
+                    <th className="py-2 text-right font-bold">Boys</th>
+                    <th className="py-2 text-right font-bold">Girls</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {seats.map(([d, b, g]) => (
+                    <tr key={d} className="border-b border-border/60">
+                      <td className="py-2">{d}</td>
+                      <td className="py-2 text-right tnum">{b}</td>
+                      <td className="py-2 text-right tnum">{g}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        <section className="rounded-xl border border-border bg-card p-5">
+          <h2 className="font-display text-xl font-semibold">How to reach &amp; contact</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Location: {fac.district ? `${fac.district}, ` : ""}{fac.state}, India. Official lists checked {FAC_DATE}.
+          </p>
+          {reg ? (
+            <div className="mt-4 rounded-lg border border-border p-4">
+              <p className="font-bold">{reg.name}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{reg.addr}</p>
+              <a href={reg.href} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline">
+                Regional centre page <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          ) : (
+            <div className="mt-4 space-y-2 text-sm">
+              <p className="font-semibold">Khelo India Helpline</p>
+              <p className="text-muted-foreground">Phone: <a href="tel:+911123383336" className="font-bold text-primary hover:underline">011 2338 3336</a> · Email: <a href="mailto:kheloindia@gov.in" className="font-bold text-primary hover:underline">kheloindia@gov.in</a></p>
+            </div>
+          )}
+          <p className="mt-4 text-xs text-muted-foreground">
+            Confirm before you travel: check with the regional centre or academy that admissions and your sport are currently active.
+          </p>
+        </section>
+      </div>
+    </Container>
   );
 }
 

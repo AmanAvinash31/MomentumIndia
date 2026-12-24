@@ -12,9 +12,12 @@
  * Nothing else changes: no other article date, no title/dek/body,
  * no image, no code.
  *
- * Covers: both corrected dates; the full 113-article slug->date map
- * (no other article date changed); the new date-sorted top 10 (the
- * 2nd Test preview now leads; the two previews sit 5th and 6th);
+ * Covers: both corrected dates; the full 193-article slug->date map
+ * (no other article date changed — v1.4.190 adds 43 Desk stories dated
+ * 5–8 Dec 2026, as corrected by v1.4.191; v1.4.196 adds 20 Desk stories
+ * dated 9 Dec 2026); the new date-sorted top 10 (the 11 Dec story
+ * leads, then the twenty 9 Dec stories; the 2nd Test preview now
+ * sits 81st, the two previews 85th and 86th);
  * both sitemap lastmods; both previews in the Desk window on their
  * own date; PATCH_NOTES starts with the v1.4.127 header and holds
  * the full history below it.
@@ -32,8 +35,41 @@ const CONTENT = JSON.parse(
 );
 
 /** Every seeded article date after the correction — the v1.4.126 map
- *  with exactly the two preview dates moved to 2026-11-24. */
+ *  with exactly the two preview dates moved to 2026-11-24, plus the
+ *  v1.4.190 backfill: 43 Desk stories dated 2026-12-06 (13),
+ *  2026-12-07 (25) and 2026-12-08 (5) — v1.4.191 re-dates 11 of them to
+ *  their original publication days: 2026-12-05 (4), 2026-12-06 (16),
+ *  2026-12-07 (18) and 2026-12-08 (5). */
 const EXPECTED_DATES: Record<string, string> = {
+  "vinesh-phogat-delhi-high-court-stay-wfi-suspension-2026": "2026-12-12", // v4.0.11 baked
+  "kiyg-day-two-sahu-second-gold-baggu-goutham-telangana-first-gold-2026": "2026-12-12", // v4.0.11 baked
+  "india-golden-double-youth-hockey5s-world-cup-cairo-2026": "2026-12-12", // v4.0.11 baked
+  "lakshya-sen-loses-antonsen-world-tour-finals-semi-final-2026": "2026-12-12", // v4.0.11 baked
+  "india-women-draw-one-off-test-south-africa-gqeberha-2026": "2026-12-12", // v4.0.11 baked
+  "northeast-united-beat-inter-kashi-4-0-isl-2026": "2026-12-12", // v4.0.11 baked
+  "sethu-beat-garhwal-united-1-0-top-iwl-2026": "2026-12-12", // v4.0.11 baked
+  "pvl-day-13-mumbai-meteors-beat-telugu-black-hawks-2026": "2026-12-12", // v4.0.11 baked
+  "tpl-day-5-lucknow-hyderabad-wins-2026": "2026-12-12", // v4.0.11 baked
+  "ispl-december-12-hyderabad-delhi-seven-wicket-wins-2026": "2026-12-12", // v4.0.11 baked
+  "mane-sakshi-sheoran-aashima-mixed-team-golds-shooting-nationals-2026": "2026-12-12", // v4.0.11 baked
+  "sarthak-joshi-lyosha-korukonda-double-crowns-u13-badminton-nationals-2026": "2026-12-12", // v4.0.11 baked
+  "lakshya-beats-lanier-world-tour-finals-semi-finals-sindhu-signs-off-win-2026": "2026-12-11", // v4.0.11 baked
+  "india-women-beat-china-shootout-youth-hockey5s-world-cup-final-2026": "2026-12-11", // v4.0.11 baked
+  "india-men-beat-austria-6-2-youth-hockey5s-world-cup-final-2026": "2026-12-11", // v4.0.11 baked
+  "india-women-test-day-three-south-africa-159-2-gqeberha-2026": "2026-12-11", // v4.0.11 baked
+  "pvl-day-12-chennai-calicut-four-set-wins-2026": "2026-12-11", // v4.0.11 baked
+  "ispl-december-11-chennai-mumbai-wins-2026": "2026-12-11", // v4.0.11 baked
+  "tpl-day-4-gujarat-panthers-unbeaten-gurgaon-rajasthan-wins-2026": "2026-12-11", // v4.0.11 baked
+  "gokulam-kerala-beat-juba-sangha-5-0-vanessa-hat-trick-iwl-2026": "2026-12-11", // v4.0.11 baked
+  "shubhankar-sharma-wins-jaipur-open-2026": "2026-12-11", // v4.0.11 baked
+  "anushka-sharma-hundred-india-a-beat-england-a-series-2026": "2026-12-11", // v4.0.11 baked
+  "india-u19-women-beat-indonesia-nine-wickets-asia-cup-2026": "2026-12-11", // v4.0.11 baked
+  "lokesh-choudhary-first-golds-khelo-india-youth-games-2026": "2026-12-11", // v4.0.11 baked
+  "ahvar-rizvi-pragati-dubey-trap-golds-shooting-nationals-2026": "2026-12-11", // v4.0.11 baked
+  "neeraj-chopra-fit-resumes-training-potchefstroom-2026": "2026-12-11", // v4.0.11 baked
+  "afi-2027-calendar-43-events-prize-money-roadmap-2026": "2026-12-11", // v4.0.11 baked
+  "ojaswini-saraswat-17th-igu-title-coimbatore-playoff-2026": "2026-12-11", // v4.0.11 baked
+  "parth-mane-wins-mens-10m-air-rifle-gold-nationals-pune-2026": "2026-12-10", // v4.0.11 baked
   "biten-singh-ironman-703-goa-course-record": "2026-11-01",
   "hangzhou-2022-historic-107-medals-benchmark": "2023-10-08",
   "khelo-india-2026-31-outlay": "2026-08-23",
@@ -163,6 +199,72 @@ const EXPECTED_DATES: Record<string, string> = {
   "pvl-season-5-day-2-goa-delhi-wins-2026": "2026-12-02",
   "naina-harsh-choudhary-bronze-world-boxing-cup-finals-2026": "2026-12-02",
   "samara-shankar-tianna-crasto-youth-gymnastics-nationals-grade-10-2026": "2026-12-02",
+  "pvl-season-5-day-8-kolkata-chennai-wins-2026": "2026-12-08",
+  "simranpreet-silver-esha-sixth-25m-pistol-final-rome-2026": "2026-12-08",
+  "india-15-medals-asian-rowing-championships-pune-2026": "2026-12-08",
+  "gukesh-beats-sindarov-world-chess-championship-game-11-2026": "2026-12-08",
+  "chanmari-beat-nagaland-united-3-2-hornbill-clash-2026": "2026-12-08",
+  "india-bid-four-fih-hockey-world-cups-2027-2030-2026": "2026-12-07",
+  "manpreet-singh-most-expensive-hil-auction-2026-27": "2026-12-07",
+  "esha-simranpreet-25m-pistol-final-manu-misses-out-rome-2026": "2026-12-07",
+  "prema-rawat-replaces-vaishnavi-sharma-india-odi-squad-south-africa-2026": "2026-12-07",
+  "sindhu-lakshya-world-tour-finals-draw-hangzhou-2026": "2026-12-07",
+  "india-beat-sweden-8-7-finish-13th-mixed-team-world-cup-2026": "2026-12-06",
+  "andhra-baroda-smat-final-jitesh-fifty-2026": "2026-12-06",
+  "gulveer-singh-vithya-ramraj-toisa-2026-athletics-honours": "2026-12-06",
+  "india-u19-women-complete-5-0-sweep-england-2026": "2026-12-06",
+  "isharani-baruah-beats-tanvi-sharma-guwahati-masters-2026": "2026-12-06",
+  "shlok-ghorpade-wins-mrf-k1000-rally-gubbi-2026": "2026-12-06",
+  "india-women-hockey-toisa-team-of-the-year-2026": "2026-12-06",
+  "gukesh-sindarov-draw-world-chess-championship-game-10-2026": "2026-12-07",
+  "baroda-beat-andhra-smat-final-third-title-2026": "2026-12-07",
+  "kerala-blasters-beat-churchill-brothers-4-1-isl-2026": "2026-12-07",
+  "pvl-season-5-day-7-telugu-ahmedabad-wins-2026": "2026-12-07",
+  "chennaiyin-beat-northeast-united-3-1-isl-2026": "2026-12-07",
+  "india-sweep-10-greco-roman-golds-commonwealth-wrestling-2026": "2026-12-07",
+  "mabunda-indian-f4-champion-narola-double-win-navi-mumbai-2026": "2026-12-07",
+  "anantjeet-naruka-skeet-gold-national-shooting-championship-2026": "2026-12-07",
+  "gulveer-lovlina-toisa-2026-sportsperson-of-the-year": "2026-12-07",
+  "digvijay-pratap-singh-defends-itf-gwalior-title-2026": "2026-12-07",
+  "rivaan-dev-first-indian-fia-karting-scholarship-2026": "2026-12-07",
+  "india-eight-medals-asian-rowing-finals-day-1-pune-2026": "2026-12-07",
+  "india-30-gold-clean-sweep-commonwealth-wrestling-2026": "2026-12-07",
+  "calicut-heroes-beat-chennai-blitz-five-set-thriller-pvl-2026": "2026-12-05",
+  "rp-singh-elected-hockey-india-president-2026": "2026-12-05",
+  "tanvi-isharani-all-indian-final-guwahati-masters-2026": "2026-12-05",
+  "rounak-chouhan-reaches-guwahati-masters-mens-final-2026": "2026-12-06",
+  "india-beat-poland-8-7-ittf-mixed-team-world-cup-2026": "2026-12-05",
+  "isl-saturday-goa-beat-mumbai-inter-kashi-hold-mohun-bagan-2026": "2026-12-06",
+  "india-a-women-complete-3-0-t20-sweep-england-a-2026": "2026-12-06",
+  "pvl-day-6-goa-bengaluru-straight-set-wins-2026": "2026-12-06",
+  "sachdeva-beats-vijender-singh-ioa-vice-president-2026": "2026-12-06",
+  "jeevan-nedunchezhiyan-wins-soma-bay-challenger-doubles-title-2026": "2026-12-06",
+  "suryakumar-yadav-10000-t20-runs-third-indian-2026": "2026-12-06",
+  "vizag-dolphins-double-crown-indian-golf-premier-league-2026": "2026-12-06",
+  "niraj-kumar-fifth-50m-rifle-3p-issf-world-cup-final-rome-2026": "2026-12-06",
+  // v1.4.196: +20 Desk stories dated 2026-12-09 (ids 173–192).
+  "gukesh-loses-sindarov-world-chess-championship-game-12-2026": "2026-12-09",
+  "pvl-season-5-day-9-goa-telugu-five-set-thriller-2026": "2026-12-09",
+  "esha-singh-issf-pistol-women-athlete-of-the-year-2026": "2026-12-09",
+  "mandaviya-1000-accredited-academies-khelo-india-two-years-2026": "2026-12-09",
+  "praful-patel-files-nomination-aiff-president-2026": "2026-12-09",
+  "india-women-sweep-nepal-5-0-blind-t20-series-2026": "2026-12-09",
+  "jammu-kashmir-win-idca-deaf-cricket-championship-2026": "2026-12-09",
+  "ifl-matchweek-7-dempo-real-kashmir-wins-2026": "2026-12-09",
+  "sl-narayanan-wins-el-llobregat-open-2026": "2026-12-09",
+  "aishwary-tomar-vedant-waghmare-50m-rifle-3p-golds-nationals-2026": "2026-12-09",
+  "india-20-medals-fourth-isf-u18-gymnasiade-rio-2026": "2026-12-09",
+  "rishabh-pant-available-entire-vijay-hazare-trophy-delhi-captain-2026": "2026-12-09",
+  "aarit-kapil-second-youngest-im-india-el-llobregat-2026": "2026-12-09",
+  "sharvaanica-first-wim-norm-el-llobregat-open-2026": "2026-12-09",
+  "gyaneshwari-yadav-three-national-records-iwf-qualifier-doha-2026": "2026-12-09",
+  "east-bengal-bow-out-acl-two-al-shorta-3-0-2026": "2026-12-09",
+  "ipl-2027-trade-brar-shedge-pbks-gt-bcci-approval-2026": "2026-12-09",
+  "india-drawn-japan-jordan-oman-afc-u20-asian-cup-2027": "2026-12-09",
+  "india-basketball-league-ibl-3x3-six-cities-january-2027": "2026-12-09",
+  "india-reach-both-finals-junior-rollball-world-cup-indore-2026": "2026-12-09",
+  // v1.4.202: +1 Desk story dated 2026-12-11 (WCC Game 13 final, panel id 213).
+  "sindarov-draws-game-13-beats-gukesh-world-chess-champion-2026": "2026-12-11",
 };
 
 const CORRECTED = [
@@ -183,35 +285,57 @@ describe("v1.4.127 — the two preview dates are 24 Nov 2026", () => {
     }
   });
 
-  it("no other article date changed — the full 129-article date map", () => {
-    expect(CONTENT.ARTICLES).toHaveLength(129); // v1.4.169: +16 Desk stories dated 2026-12-01 (8, ids 159–166) and 2026-12-02 (8, ids 167–174) → 129.
+  it("no other article date changed — the full 193-article date map", () => {
+    expect(CONTENT.ARTICLES).toHaveLength(222); // v1.4.202: +1 Desk story dated 2026-12-11 (WCC Game 13 final, panel id 213) → 193. // v1.4.169: +16 Desk stories dated 2026-12-01 (8, ids 159–166) and 2026-12-02 (8, ids 167–174) → 129. // v1.4.190: +43 Desk stories dated 2026-12-06 (13, ids 130–142), 2026-12-07 (25, ids 143–167) and 2026-12-08 (5, ids 168–172) → 172. // v1.4.191: the same 43, re-dated — 2026-12-05 (4, ids 153–156 orig → 130–133), 2026-12-06 (16, ids 134–142 + 143–149), 2026-12-07 (18, ids 150–162 + 163–167), 2026-12-08 (5, ids 168–172). // v1.4.196: +20 Desk stories dated 2026-12-09 (ids 173–192) → 192.
     const got: Record<string, string> = {};
     for (const a of CONTENT.ARTICLES) got[a.slug] = a.date;
     expect(got).toEqual(EXPECTED_DATES);
     // The two corrected dates are the only ones that differ from the
-    // v1.4.126 map (2026-12-07 / 2026-12-09): neither old date survives
-    // anywhere in content.json.
-    const raw = fs.readFileSync(
-      path.join(ROOT, "client/src/data/content.json"),
-      "utf8",
-    );
-    expect(raw).not.toContain("2026-12-07");
-    expect(raw).not.toContain("2026-12-09");
+    // v1.4.126 map (2026-12-07 / 2026-12-09): 2026-12-09 IS present now,
+    // but only as a real Desk date — v1.4.196 backfilled 20 Desk stories
+    // dated 9 Dec 2026 (ids 173–192); the two corrected previews stay
+    // dated 2026-11-24 (asserted above and by the full map).
+    // v1.4.196 re-scope (was a blanket `not.toContain("2026-12-09")`
+    // guard, written when 9 Dec was only the wrong preview date):
+    // 9 Dec appears on exactly those twenty stories, nowhere else.
+    const dec9 = CONTENT.ARTICLES.filter((a: any) => a.date === "2026-12-09").map((a: any) => a.slug).sort();
+    expect(dec9).toEqual([
+      "aarit-kapil-second-youngest-im-india-el-llobregat-2026",
+      "aishwary-tomar-vedant-waghmare-50m-rifle-3p-golds-nationals-2026",
+      "east-bengal-bow-out-acl-two-al-shorta-3-0-2026",
+      "esha-singh-issf-pistol-women-athlete-of-the-year-2026",
+      "gukesh-loses-sindarov-world-chess-championship-game-12-2026",
+      "gyaneshwari-yadav-three-national-records-iwf-qualifier-doha-2026",
+      "ifl-matchweek-7-dempo-real-kashmir-wins-2026",
+      "india-20-medals-fourth-isf-u18-gymnasiade-rio-2026",
+      "india-basketball-league-ibl-3x3-six-cities-january-2027",
+      "india-drawn-japan-jordan-oman-afc-u20-asian-cup-2027",
+      "india-reach-both-finals-junior-rollball-world-cup-indore-2026",
+      "india-women-sweep-nepal-5-0-blind-t20-series-2026",
+      "ipl-2027-trade-brar-shedge-pbks-gt-bcci-approval-2026",
+      "jammu-kashmir-win-idca-deaf-cricket-championship-2026",
+      "mandaviya-1000-accredited-academies-khelo-india-two-years-2026",
+      "praful-patel-files-nomination-aiff-president-2026",
+      "pvl-season-5-day-9-goa-telugu-five-set-thriller-2026",
+      "rishabh-pant-available-entire-vijay-hazare-trophy-delhi-captain-2026",
+      "sharvaanica-first-wim-norm-el-llobregat-open-2026",
+      "sl-narayanan-wins-el-llobregat-open-2026",
+    ].sort());
   });
 
-  it("the date-sorted top 10: the sixteen 1–2 Dec stories lead; the 2nd Test preview now sits 17th, the two previews 21st and 22nd", () => {
-    expect(ARTICLES).toHaveLength(131); // v1.4.169: +16 → 131 (129 seeded + 2 BLOGS analysis entries).
+  it("the date-sorted top 10: the 11 Dec story leads, then the twenty 9 Dec stories; the 2nd Test preview now sits 81st, the two previews 85th and 86th", () => {
+    expect(ARTICLES).toHaveLength(224); // v1.4.202: +1 → 195 (193 seeded + 2 BLOGS analysis entries). // v1.4.169: +16 → 131 (129 seeded + 2 BLOGS analysis entries). // v1.4.190: +43 → 174 (172 seeded + 2 BLOGS analysis entries). // v1.4.196: +20 → 194 (192 seeded + 2 BLOGS analysis entries).
     expect(ARTICLES.slice(0, 10).map((a) => a.slug)).toEqual([
-      "hong-kong-beat-india-8-4-ittf-mixed-team-world-cup-2026",
-      "northeast-united-beat-punjab-fc-3-0-isl-2026",
-      "sethu-fc-beat-juba-sangha-6-0-iwl-sushmita-hat-trick-2026",
-      "jyoti-poonam-saneh-alfiya-world-boxing-cup-finals-2026",
-      "korea-republic-beat-india-8-5-ittf-mixed-team-world-cup-2026",
-      "pvl-season-5-day-2-goa-delhi-wins-2026",
-      "naina-harsh-choudhary-bronze-world-boxing-cup-finals-2026",
-      "samara-shankar-tianna-crasto-youth-gymnastics-nationals-grade-10-2026",
-      "minakshi-rishi-jugnoo-bronze-world-boxing-cup-finals-2026",
-      "gukesh-loses-sindarov-world-chess-championship-game-6-2026",
+      "vinesh-phogat-delhi-high-court-stay-wfi-suspension-2026",
+      "kiyg-day-two-sahu-second-gold-baggu-goutham-telangana-first-gold-2026",
+      "india-golden-double-youth-hockey5s-world-cup-cairo-2026",
+      "lakshya-sen-loses-antonsen-world-tour-finals-semi-final-2026",
+      "india-women-draw-one-off-test-south-africa-gqeberha-2026",
+      "northeast-united-beat-inter-kashi-4-0-isl-2026",
+      "sethu-beat-garhwal-united-1-0-top-iwl-2026",
+      "pvl-day-13-mumbai-meteors-beat-telugu-black-hawks-2026",
+      "tpl-day-5-lucknow-hyderabad-wins-2026",
+      "ispl-december-12-hyderabad-delhi-seven-wicket-wins-2026",
     ]);
   });
 

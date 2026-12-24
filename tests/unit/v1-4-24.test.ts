@@ -258,9 +258,9 @@ describe("archive rows (plan.md §4)", () => {
     expect(ARCHIVE_ROWS[2].fanResult).toContain("'Yes — champions' led");
   });
 
-  it("rows 1–2 link to /medals (not in the directory); row 3 to the v-244 event", () => {
-    expect(ARCHIVE_ROWS[0].href).toBe("/medals");
-    expect(ARCHIVE_ROWS[1].href).toBe("/medals");
+  it("rows 1–2 link to /legacy (not in the directory); row 3 to the v-244 event", () => {
+    expect(ARCHIVE_ROWS[0].href).toBe("/legacy");
+    expect(ARCHIVE_ROWS[1].href).toBe("/legacy");
     expect(ARCHIVE_ROWS[2].href).toBe("/events/v-244");
     expect(ARCHIVE_ROWS[2].eventId).toBe("v-244");
   });

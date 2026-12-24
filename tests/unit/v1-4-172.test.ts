@@ -19,7 +19,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { seoFor } from "../../client/src/lib/seo";
+import { seoFor, LEGACY } from "../../client/src/lib/seo";
 
 const ROOT = process.cwd();
 const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -91,12 +91,20 @@ describe("v1.4.172 — llms.txt and the Commonwealth description", () => {
     expect(llms).not.toContain("road-to-la-2028");
   });
 
-  it("the Commonwealth description distinguishes flagged off from competed", () => {
+  it("the Commonwealth medals page is gone: /medals/commonwealth redirects to /legacy, Glasgow keeps 13/17/9", () => {
+    // /medals removal: the flagged-off description lived on the
+    // deleted /medals/commonwealth SEO entry. The route now 404s in
+    // seoFor and permanently redirects to /legacy via LEGACY; the
+    // Glasgow Games description keeps the verified 13/17/9 split.
+    expect(LEGACY).toContainEqual(["/medals/commonwealth", "/legacy"]);
     const s = seoFor("/medals/commonwealth");
-    expect(s.description).toContain("124-member contingent flagged off in Delhi on 7 July 2026");
-    expect(s.description).toContain("122 competed");
-    expect(s.description).not.toContain("122-strong");
-    expect(s.description).toContain("13 gold, 17 silver, 9 bronze");
+    expect(s.status).toBe(404);
+    expect(s.description).not.toContain("124-member contingent flagged off in Delhi on 7 July 2026");
+    expect(s.description).not.toContain("122 competed");
+    const g = seoFor("/games/commonwealth-games/glasgow-2026");
+    expect(g.description).toContain("13 gold, 17 silver, 9 bronze");
+    expect(g.description).not.toContain("122-strong");
+    expect(g.crumbs).toEqual([["Legacy", "/legacy"]]);
   });
 
   it("the home page carries no meta keywords", () => {
@@ -198,7 +206,10 @@ describe("v1.4.172 — reduced motion, dropdown keys, URL-synced filters", () =>
   it("the news filter restores from the URL and mirrors via replaceState", () => {
     const page = read("client/src/pages/news.tsx");
     expect(page).toContain("filterRestoredRef");
-    expect(page).toContain('new URLSearchParams(window.location.search).get("f")');
+    // v1.4.189: the newsroom restore reads the params object in two
+    // statements instead of one chained call — same behaviour.
+    expect(page).toContain('const params = new URLSearchParams(window.location.search);');
+    expect(page).toContain('params.get("f")');
     expect(page).toContain('params.set("f", f)');
     expect(page).toContain('window.history.replaceState(null, "", url)');
   });

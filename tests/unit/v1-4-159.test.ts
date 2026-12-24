@@ -399,21 +399,23 @@ describe("v1.4.159 — date-pinned counts from the packaged data.db", () => {
     // and v-322 is dateless since v1.4.161. The 9 precision-TBA rows
     // are grey under the v1.4.161 guard (live but lane "none").
     // Same rule.
-    expect(live).toHaveLength(130);
-    expect(follow).toBe(96);
-    expect(participate).toBe(26);
-    expect(both).toBe(8);
+    // v4.0.5: live 131 (98 / 26 / 7) — v-339/v-351 un-grey,
+    // postponed v-315 greys.
+    expect(live).toHaveLength(143); // v4.0.12 sets 4-6 roll-forward/lane corrections
+    expect(follow).toBe(116); // v4.0.12 sets 4-6 // v4.0.11 lane corrections // v4.0.10 roll-forward // v4.0.9 roll-forward + gating
+    expect(participate).toBe(22); // v4.0.12 sets 4-6 // v4.0.9 roll-forward + gating
+    expect(both).toBe(5); // v4.0.12 unchanged // v4.0.11
     const labelled = rows.filter(
       (r) =>
         (r.follow_or_participate === "participate" ||
           r.follow_or_participate === "both") &&
         hubEventLane(mapToHubEvent(r, today)) !== "none",
     );
-    expect(labelled).toHaveLength(71);
+    expect(labelled).toHaveLength(63); // v4.0.12 sets 4-6 // v4.0.11 gating // v4.0.9 roll-forward
     const enterable = labelled.filter((r) =>
       hubEventEnterable(mapToHubEvent(r, today)),
     );
-    expect(enterable).toHaveLength(34);
+    expect(enterable).toHaveLength(27); // v4.0.12 sets 4-6 // v4.0.11 gating // v4.0.9 roll-forward + gating
     db.close();
   });
 });

@@ -46,9 +46,12 @@ describe("v1.4.67 — removed pages are gone from routes and SEO", () => {
     // nested routes instead, and the absence of the short paths above.
     expect(app).toContain('path="/games/asian-games/aichi-nagoya-2026"');
     expect(app).toContain('path="/games/commonwealth-games/glasgow-2026"');
-    // The pages that stay keep their routes.
+    // The pages that stay keep their routes. /medals and its sub-pages
+    // are removed too; /legacy is the successor route.
     expect(app).toContain('path="/games/ahmedabad-2030"');
-    expect(app).toContain('path="/medals/:games"');
+    expect(app).not.toContain('path="/medals/:games"');
+    expect(app).not.toContain('path="/medals"');
+    expect(app).toContain('path="/legacy"');
   });
 
   it("games.tsx keeps only Ahmedabad 2030", () => {
@@ -78,8 +81,12 @@ describe("v1.4.67 — removed pages are gone from routes and SEO", () => {
     }
     expect(paths).not.toContain("/games/asian-para-games-2026");
     expect(paths).toContain("/games/ahmedabad-2030");
-    expect(paths).toContain("/medals/asian-games");
-    expect(paths).toContain("/medals/commonwealth");
+    // /medals and its sub-pages are removed from the sitemap too;
+    // /legacy stays indexed as their successor.
+    expect(paths).not.toContain("/medals");
+    expect(paths).not.toContain("/medals/asian-games");
+    expect(paths).not.toContain("/medals/commonwealth");
+    expect(paths).toContain("/legacy");
   });
 
   it("LEGACY redirects the removed pages and their old short URLs to live medals pages", () => {
@@ -111,7 +118,7 @@ describe("v1.4.67 — removed pages are gone from routes and SEO", () => {
 
 describe("v1.4.67 — every link to the removed pages is gone", () => {
   it("mobile nav lists neither removed page", () => {
-    const nav = read("client/src/components/mobile-nav.tsx");
+    const nav = read("client/src/components/tab-bar.tsx") + read("client/src/lib/tab-bar-203.ts");
     for (const p of REMOVED) {
       expect(nav).not.toContain(`href: "${p}"`);
     }
@@ -127,12 +134,14 @@ describe("v1.4.67 — every link to the removed pages is gone", () => {
     expect(site).not.toContain("export function SearchPalette(");
   });
 
-  it("the medals pages no longer link to the Asian Games hub", () => {
-    const medals = read("client/src/pages/medals.tsx");
-    expect(medals).not.toContain("/games/asian-games-2026");
-    expect(medals).not.toContain("Open the 2026 hub");
-    // The 2026 result itself stays on the medals pages.
-    expect(medals).toContain("Aichi-Nagoya 2026");
+  it("the medals page is gone, so it no longer links to the Asian Games hub", () => {
+    expect(fs.existsSync(path.join(ROOT, "client/src/pages/medals.tsx"))).toBe(false);
+    // The successor /legacy carries no link to the removed hub either,
+    // and the 2026 result itself stays there.
+    const legacy = read("client/src/pages/legacy-hub.tsx") + read("client/src/pages/legacy-hub-runtime.ts");
+    expect(legacy).not.toContain("/games/asian-games-2026");
+    expect(legacy).not.toContain("Open the 2026 hub");
+    expect(legacy).toContain("Aichi-Nagoya 2026");
   });
 
   it("the watch list repoints the Asian Games replays row; the Para row went to /para in v1.4.68", () => {
@@ -140,7 +149,7 @@ describe("v1.4.67 — every link to the removed pages is gone", () => {
     expect(live).not.toContain('href: "/games/asian-games-2026"');
     expect(live).not.toContain('href: "/games/glasgow-2026"');
     const replays = WATCH.find(w => w.comp === "Asian Games 2026 (replays)");
-    expect(replays?.href).toBe("/medals/asian-games");
+    expect(replays?.href).toBe("/legacy"); // /medals/asian-games removed; replays row repoints to /legacy.
     const apg = WATCH.find(w => w.comp === "Asian Para Games 2026");
     expect(apg?.href).toBe("/para");
   });
@@ -192,15 +201,19 @@ describe("v1.4.67 — what stays is untouched", () => {
     const seo = read("client/src/lib/seo.ts");
     expect(seo).toContain("1,507");
     expect(seoFor("/legacy").title).toContain("1,507");
-    expect(seoFor("/medals/commonwealth").title).toContain("Commonwealth Games");
-    expect(seoFor("/medals/asian-games").title).toContain("Asian Games");
+    // The /medals sub-pages are gone (seoFor 404s them; LEGACY 301s to
+    // /legacy) — the split stays pinned where it now lives.
+    expect(seoFor("/medals/commonwealth").status).toBe(404);
+    expect(seoFor("/medals/asian-games").status).toBe(404);
+    expect(read("client/src/pages/plus.tsx")).toContain("(Olympics 41, Asian Games 864, Commonwealth Games 602)");
     // The 864-vs-863 and 602-vs-603 warnings are still open — nothing
     // here changes a total either way.
-    expect(read("client/src/pages/medals.tsx")).toContain("Aichi-Nagoya 2026");
+    expect(read("client/src/pages/legacy-hub-runtime.ts")).toContain("Aichi-Nagoya 2026");
   });
 
   it("server data for the two Games stays for /medals", () => {
-    const routes = read("server/routes.ts");
+    // v1.4.185 B3: the medal-table route moved from routes.ts into routes-misc.ts.
+    const routes = read("server/routes-misc.ts");
     expect(routes).toContain("asian-games-2026-medal-table");
     const calendar = read("server/providers/calendar.ts");
     expect(calendar).toContain('id: "asian-games-2026"');

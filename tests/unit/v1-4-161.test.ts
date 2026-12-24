@@ -83,12 +83,12 @@ describe("v1.4.161 — (A) v-322 is dateless in the packaged DB", () => {
     expect(
       db.prepare("SELECT COUNT(*) as n FROM events_2026").get(),
     ).toEqual({ n: 634 });
-    // Only v-322 is dateless in the whole table.
+    // v4.0.5: v-322 and postponed v-315 are dateless.
     expect(
       db
         .prepare("SELECT COUNT(*) as n FROM events_2026 WHERE start_date IS NULL")
         .get(),
-    ).toEqual({ n: 1 });
+    ).toEqual({ n: 2 });
     db.close();
   });
 
@@ -158,9 +158,9 @@ describe("v1.4.161 — (A) the import cannot bring the window back", () => {
 });
 
 describe("v1.4.161 — (B) TBA-precision rows go grey, v-347 stays gold", () => {
+  // v4.0.5: v-339 (MONTH tentative) and v-351 (EXACT confirmed)
+  // left the precision-TBA grey set.
   const GREY_IDS = [
-    "v-339",
-    "v-351",
     "v-358",
     "v-365",
     "v-384",
@@ -170,7 +170,7 @@ describe("v1.4.161 — (B) TBA-precision rows go grey, v-347 stays gold", () => 
     "v-389",
   ];
 
-  it("greys the 9 precision-TBA rows (all gold-only before)", () => {
+  it("greys the 7 precision-TBA rows (all gold-only before)", () => {
     const rows = dbRows();
     for (const id of GREY_IDS) {
       const raw = rows.find((r) => r.event_id === id)!;
@@ -182,10 +182,11 @@ describe("v1.4.161 — (B) TBA-precision rows go grey, v-347 stays gold", () => 
     }
   });
 
-  it("keeps v-347 gold with its published proposed window", () => {
+  it("keeps v-347 gold with its tentative March 2027 window (v4.0.8)", () => {
     const rows = dbRows();
     const raw = rows.find((r) => r.event_id === "v-347")!;
-    expect(raw.date_precision).toBe("TBA");
+    expect(raw.date_precision).toBe("MONTH"); // v4.0.8: tentative March window
+    expect(raw.date_status).toBe("TENTATIVE");
     const hub = mapToHubEvent(raw, TODAY);
     expect(hubEventLane(hub)).toBe("follow");
     const fields = hubCardFields(hub);
@@ -194,19 +195,19 @@ describe("v1.4.161 — (B) TBA-precision rows go grey, v-347 stays gold", () => 
     expect(fields.dateRangeUpper).toContain("MAR 2027");
   });
 
-  it("keeps v-298 (exact) and v-368 (month) gold — precision, not status", () => {
+  it("keeps v-298 (month, v4.0.5) gold and v-368 exact-dated (v4.0.7) — precision, not status", () => {
     const rows = dbRows();
     const v298 = mapToHubEvent(
       rows.find((r) => r.event_id === "v-298")!,
       TODAY,
     );
-    expect(v298.datePrecision).toBe("EXACT");
+    expect(v298.datePrecision).toBe("MONTH");
     expect(hubEventLane(v298)).toBe("follow");
     const v368 = mapToHubEvent(
       rows.find((r) => r.event_id === "v-368")!,
       TODAY,
     );
-    expect(v368.datePrecision).toBe("MONTH");
+    expect(v368.datePrecision).toBe("EXACT"); // v4.0.7 AFI calendar dates
     expect(hubEventLane(v368)).toBe("follow");
   });
 
@@ -219,30 +220,32 @@ describe("v1.4.161 — (B) TBA-precision rows go grey, v-347 stays gold", () => 
 });
 
 describe("v1.4.161 — date-pinned counts from the packaged data.db", () => {
-  it("computes chips 104/34 from the live data (not literals)", () => {
+  it("computes chips 121/27 (v4.0.12 sets 4-6 roll-forward + profile gating) from the live data (not literals)", () => {
     const rows = dbRows();
     expect(rows).toHaveLength(566);
     const lanes = rows.map((r) => hubEventLane(mapToHubEvent(r, TODAY)));
     const live = lanes.filter((l) => l !== "none");
-    // Live by lane 130 (96 gold / 26 green / 8 both): v-322 went
-    // dateless in (A) and the 9 TBA rows went grey in (B).
-    expect(live).toHaveLength(130);
-    expect(lanes.filter((l) => l === "follow")).toHaveLength(96);
-    expect(lanes.filter((l) => l === "participate")).toHaveLength(26);
-    expect(lanes.filter((l) => l === "both")).toHaveLength(8);
+    // Live by lane 131 (98 gold / 26 green / 7 both): v-322 went
+    // dateless in (A), the TBA rows went grey in (B), and v4.0.5
+    // un-greys v-339/v-351 while postponed v-315 goes grey.
+    expect(live).toHaveLength(143); // v4.0.12 sets 4-6 roll-forward/lane corrections
+    expect(lanes.filter((l) => l === "follow")).toHaveLength(116); // v4.0.12 sets 4-6 // v4.0.11 // v4.0.10 // v4.0.9 roll-forward + gating
+    expect(lanes.filter((l) => l === "participate")).toHaveLength(22); // v4.0.12 sets 4-6 // v4.0.9 roll-forward + gating
+    expect(lanes.filter((l) => l === "both")).toHaveLength(5); // v4.0.12 unchanged // v4.0.11
     const labelled = rows.filter(
       (r) =>
         (r.follow_or_participate === "participate" ||
           r.follow_or_participate === "both") &&
         hubEventLane(mapToHubEvent(r, TODAY)) !== "none",
     );
-    expect(labelled).toHaveLength(71);
+    expect(labelled).toHaveLength(63); // v4.0.12 sets 4-6 // v4.0.11 gating // v4.0.9 roll-forward
     const enterable = labelled.filter((r) =>
       hubEventEnterable(mapToHubEvent(r, TODAY)),
     );
-    expect(enterable).toHaveLength(34);
+    // v4.0.5 profile gating removes one enterable at 1 Dec.
+    expect(enterable).toHaveLength(27); // v4.0.12 sets 4-6 // v4.0.11 gating // v4.0.9 roll-forward + gating
     const hubs = rows.map((r) => mapToHubEvent(r, TODAY));
     const chips = hubLaneFacetCounts(hubs, emptyHubFilters(), TODAY);
-    expect(chips).toEqual({ all: 566, follow: 104, participate: 34 });
+    expect(chips).toEqual({ all: 566, follow: 121, participate: 27 }); // v4.0.12 sets 4-6 // v4.0.11 gating // v4.0.10 roll-forward // v4.0.9 roll-forward + gating
   });
 });

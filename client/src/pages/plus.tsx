@@ -7,8 +7,9 @@ import { apiRequest } from "@/lib/queryClient";
 import { Container, Kicker, SectionHead, PageHero, Tabs, useCountdown } from "@/components/site";
 import { PEOPLE, IMG } from "@/data";
 import content from "@/data/content.json";
-import { SAI, TRIALS, TRIALS_PAGE, RIMG, type SaiCentre } from "@/data/rise";
+import { SAI, TRIALS, TRIALS_PAGE, RIMG, FAC_DATE, type SaiCentre } from "@/data/rise";
 import { cn } from "@/lib/utils";
+import { readSsrData } from "@/lib/seo";
 export { CalButton, downloadIcs, KEY_EVENTS, FollowButton, EmailDialog, ClaimDialog, StandardsBody, type CalEvent, type FollowKind, type FollowItem, followedCache } from "@/components/action-buttons";
 import { CalButton, FollowButton, KEY_EVENTS } from "@/components/action-buttons";
 
@@ -108,6 +109,10 @@ export function ParaHub() {
       const res = await apiRequest("GET", "/api/paralympics");
       return res.json();
     },
+    initialData: () => {
+      const ssr = readSsrData<{ kind?: string; paralympics?: any }>();
+      return ssr?.kind === "para" && ssr.paralympics ? ssr.paralympics : undefined;
+    },
     staleTime: 60000,
   });
 
@@ -138,7 +143,7 @@ export function ParaHub() {
         title={<>India's <span className="text-saffron">para champions</span>, all in one place.</>}
         dek="India won 114 medals at the Asian Para Games in Aichi-Nagoya 2026 — 30 gold, 35 silver, 49 bronze — for 4th place. The Paralympic record, the classes explained, where to train and how to start.">
         <div className="mt-4 flex items-center gap-2 text-xs text-paper/70">
-          <span>Final results · Source: {paraData?.source ?? "International Paralympic Committee (IPC) & PCI"}</span>
+          <Link className="underline" href="/games/asian-para-games-2026">Final standings and Indian medallists</Link>
         </div>
       </PageHero>
       <Container className="pb-0 pt-12 md:pt-16">
@@ -156,6 +161,28 @@ export function ParaHub() {
           </div>
         )}
         <p className="mt-3 text-xs text-muted-foreground">Sources: <Src href={PARA_SRC.paris}>Olympics.com, Paris 2024</Src> (29 medals) · <Src href={PARA_SRC.tokyo}>Olympics.com, Tokyo 2020</Src> (19 medals) · <Src href={apgSourceUrl}>{apgSourceName}</Src> (114 medals, Aichi-Nagoya 2026)</p>
+
+        {/* v1.4.189 (C4): static para-sport summary — the same four
+            items the crawler shell should carry (Paralympic Games,
+            Asian Para Games, Commonwealth para events, the Aichi-Nagoya
+            2026 result), plus the relationship to the 1,507 total.
+            Figures are the verified ones only: Asian Para 114
+            (30/35/49), Paralympic 60 (16/21/23). There is no all-time
+            para total on this page — 114 + 60 is 174, not a combined
+            total, and no such combined figure is published. The
+            server-side crawler shell (server/seo.ts) still needs the
+            matching extension — this section is the client-rendered
+            copy of it. */}
+        <section className="mt-8 rounded-xl border border-border bg-card p-5 md:p-6" data-testid="para-ssr-summary" aria-label="Para sport in brief">
+          <p className="font-display text-2xl font-semibold">Para sport in brief</p>
+          <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
+            <li><b className="text-foreground">Paralympic Games:</b> India has won 60 Paralympic medals in total — 16 gold, 21 silver, 23 bronze — including 29 at Paris 2024 and 19 at Tokyo 2020.</li>
+            <li><b className="text-foreground">Asian Para Games:</b> India won 114 medals at Aichi-Nagoya 2026 — 30 gold, 35 silver, 49 bronze — finishing 4th, the country&apos;s biggest Asian Para Games haul.</li>
+            <li><b className="text-foreground">Commonwealth para events:</b> para sports are contested at the Commonwealth Games, and India&apos;s para medals there are counted in the Commonwealth Games record on the <Link href="/legacy" className="font-bold text-primary hover:underline">Legacy page</Link>.</li>
+            <li><b className="text-foreground">Asian Para Games 2026 result:</b> 114 medals (30 gold, 35 silver, 49 bronze), 4th place, Aichi-Nagoya, 18–24 October 2026.</li>
+          </ul>
+          <p className="mt-3 text-sm font-bold">Para medals are counted separately. They are NOT part of the 1,507 three-Games archive total (Olympics 41, Asian Games 864, Commonwealth Games 602).</p>
+        </section>
 
         {apgTable.length > 0 && (
           <section className="mt-8" aria-label="Aichi-Nagoya 2026 results" id="asian-para-games-medal-table">
@@ -201,14 +228,33 @@ export function ParaHub() {
                 })}
               </ul>
             </>}
+            {/* v1.4.189 (C4): athlete-explorer fallback — when the API
+                returns no top athletes, the explorer falls back to the
+                seven Paris 2024 gold medallists (from the static PARIS
+                list on this page), linked to profiles where one exists
+                and plain text where it does not. Never a blank section. */}
+            {apgTopAthletes.length === 0 && <>
+              <h3 className="mt-8 font-display text-xl font-semibold">Athletes to know</h3>
+              <p className="mt-1 text-sm text-muted-foreground">India&apos;s seven Paralympic champions from Paris 2024. Full profiles are being added — <Link href="/athletes" className="font-bold text-primary hover:underline">browse all athletes</Link>.</p>
+              <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3" data-testid="apg-athlete-fallback">
+                {PARIS.filter(([, md]) => md === "G").map(([n, , sp, ev]) => {
+                  const p = PEOPLE.find(x => x.name.toLowerCase() === n.toLowerCase())?.slug;
+                  return (
+                  <li key={n} className="rounded-lg border border-border bg-card p-4">
+                    <p className="font-bold">{p ? <Link href={`/athletes/${p}`} className="hover:text-primary hover:underline">{n}</Link> : n}</p>
+                    <p className="text-sm text-muted-foreground">{sp} · {ev}</p>
+                    <p className="mt-1 text-sm font-bold text-primary">Gold — Paris 2024</p>
+                  </li>);
+                })}
+              </ul>
+            </>}
             {/* v1.4.144 (item 2): internal links from the medal table to
                 the medal history, the Asian Games page and the Khelo
                 India Para Games event page. */}
             <p className="mt-6 flex flex-wrap gap-2 text-sm">
               <span className="font-bold text-muted-foreground">More on Momentum India:</span>
-              <Link href="/medals" className="font-bold hover:text-primary hover:underline">Medal history</Link>
-              <Link href="/medals/asian-games" className="font-bold hover:text-primary hover:underline">India at the Asian Games</Link>
-              <Link href="/events/v-322" className="font-bold hover:text-primary hover:underline">Khelo India Para Games</Link>
+              <Link href="/legacy" className="font-bold hover:text-primary hover:underline">India's medal legacy</Link>
+              <Link href="/events/khelo-india-para-games-2026" className="font-bold hover:text-primary hover:underline">Khelo India Para Games</Link>
               <Link href="/events" className="font-bold hover:text-primary hover:underline">All events</Link>
             </p>
           </section>
@@ -278,10 +324,22 @@ export function WomenInSport() {
         dek="Every Olympic medal Indian women have won, where girls can train, and how to keep young athletes safe." />
       <Container className="py-12 md:py-16">
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat v={WOMEN_OLY.length} l="Olympic medals in women's events, since 2000" /><Stat v={`${Math.round(100 * nat.g / (nat.b + nat.g))}%`} l="Share of SAI centre places for girls" />
-          <Stat v={nat.g.toLocaleString("en-IN")} l="Places for girls at open SAI centres" /><Stat v="2" l="Paralympic golds for Avani Lekhara, a first for an Indian woman" />
+          {/* v1.4.189 (#18): the 43% share carries its denominator —
+              3,315 girls' places out of 7,691 sanctioned places at
+              open SAI centres, both computed from the data above. */}
+          <Stat v={WOMEN_OLY.length} l="Olympic medals in women's events, since 2000" /><Stat v={`${Math.round(100 * nat.g / (nat.b + nat.g))}%`} l={`Share of SAI centre places for girls — ${(Number(nat.g ?? 0) || 0).toLocaleString("en-IN")} of ${(nat.b + (Number(nat.g) ?? 0) || 0).toLocaleString("en-IN")} sanctioned places`} />
+          <Stat v={(Number(nat.g ?? 0) || 0).toLocaleString("en-IN")} l="Places for girls at open SAI centres" /><Stat v="2" l="Paralympic golds for Avani Lekhara, a first for an Indian woman" />
         </div>
         <p className="mt-3 text-xs text-muted-foreground">Sources: Momentum India Olympic medal data · <Src href="https://sportsauthorityofindia.nic.in/sai_new/public/assets/front/js/sai_centres_data.js">SAI centre data, 2025</Src> · <Src href={PARA_SRC.paris}>Olympics.com</Src></p>
+        {/* v1.4.189 (C3): last-checked date per data cluster. The Olympic
+            medals are final results, so they carry no check date — final
+            standings do not go stale. The SAI places cluster carries
+            the facilities list check date. */}
+        <ul className="mt-3 space-y-1 text-xs text-muted-foreground" data-testid="women-last-checked">
+          <li><b className="text-foreground">Olympic medals:</b> final results — Paris 2024 and earlier Games are over, so these standings do not change.</li>
+          <li><b className="text-foreground">SAI girls&apos; places:</b> last checked {FAC_DATE} (SAI centre data, 2025).</li>
+          <li><b className="text-foreground">Avani Lekhara:</b> Paris 2024, final — two golds, listed in the <Link href="/para" className="font-bold text-primary hover:underline">Para sport hub</Link>.</li>
+        </ul>
         {/* M88: Avani Lekhara has no athlete profile on the site yet, so the
             stat links onward to where her record is listed instead of to a
             profile that does not exist. */}
@@ -314,7 +372,14 @@ export function WomenInSport() {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-6 rounded-xl border border-border bg-card p-6 md:grid-cols-[1.2fr_1fr] md:p-8">
+        {/* v1.4.189 (C3): Emergency 112, visually separate and prominent
+            — its own box, not a line inside the safety panel. */}
+        <div className="mt-16 rounded-xl border-2 border-[hsl(2_75%_55%)] bg-[hsl(2_75%_55%/0.07)] p-5 md:p-6" role="note" data-testid="emergency-112">
+          <p className="font-display text-2xl font-semibold">Emergency: call 112</p>
+          <p className="mt-1 max-w-2xl text-muted-foreground">112 is India&apos;s national emergency number — police, fire and ambulance, from any phone, even without a SIM balance. If you or someone else is in immediate danger, call 112 first, then tell a trusted adult.</p>
+        </div>
+
+        <div className="mt-6 grid gap-6 rounded-xl border border-border bg-card p-6 md:grid-cols-[1.2fr_1fr] md:p-8">
           <div>
             <p className="flex items-center gap-2 font-display text-2xl font-semibold"><HeartHandshake className="h-6 w-6 text-primary" />Safe sport checklist for parents</p>
             <ul className="mt-4 space-y-2 text-sm">{[
@@ -324,13 +389,27 @@ export function WomenInSport() {
               "Is one-to-one coaching held in open, visible spaces?",
               "Does the academy share travel plans and rooming lists with parents before tournaments?",
             ].map(q => <li key={q} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-indgreen" />{q}</li>)}</ul>
+            <p className="mt-4 text-sm text-muted-foreground">Under-18 and parent guidance: see the <Link href="/pathway#parents" className="font-bold text-primary hover:underline">Pathway page, Parents&apos; corner</Link>.</p>
           </div>
           <div className="rounded-lg bg-muted p-5">
             <p className="font-bold">If something goes wrong</p>
-            <p className="mt-2 text-sm text-muted-foreground">Any woman can file a sexual harassment complaint online through SHe-Box, the government's single-window portal, and track it.</p>
-            <a href="https://shebox.wcd.gov.in" target="_blank" rel="noreferrer" className={cn(btn, "mt-4")}>Open SHe-Box<ExternalLink className="h-4 w-4" /></a>
+            <p className="mt-2 text-sm text-muted-foreground">Any woman can file a sexual harassment complaint online through SHe-Box, the government&apos;s single-window portal, and track it.</p>
+            <a href="https://shebox.wcd.gov.in" target="_blank" rel="noopener noreferrer" className={cn(btn, "mt-4")}>Open SHe-Box<ExternalLink className="h-4 w-4" /></a>
             <p className="mt-3 text-xs text-muted-foreground">Source: <Src href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227013&reg=3&lang=1">PIB</Src>. In an emergency call 112.</p>
           </div>
+        </div>
+
+        {/* v1.4.189 (C3): report-safety resources, with a disclaimer.
+            Momentum India runs no helpline and takes no reports. */}
+        <div className="mt-6 rounded-xl border border-border bg-card p-5 md:p-6" data-testid="report-safety-resources">
+          <p className="font-display text-2xl font-semibold">Where to report, and where to get help</p>
+          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li><b className="text-foreground">Emergency — call 112.</b> Police, fire and ambulance, from any phone.</li>
+            <li><b className="text-foreground">SHe-Box.</b> The government&apos;s online portal for sexual harassment complaints — file and track a complaint at <a href="https://shebox.wcd.gov.in" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline">shebox.wcd.gov.in</a>.</li>
+            <li><b className="text-foreground">Internal complaints committee.</b> The POSH Act applies to every National Sports Federation — ask the academy or federation who sits on its committee and how to reach them.</li>
+            <li><b className="text-foreground">SAI athlete wellbeing.</b> SAI&apos;s athlete wellbeing policy requires access to counselling — ask the centre who its safeguarding officer is.</li>
+          </ul>
+          <p className="mt-3 text-xs text-muted-foreground">Disclaimer: Momentum India does not run a helpline and cannot take, investigate or follow up on reports. These are official routes listed for information only. To tell us about an error on this page, use the <Link href="/contact" className="font-bold text-primary hover:underline">contact form</Link>.</p>
         </div>
 
         {women.length > 0 && <>

@@ -253,7 +253,7 @@ describe("focus allowlist — only the focused set is published", () => {
   });
 });
 
-describe("focused set on the real directory — 101 hubs", () => {
+describe("focused set on the real directory — 102 hubs (v4.0.12)", () => {
   it("pins the focused total, the breakdown, the city counts and the thin-2027 months", () => {
     const log = { defaultedCoordinates: [], defaultedStateCity: [], defaultedDates: [], mappedGender: [], mappedCompleteness: [], unmappedFollowOrParticipate: [] };
     const raw2026 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../server/data/verified-events-2026.json"), "utf8")) as any[];
@@ -263,29 +263,30 @@ describe("focused set on the real directory — 101 hubs", () => {
       ...raw2027.map((r) => mapVerifiedEvent2027(r, log)),
     ] as DirectoryEventInput[];
     expect(all).toHaveLength(566);
-    // The generator still enumerates everything (3,595 with city shapes).
+    // The generator still enumerates everything (3,575 with city
+    // shapes since the v4.0.5 directory corrections; was 3,595).
     const hubs = enumerateHubs(all);
-    expect(hubs).toHaveLength(3595);
+    expect(hubs).toHaveLength(3658); // v4.0.12 sets 4-6 corrections // v4.0.11: v-165 Jeonju/South Korea/Jul 2027 hubs // v4.0.10 roll-forward + corrections // v4.0.9 seed corrections
     const focused = enumerateFocusedHubs(all);
     const byKind = new Map<string, number>();
     for (const h of focused) byKind.set(h.kind, (byKind.get(h.kind) ?? 0) + 1);
     // v1.4.161: v-322 went dateless, so the New Delhi / Jan 2027
     // city-month hub (its only event) is gone from the focused set.
-    expect(focused).toHaveLength(101);
+    expect(focused).toHaveLength(102); // v4.0.12: sport-city -1, city-month +1 // v4.0.11 // v4.0.10 roll-forward // v4.0.9: Bengaluru 37 drops a focused hub
     expect(byKind.get("sport")).toBe(10);
     expect(byKind.get("city")).toBe(6);
     expect(byKind.get("month")).toBe(6);
-    expect(byKind.get("sport-city")).toBe(31);
-    expect(byKind.get("sport-month")).toBe(29);
+    expect(byKind.get("sport-city")).toBe(29); // v4.0.12 // v4.0.9 Bengaluru drop
+    expect(byKind.get("sport-month")).toBe(32); // v4.0.10 roll-forward
     // v1.4.161: 20 → 19 — the New Delhi / Jan 2027 city-month hub
     // (v-322's only event) left the focused set with its dates.
-    expect(byKind.get("city-month")).toBe(19);
+    expect(byKind.get("city-month")).toBe(19); // v4.0.12: v-234 New Delhi Jan 2027 // v4.0.11
     expect(focused.every((h) => h.count >= 1)).toBe(true);
     // The six city hubs, with their verified counts.
-    expect(focused.find((h) => h.path === "/events/city/bengaluru")?.count).toBe(38);
+    expect(focused.find((h) => h.path === "/events/city/bengaluru")?.count).toBe(35); // v4.0.12: v-197 Gudibande, v-256 Coimbatore // v4.0.9: v-203 host TBA
     expect(focused.find((h) => h.path === "/events/city/new-delhi")?.count).toBe(27);
     expect(focused.find((h) => h.path === "/events/city/chennai")?.count).toBe(30);
-    expect(focused.find((h) => h.path === "/events/city/pune")?.count).toBe(19);
+    expect(focused.find((h) => h.path === "/events/city/pune")?.count).toBe(18); // v4.0.7: v-291 Pune & Mumbai
     expect(focused.find((h) => h.path === "/events/city/mumbai")?.count).toBe(19);
     expect(focused.find((h) => h.path === "/events/city/hyderabad")?.count).toBe(12);
     // Thin IT cities exist as hubs but are NOT focused.
@@ -299,22 +300,27 @@ describe("focused set on the real directory — 101 hubs", () => {
     // placeholder windows, so these are larger than the per-month
     // starting counts — December 2026 counts 56, not 44; v-322 went
     // dateless in v1.4.161, so both months drop by one from 57/30).
-    expect(focused.find((h) => h.path === "/events/month/2026-12")?.count).toBe(56);
-    expect(focused.find((h) => h.path === "/events/month/2027-01")?.count).toBe(29);
-    expect(focused.find((h) => h.path === "/events/month/2027-02")?.count).toBe(24);
-    expect(focused.find((h) => h.path === "/events/month/2027-03")?.count).toBe(13);
+    // v4.0.5: v-315 dateless (Dec 56 -> 55) and the v-351 placeholder
+    // year gone (Jan 29 -> 28, Mar 13 -> 12, Apr/May 11 -> 10; Feb
+    // holds at 24, v-298 in and v-351 out).
+    expect(focused.find((h) => h.path === "/events/month/2026-12")?.count).toBe(56); // v4.0.12 // v4.0.11
+    expect(focused.find((h) => h.path === "/events/month/2027-01")?.count).toBe(35); // v4.0.12 roll-forward // v4.0.10 roll-forward // v4.0.8: v-358 window
+    expect(focused.find((h) => h.path === "/events/month/2027-02")?.count).toBe(29); // v4.0.12 // v4.0.10 roll-forward // v4.0.8: v-358 window
+    expect(focused.find((h) => h.path === "/events/month/2027-03")?.count).toBe(13); // v4.0.8: v-358 window
     // v1.4.161: v-322 was the second event in the New Delhi /
     // December 2026 city-month hub and the only event in the
     // January 2027 one — the first drops 2 → 1, the second is gone.
-    expect(focused.find((h) => h.path === "/events/city/new-delhi/month/2026-12")?.count).toBe(1);
-    expect(focused.find((h) => h.path === "/events/city/new-delhi/month/2027-01")).toBeUndefined();
-    expect(focused.find((h) => h.path === "/events/month/2027-04")?.count).toBe(11);
-    expect(focused.find((h) => h.path === "/events/month/2027-05")?.count).toBe(11);
+    // v4.0.12: v-234 School Games Delhi window extends to 3 Feb 2027,
+    // so both hubs gain it back (Dec 1 -> 2, Jan 2027 returns at 1).
+    expect(focused.find((h) => h.path === "/events/city/new-delhi/month/2026-12")?.count).toBe(2); // v4.0.12: v-234
+    expect(focused.find((h) => h.path === "/events/city/new-delhi/month/2027-01")?.count).toBe(1); // v4.0.12: v-234
+    expect(focused.find((h) => h.path === "/events/month/2027-04")?.count).toBe(11); // v4.0.8: v-358 window
+    expect(focused.find((h) => h.path === "/events/month/2027-05")?.count).toBe(10); // v4.0.8: v-358 window // v4.0.7: v-368 May -> Aug // v4.0.5
     expect(focused.find((h) => h.path === "/events/month/2026-11")).toBeUndefined();
     // Spot pins for the pairs.
     expect(focused.find((h) => h.path === "/events/sport/cricket/city/bengaluru")?.count).toBe(4);
     expect(focused.find((h) => h.path === "/events/sport/tennis/city/new-delhi")?.count).toBe(1);
-    expect(focused.find((h) => h.path === "/events/city/pune/month/2026-12")?.count).toBe(4);
+    expect(focused.find((h) => h.path === "/events/city/pune/month/2026-12")?.count).toBe(3); // v4.0.7: v-291 Pune & Mumbai
     expect(focused.find((h) => h.path === "/events/sport/cricket/month/2026-12")?.count).toBe(6);
     // No state hub and no triple is focused.
     expect(focused.some((h) => h.kind === "state" || h.kind === "sport-state" || h.kind === "state-month" || h.kind === "sport-state-month" || h.kind === "sport-city-month")).toBe(false);

@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["worker/**/*.ts", "script/**/*.ts", "client/src/vite-env.d.ts"],
+  "compilerOptions": { "incremental": false, "jsx": "react-jsx", "resolveJsonModule": true }
+}

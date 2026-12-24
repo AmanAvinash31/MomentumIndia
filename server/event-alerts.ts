@@ -12,6 +12,7 @@
  * memory) so the watcher does not re-raise the same change next week.
  */
 import { auditLog } from "./storage";
+import { indexNowUrl, notifyIndexNow } from "./indexnow";
 import {
   eventsStorage,
   type AlertChange,
@@ -88,6 +89,7 @@ export function approveEventAlert(
       status: "approved", reviewed_by: actor.username, reviewed_at: now,
       review_note: opts.note ?? null, audit_log_id: auditId,
     });
+    void notifyIndexNow([indexNowUrl(`/events/${proposed.event_id}`), indexNowUrl("/events")]);
     return { alert: eventsStorage.getAlert(alert.id)!, insertedEventId: proposed.event_id, auditId };
   }
 
@@ -148,6 +150,7 @@ export function approveEventAlert(
     void dismissedId;
   }
 
+  void notifyIndexNow([indexNowUrl(`/events/${alert.event_id}`), indexNowUrl("/events")]);
   return { alert: eventsStorage.getAlert(alert.id)!, auditId, appliedFields: wanted.map((c) => c.field_name) };
 }
 

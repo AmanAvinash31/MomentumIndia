@@ -61,10 +61,11 @@ describe("v1.4.157 — PATCH_NOTES stays cumulative", () => {
   });
 });
 
-describe("v1.4.157 — (A1) frame heads: hero + 12 sections", () => {
-  it("thirteen frame heads, exact labels from the preview", () => {
+describe("v1.4.157 — (A1) frame heads: hero + 12 sections + appendix", () => {
+  it("fourteen frame heads, exact labels from the preview", () => {
     const page = PAGE();
-    expect(page.match(/className="mi2030-fhead"/g)?.length).toBe(13);
+    // v1.4.189 added the Appendix · Sources frame head (fno 13).
+    expect(page.match(/className="mi2030-fhead"/g)?.length).toBe(14);
     for (const label of [
       "Frame 01 · The vision",
       "Frame 02 · The argument",
@@ -78,11 +79,13 @@ describe("v1.4.157 — (A1) frame heads: hero + 12 sections", () => {
       "Frame 10 · Benchmark",
       "Frame 11 · States",
       "Frame 12 · About the data",
+      "Appendix · Sources",
       "Finale · What you can do",
     ]) {
       expect(page).toContain(label);
     }
     expect(page).toContain('<span className="mi2030-fno">01</span>');
+    expect(page).toContain('<span className="mi2030-fno">13</span>');
     expect(page).toContain('<span className="mi2030-fno">FINALE</span>');
   });
 
@@ -295,7 +298,8 @@ describe("v1.4.157 — (B) corrected figures are present, wrong ones gone", () =
 describe("v1.4.157 — kept from 156/155: design, navigator", () => {
   it("the 156 design survives: bands, photo band, takeaways, timeline", () => {
     const page = PAGE();
-    expect(page.match(/className="mi2030-band/g)?.length).toBe(3);
+    // v1.4.189 added a fourth band (the contents/TOC section).
+    expect(page.match(/className="mi2030-band/g)?.length).toBe(4);
     expect(page).toContain('<div className="mi2030-herophoto" role="img" aria-label="Crowd at a stadium" />');
     expect(page.match(/className="mi2030-tk"/g)?.length).toBe(6);
     expect(page).toContain("mi2030-grid mi2030-three mi2030-tl");

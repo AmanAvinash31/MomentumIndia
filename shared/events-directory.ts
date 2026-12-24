@@ -21,6 +21,13 @@
  * is ever labelled LIVE.
  */
 
+export interface HowToReach {
+  nearest_airport?: string | null;
+  nearest_railway?: string | null;
+  local_transit?: string | null;
+  google_maps_url: string;
+}
+
 /** The fields the helpers read off an event row (DB or API — same shape). */
 export interface DirectoryEventInput {
   event_id: string;
@@ -57,9 +64,93 @@ export interface DirectoryEventInput {
   verification_status: string;
   /** DB values: "International" | "Continental" | "National" | "State" | "Regional". */
   competition_level: string;
-  latitude: number;
-  longitude: number;
+  /* v1.4.189 (#16): NULL = no coordinates published (the
+     events_2026 columns are nullable and stored (0, 0) rows are
+     migrated to NULL). Readers must treat null as "no map
+     position" — the map filters on truthiness, never plots null. */
+  latitude: number | null;
+  longitude: number | null;
   price_or_registration_fee: string | null;
+  how_to_reach?: HowToReach | null;
+}
+
+const UNKNOWN_PLACE_RE = /^(multiple|tbc|tba|tbd|not published|not yet published|not announced|unknown|various|n\/a|-|–|—)$/i;
+
+/** Hide raw DB placeholders such as "Unspecified sport" in public UI/meta displays. */
+export function cleanSportLabel(sport?: string | null): string {
+  const clean = (sport ?? "").trim();
+  if (!clean || /^(unspecified(?:\s+sport)?|unknown(?:\s+sport)?|tba|tbc|not specified|n\/a|-)$/i.test(clean)) {
+    return "";
+  }
+  return clean;
+}
+
+/** True ONLY for genuinely bare event stubs lacking BOTH physical venue/city AND editorial depth.
+ *  Protects rich TBA/multi-city events like Khelo India Para Games 2026 & Ranji Trophy. */
+export function isBareEventStub(ev: {
+  event_name?: string | null;
+  venue?: string | null;
+  city?: string | null;
+  event_description?: string | null;
+  coverage_json?: string | null;
+}): boolean {
+  if (/khelo india|national games|olympic|asian games|asian para|commonwealth/i.test(ev.event_name ?? "")) {
+    return false;
+  }
+  const hasVenue = Boolean(ev.venue && !UNKNOWN_PLACE_RE.test(ev.venue.trim()) && !/venue tba/i.test(ev.venue.trim()));
+  const hasCity = Boolean(ev.city && !UNKNOWN_PLACE_RE.test(ev.city.trim()) && !/host to be announced/i.test(ev.city.trim()));
+  if (hasVenue || hasCity) return false;
+  const descLen = String(ev.event_description ?? "").trim().length;
+  const hasCoverage = String(ev.coverage_json ?? "").trim().length > 2;
+  return descLen < 120 && !hasCoverage;
+}
+
+/** Deduplicate location parts (e.g. "Istanbul, Istanbul, Türkiye" -> "Istanbul, Türkiye") while dropping placeholders. */
+export function dedupePlaceParts(...parts: (string | null | undefined)[]): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of parts) {
+    const val = (raw ?? "").trim();
+    if (!val || UNKNOWN_PLACE_RE.test(val)) continue;
+    const key = val.toLowerCase();
+    if (seen.has(key)) continue;
+    const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const boundaryRe = new RegExp(`(?:^|[,;·]|\\band\\b)\\s*${escaped}\\s*(?:$|[,;·]|\\band\\b)`, "i");
+    if (out.some((prev) => boundaryRe.test(prev))) continue;
+    seen.add(key);
+    out.push(val);
+  }
+  return out;
+}
+
+export function googleMapsUrlForEvent(
+  ev: Pick<DirectoryEventInput, "venue" | "city" | "state_or_union_territory" | "country" | "latitude" | "longitude" | "how_to_reach">,
+): string | null {
+  if (ev.how_to_reach?.google_maps_url) return ev.how_to_reach.google_maps_url;
+  const parts = dedupePlaceParts(ev.venue, ev.city, ev.state_or_union_territory, ev.country).filter(
+    (x) => !/^(venue tba|host to be announced)$/i.test(x),
+  );
+  if (parts.length > 0) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(parts.join(", "))}`;
+  }
+  if (typeof ev.latitude === "number" && typeof ev.longitude === "number" && (ev.latitude !== 0 || ev.longitude !== 0)) {
+    return `https://www.google.com/maps/search/?api=1&query=${ev.latitude},${ev.longitude}`;
+  }
+  return null;
+}
+
+export function eventHowToReach(
+  ev: Pick<DirectoryEventInput, "venue" | "city" | "state_or_union_territory" | "country" | "latitude" | "longitude" | "how_to_reach">,
+): HowToReach | null {
+  if (ev.how_to_reach?.google_maps_url) return ev.how_to_reach;
+  const mapsUrl = googleMapsUrlForEvent(ev);
+  if (!mapsUrl) return null;
+  return {
+    nearest_airport: ev.how_to_reach?.nearest_airport ?? null,
+    nearest_railway: ev.how_to_reach?.nearest_railway ?? null,
+    local_transit: ev.how_to_reach?.local_transit ?? null,
+    google_maps_url: mapsUrl,
+  };
 }
 
 export type LiveStatus = "upcoming" | "ongoing" | "completed" | "tba" | "postponed" | "cancelled";
@@ -140,27 +231,122 @@ export function hasFixedStartDate(ev: Pick<DirectoryEventInput, "date_status" | 
  * one. TBA records say "Dates to be announced", never the
  * placeholder month window. */
 export interface EventMetaInput {
+  event_id?: string;
   event_name: string;
   sport: string;
   city: string | null;
   state_or_union_territory: string | null;
+  country?: string | null;
+  venue?: string | null;
   start_date: string | null;
   end_date: string | null;
   date_status: string | null;
   date_precision: string | null;
+  event_status?: string | null;
+  competition_level?: string | null;
+  event_type?: string | null;
+  follow_or_participate?: string | null;
   event_description: string | null;
+  how_to_reach?: HowToReach | null;
 }
 
-export function eventMetaTitle(ev: Pick<EventMetaInput, "event_name">): string {
-  return `${ev.event_name} | The Momentum India`;
+/** Canonical URL slug for an event name (e.g. "Khelo India Para Games 2026" ->
+ *  "khelo-india-para-games-2026", "Indian Women's League 2026-27" ->
+ *  "indian-womens-league-2026-27"). Verified 0 collisions across all 566 v-* rows. */
+export function eventCanonicalSlug(eventName: string): string {
+  return String(eventName || "")
+    .toLowerCase()
+    .trim()
+    .replace(/['’]/g, "")
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
-export function eventMetaDescription(ev: EventMetaInput): string {
+export function eventCanonicalPath(ev: Pick<EventMetaInput, "event_name"> & { event_id?: string }): string {
+  const slug = eventCanonicalSlug(ev.event_name);
+  return `/events/${slug || ev.event_id || ""}`;
+}
+
+export function clipSeoText(text: string, maxLen: number): string {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLen) return clean;
+  const cut = clean.lastIndexOf(" ", maxLen - 1);
+  return (cut > Math.floor(maxLen * 0.5) ? clean.slice(0, cut) : clean.slice(0, maxLen - 1)).trimEnd() + "…";
+}
+
+export function formatTitleWithCap(
+  primary: string,
+  tiers: readonly string[],
+  brand = "| The Momentum India",
+  maxLen = 60,
+): string {
+  const name = String(primary || "").replace(/\s+/g, " ").trim();
+  for (const suffix of tiers) {
+    const candidate = `${name}${suffix} ${brand}`;
+    if (candidate.length <= maxLen) return candidate;
+  }
+  const bare = `${name} ${brand}`;
+  if (bare.length <= maxLen) return bare;
+  const budget = Math.max(12, maxLen - brand.length - 1);
+  return `${clipSeoText(name, budget)} ${brand}`;
+}
+
+export function isMajorEventMeta(ev: Pick<EventMetaInput, "competition_level" | "event_type">): boolean {
+  return (
+    ev.competition_level === "International" ||
+    ev.competition_level === "Continental" ||
+    ev.event_type === "Multi-sport Games"
+  );
+}
+
+export function isLocalParticipationEvent(
+  ev: Pick<EventMetaInput, "event_name" | "event_type" | "competition_level"> & {
+    going_allowed?: boolean;
+    follow_or_participate?: string | null;
+  },
+): boolean {
+  if (ev.going_allowed || ev.follow_or_participate === "participate" || ev.follow_or_participate === "both") {
+    return true;
+  }
+  const text = `${ev.competition_level ?? ""} ${ev.event_type ?? ""} ${ev.event_name ?? ""}`;
+  return /\b(marathon|half marathon|10k|5k|run|cyclothon|walkathon|district|regional|state|zonal|sub-?junior|junior|university|inter-?college|school|sgfi|asmita|open tournament|trials)\b/i.test(text);
+}
+
+export function eventMetaTitle(ev: Pick<EventMetaInput, "event_name" | "competition_level" | "event_type" | "event_status">): string {
+  return formatTitleWithCap(
+    ev.event_name,
+    [
+      ": Dates, Venue, Schedule & Results",
+      ": Dates, Venue & Schedule",
+      ": Dates & Venue",
+      ": Dates",
+      "",
+    ],
+    "| The Momentum India",
+    112,
+  );
+}
+
+export function eventMetaDescription(
+  ev: EventMetaInput & { organizer?: string | null; going_allowed?: boolean },
+): string {
   const fixed = hasFixedStartDate(ev as never);
-  const when = fixed
-    ? `${ev.start_date}${ev.start_date === ev.end_date ? "" : ` to ${ev.end_date}`}`
-    : "Dates to be announced";
-  return `${ev.event_name} — ${ev.sport} in ${ev.city}, ${ev.state_or_union_territory}, ${when}.${ev.event_description ? ` ${ev.event_description}` : ""}`;
+  const when = fixed && ev.start_date
+    ? `${ev.start_date}${!ev.end_date || ev.start_date === ev.end_date ? "" : ` to ${ev.end_date}`}`
+    : "Dates awaiting official confirmation";
+  const where = dedupePlaceParts(ev.venue, ev.city, ev.state_or_union_territory, ev.country).join(", ");
+  const org = ev.organizer && !/^(tba|tbc|not published)/i.test(ev.organizer.trim()) ? ` Organised by ${ev.organizer.trim()}.` : "";
+  const statusLabel = ev.event_status === "ONGOING"
+    ? "Live now"
+    : ev.event_status === "COMPLETED"
+      ? "Completed results & winners"
+      : ev.going_allowed || ev.follow_or_participate === "participate" || ev.follow_or_participate === "both"
+        ? "Upcoming · Open registration"
+        : "Upcoming schedule & entries";
+  const sp = cleanSportLabel(ev.sport);
+  const raw = `${ev.event_name}${sp ? ` (${sp})` : ""}: ${when}${where ? ` in ${where}` : ""}. ${statusLabel}.${org}`;
+  return clipSeoText(raw, 165);
 }
 
 /**
@@ -221,6 +407,7 @@ export function liveStatus(
   ev: Pick<DirectoryEventInput, "event_status" | "start_date" | "end_date" | "date_status" | "date_precision">,
   today: string,
 ): LiveStatus {
+  if (ev.event_status === "COMPLETED") return "completed";
   if (ev.event_status === "POSTPONED") return "postponed";
   if (ev.event_status === "CANCELLED") return "cancelled";
   if (ev.end_date && today > ev.end_date) return "completed";
@@ -248,7 +435,11 @@ export function onNowEvents<T extends DirectoryEventInput>(events: T[], today: s
  */
 export function next3Events<T extends DirectoryEventInput>(events: T[], today: string): T[] {
   return events
-    .filter((e) => liveStatus(e, today) !== "tba" && (e.start_date ?? "") >= today)
+    .filter((e) => {
+      const s = liveStatus(e, today);
+      // v4.0.5: a postponed/cancelled event is never "next" (v-315).
+      return (s === "upcoming" || s === "ongoing") && (e.start_date ?? "") >= today;
+    })
     .sort((a, b) => (a.start_date ?? "").localeCompare(b.start_date ?? "") || a.event_name.localeCompare(b.event_name))
     .slice(0, 3);
 }
@@ -917,6 +1108,27 @@ export function insightsNumbers(events: DirectoryEventInput[]) {
   return { years, monthly, monthLabels, monthShortLabels, monthlyTotal, pre2026Starts, noFixedStart, nationwide, stateTotals, stateTotal, heatmap, heatmapTotal };
 }
 
+/**
+ * Display place line for an event card / hero / rail row (v4.0.6).
+ * The directory API maps a missing city/state to the placeholders
+ * "Multiple" (multi-venue / no Indian state) and "TBC" (unpublished
+ * city) — neither is a place, so both are dropped here along with
+ * nulls (v-351 hub cards read "Lahore and Islamabad, Multiple"
+ * before this). The country is only appended when a real city/state
+ * survives: a place row must never read just "India", and a card
+ * with no city shows the empty label. No place is invented.
+ */
+export function eventPlaceLabel(
+  city: string | null | undefined,
+  state: string | null | undefined,
+  country?: string | null,
+  emptyLabel = "City not published",
+): string {
+  const base = dedupePlaceParts(city, state);
+  if (base.length === 0) return emptyLabel;
+  return dedupePlaceParts(...base, country).join(", ");
+}
+
 /** Resolve an event's map coordinates: exact lat/lng, else its city. */
 export function resolveEventCoords(
   ev: Pick<DirectoryEventInput, "latitude" | "longitude" | "city" | "state_or_union_territory">,
@@ -1014,7 +1226,7 @@ export function buildStateSummaries(events: DirectoryEventInput[], today: string
       }
     }
     const majorEvents = list
-      .filter((e) => liveStatus(e, today) !== "tba" && (e.start_date ?? "") >= today)
+      .filter((e) => ["ongoing","upcoming"].includes(liveStatus(e, today)) && (e.start_date ?? "") >= today)
       .sort((a, b) => (a.start_date ?? "").localeCompare(b.start_date ?? "") || a.event_name.localeCompare(b.event_name))
       .slice(0, 3)
       .map((e) => e.event_name);

@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KMCXRWQN');</script>
+    <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <style>
@@ -13,13 +20,23 @@
       body { margin: 0; background: #0a0f1e; color: #f4f6fb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
       html:not(.dark) body { background: #fbf8f3; color: #0f172a; }
       #root { min-height: 100vh; }
+      /* Menu-flash fix (v4): the server injects a crawler shell
+         (header, breadcrumb, H1, primary nav menu) into #root on
+         every page. A JS browser painted that menu for a split
+         second before React mounted and replaced it. The inline
+         script below adds .js to <html> before first paint, so JS
+         visitors never see the shell; no-JS visitors and crawlers
+         that do not run JS still get the full shell. If the app
+         bundle fails to load, the boot fallback at the end of
+         <body> replaces #root with the honest error screen. */
+      html.js .seo-shell { display: none !important; }
     </style>
     <!-- Primary Search Engine Tags -->
-    <title>The Momentum India | Indian Sports, Live Scores & Records</title>
-    <meta name="title" content="The Momentum India | Indian Sports, Live Scores & Records" />
-    <meta name="description" content="Comprehensive tracking, real-time tournament coverage, medal tallies, and analytics across Indian athletics, Asian Games, and Olympic disciplines." />
+    <title>The Momentum India – Indian Sports Events, Athletes &amp; News</title>
+    <meta name="title" content="The Momentum India – Indian Sports Events, Athletes &amp; News" />
+    <meta name="description" content="Find sports events in your city, plan your visit, save dates to your calendar and follow Indian athletes, results and news." />
     <meta name="keywords" content="The Momentum India, Indian sports, Asian Games, Indian athletics, Olympics India, live scores, Indian sports records" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://themomentumindia.com/" />
 
     <!-- Favicon & App Icons -->
@@ -31,37 +48,20 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://themomentumindia.com/" />
     <meta property="og:site_name" content="The Momentum India" />
-    <meta property="og:title" content="The Momentum India | Indian Sports, Live Scores & Records" />
-    <meta property="og:description" content="Comprehensive tracking, real-time tournament coverage, medal tallies, and analytics across Indian athletics, Asian Games, and Olympic disciplines." />
+    <meta property="og:title" content="The Momentum India – Indian Sports Events, Athletes &amp; News" />
+    <meta property="og:description" content="Find sports events in your city, plan your visit, save dates to your calendar and follow Indian athletes, results and news." />
     <meta property="og:image" content="https://themomentumindia.com/img/hero-javelin.webp" />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://themomentumindia.com/" />
-    <meta name="twitter:title" content="The Momentum India | Indian Sports, Live Scores & Records" />
-    <meta name="twitter:description" content="Comprehensive tracking, real-time tournament coverage, medal tallies, and analytics across Indian athletics, Asian Games, and Olympic disciplines." />
+    <meta name="twitter:title" content="The Momentum India – Indian Sports Events, Athletes &amp; News" />
+    <meta name="twitter:description" content="Find sports events in your city, plan your visit, save dates to your calendar and follow Indian athletes, results and news." />
     <meta name="twitter:image" content="https://themomentumindia.com/img/hero-javelin.webp" />
 
-    <!-- Google Knowledge Graph Schema (Distinguishes Sports Platform from momentumindia.in) -->
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "The Momentum India",
-  "alternateName": ["Momentum India Sports", "TheMomentumIndia"],
-  "url": "https://themomentumindia.com/",
-  "description": "Comprehensive tracking, live scores, medal tallies, and analytics across Indian athletics and national sports.",
-  "publisher": {
-    "@type": "SportsOrganization",
-    "name": "The Momentum India",
-    "url": "https://themomentumindia.com/",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://themomentumindia.com/favicon.svg"
-    }
-  }
-}
-    </script>
+    <!-- Brand entities generated from shared/brand.ts by Vite. -->
+    <link rel="alternate" type="application/rss+xml" title="The Momentum India" href="https://themomentumindia.com/feed.xml" />
+    <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0F1E" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF8F3" />
@@ -73,6 +73,7 @@
          (see server/seo.ts) instead of one static guess on every page. -->
     <script>
       (function() {
+        document.documentElement.classList.add("js");
         try {
           var stored = localStorage.getItem("momentum_theme");
           var theme = (stored === "dark" || stored === "light")
@@ -88,6 +89,10 @@
     </script>
   </head>
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KMCXRWQN"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>

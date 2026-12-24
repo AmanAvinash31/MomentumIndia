@@ -11,7 +11,7 @@ import "./guide.css";
  * "Follow India carousel / tally widget / daily round-up" named in
  * the preview do NOT exist as features on this site, so the
  * "How do I follow India?" answer points at the real pages instead
- * (/watch, /medals, /news) and names no feature that isn't there.
+ * (/watch, /legacy, /news) and names no feature that isn't there.
  *
  * Glossary entries are included ONLY where the site already defines
  * the term or where the definition is a standard, verifiable sporting
@@ -30,7 +30,7 @@ const QA: { q: string; a: React.ReactNode }[] = [
         <b>864 medals</b> — more than at the Olympics (41) or the
         Commonwealth Games (602) — including a record 106 medals at
         Hangzhou 2022.{" "}
-        <Link href="/medals/asian-games">See India&rsquo;s Asian Games record &rarr;</Link>
+        <Link href="/legacy">See India&rsquo;s medal legacy &rarr;</Link>
       </>
     ),
   },
@@ -42,7 +42,7 @@ const QA: { q: string; a: React.ReactNode }[] = [
         best athletes competing across dozens of sports. India has won{" "}
         <b>41 Olympic medals since 1900</b>. The next Summer Games are{" "}
         <b>Los Angeles 2028, 14 to 30 July 2028</b>.{" "}
-        <Link href="/medals/olympics">See India&rsquo;s Olympic record &rarr;</Link>{" "}
+        <Link href="/legacy">See India&rsquo;s medal legacy &rarr;</Link>{" "}
         <Link href="/next-major">Road to LA 2028 &rarr;</Link>
       </>
     ),
@@ -55,7 +55,7 @@ const QA: { q: string; a: React.ReactNode }[] = [
         India has won <b>602 medals</b> all-time there, including 39
         medals and fourth place at Glasgow 2026. The next edition is{" "}
         <b>Ahmedabad 2030</b>, in India.{" "}
-        <Link href="/medals/commonwealth">See India&rsquo;s Commonwealth record &rarr;</Link>
+        <Link href="/legacy">See India&rsquo;s medal legacy &rarr;</Link>
       </>
     ),
   },
@@ -76,7 +76,7 @@ const QA: { q: string; a: React.ReactNode }[] = [
       <>
         Start with <Link href="/watch">Where to watch</Link> for the
         channels, streaming apps and start times in IST, the{" "}
-        <Link href="/medals">medal tally</Link> for where India stands,
+        <Link href="/legacy">medal tally</Link> for where India stands,
         and the <Link href="/news">News Desk</Link> for results and
         stories after each day&rsquo;s play. Three pages, the whole Games
         covered.
@@ -144,12 +144,13 @@ export default function GuidePage() {
   return (
     <div className="mi-guide">
       <div className="mi-guide-wrap">
-        <p className="mi-guide-kicker">Beginner&rsquo;s guide</p>
+        <p className="mi-guide-kicker">Start here · Beginner&rsquo;s guide</p>
         <h1>New to Indian sport?</h1>
         <p className="mi-guide-dek">
-          Plain questions, straight answers. No jargon, no assumed
+          Start here: plain questions, straight answers. No jargon, no assumed
           knowledge — just how the Games work, what the words mean, and
-          where to follow India.
+          where to follow India. This page is the Start-here guide for the
+          whole site.
         </p>
 
         <section aria-label="Questions and answers" className="mi-guide-qa">
@@ -185,7 +186,7 @@ export default function GuidePage() {
               <span> — every verified competition, by state and sport.</span>
             </li>
             <li>
-              <Link href="/medals">Medal history</Link>
+              <Link href="/legacy">Legacy</Link>
               <span> — India&rsquo;s 1,507 medals across the three Games.</span>
             </li>
             <li>
@@ -199,10 +200,6 @@ export default function GuidePage() {
             <li>
               <Link href="/news">News Desk</Link>
               <span> — results and stories, every day.</span>
-            </li>
-            <li>
-              <Link href="/legacy">Legacy</Link>
-              <span> — every Indian Olympic medallist since 1900.</span>
             </li>
             <li>
               <Link href="/pathway">Pathway</Link>

@@ -36,6 +36,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import {
   resolveHubMapPoints,
+  upgradeIndiaMapResolution,
   hubMapPinClass,
   clusterHubMapPoints,
   HUB_MAP_DEEP_ZOOM,
@@ -95,7 +96,7 @@ export function EventsHubMap({ events, vocab, onOpen, active }: EventsHubMapProp
   const [zoom, setZoom] = useState(HUB_MAP_ZOOM);
 
   const resolution = useMemo(
-    () => resolveHubMapPoints(events, vocab),
+    () => upgradeIndiaMapResolution(resolveHubMapPoints(events, vocab)),
     [events, vocab],
   );
   const { points, unplotted } = resolution;

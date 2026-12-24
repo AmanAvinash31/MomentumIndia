@@ -116,20 +116,24 @@ describe("v1.4.158 — (A) routes: nested URLs, no redirect collision", () => {
 });
 
 describe("v1.4.158 — (A) discovery: medals banners, search, SEO", () => {
-  it("medals pages link the stories for asian + cwg only", () => {
-    const medals = read("client/src/pages/medals.tsx");
-    expect(medals).toContain('data-testid="medals-story-banner"');
-    expect(medals).toContain('{k !== "oly" && (');
-    expect(medals).toContain('"/games/asian-games/aichi-nagoya-2026"');
-    expect(medals).toContain('"/games/commonwealth-games/glasgow-2026"');
+  it("medals pages are gone; the asian + cwg stories remain, medals paths redirect to /legacy", () => {
+    expect(fs.existsSync(path.join(ROOT, "client/src/pages/medals.tsx"))).toBe(false);
+    const app = APP();
+    expect(app).toContain('"/games/asian-games/aichi-nagoya-2026"');
+    expect(app).toContain('"/games/commonwealth-games/glasgow-2026"');
+    const seo = SEO();
+    expect(seo).toContain('["/medals/asian-games", "/legacy"]');
+    expect(seo).toContain('["/medals/commonwealth", "/legacy"]');
+    expect(seo).not.toContain("medals-story-banner");
   });
 
-  it("unified search lists both pages as Popular Destinations", () => {
+  it("unified search no longer lists either page as a quick link (v1.4.204: Popular Destinations removed)", () => {
     const search = read("client/src/components/unified-search.tsx");
-    expect(search).toContain('handleSelect("/games/asian-games/aichi-nagoya-2026")');
-    expect(search).toContain('handleSelect("/games/commonwealth-games/glasgow-2026")');
-    expect(search).toContain("Asian Games 2026 · India won 85 medals");
-    expect(search).toContain("Commonwealth Games 2026 · India won 39 medals");
+    expect(search).not.toContain("Popular Destinations");
+    expect(search).not.toContain('handleSelect("/games/asian-games/aichi-nagoya-2026")');
+    expect(search).not.toContain('handleSelect("/games/commonwealth-games/glasgow-2026")');
+    expect(search).not.toContain("Asian Games 2026 · India won 85 medals");
+    expect(search).not.toContain("Commonwealth Games 2026 · India won 39 medals");
   });
 
   it("SEO: P entries, corrected figures, SportsEvent + Article JSON-LD", () => {
@@ -175,10 +179,14 @@ describe("v1.4.158 — (B) source corrections: 107 -> 106, 61 -> 60", () => {
     expect(raw).not.toContain("107 medals (28 gold, 38 silver, 41 bronze)");
   });
 
-  it("seo.ts: homepage body and Asian Games description", () => {
+  it("seo.ts: homepage body; the Asian Games medals description is gone with /medals", () => {
     const seo = SEO();
     expect(seo).toContain("historic record haul of 106 medals at the Hangzhou Asian Games and 60 medals at Birmingham");
-    expect(seo).toContain("historic 106-medal haul at Hangzhou 2022");
+    // The /medals/asian-games page entry (and its 106-medal-haul
+    // description) was deleted; the path redirects to /legacy.
+    expect(seo).not.toContain("historic 106-medal haul at Hangzhou 2022");
+    expect(seo).not.toContain('"/medals/asian-games": {');
+    expect(seo).toContain('["/medals/asian-games", "/legacy"]');
     expect(seo).not.toContain("107-medal haul");
     expect(seo).not.toContain("107 medals at the Hangzhou");
   });

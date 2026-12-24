@@ -1,0 +1,128 @@
+/* Momentum India — quieter editorial pass
+   A restrained typography and density layer. No content, data, routes or
+   interaction behaviour is changed by this stylesheet. */
+
+:root {
+  --mi-editorial-reading: 68ch;
+  --mi-editorial-radius: 15px;
+  --mi-editorial-line: color-mix(in srgb, var(--mi-ink) 10%, transparent);
+}
+
+html { text-size-adjust: 100%; }
+body {
+  font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.58;
+  letter-spacing: -0.006em;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* A single, calmer type family across editorial pages. Keep the logo and
+   bespoke event/legacy display treatments intact. */
+.mi-page-in :where(h1, h2, h3, h4) {
+  font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  font-kerning: normal;
+  text-wrap: balance;
+}
+.mi-page-in h1 {
+  font-size: clamp(2.15rem, 4.2vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.052em;
+  max-width: 17ch;
+}
+.mi-page-in h2 {
+  font-size: clamp(1.45rem, 2.45vw, 2.15rem);
+  font-weight: 750;
+  line-height: 1.14;
+  letter-spacing: -0.038em;
+}
+.mi-page-in h3 {
+  font-size: clamp(1.08rem, 1.55vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.mi-page-in :where(p, li) { line-height: 1.62; }
+.mi-page-in :where(.text-xs, small) { letter-spacing: 0; }
+.mi-page-in :where(.uppercase, .tracking-widest, .tracking-wide) {
+  letter-spacing: .075em;
+}
+
+/* More breathing room around content; less visual competition between cards. */
+.mi-page-in :where(.mi-section, section) { scroll-margin-top: 6rem; }
+.mi-page-in :where(.rounded-xl.border, .rounded-2xl.border, .mi-card) {
+  border-color: var(--mi-card-line, var(--mi-editorial-line));
+  border-radius: var(--mi-editorial-radius);
+  box-shadow: 0 3px 14px rgba(8, 19, 43, .035);
+}
+.mi-page-in :where(.shadow-lg, .shadow-xl, .shadow-2xl) {
+  box-shadow: 0 7px 22px rgba(8, 19, 43, .065) !important;
+}
+.mi-page-in :where(.rounded-xl.border, .rounded-2xl.border, .mi-card):hover {
+  box-shadow: 0 10px 26px rgba(8, 19, 43, .075);
+}
+.mi-page-in :where(.text-muted-foreground, .text-gray-500, .text-slate-500) {
+  line-height: 1.58;
+}
+
+/* Reduce the oversized feel of page intros without flattening hero moments. */
+[data-mi-route="/athletes"] .mi-wrap > h1,
+[data-mi-route="/events"] .eh-hero h1 {
+  font-size: clamp(2.35rem, 4.65vw, 4.7rem);
+  line-height: 1.01;
+  letter-spacing: -.05em;
+  max-width: 16ch;
+}
+[data-mi-route="/athletes"] .mi-wrap > p:first-of-type,
+[data-mi-route="/events"] .eh-sub {
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+[data-mi-route="/athletes"] [data-testid="athletes-glance"] {
+  margin-top: 1.65rem;
+  padding-block: 1.15rem;
+}
+[data-mi-route="/events"] .eh-hero {
+  padding-top: clamp(2rem, 4vw, 3.75rem);
+  padding-bottom: 1.5rem;
+}
+[data-mi-route="/events"] .eh-searchbox { box-shadow: 0 8px 24px rgba(8,19,43,.06); }
+
+/* Keep the homepage's signature hero but quieten supporting sections. */
+.mi-home-v20 :where(.f1-card, .mi-home-card, .story-card, .feat-card, .strip-cell) {
+  box-shadow: 0 5px 18px rgba(8,19,43,.045);
+}
+.mi-home-v20 :where(.f1-card, .mi-home-card, .story-card, .feat-card):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(8,19,43,.09);
+}
+.mi-home-v20 :where(.section-title, .section-heading) {
+  letter-spacing: -.035em;
+}
+
+/* More comfortable touch and reading rhythm on smaller screens. */
+@media (max-width: 767px) {
+  body { font-size: 14.5px; }
+  .mi-page-in h1 {
+    font-size: clamp(2rem, 9vw, 3.15rem);
+    line-height: 1.04;
+    letter-spacing: -.045em;
+  }
+  .mi-page-in h2 { font-size: clamp(1.35rem, 6vw, 1.8rem); }
+  .mi-page-in :where(.rounded-xl.border, .rounded-2xl.border, .mi-card) {
+    border-radius: 13px;
+  }
+  .mi-page-in :where(.p-6, .p-7, .p-8) { padding: 1.1rem; }
+  [data-mi-route="/athletes"] .mi-wrap > h1,
+  [data-mi-route="/events"] .eh-hero h1 {
+    font-size: clamp(2.15rem, 9.5vw, 3.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mi-page-in :where(.mi-card, .rounded-xl, .rounded-2xl) { transition: none !important; }
+}

@@ -824,3 +824,8 @@ html:not(.dark) body.nm-page {
 .nm .nm-pagefoot { margin-top: 10px; padding: 6px 0 26px; color: var(--ink-3); font-size: .88rem; }
 .nm .nm-pagefoot p { margin: 2px 0; }
 .nm .nm-pagefoot .src { font-size: .88rem; }
+
+/* v1.4.189 — per-section confidence + last-verified meta row (review):
+ * a confidence badge and the section's last-verified date under every
+ * section head. The date is the page's verified date (16 Nov 2026). */
+.nm .nm-sec-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }

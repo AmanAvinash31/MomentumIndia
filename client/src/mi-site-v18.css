@@ -1,9 +1,4 @@
-/* Canonical palette aliases (v1.4.74): every value lives once in
-   index.css as a --mi-* token; this block only names the shell's local
-   aliases so the rules below need no changes. Dark values follow the
-   --mi-* dark definitions automatically — there is no separate dark
-   value block here any more (the old one is gone; only the two
-   drop-panel colour rules remain, re-pointed, at the end of the file). */
+/* Phase 1 Shell — Adaptive Light/Dark Apple Frosted Glass Header & Clean Footer */
 .mi-site-v18{
   --paper:var(--mi-paper);
   --surface:var(--mi-surface);
@@ -26,230 +21,366 @@
   --bronze:var(--mi-bronze);
   --radius:var(--mi-radius-card);
 }
-/* Ported from the v18 homepage preview (momentum-india-homepage-event-centric.html, 15 Nov 2026).
-   Scoped under .mi-site-v18 so the site's global index.css cannot leak into it.
-   Keyframe names are prefixed mi18-. The 16 embedded @font-face blocks were dropped — the site self-hosts these fonts. */
+
 .mi-site-v18 .wrap{max-width:1320px;margin:0 auto;padding:0 16px}
 @media(min-width:640px){.mi-site-v18 .wrap{padding:0 24px}}
 @media(min-width:1024px){.mi-site-v18 .wrap{padding:0 40px}}
 .mi-site-v18 nav a{min-height:36px}
-/* ---------- tricolour rule ---------- */
-/* ---------- header (site shell, untouched) ---------- */
-header.mi-site-v18.site{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,var(--navy-2) 0%,var(--mi-navy-deep) 100%);color:#fff;box-shadow:0 4px 18px rgba(var(--mi-navy-deep-rgb),.35)}
-/* Tricolour seam along the header's bottom edge — the same strip the
-   footer carries, so the chrome is framed top and bottom. */
-header.mi-site-v18.site::after{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--mi-saffron) 0 33.4%,var(--mi-offwhite) 33.4% 66.7%,var(--mi-green-bright) 66.7% 100%)}
-.mi-site-v18 .header-in{display:flex;align-items:center;gap:12px;min-height:60px;padding-top:8px;padding-bottom:8px;flex-wrap:nowrap}
-.mi-site-v18 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
-.mi-site-v18 .brand svg{width:36px;height:36px;flex:none}
+
+/* ---------- Frosted Glass Header (Dark default) ---------- */
+header.mi-site-v18.site{
+  position:sticky;
+  top:0;
+  z-index:60;
+  background:rgba(9,14,28,0.78);
+  backdrop-filter:blur(22px) saturate(1.8);
+  -webkit-backdrop-filter:blur(22px) saturate(1.8);
+  color:#f8fafc;
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,0.09),0 8px 28px rgba(0,0,0,0.22);
+  transition:background .25s ease,color .25s ease,box-shadow .25s ease;
+}
+header.mi-site-v18.site::after{
+  content:"";
+  display:block;
+  height:2px;
+  opacity:.85;
+  background:linear-gradient(90deg,var(--mi-saffron) 0 33.4%,var(--mi-offwhite) 33.4% 66.7%,var(--mi-green-bright) 66.7% 100%);
+}
+
+/* ---------- Frosted Glass Header (Light mode) ---------- */
+html[data-theme="light"] header.mi-site-v18.site,
+html:not(.dark) header.mi-site-v18.site{
+  background:rgba(255,255,255,0.84);
+  color:#1D1D1F;
+  box-shadow:inset 0 -1px 0 rgba(15,23,42,0.08),0 4px 20px rgba(15,23,42,0.05);
+}
+html[data-theme="light"] header.mi-site-v18.site .wm-part,
+html:not(.dark) header.mi-site-v18.site .wm-part,
+html[data-theme="light"] header.mi-site-v18.site .wm-part--rest,
+html:not(.dark) header.mi-site-v18.site .wm-part--rest{
+  color:#1D1D1F;
+}
+html[data-theme="light"] header.mi-site-v18.site .wm-tag,
+html:not(.dark) header.mi-site-v18.site .wm-tag{
+  color:rgba(15,23,42,0.58);
+}
+
+.mi-site-v18 .header-in{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  min-height:60px;
+  padding-top:8px;
+  padding-bottom:8px;
+  flex-wrap:nowrap;
+  position:relative;
+}
+.mi-site-v18 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0;flex:none}
+.mi-site-v18 .brand svg{width:34px;height:34px;flex:none}
 .mi-site-v18 .wordmark{display:flex;flex-direction:column;line-height:1}
-.mi-site-v18 .wordmark .wm-name{font-family:"Clash Display",sans-serif;font-size:1.22rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.mi-site-v18 .wordmark .wm-name{font-family:"Clash Display",sans-serif;font-size:1.18rem;font-weight:600;letter-spacing:-.015em;white-space:nowrap;display:inline-flex;align-items:baseline;position:relative;padding-bottom:3px}
 .mi-site-v18 .wordmark .wm-name em{font-style:normal;color:var(--saffron)}
-.mi-site-v18 .wordmark .wm-tag{margin-top:4px;font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62);white-space:nowrap}
-.mi-site-v18 .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--mi-green-pulse);flex:none;margin-bottom:14px}
-/* --- Animated MomentumIndia wordmark: the mI seam is the mark --- */
-.mi-site-v18 .wordmark .wm-name{display:inline-flex;align-items:baseline;position:relative;padding-bottom:3px}
+.mi-site-v18 .wordmark .wm-tag{margin-top:3px;font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);white-space:nowrap}
+
 .mi-site-v18 .wm-part{display:inline-block;animation:mi18-wmIn .7s cubic-bezier(.22,.8,.3,1) both}
 .mi-site-v18 .wm-part--rest{animation-delay:.18s;color:#fff}
-.mi-site-v18 .wm-seam{display:inline-flex;align-items:baseline;position:relative;margin:0 .01em}
-.mi-site-v18 .wm-m{display:inline-block;font-style:normal;background:linear-gradient(180deg,var(--mi-saffron-200) 0%,var(--saffron) 55%,var(--mi-saffron-ui) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--saffron);animation:mi18-wmSeamM .8s cubic-bezier(.22,.8,.3,1) .28s both;transform-origin:bottom center}
-.mi-site-v18 .wm-I{display:inline-block;font-style:normal;font-weight:700;background:linear-gradient(180deg,var(--saffron) 0 32%,var(--mi-offwhite) 32% 64%,var(--green-bright) 64% 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff;filter:drop-shadow(0 0 6px rgba(255,153,51,.0));animation:mi18-wmSeamI .9s cubic-bezier(.22,.8,.3,1) .42s both;transform-origin:bottom center;margin-left:.02em}
+.mi-site-v18 .wm-seam{display:inline-flex;align-items:baseline;position:relative;margin:0}
+.mi-site-v18 .wm-gap{display:inline-block;width:.26em;white-space:pre;flex:none}
+.mi-site-v18 .wm-m{display:inline-block;font-style:normal;background:linear-gradient(180deg,#ffc278 0%,#ff9933 60%,#e86f00 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ff9933;animation:mi18-wmSeamM .8s cubic-bezier(.22,.8,.3,1) .28s both;transform-origin:bottom center}
+.mi-site-v18 .wm-I{display:inline-block;font-style:normal;font-weight:700;background:linear-gradient(180deg,#ffb866 0 28%,#ffffff 28% 66%,#38d399 66% 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff;animation:mi18-wmSeamI .9s cubic-bezier(.22,.8,.3,1) .42s both;transform-origin:bottom center}
 .mi-site-v18 .wordmark .wm-name::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:99px;background:linear-gradient(90deg,var(--saffron) 0 33.4%,var(--mi-offwhite) 33.4% 66.7%,var(--green-bright) 66.7% 100%);transform-origin:left center;animation:mi18-wmSweep 1.1s cubic-bezier(.22,.8,.3,1) .35s both}
-.mi-site-v18 .wordmark .wm-name::before{content:"";position:absolute;inset:-2px -4px 0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 48%,transparent 62%);transform:translateX(-120%);animation:mi18-wmShine 1.2s ease .55s backwards;mix-blend-mode:screen}
-@keyframes mi18-wmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-@keyframes mi18-wmSeamM{0%{opacity:0;transform:translateY(8px) scaleY(.7)}55%{opacity:1;transform:translateY(-2px) scaleY(1.08)}100%{opacity:1;transform:translateY(0) scaleY(1)}}
-@keyframes mi18-wmSeamI{0%{opacity:0;transform:translateY(10px) scaleY(.6);filter:drop-shadow(0 0 0 rgba(255,153,51,0))}55%{opacity:1;transform:translateY(-1px) scaleY(1.12);filter:drop-shadow(0 0 9px rgba(255,153,51,.85))}100%{opacity:1;transform:translateY(0) scaleY(1);filter:drop-shadow(0 0 4px rgba(29,185,84,.45))}}
+/* Shine pseudo-element removed to prevent off-box glare artifact */
+@keyframes mi18-wmIn{from{opacity:1;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mi18-wmSeamM{0%{opacity:1;transform:translateY(4px) scaleY(.88)}55%{opacity:1;transform:translateY(-1px) scaleY(1.04)}100%{opacity:1;transform:translateY(0) scaleY(1)}}
+@keyframes mi18-wmSeamI{0%{opacity:1;transform:translateY(5px) scaleY(.85)}55%{opacity:1;transform:translateY(-1px) scaleY(1.06)}100%{opacity:1;transform:translateY(0) scaleY(1)}}
 @keyframes mi18-wmSweep{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
-/* M24/M51 (v1.4.74): the shine MUST NOT park at translateX(120%)
-   after its sweep — with fill "both" it sat there permanently as a
-   static grey diagonal bar behind the Legacy/Events nav items (and
-   the same bar by the footer wordmark), and its rightward overflow
-   inflated the wordmark's scrollWidth (458 vs 241). Fill "backwards"
-   returns it to its hidden -120% rest state once the sweep ends. */
 @keyframes mi18-wmShine{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
-.mi-site-v18 .brand:hover .wm-m, .mi-site-v18 .brand:focus-visible .wm-m, .mi-site-v18 .brand.logo-play .wm-m{animation:mi18-wmSeamM .8s cubic-bezier(.22,.8,.3,1) both}
-.mi-site-v18 .brand:hover .wm-I, .mi-site-v18 .brand:focus-visible .wm-I, .mi-site-v18 .brand.logo-play .wm-I{animation:mi18-wmSeamI .9s cubic-bezier(.22,.8,.3,1) .08s both}
-.mi-site-v18 .brand:hover .wordmark .wm-name::after, .mi-site-v18 .brand:focus-visible .wordmark .wm-name::after, .mi-site-v18 .brand.logo-play .wordmark .wm-name::after{animation:mi18-wmSweep 1s cubic-bezier(.22,.8,.3,1) both}
-.mi-site-v18 .brand:hover .wordmark .wm-name::before, .mi-site-v18 .brand:focus-visible .wordmark .wm-name::before, .mi-site-v18 .brand.logo-play .wordmark .wm-name::before{animation:mi18-wmShine 1.1s ease backwards}
-@media (prefers-reduced-motion: reduce){.mi-site-v18 .wm-part, .mi-site-v18 .wm-m, .mi-site-v18 .wm-I, .mi-site-v18 .wordmark .wm-name::after, .mi-site-v18 .wordmark .wm-name::before{animation:none!important;transform:none!important}
-.mi-site-v18 .wordmark .wm-name::before{display:none}}
-.mi-site-v18 nav.primary{margin-left:auto;display:flex;align-items:center;gap:2px;flex-wrap:nowrap;white-space:nowrap;min-width:0}
-/* M51 (v1.4.74): nav measured 693px of content in a 683px box at
-   1440px — 2px trimmed from each item's right padding (6 items =
-   12px) so the row fits its box; no visual change. */
-.mi-site-v18 nav.primary>a{display:inline-flex;align-items:center;gap:5px;padding:6px 7px 6px 6px;font-size:.92rem;font-weight:700;color:#fff;text-decoration:none;border-radius:999px;white-space:nowrap;flex:none}
-.mi-site-v18 .nav-drop{flex:none}
-.mi-site-v18 .nav-drop summary{white-space:nowrap}
-.mi-site-v18 nav.primary a:hover,.mi-site-v18 .nav-drop summary:hover{color:var(--mi-saffron-300);background:rgba(255,255,255,.07)}
-/* Current-section pill: the section you are in reads as active, so the
-   six-item nav has a visible hierarchy instead of six equal pills. */
-.mi-site-v18 nav.primary a.is-active,.mi-site-v18 .nav-drop.is-active summary{color:var(--mi-saffron-300);background:rgba(255,153,51,.18)}
-.mi-site-v18 nav.primary a:focus-visible,.mi-site-v18 .nav-drop summary:focus-visible{outline:2px solid var(--mi-saffron-300);outline-offset:2px}
-/* Glossy circular menu badges — like the live mobile menu */
-.mi-site-v18 .nav-ico{width:28px;height:28px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:inset 0 2px 3px rgba(255,255,255,.65),inset 0 -4px 7px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.28)}
-.mi-site-v18 .nav-ico::after{content:"";position:absolute;left:4px;right:4px;top:2px;height:44%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0));pointer-events:none}
-.mi-site-v18 .nav-ico svg{width:16px;height:16px;position:relative;z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-.mi-site-v18 .nav-ico--events{background:radial-gradient(circle at 32% 28%,var(--mi-saffron-100) 0%,var(--mi-amber) 42%,var(--mi-saffron-ui) 78%,var(--mi-saffron-deep) 100%)}
-.mi-site-v18 .nav-ico--legacy{background:radial-gradient(circle at 32% 28%,var(--mi-gold-100) 0%,var(--mi-gold-light) 42%,var(--mi-gold) 78%,var(--mi-gold-800) 100%)}
-.mi-site-v18 .nav-ico--news{background:radial-gradient(circle at 32% 28%,var(--mi-blue-100) 0%,var(--mi-blue-400) 42%,var(--mi-blue-600) 78%,var(--mi-blue-800) 100%)}
-.mi-site-v18 .nav-ico--vision{background:radial-gradient(circle at 32% 28%,var(--mi-teal-100) 0%,var(--mi-teal-400) 38%,var(--mi-teal-600) 72%,var(--mi-teal-800) 100%)}
-.mi-site-v18 .nav-ico--fun{background:radial-gradient(circle at 32% 28%,var(--mi-green-100) 0%,var(--mi-green-400) 38%,var(--mi-green) 100%)}
-.mi-site-v18 .nav-ico--next{background:radial-gradient(circle at 32% 28%,var(--mi-amber-100) 0%,var(--mi-amber) 42%,var(--mi-amber-600) 72%,var(--mi-amber-800) 100%)}
-.mi-site-v18 .nav-ico--archives{background:radial-gradient(circle at 32% 28%,var(--mi-navy-soft) 0%,var(--mi-chakra) 42%,var(--mi-navy) 78%,var(--mi-navy-deep) 100%)}
-@media(max-width:700px){.mi-site-v18 .nav-ico{width:27px;height:27px}
-.mi-site-v18 .nav-ico svg{width:14px;height:14px}}
-/* Vision2030 / Fun dropdowns — the rest of the old menu, parked by category */
-.mi-site-v18 .nav-drop{position:relative}
-.mi-site-v18 .nav-drop summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:6px 7px 6px 6px;font-size:.92rem;font-weight:700;color:#fff;border-radius:999px;min-height:36px}
+@media (prefers-reduced-motion: reduce){
+  .mi-site-v18 .wm-part,.mi-site-v18 .wm-m,.mi-site-v18 .wm-I,.mi-site-v18 .wordmark .wm-name::after,.mi-site-v18 .wordmark .wm-name::before{animation:none!important;transform:none!important}
+  .mi-site-v18 .wordmark .wm-name::before{display:none}
+}
+
+/* ---------- Primary Desktop Nav (Clean Apple Pill Typography) ---------- */
+.mi-site-v18 nav.primary{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex-wrap:nowrap;
+  white-space:nowrap;
+  min-width:0;
+}
+.mi-site-v18 nav.primary>a,
+.mi-site-v18 .nav-drop summary{
+  list-style:none;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:7px 14px;
+  font-size:.9rem;
+  font-weight:600;
+  letter-spacing:-.01em;
+  color:rgba(248,250,252,.86);
+  text-decoration:none;
+  border-radius:999px;
+  white-space:nowrap;
+  min-height:36px;
+  transition:background .18s ease,color .18s ease;
+}
 .mi-site-v18 .nav-drop summary::-webkit-details-marker{display:none}
-.mi-site-v18 .nav-drop[open ] summary{color:var(--saffron)}
-.mi-site-v18 .nav-drop .chev{font-size:.68rem;line-height:1;transition:transform .18s ease}
-.mi-site-v18 .nav-drop[open ] .chev{transform:rotate(180deg)}
-.mi-site-v18 .nav-drop:not([open ]) .drop-panel{display:none}
-/* M20 (v1.4.74): the panel sits inside nav.primary, so it inherited
-   white-space:nowrap and the .drop-sub descriptions ran on one line,
-   cut off at the panel edge at 390px. Normal wrapping here lets the
-   full description show. */
-.mi-site-v18 .drop-panel{position:absolute;left:0;top:calc(100% + 8px);min-width:248px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(5,13,41,.28);padding:8px;z-index:90;white-space:normal}
-/* Phone/tablet anchoring (v1.4.74): the nav is a horizontal scroll strip
-   at <=1024px, so an open panel is repositioned fixed by site.tsx and
-   anchored to its summary's viewport rect — fixed escapes the scroll
-   container's clipping, absolute would not. */
-.mi-site-v18 .drop-panel.is-fixed{position:fixed;z-index:90;max-width:calc(100vw - 24px)}
+.mi-site-v18 nav.primary>a:hover,
+.mi-site-v18 .nav-drop summary:hover{
+  color:#fff;
+  background:rgba(255,255,255,.09);
+}
+.mi-site-v18 nav.primary>a.is-active,
+.mi-site-v18 .nav-drop.is-active summary{
+  color:var(--mi-saffron-300);
+  background:rgba(255,153,51,.16);
+}
+.mi-site-v18 nav.primary a:focus-visible,
+.mi-site-v18 .nav-drop summary:focus-visible{
+  outline:2px solid var(--mi-saffron-300);
+  outline-offset:2px;
+}
+
+/* Light-mode nav ink */
+html[data-theme="light"] header.mi-site-v18.site nav.primary>a,
+html:not(.dark) header.mi-site-v18.site nav.primary>a,
+html[data-theme="light"] header.mi-site-v18.site .nav-drop summary,
+html:not(.dark) header.mi-site-v18.site .nav-drop summary{
+  color:#1e293b;
+}
+html[data-theme="light"] header.mi-site-v18.site nav.primary>a:hover,
+html:not(.dark) header.mi-site-v18.site nav.primary>a:hover,
+html[data-theme="light"] header.mi-site-v18.site .nav-drop summary:hover,
+html:not(.dark) header.mi-site-v18.site .nav-drop summary:hover{
+  color:#1D1D1F;
+  background:rgba(15,23,42,.06);
+}
+html[data-theme="light"] header.mi-site-v18.site nav.primary>a.is-active,
+html:not(.dark) header.mi-site-v18.site nav.primary>a.is-active,
+html[data-theme="light"] header.mi-site-v18.site .nav-drop.is-active summary,
+html:not(.dark) header.mi-site-v18.site .nav-drop.is-active summary{
+  color:var(--mi-saffron-text);
+  background:rgba(232,89,12,.11);
+}
+
+/* ---------- Frosted Glass Dropdown Panels ---------- */
+.mi-site-v18 .nav-drop{position:relative;flex:none}
+.mi-site-v18 .nav-drop .chev{font-size:.66rem;line-height:1;opacity:.7;transition:transform .18s ease}
+.mi-site-v18 .nav-drop[open] .chev{transform:rotate(180deg)}
+.mi-site-v18 .nav-drop:not([open]) .drop-panel{display:none}
+.mi-site-v18 .drop-panel{
+  position:absolute;
+  left:0;
+  top:calc(100% + 10px);
+  min-width:272px;
+  background:rgba(14,22,40,0.92);
+  backdrop-filter:blur(24px) saturate(1.8);
+  -webkit-backdrop-filter:blur(24px) saturate(1.8);
+  color:#f8fafc;
+  border:0;
+  border-radius:16px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 20px 48px rgba(0,0,0,.42);
+  padding:8px;
+  z-index:90;
+  white-space:normal;
+}
+html[data-theme="light"] .mi-site-v18 .drop-panel,
+html:not(.dark) .mi-site-v18 .drop-panel{
+  background:rgba(255,255,255,0.94);
+  color:#1D1D1F;
+  box-shadow:inset 0 0 0 1px rgba(15,23,42,.1),0 18px 42px rgba(15,23,42,.14);
+}
 .mi-site-v18 .drop-panel.drop-right{left:auto;right:0}
-.mi-site-v18 .drop-cat{font-family:"JetBrains Mono",monospace;font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron-deep);padding:6px 10px 4px}
-.mi-site-v18 .drop-panel a{display:block;padding:8px 10px;font-size:.92rem;font-weight:700;color:var(--ink);text-decoration:none;border-radius:8px;line-height:1.25}
-.mi-site-v18 .drop-panel a:hover{background:var(--surface-2);color:var(--saffron-deep)}
-.mi-site-v18 .drop-panel a .drop-sub{display:block;margin-top:2px;font-size:.78rem;font-weight:500;color:var(--muted)}
-@media(max-width:900px){.mi-site-v18 .header-in{gap:10px}
-.mi-site-v18 nav.primary{gap:0}
-/* v1.4.0 port fix: the preview's nav items totalled 476px against a 474px box at 768px (2px overhang) — trimmed here so the ported menu has none. */
-.mi-site-v18 nav.primary>a, .mi-site-v18 .nav-drop summary{padding:6px 5px 6px 4px;font-size:.84rem;gap:4px}}
-/* v1.4.166: the 7-item nav overflows the 1320px header wrap below
-   ~1340px viewport (the xl search pill shows from 1280px), so the
-   Archives label slid under the pill at 1280px. The compact
-   treatment (same values as the <=900px block) applies up to 1340px;
-   above that the base spacing fits all seven items. */
-@media(max-width:1340px){.mi-site-v18 .header-in{gap:10px}
-.mi-site-v18 nav.primary{gap:0}
-.mi-site-v18 nav.primary>a, .mi-site-v18 .nav-drop summary{padding:6px 5px 6px 4px;font-size:.84rem;gap:4px}}
-@media(max-width:700px){/* Brand on its own row; the menu is a swipeable
-   strip — one line that scrolls horizontally, so Next Major (last item)
-   is always reachable by swipe. The naive overflow-x:auto alone would
-   clip the Vision2030/Fun panels, so open panels are repositioned fixed
-   (see .drop-panel.is-fixed + site.tsx); the strip closes any open panel
-   on scroll so the anchor never goes stale. */
-.mi-site-v18 .header-in{flex-wrap:wrap;gap:4px 8px;padding-top:7px;padding-bottom:7px}
-.mi-site-v18 .wordmark .wm-tag{display:none}
-.mi-site-v18 .brand svg{width:32px;height:32px}
-.mi-site-v18 nav.primary{order:3;width:100%;margin-left:0;justify-content:flex-start;flex-wrap:nowrap;gap:0;border-top:1px solid rgba(255,255,255,.12);padding-top:5px;overflow-x:auto;overflow-y:visible;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.mi-site-v18 nav.primary::-webkit-scrollbar{display:none}
-.mi-site-v18 nav.primary>a, .mi-site-v18 .nav-drop summary{padding:5px 4px 5px 3px;font-size:.8rem;gap:4px;min-height:32px}
-.mi-site-v18 .nav-ico{width:24px;height:24px}
-.mi-site-v18 .nav-ico svg{width:13px;height:13px}
-.mi-site-v18 .nav-drop .chev{font-size:.6rem}
-.mi-site-v18 .drop-panel{left:auto;right:0;min-width:220px;max-width:78vw}
-.mi-site-v18 .brand .dot{display:none}}
-@media(max-width:400px){/* v1.4.74: the 1px-overhang trim below never fit the row
-   (QA measured 445px of nav against a 358px box); the row is a swipeable
-   strip now, so these trims are only about keeping the first items
-   compact — reachability no longer depends on them. */
-.mi-site-v18 nav.primary>a, .mi-site-v18 .nav-drop summary{font-size:.74rem;padding:5px 2px 5px 2px;gap:2px}
-.mi-site-v18 .nav-ico{width:21px;height:21px}
-.mi-site-v18 .nav-ico svg{width:11px;height:11px}
-.mi-site-v18 .wordmark .wm-name{font-size:1.02rem}}
-/* ---------- results ticker ---------- */
-@keyframes mi18-livedot{0%,100%{opacity:1}50%{opacity:.25}}
-/* ---------- section scaffolding ---------- */
-/* ---------- today strip ---------- */
-/* on-now map */
-/* KPI strip */
-/* ---------- news ---------- */
-/* news graphic panels (number-led, no photographs) */
-/* ---------- legacy ---------- */
-/* ---------- pathway ---------- */
-/* ---------- grassroots — valuable redesign (no numbered steps) ---------- */
-/* ---------- featured majors ---------- */
-/* ---------- calendar + deadlines ---------- */
-/* ---------- rollover motion ---------- */
-/* ---------- footer ---------- */
-footer.mi-site-v18.site{margin-top:44px;background:var(--navy);color:#fff}
-footer.mi-site-v18 .foot-in{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
-footer.mi-site-v18 nav{display:flex;gap:4px;flex-wrap:wrap}
-footer.mi-site-v18 nav a{padding:8px 10px;color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;border-radius:8px}
-footer.mi-site-v18 nav a:hover{color:var(--saffron)}
-footer.mi-site-v18 .foot-tag{font-size:.8rem;color:rgba(255,255,255,.6)}
-/* ---------- footer newsletter (v1.4.74) ----------
-   The shared NewsletterForm mounted in the footer — same form, same
-   POST /api/subscribe, no duplicated logic. Brand copy on the left,
-   form on the right at desktop widths; stacked on phones. */
-footer.mi-site-v18 .foot-news{display:grid;gap:14px;padding:20px 0;border-top:1px solid rgba(255,255,255,.1)}
+.mi-site-v18 .drop-cat{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.64rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--mi-saffron-300);
+  padding:6px 10px 4px;
+}
+html[data-theme="light"] .mi-site-v18 .drop-cat,
+html:not(.dark) .mi-site-v18 .drop-cat{
+  color:var(--mi-saffron-text);
+}
+.mi-site-v18 .drop-sep{
+  height:1px;
+  margin:6px 10px;
+  background:rgba(255,255,255,.1);
+}
+html[data-theme="light"] .mi-site-v18 .drop-sep,
+html:not(.dark) .mi-site-v18 .drop-sep{
+  background:rgba(15,23,42,.08);
+}
+.mi-site-v18 .drop-panel a{
+  display:block;
+  padding:9px 11px;
+  font-size:.9rem;
+  font-weight:650;
+  color:inherit;
+  text-decoration:none;
+  border-radius:10px;
+  line-height:1.25;
+  transition:background .15s ease,color .15s ease;
+}
+.mi-site-v18 .drop-panel a:hover{background:rgba(255,255,255,.08);color:var(--mi-saffron-300)}
+html[data-theme="light"] .mi-site-v18 .drop-panel a:hover,
+html:not(.dark) .mi-site-v18 .drop-panel a:hover{
+  background:rgba(15,23,42,.05);
+  color:var(--mi-saffron-text);
+}
+.mi-site-v18 .drop-panel a .drop-sub{
+  display:block;
+  margin-top:2px;
+  font-size:.76rem;
+  font-weight:500;
+  opacity:.68;
+}
+
+/* ---------- Header Search Pill & Icon Button ---------- */
+.mi-hdr-search{
+  height:36px;
+  width:184px;
+  flex:none;
+  align-items:center;
+  gap:8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);
+  padding:0 12px;
+  text-align:left;
+  font-size:.84rem;
+  color:rgba(248,250,252,.72);
+  cursor:pointer;
+  transition:background .18s ease,box-shadow .18s ease,color .18s ease;
+}
+.mi-hdr-search:hover{
+  background:rgba(255,255,255,.13);
+  box-shadow:inset 0 0 0 1px rgba(255,153,51,.55);
+  color:#fff;
+}
+.mi-hdr-kbd{
+  border-radius:5px;
+  padding:1px 5px;
+  font-size:10px;
+  font-weight:700;
+  background:rgba(255,255,255,.08);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.mi-hdr-iconbtn{
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  border-radius:999px;
+  color:rgba(248,250,252,.86);
+  background:rgba(255,255,255,.07);
+  transition:background .15s ease,color .15s ease;
+}
+.mi-hdr-iconbtn:hover{background:rgba(255,255,255,.14);color:#fff}
+
+html[data-theme="light"] .mi-hdr-search,
+html:not(.dark) .mi-hdr-search{
+  background:rgba(15,23,42,.05);
+  box-shadow:inset 0 0 0 1px rgba(15,23,42,.1);
+  color:#475569;
+}
+html[data-theme="light"] .mi-hdr-search:hover,
+html:not(.dark) .mi-hdr-search:hover{
+  background:rgba(15,23,42,.08);
+  box-shadow:inset 0 0 0 1px rgba(232,89,12,.45);
+  color:#1D1D1F;
+}
+html[data-theme="light"] .mi-hdr-kbd,
+html:not(.dark) .mi-hdr-kbd{
+  background:rgba(255,255,255,.9);
+  box-shadow:inset 0 0 0 1px rgba(15,23,42,.12);
+}
+html[data-theme="light"] .mi-hdr-iconbtn,
+html:not(.dark) .mi-hdr-iconbtn{
+  color:#1e293b;
+  background:rgba(15,23,42,.05);
+}
+html[data-theme="light"] .mi-hdr-iconbtn:hover,
+html:not(.dark) .mi-hdr-iconbtn:hover{
+  background:rgba(15,23,42,.1);
+  color:#1D1D1F;
+}
+
+@media(max-width:1023px){
+  .mi-site-v18 nav.primary{display:none}
+  .mi-site-v18 .wordmark .wm-tag{display:none}
+  .mi-site-v18 .brand svg{width:32px;height:32px}
+}
+@media(max-width:440px){
+  .mi-site-v18 .wordmark .wm-name{font-size:.94rem}
+}
+@media(max-width:767px){
+  footer.mi-site-v18.site{margin-top:24px}
+}
+
+/* ---------- Structured Footer ---------- */
+footer.mi-site-v18.site{margin-top:56px;background:var(--navy);color:#fff}
+footer.mi-site-v18 .foot-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:28px;
+  padding-top:34px;
+  padding-bottom:28px;
+}
+@media(min-width:640px){
+  footer.mi-site-v18 .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1024px){
+  footer.mi-site-v18 .foot-grid{grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:36px}
+}
+footer.mi-site-v18 .foot-brand .wm-name{font-size:1.3rem}
+footer.mi-site-v18 .foot-desc{
+  margin-top:12px;
+  max-width:300px;
+  font-size:.86rem;
+  line-height:1.55;
+  color:rgba(255,255,255,.62);
+}
+footer.mi-site-v18 .foot-col{display:flex;flex-direction:column;gap:4px}
+footer.mi-site-v18 .foot-col-head{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--mi-saffron-300);
+  margin-bottom:6px;
+}
+footer.mi-site-v18 .foot-col-head--sub{margin-top:14px}
+footer.mi-site-v18 .foot-col a{
+  display:inline-flex;
+  align-items:center;
+  min-height:30px;
+  color:rgba(255,255,255,.82);
+  text-decoration:none;
+  font-weight:500;
+  font-size:.88rem;
+  transition:color .15s ease;
+}
+footer.mi-site-v18 .foot-col a:hover{color:var(--saffron)}
+footer.mi-site-v18 .foot-col a:focus-visible{outline:2px solid var(--mi-saffron-300);outline-offset:2px}
+
+footer.mi-site-v18 .foot-news{display:grid;gap:14px;padding:22px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
 @media(min-width:900px){footer.mi-site-v18 .foot-news{grid-template-columns:minmax(240px,320px) 1fr;align-items:start;gap:32px}}
 footer.mi-site-v18 .foot-news-title{font-family:"Clash Display",sans-serif;font-size:1.15rem;font-weight:600;color:#fff;line-height:1.2}
 footer.mi-site-v18 .foot-news-dek{margin-top:6px;font-size:.85rem;line-height:1.5;color:rgba(255,255,255,.65)}
 footer.mi-site-v18 .foot-news-form{min-width:0}
-footer.mi-site-v18 nav a:focus-visible{outline:2px solid var(--mi-saffron-300);outline-offset:2px}
 
-/* ---------- breadcrumbs (Crumbs, App.tsx) — restyled on the --mi-* tokens.
-   App.tsx itself is untouched: the shadcn Breadcrumb renders
-   nav[aria-label="breadcrumb"], which is the hook. Pill treatment on the
-   canonical surface-2, mono-free small links, saffron hover, current page
-   in bold ink. ---------- */
-nav[aria-label="breadcrumb"]{display:inline-flex;max-width:100%;background:var(--mi-surface-2);border:1px solid var(--mi-line);border-radius:var(--mi-radius-pill);padding:6px 14px}
+/* ---------- Breadcrumbs ---------- */
+nav[aria-label="breadcrumb"]{display:inline-flex;max-width:100%;background:var(--mi-surface-2);box-shadow:inset 0 0 0 1px var(--mi-line);border-radius:var(--mi-radius-pill);padding:6px 14px}
 nav[aria-label="breadcrumb"] ol{flex-wrap:wrap;align-items:center}
 nav[aria-label="breadcrumb"] a{color:var(--mi-muted);font-weight:600;text-decoration:none}
 nav[aria-label="breadcrumb"] a:hover{color:var(--mi-saffron-text)}
 nav[aria-label="breadcrumb"] [aria-current="page"]{color:var(--mi-ink);font-weight:700}
 nav[aria-label="breadcrumb"] svg{width:14px;height:14px;color:var(--mi-muted)}
-/* ================= site-page designs =================
-   Each homepage section keeps the design of its own site page:
-   Events/On now/map/calendar → the /events page's pv tokens and
-   components; News → the /news page's Desk cards; Legacy → the
-   legacy hub's totals and near-miss cards; Golden Moments → the
-   /golden-moments page's slideshow stage (slideshow only, no
-   thumbnail row, no film rolls anywhere on the page). */
-/* /events page section headers */
-/* ---------- On now: the /events hero panel ---------- */
-/* ---------- the /events map: white shell, Leaflet, Esri tiles ---------- */
-@keyframes mi18-pvping{0%{transform:scale(1);opacity:.75}80%,100%{transform:scale(2.2);opacity:0}}
-/* the /events page's on-now pin (events-map.tsx / index.css pv-pin-onnow) */
-@keyframes mi18-pv-ring{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-/* guaranteed-visible map: inline SVG drawn from the same geocoded city
-   centres, shown immediately; Leaflet + Esri tiles upgrade it in place
-   only when the tiles actually load, otherwise the SVG stays. */
-/* ---------- featured majors: the /events EvCard ---------- */
-/* ---------- calendar: the /events deadlines-this-month list ---------- */
-/* ---------- news: the /news page's Desk cards ---------- */
-/* ---------- legacy: the legacy hub's totals + near-miss cards ---------- */
-/* ---------- golden moments: modern auto-changing slideshow ---------- */
-/* ================= live & running scores — broadcast scoreboard redesign =================
-   The results ticker becomes a dark scorebug strip: glass score cards,
-   per-sport accent chips and big glowing score pills. The On-now list
-   becomes running score cards: pulsing RUNNING mark, a Day X of Y
-   counter in scoreboard type and a glowing progress bar. Wording stays
-   honest — finished results are RESULTS, events under way today are
-   RUNNING / ON NOW; nothing is labelled live. */
-/* --- ticker band --- */
-/* each result = a glass score card */
-/* --- on-now running score cards --- */
-/* featured "Under way" chip pulses like a running score */
-/* news score graphic: bigger, glowing scoreline */
-/* ================= v1.4.0 port additions: dark mode =================
-   The header/footer are dark navy by design in both themes. The dropdown
-   panel follows the theme vars, so it needs the same dark var set as the
-   homepage (the panel's hover/saffron-deep text is lightened for dark).
-   v1.4.74: the var overrides are gone — the token block above aliases
-   --mi-*, which already carry the dark values. Only the two colour
-   rules remain, re-pointed at the canonical dark saffron text. */
-.dark .mi-site-v18 .drop-panel a:hover{color:var(--mi-saffron-text)}
-.dark .mi-site-v18 .drop-cat{color:var(--mi-saffron-text)}
-
-/* v1.4.0 port fix: the preview wraps the header at <=700px, but the ported header
-   also carries a search icon + theme toggle (~80px) the preview does not. Below
-   1024px the brand + five-item menu + cluster cannot share one row, so the menu
-   drops to its own full-width row. v1.4.74: that row is a swipeable strip
-   (overflow-x:auto, scrollbar hidden) so the last item, Next Major, stays
-   reachable at 390px; dropdown panels are repositioned fixed (see above). */
-@media(max-width:1024px){.mi-site-v18 .header-in{flex-wrap:wrap}
-.mi-site-v18 nav.primary{order:3;width:100%;margin-left:0;justify-content:flex-start;flex-wrap:nowrap;border-top:1px solid rgba(255,255,255,.12);padding-top:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.mi-site-v18 nav.primary::-webkit-scrollbar{display:none}}

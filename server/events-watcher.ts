@@ -37,6 +37,7 @@ import {
   type Event2026Record,
 } from "./events-storage";
 import { fetchWithCircuitBreaker } from "./providers/safe-fetch";
+import { todayIst } from "../shared/time-ist";
 
 export const WATCHER_MAX_ALERTS_PER_RUN = 25;
 export const SIGNAL_MAX_RUNS = 4;
@@ -85,9 +86,12 @@ export const QUEUE_CLOSED_IDS = new Set(["m-178"]); // Niveus Mangalore Marathon
 export const NOT_HAPPENING_RE =
   /not happening|not being conducted|will not (?:be (?:held|conducted)|take place|happen)|no official announcement regarding/i;
 
-/** IST "today" as YYYY-MM-DD. */
+/** IST "today" as YYYY-MM-DD.
+ * v1.4.185 §2.6 / B2: the local copy (UTC+5:30 arithmetic) is
+ * deleted; this is the shared helper from shared/time-ist.ts.
+ * IST has no daylight saving, so the two agree on every date. */
 export function istToday(now = new Date()): string {
-  return new Date(now.getTime() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  return todayIst(now);
 }
 
 function istNowIso(now = new Date()): string {

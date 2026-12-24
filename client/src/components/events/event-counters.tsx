@@ -24,6 +24,7 @@
  * never break the event page.
  */
 import { useCallback, useEffect, useState } from "react";
+import { Bell, BookmarkCheck } from "lucide-react";
 import { getVisitorId } from "@/lib/visitor-id";
 
 export interface EventCounts {
@@ -94,14 +95,21 @@ const inlineWidth = " sm:flex-1 [@media(max-height:520px)]:min-h-11";
 export function EventCounters({
   eventId,
   variant = "stacked",
+  goingLabel,
+  showGoingWhenUnavailable = false,
+  showFollow = true,
+  onFollowToggled,
 }: {
   eventId: string;
   /** "stacked": two rows, button + count beside it (standalone page).
    * "inline": buttons side by side, counts in a row below (modal footer,
    * the approved preview). "rail": white bordered buttons with plain
-   * counts below (event-detail rail card, v1.4.85 redesign).
-   * Default keeps the standalone page unchanged. */
-  variant?: "stacked" | "inline" | "rail";
+   * counts below. "hero": hero actions. "bar": unified single action-bar Follow button. */
+  variant?: "stacked" | "inline" | "rail" | "hero" | "bar";
+  goingLabel?: string;
+  showGoingWhenUnavailable?: boolean;
+  showFollow?: boolean;
+  onFollowToggled?: (following: boolean) => void;
 }) {
   const [counts, setCounts] = useState<EventCounts | null>(null);
   const [failed, setFailed] = useState(false);
@@ -126,6 +134,20 @@ export function EventCounters({
     };
   }, [eventId]);
 
+  // v4.0.3: the event page renders counters twice (hero + rail).
+  // A toggle in one instance broadcasts so the other refetches and
+  // the two never disagree on screen.
+  useEffect(() => {
+    const onCounts = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== eventId) return;
+      fetchCounts(eventId, visitorId || null)
+        .then(setCounts)
+        .catch(() => {});
+    };
+    window.addEventListener("mi-event-counts-changed", onCounts);
+    return () => window.removeEventListener("mi-event-counts-changed", onCounts);
+  }, [eventId, visitorId]);
+
   const toggle = useCallback(
     async (kind: "follow" | "going") => {
       if (busy || !visitorId) return;
@@ -135,6 +157,10 @@ export function EventCounters({
         const out = await postToggle(eventId, kind, visitorId);
         if (out.ok && out.counts) {
           setCounts(out.counts);
+          if (kind === "follow") onFollowToggled?.(out.counts.following_by_you);
+          window.dispatchEvent(
+            new CustomEvent("mi-event-counts-changed", { detail: eventId }),
+          );
         } else if (kind === "going" && out.status === 403) {
           setGoingNote("Entries for this event are not open.");
           fetchCounts(eventId, visitorId)
@@ -148,8 +174,37 @@ export function EventCounters({
     [busy, visitorId, eventId],
   );
 
-  if (failed) return null;
+  if (failed) {
+    if (variant === "bar") {
+      return (
+        <button
+          type="button"
+          className="evp-bar-btn evp-bar-follow"
+          data-testid="action-follow"
+          onClick={() => onFollowToggled?.(true)}
+        >
+          <Bell className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Follow</span>
+        </button>
+      );
+    }
+    return null;
+  }
   if (!counts) {
+    if (variant === "bar") {
+      return (
+        <button
+          type="button"
+          className="evp-bar-btn evp-bar-follow"
+          data-testid="action-follow"
+          disabled
+        >
+          <Bell className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Follow</span>
+        </button>
+      );
+    }
+    if (!showFollow) return null;
     return (
       <div className="text-sm text-[var(--mi-muted)]" aria-live="polite">
         Loading follows…
@@ -157,48 +212,117 @@ export function EventCounters({
     );
   }
   const noIdentity = !visitorId;
+  if (variant === "bar") {
+    const active = counts.following_by_you;
+    const n = Number(counts.following ?? 0) || 0;
+    return (
+      <button
+        type="button"
+        onClick={() => toggle("follow")}
+        disabled={busy !== null || noIdentity}
+        aria-pressed={active}
+        data-testid="action-follow"
+        className={`evp-bar-btn evp-bar-follow${active ? " is-active" : ""}`}
+      >
+        {active ? (
+          <BookmarkCheck className="h-4 w-4 shrink-0 evp-bell-pop" aria-hidden="true" />
+        ) : (
+          <Bell className="h-4 w-4 shrink-0" aria-hidden="true" />
+        )}
+        <span>{active ? "Following" : "Follow"}</span>
+        <span className="evp-bar-count">{n.toLocaleString("en-IN")}</span>
+      </button>
+    );
+  }
   const widthSuffix = variant === "inline" ? inlineWidth : stackedWidth;
   const followCls =
     (counts.following_by_you ? activeFollowBtn : followBtn) + widthSuffix;
   const goingCls =
     (counts.going_by_you ? activeGoingBtn : goingBtn) + widthSuffix;
+  if (variant === "hero") {
+    // v4.0.3 preview hero actions: "Follow event · N" (primary) and
+    // the Going button with its researched label — disabled, not
+    // hidden, where the profile says Going is unavailable.
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => toggle("follow")}
+          disabled={busy !== null || noIdentity}
+          className={`evp-follow-btn${counts.following_by_you ? " evp-on" : ""}`}
+          aria-live="polite"
+        >
+          {counts.following_by_you ? "Following" : "Follow event"} · {(Number(counts.following ?? 0) || 0).toLocaleString()}
+        </button>
+        {counts.going_allowed ? (
+          <button
+            type="button"
+            onClick={() => toggle("going")}
+            disabled={busy !== null || noIdentity}
+            className="evp-going-btn"
+          >
+            {counts.going_by_you ? "You're going" : (goingLabel ?? "I'm going")}
+            {counts.going > 0 ? ` · ${(Number(counts.going ?? 0) || 0).toLocaleString()}` : ""}
+          </button>
+        ) : showGoingWhenUnavailable ? (
+          <button type="button" disabled className="evp-going-btn">
+            {goingLabel ?? "Going unavailable"}
+          </button>
+        ) : null}
+        {goingNote && <span className="text-sm">{goingNote}</span>}
+      </>
+    );
+  }
   if (variant === "rail") {
-    // v1.4.85: the redesign's "Follow this event" rail card — white
-    // buttons side by side (going only when the server allows it),
-    // plain counts below, no emoji. Same toggle behaviour as "inline".
+    const canShowGoing = counts.going_allowed || showGoingWhenUnavailable;
+    if (!showFollow && !canShowGoing) {
+      return null;
+    }
     const railFollowCls = counts.following_by_you ? railActiveFollowBtn : railFollowBtn;
     const railGoingCls = counts.going_by_you ? railActiveGoingBtn : railGoingBtn;
     return (
       <div aria-live="polite">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:gap-3">
-          <button
-            type="button"
-            onClick={() => toggle("follow")}
-            disabled={busy !== null || noIdentity}
-            className={railFollowCls}
-          >
-            <span className="h-2 w-2 rounded-full bg-[var(--mi-muted)]" aria-hidden="true" />
-            {counts.following_by_you ? "Following" : "Follow"}
-          </button>
-          {counts.going_allowed && (
+          {showFollow && (
+            <button
+              type="button"
+              onClick={() => toggle("follow")}
+              disabled={busy !== null || noIdentity}
+              className={railFollowCls}
+            >
+              <span className="h-2 w-2 rounded-full bg-[var(--mi-muted)]" aria-hidden="true" />
+              {counts.following_by_you
+                ? "Following"
+                : showGoingWhenUnavailable
+                  ? `Follow · ${(Number(counts.following ?? 0) || 0).toLocaleString()}`
+                  : "Follow"}
+            </button>
+          )}
+          {counts.going_allowed ? (
             <button
               type="button"
               onClick={() => toggle("going")}
               disabled={busy !== null || noIdentity}
-              className={railGoingCls}
+              className={`${railGoingCls} evp-going-btn`}
             >
               <span className="h-2 w-2 rounded-full bg-[var(--mi-muted)]" aria-hidden="true" />
-              {counts.going_by_you ? "You're going" : "I'm going"}
+              {counts.going_by_you ? "You're going" : (goingLabel ?? "I'm going")}
             </button>
-          )}
+          ) : showGoingWhenUnavailable ? (
+            <button type="button" disabled className={`${railGoingCls} evp-going-btn`}>
+              {goingLabel ?? "Going unavailable"}
+            </button>
+          ) : null}
         </div>
         <div className="mt-2.5 flex gap-3">
-          <span className="flex-1 text-center text-sm text-[var(--mi-muted)]">
-            {counts.following.toLocaleString()} {plural(counts.following, "person", "people")} following
-          </span>
-          {counts.going_allowed && (
+          {showFollow && (
             <span className="flex-1 text-center text-sm text-[var(--mi-muted)]">
-              {counts.going.toLocaleString()} {plural(counts.going, "person", "people")} going
+              {(Number(counts.following ?? 0) || 0).toLocaleString()} {plural(counts.following, "person", "people")} following
+            </span>
+          )}
+          {canShowGoing && (
+            <span className="flex-1 text-center text-sm text-[var(--mi-muted)]">
+              {(Number(counts.going ?? 0) || 0).toLocaleString()} {plural(counts.going, "person", "people")} going
             </span>
           )}
         </div>
@@ -241,11 +365,11 @@ export function EventCounters({
         </div>
         <div className="mt-2.5 flex gap-3 [@media(max-height:520px)]:mt-1.5">
           <span className="flex-1 text-left text-sm text-[var(--mi-muted)] sm:text-center">
-            👥 {counts.following.toLocaleString()} {plural(counts.following, "person", "people")} following
+            👥 {(Number(counts.following ?? 0) || 0).toLocaleString()} {plural(counts.following, "person", "people")} following
           </span>
           {counts.going_allowed && (
             <span className="flex-1 text-right text-sm text-[var(--mi-muted)] sm:text-center">
-              🎟 {counts.going.toLocaleString()} {plural(counts.going, "person", "people")} going
+              🎟 {(Number(counts.going ?? 0) || 0).toLocaleString()} {plural(counts.going, "person", "people")} going
             </span>
           )}
         </div>
@@ -268,7 +392,7 @@ export function EventCounters({
           {counts.following_by_you ? "✓ Following" : "Follow"}
         </button>
         <span className="text-sm text-[var(--mi-muted)]">
-          👥 {counts.following.toLocaleString()} {plural(counts.following, "person", "people")} following
+          👥 {(Number(counts.following ?? 0) || 0).toLocaleString()} {plural(counts.following, "person", "people")} following
         </span>
       </div>
       {counts.going_allowed && (
@@ -282,7 +406,7 @@ export function EventCounters({
             {counts.going_by_you ? "✓ You're going" : "I'm going"}
           </button>
           <span className="text-sm text-[var(--mi-muted)]">
-            🎟 {counts.going.toLocaleString()} {plural(counts.going, "person", "people")} going
+            🎟 {(Number(counts.going ?? 0) || 0).toLocaleString()} {plural(counts.going, "person", "people")} going
           </span>
         </div>
       )}

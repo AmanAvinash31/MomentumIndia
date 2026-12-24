@@ -18,7 +18,7 @@ import { describe, it, expect } from "vitest";
 import { ARTICLES } from "@/data";
 import { articleStandfirst } from "@/lib/article-standfirst";
 
-// The 79 stories whose paras joined are the body — the duplication
+// The 143 stories whose paras joined are the body — the duplication
 // class. Verified against content.json; if a future seed joins this
 // class, the standfirst rule below still holds for it. (v1.4.52: the
 // two new 18 Nov stories join it — Lakshya WTF qualification and
@@ -64,6 +64,12 @@ import { articleStandfirst } from "@/lib/article-standfirst";
 // with a dek.
 // v1.4.169: the sixteen new stories join it — ids 159–174 dated
 // 1–2 Dec 2026 — all single-paragraph drafts with a dek.
+// v1.4.190: the forty-three new stories join it — ids 130–172 dated
+// 5–8 Dec 2026 — all single-paragraph drafts with a dek.
+// v1.4.196: the twenty new stories join it — ids 173–192 dated
+// 9 Dec 2026 — all single-paragraph drafts with a dek.
+// v1.4.202: the one new story joins it — the Game 13 final dated
+// 11 Dec 2026 (panel id 213) — a single-paragraph draft with a dek.
 const DUPLICATED_SLUGS = [
   "kumkum-chikitha-national-archery-finals-shillong-2026",
   "sayan-ghosh-4-28-karnataka-smat-2026",
@@ -144,10 +150,103 @@ const DUPLICATED_SLUGS = [
   "pvl-season-5-day-2-goa-delhi-wins-2026", // v1.4.169: paras carries the same text as the body.
   "naina-harsh-choudhary-bronze-world-boxing-cup-finals-2026", // v1.4.169: paras carries the same text as the body.
   "samara-shankar-tianna-crasto-youth-gymnastics-nationals-grade-10-2026", // v1.4.169: paras carries the same text as the body.
+  "pvl-season-5-day-8-kolkata-chennai-wins-2026", // v1.4.190: 2026-12-08, single-paragraph draft with a dek.
+  "simranpreet-silver-esha-sixth-25m-pistol-final-rome-2026", // v1.4.190: 2026-12-08, single-paragraph draft with a dek.
+  "india-15-medals-asian-rowing-championships-pune-2026", // v1.4.190: 2026-12-08, single-paragraph draft with a dek.
+  "gukesh-beats-sindarov-world-chess-championship-game-11-2026", // v1.4.190: 2026-12-08, single-paragraph draft with a dek.
+  "chanmari-beat-nagaland-united-3-2-hornbill-clash-2026", // v1.4.190: 2026-12-08, single-paragraph draft with a dek.
+  "india-bid-four-fih-hockey-world-cups-2027-2030-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "manpreet-singh-most-expensive-hil-auction-2026-27", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "esha-simranpreet-25m-pistol-final-manu-misses-out-rome-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "prema-rawat-replaces-vaishnavi-sharma-india-odi-squad-south-africa-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "sindhu-lakshya-world-tour-finals-draw-hangzhou-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "india-beat-sweden-8-7-finish-13th-mixed-team-world-cup-2026", // v1.4.191: 2026-12-06 (was 2026-12-07 at v1.4.190), single-paragraph draft with a dek.
+  "andhra-baroda-smat-final-jitesh-fifty-2026", // v1.4.191: 2026-12-06 (was 2026-12-07 at v1.4.190), single-paragraph draft with a dek.
+  "gulveer-singh-vithya-ramraj-toisa-2026-athletics-honours", // v1.4.191: 2026-12-06 (was 2026-12-07 at v1.4.190), single-paragraph draft with a dek.
+  "india-u19-women-complete-5-0-sweep-england-2026", // v1.4.191: 2026-12-06 (was 2026-12-07 at v1.4.190), single-paragraph draft with a dek.
+  "isharani-baruah-beats-tanvi-sharma-guwahati-masters-2026", // v1.4.191: 2026-12-06 (was 2026-12-07 at v1.4.190), single-paragraph draft with a dek.
+  "shlok-ghorpade-wins-mrf-k1000-rally-gubbi-2026", // v1.4.191: 2026-12-06 (was 2026-12-07 at v1.4.190), single-paragraph draft with a dek.
+  "india-women-hockey-toisa-team-of-the-year-2026", // v1.4.191: 2026-12-06 (was 2026-12-07 at v1.4.190), single-paragraph draft with a dek.
+  "gukesh-sindarov-draw-world-chess-championship-game-10-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "baroda-beat-andhra-smat-final-third-title-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "kerala-blasters-beat-churchill-brothers-4-1-isl-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "pvl-season-5-day-7-telugu-ahmedabad-wins-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "chennaiyin-beat-northeast-united-3-1-isl-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "india-sweep-10-greco-roman-golds-commonwealth-wrestling-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "mabunda-indian-f4-champion-narola-double-win-navi-mumbai-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "anantjeet-naruka-skeet-gold-national-shooting-championship-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "gulveer-lovlina-toisa-2026-sportsperson-of-the-year", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "digvijay-pratap-singh-defends-itf-gwalior-title-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "rivaan-dev-first-indian-fia-karting-scholarship-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "india-eight-medals-asian-rowing-finals-day-1-pune-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "india-30-gold-clean-sweep-commonwealth-wrestling-2026", // v1.4.190: 2026-12-07, single-paragraph draft with a dek.
+  "calicut-heroes-beat-chennai-blitz-five-set-thriller-pvl-2026", // v1.4.191: 2026-12-05 (was 2026-12-06 at v1.4.190), single-paragraph draft with a dek.
+  "rp-singh-elected-hockey-india-president-2026", // v1.4.191: 2026-12-05 (was 2026-12-06 at v1.4.190), single-paragraph draft with a dek.
+  "tanvi-isharani-all-indian-final-guwahati-masters-2026", // v1.4.191: 2026-12-05 (was 2026-12-06 at v1.4.190), single-paragraph draft with a dek.
+  "rounak-chouhan-reaches-guwahati-masters-mens-final-2026", // v1.4.190: 2026-12-06, single-paragraph draft with a dek.
+  "india-beat-poland-8-7-ittf-mixed-team-world-cup-2026", // v1.4.191: 2026-12-05 (was 2026-12-06 at v1.4.190), single-paragraph draft with a dek.
+  "isl-saturday-goa-beat-mumbai-inter-kashi-hold-mohun-bagan-2026", // v1.4.190: 2026-12-06, single-paragraph draft with a dek.
+  "india-a-women-complete-3-0-t20-sweep-england-a-2026", // v1.4.190: 2026-12-06, single-paragraph draft with a dek.
+  "pvl-day-6-goa-bengaluru-straight-set-wins-2026", // v1.4.190: 2026-12-06, single-paragraph draft with a dek.
+  "sachdeva-beats-vijender-singh-ioa-vice-president-2026", // v1.4.190: 2026-12-06, single-paragraph draft with a dek.
+  "jeevan-nedunchezhiyan-wins-soma-bay-challenger-doubles-title-2026", // v1.4.190: 2026-12-06, single-paragraph draft with a dek.
+  "suryakumar-yadav-10000-t20-runs-third-indian-2026", // v1.4.190: 2026-12-06, single-paragraph draft with a dek.
+  "vizag-dolphins-double-crown-indian-golf-premier-league-2026", // v1.4.190: 2026-12-06, single-paragraph draft with a dek.
+  "niraj-kumar-fifth-50m-rifle-3p-issf-world-cup-final-rome-2026", // v1.4.190: 2026-12-06, single-paragraph draft with a dek.
+  "gukesh-loses-sindarov-world-chess-championship-game-12-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "pvl-season-5-day-9-goa-telugu-five-set-thriller-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "esha-singh-issf-pistol-women-athlete-of-the-year-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "mandaviya-1000-accredited-academies-khelo-india-two-years-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "praful-patel-files-nomination-aiff-president-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "india-women-sweep-nepal-5-0-blind-t20-series-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "jammu-kashmir-win-idca-deaf-cricket-championship-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "ifl-matchweek-7-dempo-real-kashmir-wins-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "sl-narayanan-wins-el-llobregat-open-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "aishwary-tomar-vedant-waghmare-50m-rifle-3p-golds-nationals-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "india-20-medals-fourth-isf-u18-gymnasiade-rio-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "rishabh-pant-available-entire-vijay-hazare-trophy-delhi-captain-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "aarit-kapil-second-youngest-im-india-el-llobregat-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "sharvaanica-first-wim-norm-el-llobregat-open-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "gyaneshwari-yadav-three-national-records-iwf-qualifier-doha-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "east-bengal-bow-out-acl-two-al-shorta-3-0-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "ipl-2027-trade-brar-shedge-pbks-gt-bcci-approval-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "india-drawn-japan-jordan-oman-afc-u20-asian-cup-2027", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "india-basketball-league-ibl-3x3-six-cities-january-2027", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "india-reach-both-finals-junior-rollball-world-cup-indore-2026", // v1.4.196: 2026-12-09, single-paragraph draft with a dek.
+  "sindarov-draws-game-13-beats-gukesh-world-chess-champion-2026", // v1.4.202: 2026-12-11, single-paragraph draft with a dek.
+  "vinesh-phogat-delhi-high-court-stay-wfi-suspension-2026", // v4.0.11 baked 2026-12-12
+  "kiyg-day-two-sahu-second-gold-baggu-goutham-telangana-first-gold-2026", // v4.0.11 baked 2026-12-12
+  "india-golden-double-youth-hockey5s-world-cup-cairo-2026", // v4.0.11 baked 2026-12-12
+  "lakshya-sen-loses-antonsen-world-tour-finals-semi-final-2026", // v4.0.11 baked 2026-12-12
+  "india-women-draw-one-off-test-south-africa-gqeberha-2026", // v4.0.11 baked 2026-12-12
+  "northeast-united-beat-inter-kashi-4-0-isl-2026", // v4.0.11 baked 2026-12-12
+  "sethu-beat-garhwal-united-1-0-top-iwl-2026", // v4.0.11 baked 2026-12-12
+  "pvl-day-13-mumbai-meteors-beat-telugu-black-hawks-2026", // v4.0.11 baked 2026-12-12
+  "tpl-day-5-lucknow-hyderabad-wins-2026", // v4.0.11 baked 2026-12-12
+  "ispl-december-12-hyderabad-delhi-seven-wicket-wins-2026", // v4.0.11 baked 2026-12-12
+  "mane-sakshi-sheoran-aashima-mixed-team-golds-shooting-nationals-2026", // v4.0.11 baked 2026-12-12
+  "sarthak-joshi-lyosha-korukonda-double-crowns-u13-badminton-nationals-2026", // v4.0.11 baked 2026-12-12
+  "lakshya-beats-lanier-world-tour-finals-semi-finals-sindhu-signs-off-win-2026", // v4.0.11 baked 2026-12-11
+  "india-women-beat-china-shootout-youth-hockey5s-world-cup-final-2026", // v4.0.11 baked 2026-12-11
+  "india-men-beat-austria-6-2-youth-hockey5s-world-cup-final-2026", // v4.0.11 baked 2026-12-11
+  "india-women-test-day-three-south-africa-159-2-gqeberha-2026", // v4.0.11 baked 2026-12-11
+  "pvl-day-12-chennai-calicut-four-set-wins-2026", // v4.0.11 baked 2026-12-11
+  "ispl-december-11-chennai-mumbai-wins-2026", // v4.0.11 baked 2026-12-11
+  "tpl-day-4-gujarat-panthers-unbeaten-gurgaon-rajasthan-wins-2026", // v4.0.11 baked 2026-12-11
+  "gokulam-kerala-beat-juba-sangha-5-0-vanessa-hat-trick-iwl-2026", // v4.0.11 baked 2026-12-11
+  "shubhankar-sharma-wins-jaipur-open-2026", // v4.0.11 baked 2026-12-11
+  "anushka-sharma-hundred-india-a-beat-england-a-series-2026", // v4.0.11 baked 2026-12-11
+  "india-u19-women-beat-indonesia-nine-wickets-asia-cup-2026", // v4.0.11 baked 2026-12-11
+  "lokesh-choudhary-first-golds-khelo-india-youth-games-2026", // v4.0.11 baked 2026-12-11
+  "ahvar-rizvi-pragati-dubey-trap-golds-shooting-nationals-2026", // v4.0.11 baked 2026-12-11
+  "neeraj-chopra-fit-resumes-training-potchefstroom-2026", // v4.0.11 baked 2026-12-11
+  "afi-2027-calendar-43-events-prize-money-roadmap-2026", // v4.0.11 baked 2026-12-11
+  "ojaswini-saraswat-17th-igu-title-coimbatore-playoff-2026", // v4.0.11 baked 2026-12-11
+  "parth-mane-wins-mens-10m-air-rifle-gold-nationals-pune-2026", // v4.0.11 baked 2026-12-10
 ];
 
 describe("v1.4.49 article standfirst (no story twice)", () => {
-  it("the duplication class is exactly these 79 stories", () => {
+  it("the duplication class is exactly these 143 stories (v1.4.202: the Game 13 story joins it)", () => {
     const found = ARTICLES.filter(
       (a: any) => (a.paras ?? []).join(" ") === a.body,
     ).map((a: any) => a.slug);

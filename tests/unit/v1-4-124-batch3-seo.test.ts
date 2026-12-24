@@ -310,29 +310,33 @@ describe("v1.4.124 batch 3 — roster sitemap entries", () => {
     expect(paths).toEqual(seo.newRosterSlugs().map((s) => `/athletes/${s}`));
   });
 
-  it("lastmod is 31 Dec of the max known Games year, capped at the build date", () => {
-    const entries = seo.rosterSitemapEntries("2027-06-01");
+  it("lastmod uses DB timestamps when provided and falls back to clamped buildIso (never historical years)", () => {
+    const todayIso = new Date().toISOString().split("T")[0];
+    const dbMap = new Map([["vipraj-nigam", "2026-10-30 19:48:59"]]);
+    const entries = seo.rosterSitemapEntries("2026-11-01", dbMap);
     const byPath = new Map(entries.map((e) => [e.path, e.lastmod]));
-    // Vipraj Nigam: Asian Games 2026 → 2026-12-31 (before the build date).
-    expect(byPath.get("/athletes/vipraj-nigam")).toBe("2026-12-31");
-    // Aakash Chopra: no Games years at all → the build date.
-    expect(byPath.get("/athletes/aakash-chopra")).toBe("2027-06-01");
-    // The cap: a build date before the year-end pulls lastmod back.
-    const capped = seo.rosterSitemapEntries("2026-06-01");
-    expect(capped.find((e) => e.path === "/athletes/vipraj-nigam")!.lastmod).toBe("2026-06-01");
-    expect(capped.find((e) => e.path === "/athletes/aakash-chopra")!.lastmod).toBe("2026-06-01");
+    expect(byPath.get("/athletes/vipraj-nigam")).toBe("2026-10-30");
+    expect(byPath.get("/athletes/aakash-chopra")).toBe("2026-11-01");
+    // Future build dates are clamped to todayIso.
+    const clampedFuture = seo.rosterSitemapEntries("2099-06-01");
+    expect(clampedFuture.find((e) => e.path === "/athletes/vipraj-nigam")!.lastmod).toBe(todayIso);
+    expect(clampedFuture.find((e) => e.path === "/athletes/aakash-chopra")!.lastmod).toBe(todayIso);
+    // Zero entries emit a year earlier than 2020.
+    for (const e of entries) expect(e.lastmod >= "2020-01-01").toBe(true);
   });
 
   it("the static sitemap stays far under the 50,000-URL / 50 MB limits", () => {
-    // Static baseline: 38 P pages + ARTICLES (129 in content.json + 2
-    // appended by data/index.ts) + 138 PEOPLE profiles = 307; plus the
-    // 3,492 new roster profiles = 3,799. (v1.4.169: +16 Desk article URLs.) The live route adds the DB
+    // Static baseline: 38 P pages (42 − the 4 removed /medals entries)
+    // + ARTICLES (193 in content.json + 2 appended by data/index.ts)
+    // + 138 PEOPLE profiles = 371; plus the 3,492 new roster
+    // profiles = 3,863. (v1.4.169: +16 Desk article URLs; v1.4.190: +43 Desk article URLs; v1.4.196: +20 Desk article URLs; v1.4.202: +1 Desk article URL.) The live route adds the DB
     // articles, the 389 directory events and the focused hubs on top
-    // (~838 live today → ~4,335 with the roster).
+    // (~838 live today → ~4,380 with the roster).
     expect(sitemapEntries().length).toBe(38 + ARTICLES.length + PEOPLE.length);
-    expect(sitemapEntries().length).toBe(307);
+    expect(sitemapEntries().length).toBe(400); // v4.0.11: +29 baked stories in sitemap;
+    expect(sitemapEntries().map((e) => e.path)).not.toContain("/medals");
     const total = sitemapEntries().length + seo.rosterSitemapEntries("2027-06-01").length;
-    expect(total).toBe(3799);
+    expect(total).toBe(3892); // v4.0.11: +29
     expect(total).toBeLessThan(50000);
   });
 });

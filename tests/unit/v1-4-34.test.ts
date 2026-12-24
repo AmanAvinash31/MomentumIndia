@@ -77,7 +77,7 @@ const WANTS = [DHONI, BAGGA, PALESTINE];
 
 describe("v1.4.34 — three new Desk articles seeded verbatim", () => {
   it("all three slugs are seeded in content.json with exact title/dek/body, dated 2026-11-17", () => {
-    expect(CONTENT.ARTICLES).toHaveLength(129); // v1.4.169: +16 Desk stories dated 2026-12-01 (8, ids 159–166) and 2026-12-02 (8, ids 167–174) → 129. // v1.4.108: +1 Desk story dated 2026-11-24 (Priyansh Arya 181, highest T20 score by an Indian); v1.4.107: +1 Desk story dated 2026-11-23 (ITTF U19 boys bronze); v1.4.103: +2 Desk stories dated 2026-11-23 (Wellington Test draw) and 2026-11-24 (Syed Modi preview); v1.4.48: +3 Desk stories dated 2026-11-18 (Lakshya Merkle, Blind Asia Cup semi, Bihar SMAT chase); v1.4.52: +2 Desk stories dated 2026-11-18 (Lakshya WTF qualification, Ramraj stuns Blichfeldt); v1.4.57: +6 Desk stories dated 2026-11-19; v1.4.59: +3 Desk stories dated 2026-11-20; v1.4.61: +2 Desk stories dated 2026-11-20; v1.4.70: +7 Desk stories dated 2026-11-20, +1 dated 2026-11-18 (Sonalben Patel), +1 dated 2026-10-11 (U17 women); v1.4.71: +3 Desk stories dated 2026-11-21 (Test day 3 Wellington, Satwik-Chirag lose Hong Kong Open SF, Hockey 2-2 Centenary Series); v1.4.74: +1 Desk story dated 2026-11-21 (Lakshya loses Hong Kong Open SF to Antonsen); v1.4.77: +4 Desk stories dated 2026-11-21 (Women's ACT South Korea 2-1, Anupama retains IBSF snooker title, Junior National badminton finals, Archery Asia Cup fifth); v1.4.81: +1 Desk story dated 2026-11-22 (Hockey Centenary Series 1-0); v1.4.83: +1 Desk story dated 2026-11-22 (Test day 4 Wellington, India declare 720/9); v1.4.87: +1 Desk story dated 2026-11-22 (Jamshed Alam four in four, Railways beat Saurashtra, SMAT round 5); v1.4.94: +3 Desk stories dated 2026-11-22 (Women's ACT Thailand 7-0, National squash champions, India A lose to Pakistan Shaheens); v1.4.109: +3 preview articles dated 2026-11-25 (2nd Test Christchurch), 2026-11-24 (BWF World Tour Finals), 2026-11-24 (Khelo India Youth Games) — v1.4.127 corrected both from 7/9 Dec. v1.4.110: +1 preview article dated 2026-11-25 (India U19 Women vs England T20 series). v1.4.114: +1 Desk story dated 2026-11-24 (Vaibhav Sooryavanshi 204, fastest List A double century).; v1.4.120: +1 Desk story dated 2026-11-24 (P. T. Usha steps aside as IOA president).
+    expect(CONTENT.ARTICLES).toHaveLength(222); // v1.4.202: +1 Desk story dated 2026-12-11 (WCC Game 13 final, panel id 213) -> 193. // v1.4.196: +20 Desk stories dated 2026-12-09 (ids 173–192) -> 192. // v1.4.169: +16 Desk stories dated 2026-12-01 (8, ids 159–166) and 2026-12-02 (8, ids 167–174) → 129. // v1.4.108: +1 Desk story dated 2026-11-24 (Priyansh Arya 181, highest T20 score by an Indian); v1.4.107: +1 Desk story dated 2026-11-23 (ITTF U19 boys bronze); v1.4.103: +2 Desk stories dated 2026-11-23 (Wellington Test draw) and 2026-11-24 (Syed Modi preview); v1.4.48: +3 Desk stories dated 2026-11-18 (Lakshya Merkle, Blind Asia Cup semi, Bihar SMAT chase); v1.4.52: +2 Desk stories dated 2026-11-18 (Lakshya WTF qualification, Ramraj stuns Blichfeldt); v1.4.57: +6 Desk stories dated 2026-11-19; v1.4.59: +3 Desk stories dated 2026-11-20; v1.4.61: +2 Desk stories dated 2026-11-20; v1.4.70: +7 Desk stories dated 2026-11-20, +1 dated 2026-11-18 (Sonalben Patel), +1 dated 2026-10-11 (U17 women); v1.4.71: +3 Desk stories dated 2026-11-21 (Test day 3 Wellington, Satwik-Chirag lose Hong Kong Open SF, Hockey 2-2 Centenary Series); v1.4.74: +1 Desk story dated 2026-11-21 (Lakshya loses Hong Kong Open SF to Antonsen); v1.4.77: +4 Desk stories dated 2026-11-21 (Women's ACT South Korea 2-1, Anupama retains IBSF snooker title, Junior National badminton finals, Archery Asia Cup fifth); v1.4.81: +1 Desk story dated 2026-11-22 (Hockey Centenary Series 1-0); v1.4.83: +1 Desk story dated 2026-11-22 (Test day 4 Wellington, India declare 720/9); v1.4.87: +1 Desk story dated 2026-11-22 (Jamshed Alam four in four, Railways beat Saurashtra, SMAT round 5); v1.4.94: +3 Desk stories dated 2026-11-22 (Women's ACT Thailand 7-0, National squash champions, India A lose to Pakistan Shaheens); v1.4.109: +3 preview articles dated 2026-11-25 (2nd Test Christchurch), 2026-11-24 (BWF World Tour Finals), 2026-11-24 (Khelo India Youth Games) — v1.4.127 corrected both from 7/9 Dec. v1.4.110: +1 preview article dated 2026-11-25 (India U19 Women vs England T20 series). v1.4.114: +1 Desk story dated 2026-11-24 (Vaibhav Sooryavanshi 204, fastest List A double century).; v1.4.120: +1 Desk story dated 2026-11-24 (P. T. Usha steps aside as IOA president). // v1.4.190: +43 Desk stories dated 2026-12-06 (13, ids 130-142), 2026-12-07 (25, ids 143-167) and 2026-12-08 (5, ids 168-172) -> 172.
     for (const want of WANTS) {
       const a = CONTENT.ARTICLES.find((x: any) => x.slug === want.slug);
       expect(a, `seeded article missing: ${want.slug}`).toBeDefined();
@@ -123,9 +123,11 @@ describe("v1.4.34 — three new Desk articles seeded verbatim", () => {
       expect(fs.existsSync(path.resolve(ROOT, `client/public${img}`))).toBe(true);
     }
     // Collision check: the "dhoni" keyword belongs to exactly one
-    // seeded story; "afc" now belongs to three (the v1.4.34 Palestine
-    // story plus the two v1.4.70 U17 stories), all three rendering
-    // stadium.webp through the same branch.
+    // seeded story; "afc" now belongs to five (the v1.4.34 Palestine
+    // story plus the two v1.4.70 U17 stories, plus the two new 9 Dec
+    // stories — East Bengal's AFC Champions League Two exit and the
+    // AFC U20 draw), all five rendering stadium.webp through the
+    // same branch.
     {
       const dhoniHits = CONTENT.ARTICLES.filter((a: any) =>
         (a.slug + " " + a.title).toLowerCase().includes("dhoni"),
@@ -135,6 +137,8 @@ describe("v1.4.34 — three new Desk articles seeded verbatim", () => {
         (a.slug + " " + a.title).toLowerCase().includes("afc"),
       ).map((a: any) => a.slug);
       expect(afcHits).toEqual([
+        "east-bengal-bow-out-acl-two-al-shorta-3-0-2026",
+        "india-drawn-japan-jordan-oman-afc-u20-asian-cup-2027",
         "india-beat-palestine-4-1-afc-u17-asian-cup-qualifiers-2026",
         "india-u17-qualify-afc-u17-asian-cup-2027",
         "india-u17-women-qualify-afc-u17-womens-asian-cup-2027",

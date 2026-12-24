@@ -6,9 +6,9 @@
  *     by step" section of /next-major.
  *  2. India's medal watchlist — the "India's medal hopes by sport"
  *     section of the same /next-major page.
- *  3. What Glasgow 2026 told us — the Glasgow 2026 results hub at
- *     /medals/commonwealth (India's 39 medals: 13 gold, 17 silver,
- *     9 bronze), the last completed Commonwealth Games.
+ *  3. What Glasgow 2026 told us — India's 39 medals at the last
+ *     completed Commonwealth Games (13 gold, 17 silver, 9 bronze),
+ *     linking to the Legacy page.
  *
  * v1.4.102: the old /road-to-la-2028 page was merged into /next-major,
  * so items 1–2 and the "full road" link now point at /next-major.
@@ -33,7 +33,7 @@ const ITEMS = [
     n: "03",
     title: "What Glasgow 2026 told us",
     dek: "India's 39 medals at the last Commonwealth Games — 13 gold, 17 silver, 9 bronze — and what they say about the road ahead.",
-    href: "/medals/commonwealth",
+    href: "/legacy",
   },
 ];
 

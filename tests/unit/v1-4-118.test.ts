@@ -192,7 +192,10 @@ describe("v1.4.118 restyle — homepage map fits India like the events map", () 
   it("tiles, pins and legend are untouched — still the events map's treatment", () => {
     expect(homeMap).toContain("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}");
     expect(homeMap).toContain("pv-pin-onnow");
-    expect(home).toContain("with an event under way · pins pulse while the event is on");
+    // v1.4.186 §11: the pins are static markers now — the copy no
+    // longer says they pulse.
+    expect(home).toContain("with an event under way · pins mark cities with an event under way");
+    expect(home).not.toContain("pins pulse while the event is on");
     expect(home).toContain("no map coordinates yet");
   });
 });

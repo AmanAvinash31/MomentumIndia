@@ -1,7 +1,9 @@
 /**
  * Members' leaderboard — GET /api/fan/leaderboard, members only.
  * No seeded or demo rows: if the endpoint is not live yet the UI
- * says so instead of inventing a board.
+ * says so instead of inventing a board. v1.4.184 §13: rows carry
+ * demo_data (false for every real row); a row with demo_data true
+ * renders a Demo pill, so illustrative rows can never pass as real.
  */
 import { useEffect, useState } from "react";
 import { fetchLeaderboard, useFanIdentity, type LeaderboardRow } from "./fan-api";
@@ -51,7 +53,7 @@ export function FanLeaderboard() {
     );
   }
 
-  if (rows.length === 0) {
+  if (!Array.isArray(rows) || rows.length === 0) {
     return (
       <div data-testid="fan-leaderboard-empty">
         <p className="font-display text-lg font-semibold">Leaderboard</p>
@@ -78,6 +80,7 @@ export function FanLeaderboard() {
               <span className="font-bold">
                 {r.name}
                 {r.name === identity.name && " (you)"}
+                {r.demo_data ? <span className="ml-2 rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">Demo</span> : null}
               </span>
             </span>
             <span className="tnum">

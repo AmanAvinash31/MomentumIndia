@@ -17,10 +17,19 @@
 import type { DirectoryPageEvent } from "@/components/events/events-types";
 import { CITY_COORDS, STATE_CAPITAL_COORDS } from "@/lib/india-map";
 import eventSportImageCredits from "@/data/event-sport-image-credits.json";
+import {
+  canonicalIndianCity,
+  inferCityTier,
+  inferDistrict,
+  lookupIndianCityCentroid,
+  normalizeCityTier,
+  type CityTier,
+} from "@shared/india-cities";
 
 export type HubStatus = "Live" | "Upcoming" | "Completed" | "Not published";
 export type HubRegistration = "Open" | "Closing soon" | "Closed" | "Not published";
 
+import { eventPhoto } from "@shared/event-photo";
 export interface HubEvent {
   id: string;
   name: string;
@@ -91,6 +100,11 @@ export interface HubEvent {
    * wears a lane colour. Optional so a hand-built HubEvent still
    * type-checks; absent never triggers the guard. */
   datePrecision?: string | null;
+  district?: string | null;
+  cityTier?: CityTier | null;
+  prizePool?: string | null;
+  watchUrl?: string | null;
+  eligibility?: string | null;
 }
 
 export type HubCost = "Free" | "Paid" | "Not published";
@@ -325,6 +339,21 @@ export function emptyHubFilters(): HubFilterState {
     international: [],
     lane: [],
   };
+}
+
+/**
+ * Default filters (v1.4.184 §9): Upcoming + Live (Ongoing) statuses.
+ * Applied ONLY when no saved state exists — the restore effect in
+ * pages/events.tsx overwrites the initial state with URL params or
+ * localStorage when either holds anything, so a returning visitor
+ * keeps their own filters. "Live" is the stored value; it displays
+ * as "Ongoing" (hubStatusChipLabel, Aman's word). Clear-all still
+ * resets to emptyHubFilters(), not to these defaults.
+ */
+export function defaultHubFilters(): HubFilterState {
+  const f = emptyHubFilters();
+  f.status = ["Upcoming", "Live"];
+  return f;
 }
 
 /**
@@ -581,14 +610,29 @@ export function mapToHubEvent(ev: DirectoryPageEvent, today: string): HubEvent {
     registrationUrl: toNull(ev.registration_url),
     laneLabel: ev.follow_or_participate ?? null,
     datePrecision: ev.date_precision ?? null,
+    ...(toNull(ev.district) ? { district: toNull(ev.district) } : {}),
+    ...(normalizeCityTier(ev.city_tier) ? { cityTier: normalizeCityTier(ev.city_tier) } : {}),
+    ...(toNull(ev.prize_pool) ? { prizePool: toNull(ev.prize_pool) } : {}),
+    ...(toNull(ev.watch_url) ? { watchUrl: toNull(ev.watch_url) } : {}),
+    ...(toNull(ev.eligibility) ? { eligibility: toNull(ev.eligibility) } : {}),
     // Venue coordinates pass through as published; the runtime value is
     // null when unpublished (the type says number, the JSON says null).
+    // v1.4.189 (#16): a 0 is unpublished too — the API returns null
+    // for coordinate-less rows, but a stale or hand-built payload can
+    // still carry 0,0, and 0,0 is a real place (the Gulf of Guinea),
+    // not "no coordinates". Normalise either half being 0, null or
+    // non-finite to a null pair, so no consumer can ever plot a
+    // coordinate-less event — the map resolver's venue tier then
+    // falls back to the city/state lookups, and a location-less event
+    // stays unplotted. Real coordinates pass through untouched.
     latitude:
-      typeof ev.latitude === "number" && Number.isFinite(ev.latitude)
+      typeof ev.latitude === "number" && Number.isFinite(ev.latitude) && ev.latitude !== 0 &&
+      typeof ev.longitude === "number" && Number.isFinite(ev.longitude) && ev.longitude !== 0
         ? ev.latitude
         : null,
     longitude:
-      typeof ev.longitude === "number" && Number.isFinite(ev.longitude)
+      typeof ev.latitude === "number" && Number.isFinite(ev.latitude) && ev.latitude !== 0 &&
+      typeof ev.longitude === "number" && Number.isFinite(ev.longitude) && ev.longitude !== 0
         ? ev.longitude
         : null,
     // Coordinate provenance (v1.4.141): the map's tier-1 gate reads it.
@@ -1638,12 +1682,23 @@ export function hubFiltersFromParams(
     international: (v) => v === "International",
     lane: (v) => HUB_LANE_OPTIONS.includes(v),
   };
+  const STATUS_PARAM_ALIASES: Record<string, string> = {
+    ongoing: "Live",
+    live: "Live",
+    upcoming: "Upcoming",
+    completed: "Completed",
+    "not published": "Not published",
+    tba: "Not published",
+  };
   for (const key of HUB_FILTER_PARAM_KEYS) {
     const raw = params.get(key);
     if (!raw) continue;
     const values = raw
       .split(",")
-      .map((v) => v.trim())
+      .map((v) => {
+        const trimmed = v.trim();
+        return key === "status" ? (STATUS_PARAM_ALIASES[trimmed.toLowerCase()] ?? trimmed) : trimmed;
+      })
       .filter(Boolean);
     filters[key] = [...new Set(values.filter(allowed[key]))];
     if (key === "dateRange" && filters.dateRange.length > 1) {
@@ -1942,29 +1997,45 @@ function sortSportImageFiles(files: string[]): string[] {
   return [...files].sort((a, b) => rank(a) - rank(b));
 }
 
+const PURGED_EVENT_IMAGES = new Set([
+  "/img/stadium.webp",
+  "/img/crowd.webp",
+  "/img/celebration.webp",
+  "/img/youth-training.webp",
+  "/img/academy.webp",
+  "/img/multi-sport.webp",
+  "/img/multi-sport-2.webp",
+  "/img/multi-sport-3.webp",
+  "/img/multi-sport-para.webp",
+  "/img/multi-sport-school.webp",
+  "/img/para-sports.webp",
+  "/img/gatka.webp",
+  "/img/gilli-danda.webp",
+  "/img/indigenous-games.webp",
+  "/img/yoga.webp",
+  "/img/bridge.webp",
+  "/img/bodybuilding.webp",
+]);
+
 /**
  * The full sport → images map: manifest-derived entries merged over
  * the pre-existing base. Keys are lowercase sport names.
+ * Excludes cultural/dance/ceremony and generic crowd/stadium placeholders.
  */
 export const HUB_SPORT_IMAGES: Record<string, string[]> = (() => {
   const map: Record<string, string[]> = {};
   for (const [sport, files] of Object.entries(HUB_SPORT_IMAGE_BASE)) {
-    map[sport] = [...files];
+    const clean = files.filter((f) => !PURGED_EVENT_IMAGES.has(f));
+    if (clean.length) map[sport] = clean;
   }
-  // Pass 1 — each entry's OWN sport first, so a sport's primary image
-  // is its own file. (The shared Para photo has two entries with the
-  // same bytes under different filenames: "Multi-sport (para)" →
-  // multi-sport-para.webp and "Para-sports" → para-sports.webp. A
-  // single pass in manifest order would make multi-sport-para.webp
-  // primary for BOTH, because the first entry also covers Para-sports.)
   for (const credit of HUB_SPORT_IMAGE_CREDITS) {
+    if (PURGED_EVENT_IMAGES.has(credit.file)) continue;
     const key = credit.sport.trim().toLowerCase();
     if (!map[key]) map[key] = [];
     if (!map[key].includes(credit.file)) map[key].push(credit.file);
   }
-  // Pass 2 — also_covers sharing (Kho-Kho, Canoeing and Kayaking, and
-  // the shared Para photo's second file for each of its two sports).
   for (const credit of HUB_SPORT_IMAGE_CREDITS) {
+    if (PURGED_EVENT_IMAGES.has(credit.file)) continue;
     for (const sport of credit.also_covers ?? []) {
       const key = sport.trim().toLowerCase();
       if (!map[key]) map[key] = [];
@@ -1996,18 +2067,15 @@ function hubEventIdHash(eventId: string): number {
   return h;
 }
 
-/**
- * The photo for one event: its sport's images, round-robin by a hash
- * of the event id — deterministic, so the card and the detail modal
- * always show the same photo for the same event, and a sport's cards
- * are spread across its images instead of all showing one photo.
- * Returns null only for a sport with no image (no directory sport).
- */
-export function hubEventSportImage(sport: string, eventId: string): string | null {
-  const images = hubSportImages(sport);
-  if (images.length === 0) return null;
-  if (images.length === 1) return images[0];
-  return images[hubEventIdHash(eventId) % images.length];
+export interface HubEventImageContext {
+  name?: string | null;
+  tier?: string | null;
+  level?: string | null;
+  imageUrl?: string | null;
+}
+
+export function hubEventSportImage(sport:string,eventId:string,ctx?:HubEventImageContext):string {
+  return eventPhoto({sport,event_id:eventId,event_name:ctx?.name || ""});
 }
 
 /* ---------- shared-filter support (extension D) ---------- */
@@ -2200,6 +2268,84 @@ export function resolveHubMapPoints(
     }
   }
   return { points, unplotted, tierCounts };
+}
+
+export interface IndiaDirectoryExtraFilters {
+  tier: CityTier | "";
+  district: string;
+  hasPrize: boolean;
+}
+
+export const EMPTY_INDIA_EXTRA_FILTERS: IndiaDirectoryExtraFilters = {
+  tier: "",
+  district: "",
+  hasPrize: false,
+};
+
+export function applyIndiaDirectoryExtraFilters(
+  events: HubEvent[],
+  extra: IndiaDirectoryExtraFilters,
+): HubEvent[] {
+  if (!extra.tier && !extra.district && !extra.hasPrize) return events;
+  const distLower = extra.district.trim().toLowerCase();
+  return events.filter((e) => {
+    const resolvedTier = e.cityTier ?? inferCityTier(e.city, e.state, e.country);
+    const resolvedDist = (e.district ?? inferDistrict(e.city, e.state) ?? "").toLowerCase();
+    if (extra.tier && resolvedTier !== extra.tier) return false;
+    if (distLower) {
+      const canonTarget = canonicalIndianCity(extra.district)?.toLowerCase() ?? distLower;
+      const evCity = (e.city ?? "").toLowerCase();
+      const evCanon = canonicalIndianCity(e.city, resolvedDist)?.toLowerCase();
+      if (resolvedDist !== distLower && evCity !== distLower && evCanon !== canonTarget) return false;
+    }
+    if (extra.hasPrize && !(e.prizePool ?? "").trim()) return false;
+    return true;
+  });
+}
+
+/**
+ * Upgrade any unresolved or state-level HubMapResolution using verified INDIAN_CITY_CENTROIDS.
+ */
+export function upgradeIndiaMapResolution(base: HubMapResolution): HubMapResolution {
+  const tierCounts: Record<HubMapTier, number> = {
+    venue: 0,
+    city: 0,
+    "state-hub": 0,
+    "state-capital": 0,
+  };
+  const points: HubMapPoint[] = base.points.map((pt) => {
+    let next = pt;
+    if (pt.tier !== "venue" && !CITY_COORDS[pt.event.city]) {
+      const centroid = lookupIndianCityCentroid(pt.event.city, pt.event.state);
+      if (centroid) {
+        next = { event: pt.event, lat: centroid[0], lng: centroid[1], tier: "city" };
+      }
+    }
+    tierCounts[next.tier] += 1;
+    return next;
+  });
+  const unplotted: HubEvent[] = [];
+  for (const ev of base.unplotted) {
+    const centroid = lookupIndianCityCentroid(ev.city, ev.state);
+    if (centroid) {
+      points.push({ event: ev, lat: centroid[0], lng: centroid[1], tier: "city" });
+      tierCounts.city += 1;
+    } else {
+      unplotted.push(ev);
+    }
+  }
+  return { points, unplotted, tierCounts };
+}
+
+/**
+ * Directory map resolution: starts from resolveHubMapPoints and upgrades any
+ * Indian Tier-2/Tier-3 city not in CITY_COORDS using verified INDIAN_CITY_CENTROIDS.
+ */
+export function resolveDirectoryMapResolution(
+  events: HubEvent[],
+  vocab: HubVocabulary,
+): HubMapResolution {
+  return upgradeIndiaMapResolution(resolveHubMapPoints(events, vocab));
 }
 
 /* ---------- map pin helpers (v1.4.129, pure — the component imports these) ---------- */

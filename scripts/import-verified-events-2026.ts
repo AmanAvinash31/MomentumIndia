@@ -9,7 +9,7 @@
  * INSERT OR REPLACE — deliberately NOT eventsStorage.upsert, because
  * upsert's CONFIRMED-protection would keep an old status instead of the
  * dataset's exact verification_status. The script asserts the dataset is
- * exactly 479 records: 248 CROSS-VERIFIED and 231 CONFIRMED (v1.4.141
+ * exactly 479 records: 243 CROSS-VERIFIED and 236 CONFIRMED (v4.0.12) (v1.4.141
  * re-tag — the rubric requires two independent sources AND an official
  * URL; v1.4.146 federation fold adds 146 rows: 56 CROSS-VERIFIED /
  * 90 CONFIRMED), and prints before/after counts by verification_status so the
@@ -31,7 +31,8 @@
  *   unknown -> TBA. date_status: confirmed -> CONFIRMED, tentative ->
  *   TENTATIVE, TBA -> TBA, "Start date only ..." -> TBA.
  * - event_status: completed -> COMPLETED, upcoming -> UPCOMING,
- *   ongoing -> ONGOING, tba -> UPCOMING with date_status TBA.
+ *   ongoing -> ONGOING, postponed -> POSTPONED, cancelled ->
+ *   CANCELLED (v4.0.5, v-315), tba -> UPCOMING with date_status TBA.
  * - source_urls array -> JSON string.
  * - latitude/longitude null -> 0 (never invented coordinates); count logged.
  *   coordinate_source (v1.4.141): "venue" for the event's own published
@@ -66,8 +67,8 @@ import { sqlite, DB_PATH } from "../server/storage";
 import { ensureEventsSchema, type Event2026Record } from "../server/events-storage";
 
 export const EXPECTED_TOTAL = 479;
-export const EXPECTED_CROSS_VERIFIED = 248;
-export const EXPECTED_CONFIRMED = 231;
+export const EXPECTED_CROSS_VERIFIED = 243; // v4.0.12: 3 downgraded in sets 4-6 (official URL removed/unverified)
+export const EXPECTED_CONFIRMED = 236; // v4.0.12
 
 export interface ImportDefaultsLog {
   defaultedCoordinates: string[];
@@ -158,6 +159,8 @@ export function mapVerifiedEvent(raw: any, log: ImportDefaultsLog): Event2026Rec
   if (eventStatusRaw === "completed") eventStatus = "COMPLETED";
   else if (eventStatusRaw === "ongoing") eventStatus = "ONGOING";
   else if (eventStatusRaw === "upcoming") eventStatus = "UPCOMING";
+  else if (eventStatusRaw === "postponed") eventStatus = "POSTPONED";
+  else if (eventStatusRaw === "cancelled") eventStatus = "CANCELLED";
   else if (eventStatusRaw === "tba") { eventStatus = "UPCOMING"; dateStatus = "TBA"; }
   else throw new Error(`${raw.event_id}: unknown event_status "${raw.event_status}"`);
 
@@ -253,6 +256,7 @@ export function mapVerifiedEvent(raw: any, log: ImportDefaultsLog): Event2026Rec
     national_or_international_significance: raw.national_or_international_significance ?? null,
     data_completeness: completeness,
     last_updated_at: updatedAt,
+    how_to_reach_json: raw.how_to_reach ? JSON.stringify(raw.how_to_reach) : null,
   };
   return record;
 }
@@ -266,7 +270,7 @@ const COLUMNS = [
   "competition_format", "registration_url", "official_event_url", "source_urls",
   "verification_status", "last_verified_at", "event_status", "price_or_registration_fee",
   "registration_deadline", "follow_or_participate", "recurring_event", "expected_participants",
-  "national_or_international_significance", "data_completeness", "last_updated_at",
+  "national_or_international_significance", "data_completeness", "last_updated_at", "how_to_reach_json",
 ];
 
 function countsByVerification(): Record<string, number> {

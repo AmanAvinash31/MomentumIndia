@@ -5,7 +5,9 @@
  *     fold), mapped exactly as the one-time import maps it, run through
  *     the going rule and the shared helpers as of 2026-11-09 (the port's
  *     reference date). These pin the numbers the ported page must show:
- *     32 Participate / 447 Follow, 24 Register links among the 32,
+ *     9 Participate / 470 Follow, 7 Register links among the 9
+ *     (v4.0.12: Batch 2 sets 4–6 profiles + seed corrections leave
+ *     only 9 profile-open entries at the reference date),
  *     the live-status split,
  *     Next 3, On now, the week strip, the KPI and Insights totals, and
  *     the curated Follow / Participate showcase.
@@ -399,38 +401,40 @@ describe("real dataset as of 2026-11-09 (the port's reference date)", () => {
     events = buildDirectoryEvents();
   });
 
-  it("is the 479 verified events: 248 CROSS-VERIFIED / 231 CONFIRMED (v1.4.141 re-tag + v1.4.146 fold)", () => {
+  it("is the 479 verified events: 243 CROSS-VERIFIED / 236 CONFIRMED (v4.0.12)", () => {
     expect(events).toHaveLength(479);
-    expect(events.filter((e) => e.verification_status === "CROSS-VERIFIED")).toHaveLength(248);
-    expect(events.filter((e) => e.verification_status === "CONFIRMED")).toHaveLength(231);
+    expect(events.filter((e) => e.verification_status === "CROSS-VERIFIED")).toHaveLength(243); // v4.0.12 downgrades
+    expect(events.filter((e) => e.verification_status === "CONFIRMED")).toHaveLength(236); // v4.0.12
   });
 
-  it("lanes agree with the site: 32 Participate / 447 Follow", () => {
-    expect(events.filter((e) => e.lane === "participate")).toHaveLength(32);
-    expect(events.filter((e) => e.lane === "follow")).toHaveLength(447);
-    expect(events.filter((e) => e.going_allowed)).toHaveLength(32);
+  it("lanes agree with the site: 9 Participate / 470 Follow (v4.0.12 profile gating)", () => {
+    // v4.0.5: v-315 (postponed), v-319 and v-321 (researched profiles:
+    // team-only entry) leave the open set at the reference date.
+    // v4.0.7: Batch 1 sets 2-4 profiles gate four more (incl. v-299,
+    // v-301, v-304: federation/state-association entry only).
+    expect(events.filter((e) => e.lane === "participate")).toHaveLength(9); // v4.0.12 sets 4–6 profile gating + seed corrections; all 9 open are profile_open
+    expect(events.filter((e) => e.lane === "follow")).toHaveLength(470); // v4.0.12
+    expect(events.filter((e) => e.going_allowed)).toHaveLength(9); // v4.0.12
   });
 
-  it("24 of the 32 open entries have a verified Register link; the other 8 show no Register button", () => {
+  it("7 of the 9 open entries have a verified Register link; the other 2 show no Register button (v4.0.12)", () => {
     const open = events.filter((e) => e.going_allowed);
-    expect(open.filter((e) => e.register_url)).toHaveLength(24);
+    expect(open.filter((e) => e.register_url)).toHaveLength(7); // v4.0.12
+    // v4.0.5: v-321 leaves the open set (profile: team entry only).
+    // v4.0.7: v-299 leaves too (Batch 1 profile: state/UT/forces only).
     expect(open.filter((e) => !e.register_url).map((e) => e.event_id).sort()).toEqual([
-      "v-299",
-      "v-300",
-      "v-305",
       "v-306",
-      "v-309",
       "v-310",
-      "v-311",
-      "v-321",
     ]);
     expect(registerUrlFor(events.find((e) => e.event_id === "v-263")!)).toBe("https://sportifiindia.com/events/chm-2026");
     expect(registerUrlFor(events.find((e) => e.event_id === "v-275")!)).toBe("https://hyrox.co.in/event/hyrox-gujarat/");
   });
 
-  it("live-status split is 384 completed / 92 upcoming / 2 on now / 1 TBA", () => {
+  it("live-status split is 373 completed / 98 upcoming / 4 on now / 2 TBA / 2 postponed (v4.0.12)", () => {
     const k = kpiNumbers(events, TODAY);
-    expect(k).toMatchObject({ total: 479, completed: 384, upcoming: 92, ongoing: 2, tba: 1, stillToCome: 94, canEnter: 204, nOpen: 32 });
+    // v4.0.5: v-315 postponed (no KPI bucket), v-298 February 2027
+    // month-window TBA; canEnter drops with v-315 both -> follow.
+    expect(k).toMatchObject({ total: 479, completed: 373, upcoming: 98, ongoing: 4, tba: 2, stillToCome: 102, canEnter: 179, nOpen: 9 }); // v4.0.12: v-234 ongoing at reference date, sets 4–6 gating; canEnter = both 113 + participate 66
   });
 
   it("Next 3, On now and the week strip match the dashboard", () => {
@@ -438,12 +442,12 @@ describe("real dataset as of 2026-11-09 (the port's reference date)", () => {
     // v1.4.146: v-402 (Aerobic Gymnastics Nationals, Jaipur, 12 Nov) joins the 12 Nov group and its name ("All Age Groups…") sorts before
     // v-255 ("Asian…"), so the Next 3 is v-253, v-402, v-255 and v-254 drops to 4th.
     expect(next3Events(events, TODAY).map((e) => e.event_id)).toEqual(["v-253", "v-402", "v-255"]);
-    expect(onNowEvents(events, TODAY).map((e) => e.event_id)).toEqual(["v-243", "v-253"]);
-    expect(weekEvents(events, TODAY)).toHaveLength(16);
+    expect(onNowEvents(events, TODAY).map((e) => e.event_id)).toEqual(["v-234", "v-243", "v-251", "v-253"]); // v4.0.12: v-234 (22 Oct 2026–3 Feb 2027) ongoing; v-251 final 9 Nov
+    expect(weekEvents(events, TODAY)).toHaveLength(16); // v4.0.12: v-234 joins, v-256/v-260 corrected out of the week window
   });
 
-  it("women's lane is 63 events; the category grid is 82 sports across 52 categories, Cricket first at 26", () => {
-    expect(womenEvents(events)).toHaveLength(63);
+  it("women's lane is 64 events (v4.0.12); the category grid is 82 sports across 52 categories, Cricket first at 26", () => {
+    expect(womenEvents(events)).toHaveLength(64); // v4.0.12
     const g = categoryGroups(events);
     expect(g.totalSports).toBe(82);
     expect(g.totalCategories).toBe(52);
@@ -457,14 +461,16 @@ describe("real dataset as of 2026-11-09 (the port's reference date)", () => {
     expect(g.all.reduce((s, c) => s + c.count, 0)).toBe(479);
   });
 
-  it("Insights reconciles: monthly 473 (5 pre-2026 + 1 no fixed start), state 475 (4 nationwide), heatmap 474", () => {
+  it("Insights reconciles: monthly 471 (5 pre-2026 + 3 no fixed start), state 468 (11 nationwide), heatmap 466 (v4.0.12)", () => {
     const n = insightsNumbers(events);
-    expect(n.monthlyTotal).toBe(473);
+    // v4.0.5: v-315 (postponed, no dates, no state) and v-298
+    // (February 2027 month window) leave the fixed-start monthly set.
+    expect(n.monthlyTotal).toBe(471);
     expect(n.pre2026Starts).toBe(5);
-    expect(n.noFixedStart).toBe(1);
-    expect(n.nationwide).toBe(4);
-    expect(n.stateTotal).toBe(475);
-    expect(n.heatmapTotal).toBe(474);
+    expect(n.noFixedStart).toBe(3);
+    expect(n.nationwide).toBe(11); // v4.0.12 seed corrections (incl. v-188/v-206/v-224 state null → Multiple)
+    expect(n.stateTotal).toBe(468); // v4.0.12: 479 − 11 nationwide
+    expect(n.heatmapTotal).toBe(466); // v4.0.12: state total − 2 no-fixed-start with a state
   });
 
   it("the curated Follow list and the Participate showcase resolve to real events", () => {
@@ -474,24 +480,31 @@ describe("real dataset as of 2026-11-09 (the port's reference date)", () => {
     expect(FOLLOW_ARCHIVE_IDS).toHaveLength(8);
     expect(FOLLOW_ARCHIVE_IDS.every((id) => byId.has(id))).toBe(true);
     const s = participateShowcase(events, TODAY);
-    expect(s.open.map((e) => e.event_id)).toEqual(["v-263", "v-264", "v-269", "v-404"]);
-    expect(s.closed.map((e) => e.event_id)).toEqual(["v-253", "v-402", "v-259", "v-398"]);
+    expect(s.open.map((e) => e.event_id)).toEqual(["v-515", "v-306", "v-310", "v-314"]); // v4.0.12: v-263/v-264 completed seed records, profile-gated out of open
+    expect(s.closed.map((e) => e.event_id)).toEqual(["v-253", "v-259", "v-263", "v-264"]); // v4.0.12
     expect(s.notAnnounced.map((e) => e.event_id)).toEqual(["v-265"]);
-    expect(s.openTotal).toBe(32);
-    expect(s.closedTotal).toBe(17);
+    // v4.0.5 profile gating: open 28 -> 25, closed showcase 21 -> 23.
+    // v4.0.7 Batch 1 gating: open 25 -> 21.
+    expect(s.openTotal).toBe(7); // v4.0.12: 9 going-open minus v-006 (follow lane) and v-034 (live-completed)
+    expect(s.closedTotal).toBe(34); // v4.0.12
   });
 
-  it("Kaveri is closed and the two chess championships are open to their 22 Nov cutoff", () => {
+  it("Kaveri is closed and the two chess championships are not going-eligible (v4.0.12)", () => {
     const byId = new Map(events.map((e) => [e.event_id, e]));
     expect(byId.get("v-270")!.going_allowed).toBe(false);
-    expect(byId.get("v-270")!.going_reason).toBe("override_closed");
-    expect(byId.get("v-288")!.going_allowed).toBe(true);
-    expect(byId.get("v-289")!.going_allowed).toBe(true);
+    expect(byId.get("v-270")!.going_reason).toBe("completed"); // v4.0.12: stored COMPLETED seed record (profile also closed; completed check precedes profile_closed)
+    expect(byId.get("v-288")!.going_allowed).toBe(false); // v4.0.12: follow lane + completed seed record; profile: state-association entry only
+    expect(byId.get("v-288")!.going_reason).toBe("not_participate"); // v4.0.12
+    expect(byId.get("v-289")!.going_allowed).toBe(false); // v4.0.12
+    expect(byId.get("v-289")!.going_reason).toBe("not_participate"); // v4.0.12
   });
 
-  it("the map plots 413 of 479 (6 with no city + v-280 in Pimpri Chinchwad, which has no coordinates)", () => {
-    expect(plottedCount(events, CITY_COORDINATES)).toBe(413);
-    expect(events.filter((e) => !e.city || e.city === "Multiple" || e.city === "TBC")).toHaveLength(6);
+  it("the map plots 403 of 479 (v4.0.12 seed corrections)", () => {
+    // v4.0.5: postponed v-315 has no city (Patna removed), so it
+    // leaves the plotted set; Alwar/Kokamthan have no shipped
+    // coordinates and resolve only via existing fallbacks.
+    expect(plottedCount(events, CITY_COORDINATES)).toBe(403); // v4.0.12
+    expect(events.filter((e) => !e.city || e.city === "Multiple" || e.city === "TBC")).toHaveLength(12); // v4.0.12: incl. v-188/v-206/v-224 city Multiple
     // v-307 (Visakhapatnam, Andhra Pradesh — its state was corrected from Delhi on 9 Nov 2026) resolves to the city pin.
     expect(resolveEventCoords(events.find((e) => e.event_id === "v-307")!, CITY_COORDINATES)).toEqual({
       lat: 17.6935526,
@@ -507,12 +520,12 @@ describe("follow showcase rolls with the date (the preview's majorsSplit + featu
     archive: s.archive.map((e) => e.event_id),
   });
 
-  it("2026-11-09: Syed Modi featured, Chennai Open already in the archive", () => {
+  it("2026-11-09: Syed Modi featured, Chennai Open on its final day (v4.0.9 end-date correction)", () => {
     const s = followShowcase(buildDirectoryEvents("2026-11-09"), "2026-11-09");
     expect(ids(s)).toEqual({
       featured: "v-272",
-      compact: ["v-243", "v-254", "v-314"],
-      archive: ["v-006", "v-015", "v-020", "v-028", "v-053", "v-057", "v-058", "v-061", "v-251"],
+      compact: ["v-251", "v-243", "v-254", "v-314", "v-006", "v-015", "v-020"], // v4.0.10 rolled majors
+      archive: ["v-028", "v-053", "v-057", "v-058", "v-061"],
     });
   });
 
@@ -520,8 +533,8 @@ describe("follow showcase rolls with the date (the preview's majorsSplit + featu
     const s = followShowcase(buildDirectoryEvents("2026-11-15"), "2026-11-15");
     expect(ids(s)).toEqual({
       featured: "v-272",
-      compact: ["v-254", "v-243", "v-314"],
-      archive: ["v-006", "v-015", "v-020", "v-028", "v-053", "v-057", "v-058", "v-061", "v-251"],
+      compact: ["v-254", "v-243", "v-314", "v-006", "v-015", "v-020"], // v4.0.10
+      archive: ["v-028", "v-053", "v-057", "v-058", "v-061", "v-251"],
     });
   });
 
@@ -529,17 +542,17 @@ describe("follow showcase rolls with the date (the preview's majorsSplit + featu
     const s = followShowcase(buildDirectoryEvents("2026-11-30"), "2026-11-30");
     expect(ids(s)).toEqual({
       featured: "v-314",
-      compact: [],
-      archive: ["v-006", "v-015", "v-020", "v-028", "v-053", "v-057", "v-058", "v-061", "v-243", "v-251", "v-254", "v-272"],
+      compact: ["v-006", "v-015", "v-020"], // v4.0.10 rolled majors
+      archive: ["v-028", "v-053", "v-057", "v-058", "v-061", "v-243", "v-251", "v-254", "v-272"],
     });
   });
 
-  it("2026-12-21: no major live — featured null, all 13 in the archive", () => {
+  it("2026-12-21: Chennai GM Open featured (v4.0.10 roll-forward), 10 in the archive", () => {
     const s = followShowcase(buildDirectoryEvents("2026-12-21"), "2026-12-21");
     expect(ids(s)).toEqual({
-      featured: null,
-      compact: [],
-      archive: ["v-006", "v-015", "v-020", "v-028", "v-053", "v-057", "v-058", "v-061", "v-243", "v-251", "v-254", "v-272", "v-314"],
+      featured: "v-006", // v4.0.10: rolled to 2-9 Jan 2027
+      compact: ["v-015", "v-020"],
+      archive: ["v-028", "v-053", "v-057", "v-058", "v-061", "v-243", "v-251", "v-254", "v-272", "v-314"],
     });
   });
 });
@@ -571,21 +584,24 @@ describe("On-now pagination + registration deadlines (2026-11-14)", () => {
     events = buildDirectoryEvents("2026-11-14");
   });
 
-  it("On now is 12 events, paginated 4 per page in start-date then name order", () => {
+  it("On now is 11 events, paginated 4 per page in start-date then name order (v4.0.12)", () => {
     const onNow = onNowEvents(events, "2026-11-14");
+    // v4.0.12: v-234 ongoing joins; v-256 (11–13 Dec) and v-260
+    // (27 Jan 2027) corrected out of the 14 Nov on-now set.
     expect(onNow.map((e) => e.event_id)).toEqual([
-      "v-243", "v-253", "v-402", "v-255",
-      "v-254", "v-256", "v-257", "v-258",
-      "v-261", "v-259", "v-262", "v-260",
+      "v-234", "v-243", "v-253", "v-402",
+      "v-255", "v-254", "v-257", "v-258",
+      "v-261", "v-259", "v-262",
     ]);
-    expect(paginate(onNow, 1, ON_NOW_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-243", "v-253", "v-402", "v-255"]);
-    expect(paginate(onNow, 2, ON_NOW_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-254", "v-256", "v-257", "v-258"]);
-    expect(paginate(onNow, 3, ON_NOW_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-261", "v-259", "v-262", "v-260"]);
+    expect(paginate(onNow, 1, ON_NOW_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-234", "v-243", "v-253", "v-402"]);
+    expect(paginate(onNow, 2, ON_NOW_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-255", "v-254", "v-257", "v-258"]);
+    expect(paginate(onNow, 3, ON_NOW_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-261", "v-259", "v-262"]);
   });
 
-  it("closing soon is the 4 entries whose effective deadline is in the next 8 days, soonest first", () => {
+  it("closing soon is the 1 entry whose effective deadline is in the next 8 days, soonest first (v4.0.12)", () => {
     const closing = closingSoonEntries(events, "2026-11-14");
-    expect(closing.map((e) => e.event_id)).toEqual(["v-304", "v-310", "v-288", "v-289"]);
+    // v4.0.7: v-304 leaves (profile: State/UT teams only, entries closed).
+    expect(closing.map((e) => e.event_id)).toEqual(["v-310"]); // v4.0.11: chess nationals profile-gated out
     expect(CLOSING_SOON_WINDOW_DAYS).toBe(8);
     // The two chess nationals use the override-corrected 22 Nov deadline,
     // not the dataset's null / 15 Nov early-bird date.
@@ -601,51 +617,44 @@ describe("On-now pagination + registration deadlines (2026-11-14)", () => {
     expect(daysUntilDeadline("2026-11-14", "2026-11-14")).toBe(0);
   });
 
-  it("the November 2026 deadline calendar is 21 Nov = 1, 22 Nov = 3, 27 Nov = 1; 21 of the 32 have no deadline", () => {
+  it("the November 2026 deadline calendar is 22 Nov = 1, 27 Nov = 1; 4 of the 9 have no deadline (v4.0.12)", () => {
     const grid = deadlineMonthGrid(events, "2026-11-14");
     expect(grid).toMatchObject({ year: 2026, month: 11, monthName: "November", daysInMonth: 30, firstWeekday: 0 });
-    expect(grid.byDay.get(21)!.map((e) => e.event_id)).toEqual(["v-304"]);
-    expect(grid.byDay.get(22)!.map((e) => e.event_id).sort()).toEqual(["v-288", "v-289", "v-310"]);
+    expect(grid.byDay.get(21)).toBeUndefined(); // v4.0.7: v-304 profile-gated out
+    expect(grid.byDay.get(22)!.map((e) => e.event_id).sort()).toEqual(["v-310"]); // v4.0.11
     expect(grid.byDay.get(27)!.map((e) => e.event_id)).toEqual(["v-314"]);
-    expect(grid.openTotal).toBe(32);
-    expect(grid.noDeadlineCount).toBe(21);
+    expect(grid.openTotal).toBe(9); // v4.0.12
+    expect(grid.noDeadlineCount).toBe(4); // v4.0.12
   });
 
-  it("This Week is 20 events on 14 Nov, paginated 4 per page in start-date then name order", () => {
+  it("This Week is 19 events on 14 Nov, paginated 4 per page in start-date then name order (v4.0.12)", () => {
     const weekList = weekEvents(events, "2026-11-14");
-    expect(weekList).toHaveLength(20);
-    expect(paginate(weekList, 1, WEEK_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-243", "v-253", "v-402", "v-255"]);
-    expect(paginate(weekList, 2, WEEK_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-254", "v-256", "v-257", "v-258"]);
-    expect(paginate(weekList, 3, WEEK_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-261", "v-259", "v-262", "v-260"]);
-    expect(paginate(weekList, 4, WEEK_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-263", "v-264", "v-398", "v-265"]);
+    expect(weekList).toHaveLength(19); // v4.0.12: v-234 joins; v-256/v-260 corrected out
+    expect(paginate(weekList, 1, WEEK_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-234", "v-243", "v-253", "v-402"]);
+    expect(paginate(weekList, 2, WEEK_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-255", "v-254", "v-257", "v-258"]);
+    expect(paginate(weekList, 3, WEEK_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-261", "v-259", "v-262", "v-263"]);
+    expect(paginate(weekList, 4, WEEK_PAGE_SIZE).items.map((e) => e.event_id)).toEqual(["v-264", "v-398", "v-265", "v-266"]);
     const p5 = paginate(weekList, 5, WEEK_PAGE_SIZE);
-    expect(p5).toMatchObject({ page: 5, totalPages: 5, total: 20, hasPrev: true, hasNext: false });
-    expect(p5.items.map((e) => e.event_id)).toEqual(["v-266", "v-403", "v-267", "v-332"]);
+    expect(p5).toMatchObject({ page: 5, totalPages: 5, total: 19, hasPrev: true, hasNext: false });
+    expect(p5.items.map((e) => e.event_id)).toEqual(["v-403", "v-267", "v-332"]);
   });
 
-  it("current-month deadlines are the 5 November rows, deadline then name; 21 of the 32 have no deadline", () => {
+  it("current-month deadlines are the 2 November rows, deadline then name; 4 of the 9 have no deadline (v4.0.12)", () => {
     const d = currentMonthDeadlines(events, "2026-11-14");
-    expect(d).toMatchObject({ year: 2026, month: 11, monthName: "November", openTotal: 32, noDeadlineCount: 21 });
+    expect(d).toMatchObject({ year: 2026, month: 11, monthName: "November", openTotal: 9, noDeadlineCount: 4 }); // v4.0.12
     expect(d.rows.map((r) => [r.day, r.event.event_id])).toEqual([
-      [21, "v-304"],
       [22, "v-310"],
-      [22, "v-288"],
-      [22, "v-289"],
       [27, "v-314"],
-    ]);
+    ]); // v4.0.11: chess nationals profile-gated out
     // 22 Nov sorts by name: "4th Mr Tripura…" before the two National Chess championships.
     expect(d.rows.map((r) => r.date)).toEqual([
-      "2026-11-21",
-      "2026-11-22",
-      "2026-11-22",
       "2026-11-22",
       "2026-11-27",
-    ]);
+    ]); // v4.0.11
     // Mr Tripura has no Register link; the chess nationals and Tata Steel do.
-    expect(registerUrlFor(d.rows[1].event)).toBeNull();
-    expect(registerUrlFor(d.rows[2].event)).toBe("https://prs.aicf.in/entry");
-    expect(registerUrlFor(d.rows[4].event)).toBe("https://tatasteelworld25k.procam.in/");
-  });
+    expect(registerUrlFor(d.rows[0].event)).toBeNull(); // v4.0.7: v-304 row gone, indices shift
+    expect(registerUrlFor(d.rows[1].event)).toBe("https://tatasteelworld25k.procam.in/"); // v4.0.11 rows shift
+      });
 });
 
 describe("listVerified (the directory's DB source)", () => {

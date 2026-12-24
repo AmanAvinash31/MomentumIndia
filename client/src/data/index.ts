@@ -15,7 +15,8 @@ export const isPlayed = (e: Edition) => !e.dnp && !e.upcoming;
 export const IMG = {
   hero: "/img/hero-javelin.webp", hockey: "/img/hockey.webp", boxing: "/img/boxing.webp", weightlifting: "/img/weightlifting.webp",
   wrestling: "/img/wrestling.webp", shooting: "/img/shooting.webp", relay: "/img/relay.webp", cricket: "/img/cricket.webp",
-  archery: "/img/archery.webp", stadium: "/img/stadium.webp", badminton: "/img/badminton.webp", crowd: "/img/crowd.webp",
+  archery: "/img/archery.webp", football: "/img/football.webp", stadium: "/img/stadium.webp", badminton: "/img/badminton-rally.webp", crowd: "/img/crowd.webp",
+  tableTennis: "/img/table-tennis.webp", squash: "/img/squash.webp", running: "/img/running.webp", multiSport: "/img/multi-sport.webp",
   hubLA28: "/img/hub-la28.webp", hubGlasgow2026: "/img/hub-glasgow-2026.webp",
   hubAsianGames2026: "/img/hub-asian-games-2026.webp", hubAsianParaGames2026: "/img/hub-asian-para-games-2026.webp",
   // v1.4.7: real photography (Wikimedia Commons) replacing the v1.3.74 branded graphics.
@@ -39,19 +40,24 @@ export const sportImage = (sport: string): string => {
   if (s.includes("box")) return IMG.boxing;
   if (s.includes("weight") || s.includes("powerlift")) return IMG.weightlifting;
   if (s.includes("wrest") || s.includes("judo") || s.includes("kurash") || s.includes("martial") || s.includes("wushu")) return IMG.wrestling;
-  if (s.includes("shoot")) return IMG.shooting;
+  if (s.includes("shoot") || s.includes("rifle") || s.includes("pistol")) return IMG.shooting;
   if (s.includes("cricket")) return IMG.cricket;
-  if (s.includes("football")) return IMG.stadium;
+  if (s.includes("football") || s.includes("soccer")) return IMG.football;
   if (s.includes("arch")) return IMG.archery;
-  if (s.includes("badminton") || s.includes("squash") || s.includes("tennis") || s.includes("table")) return IMG.badminton;
+  if (s.includes("table")) return IMG.tableTennis;
+  if (s.includes("squash")) return IMG.squash;
+  if (s.includes("tennis")) return IMG.tennis;
+  if (s.includes("badminton")) return IMG.badminton;
+  if (s.includes("marathon") || s.includes("road run") || s.includes("run") || s.includes("track")) return IMG.marathon;
+  if (s.includes("swim") || s.includes("aquat")) return IMG.swimming;
   if (s.includes("javelin")) return IMG.hero;
   if (s.includes("athlet") || s.includes("steeple") || s.includes("relay")) return IMG.relay;
-  // v1.4.7: gap sports get real photos (Wikimedia Commons) instead of the generic crowd shot.
   if (s.includes("chess")) return IMG.chess;
   if (s.includes("kabaddi")) return IMG.kabaddi;
   if (s.includes("triathlon")) return IMG.triathlon;
   if (s.includes("cycling")) return IMG.cycling;
-  return IMG.crowd;
+  if (s.includes("multi")) return IMG.relay;
+  return IMG.relay;
 };
 
 /* ---------- verified athlete photos (v1.4.82; expanded v1.4.125) ----------
@@ -1314,19 +1320,15 @@ export const articleImage = (a: any): string => {
   if (t.includes("hockey") || t.includes("olympic hockey") || t.includes("asian-champions-trophy") || t.includes("asian champions trophy")) return IMG.hockey;
   if (t.includes("boxing")) return IMG.boxing;
   if (t.includes("mirabai") || t.includes("weightlift")) return IMG.weightlifting;
-  if (t.includes("trap") || t.includes("shooting") || t.includes("bhaker") || t.includes("issf")) return IMG.shooting;
+  if (t.includes("trap") || t.includes("shooting") || t.includes("bhaker") || t.includes("issf") || t.includes("rifle") || t.includes("pistol") || t.includes("shotgun")) return IMG.shooting;
   // Football AFTER shooting: "ifl" is a substring of "rifle", so a rifle
   // story must hit the shooting branch first. The SAFF semi-final story
   // carries no "football" in its slug or title, so match the tournament
   // name itself. The AFC U-17 Asian Cup story likewise carries no
   // "football", so match the confederation abbreviation (checked: no
   // other seeded slug/title contains "afc").
-  if (t.includes("football") || t.includes("iwl") || t.includes("ifl") || t.includes("saff") || t.includes("afc")) return IMG.stadium;
-  // Rugby has no photo in the library (v1.4.11): the U20 women's
-  // bronze story shares the stadium photo — the same fallback the
-  // football stories use — rather than the generic crowd shot.
-  // "rugby" appears in no other seeded slug/title (checked).
-  if (t.includes("rugby")) return IMG.stadium;
+  if (t.includes("football") || t.includes("iwl") || t.includes("ifl") || t.includes("saff") || t.includes("afc") || t.includes("isl") || t.includes("santosh")) return IMG.football;
+  if (t.includes("rugby")) return "/img/rugby.webp";
   // v1.4.18: gender-fitting badminton. The old branch sent every
   // badminton story to the women's photo (P. V. Sindhu), so both Lakshya
   // Sen men's-singles stories carried a female player. Lakshya's own
@@ -1413,7 +1415,9 @@ export const articleImage = (a: any): string => {
   // "sindhu"/"saina" (v1.4.18): a women's badminton story whose slug/title
   // carries the player's name but not the word "badminton" still belongs
   // on the Sindhu photo, not the generic crowd shot.
-  if (t.includes("badminton") || t.includes("sindhu") || t.includes("saina") || t.includes("squash") || t.includes("wtt") || t.includes("thakkar") || t.includes("table-tennis")) return "/img/badminton.webp";
+  if (t.includes("table-tennis") || t.includes("table tennis") || t.includes("wtt") || t.includes("thakkar")) return IMG.tableTennis;
+  if (t.includes("squash")) return IMG.squash;
+  if (t.includes("badminton") || t.includes("sindhu") || t.includes("saina")) return "/img/badminton.webp";
   // Golf (v1.4.7): real photo — Rory McIlroy, Players Championship 2014
   // (Wikimedia Commons, Active Magazine, CC BY). Jasmine Shekar's
   // WPGT win carries no "golf" in its slug or title, so match her name
@@ -1857,7 +1861,12 @@ export const CITY: any = D.CITY;
 export const CAL: [string, string][] = D.CAL;
 export const COMMONWEALTH_ALL: Record<string, string[]> = D.COMMONWEALTH_ALL;
 export const SPORTS: { n: string; gm: string[]; t: string }[] = D.SPORTS;
-export const I18N: Record<string, Record<string, string>> = D.I18N;
+// v1.4.185 §2.8 / B4: the i18n path is dead — the site ships English
+// only (no switcher, document lang hardcoded "en"). Only the English
+// table is exported now; the hi/gu tables still sit inert in
+// content.json (shared dataset, not a code path — removing them is a
+// content edit for a later patch, not a behaviour change).
+export const I18N_EN: Record<string, string> = D.I18N.en;
 
 export const COUNTDOWNS = [
   { t: "Asian Para Games", where: "Aichi-Nagoya, Japan", d: "18 to 24 October 2026", at: "2026-10-18T00:00:00+09:00", img: IMG.relay },
@@ -1873,13 +1882,8 @@ export const TICKER = [
   ["National Sports Portal", "Real-time sports wire dispatches and daily results tracking"],
 ] as const;
 
-// Displayed "last updated" date and the sitemap lastmod for static pages.
-// script/build.ts sets VITE_BUILD_DATE to the build day (UTC) on every
-// production build, so this can never again go stale the way the old
-// hardcoded "17 October 2026" did. The fallback is only for local dev
-// builds run without script/build.ts. News articles keep their own dates
-// in sitemapEntries(); this value is not used for them.
-export const UPDATED = (import.meta.env.VITE_BUILD_DATE as string | undefined)?.trim() || "1 November 2026";
+// Display date only. Never use deployment time as a content revision.
+export const UPDATED = (import.meta.env?.VITE_BUILD_DATE as string | undefined)?.trim() || "1 November 2026";
 
 export const DAY_NOTES: Record<string, string> = {
   D1: "Opening ceremony in Nagoya.", D2: "India's first two medals: silvers in shooting.", D3: "MMA debut brings India's first bronze in the sport.",

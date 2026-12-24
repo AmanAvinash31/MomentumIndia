@@ -47,7 +47,7 @@ import {
   recentNewsItems,
   type NewsSitemapItem,
 } from "@/lib/seo";
-import { buildNewsSitemapXml, rosterSitemapEntries } from "../../server/seo";
+import { buildNewsSitemapXml, rosterSitemapEntries, collectSitemapEntries } from "../../server/seo";
 
 const ROOT = path.resolve(__dirname, "../..");
 const NOTES = () => fs.readFileSync(path.resolve(ROOT, "PATCH_NOTES.md"), "utf8");
@@ -94,11 +94,15 @@ describe("v1.4.174 — sitemapLastmod passes valid values through, falls back on
     expect(sitemapLastmod("2026-12-03 11:40:00", FALLBACK)).toBe("2026-12-03");
   });
 
-  it("falls back on wrong shapes, impossible dates and non-strings", () => {
+  it("falls back on wrong shapes, impossible dates, pre-2020 dates, future dates and non-strings", () => {
     expect(sitemapLastmod("Dec 3, 2026", FALLBACK)).toBe(FALLBACK);
     expect(sitemapLastmod("03/12/2026", FALLBACK)).toBe(FALLBACK);
     expect(sitemapLastmod("2026-13-01", FALLBACK)).toBe(FALLBACK);
     expect(sitemapLastmod("2026-02-30", FALLBACK)).toBe(FALLBACK);
+    expect(sitemapLastmod("1924-12-31", FALLBACK)).toBe(FALLBACK);
+    expect(sitemapLastmod("1968-12-31", FALLBACK)).toBe(FALLBACK);
+    expect(sitemapLastmod("2019-12-31", FALLBACK)).toBe(FALLBACK);
+    expect(sitemapLastmod("2099-01-01", FALLBACK)).toBe(FALLBACK);
     expect(sitemapLastmod(null, FALLBACK)).toBe(FALLBACK);
     expect(sitemapLastmod(undefined, FALLBACK)).toBe(FALLBACK);
     expect(sitemapLastmod(1762387200, FALLBACK)).toBe(FALLBACK);
@@ -142,22 +146,30 @@ describe("v1.4.174 — the news sitemap drops impossible dates instead of crashi
 
 describe("v1.4.174 — the shipped sitemap entries all carry real dates", () => {
   it("every sitemapEntries() lastmod is a real YYYY-MM-DD date", () => {
-    // Base entries only: static routes + 129 content.json articles +
+    // Base entries only: static routes + 192 content.json articles +
     // the on-site PEOPLE profiles (the 3,497 merged roster pages come
     // from rosterSitemapEntries(), tested below).
     const entries = sitemapEntries();
     expect(entries.length).toBeGreaterThan(250);
-    // 129 content.json articles + the 2 BLOGS (kind "analysis") that
-    // the data module folds into ARTICLES.
-    expect(entries.filter((e) => e.path.startsWith("/news/")).length).toBe(131);
+    // 193 content.json articles + the 2 BLOGS (kind "analysis") that
+    // the data module folds into ARTICLES. // v1.4.190: +43 Desk stories (6–8 Dec). // v1.4.196: +20 Desk stories (9 Dec). // v1.4.202: +1 Desk story (11 Dec).
+    expect(entries.filter((e) => e.path.startsWith("/news/")).length).toBe(224); // v4.0.11: +29 baked
     const bad = entries.filter((e) => !isRealDateString(e.lastmod));
     expect(bad).toEqual([]);
   });
 
-  it("every rosterSitemapEntries() lastmod is a real YYYY-MM-DD date", () => {
+  it("every rosterSitemapEntries() lastmod is a real YYYY-MM-DD date >= 2020-01-01", () => {
     const entries = rosterSitemapEntries("2026-12-04");
     expect(entries.length).toBeGreaterThan(3000);
-    const bad = entries.filter((e) => !isRealDateString(e.lastmod));
+    const bad = entries.filter((e) => !isRealDateString(e.lastmod) || e.lastmod < "2020-01-01");
+    expect(bad).toEqual([]);
+  });
+
+  it("collectSitemapEntries() emits zero entries earlier than 2020-01-01 or in the future", () => {
+    const { core, athletes, todayIso } = collectSitemapEntries();
+    const all = [...core, ...athletes];
+    expect(all.length).toBeGreaterThan(3500);
+    const bad = all.filter((e) => !isRealDateString(e.lastmod) || e.lastmod < "2020-01-01" || e.lastmod > todayIso);
     expect(bad).toEqual([]);
   });
 });

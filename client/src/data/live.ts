@@ -68,7 +68,7 @@ export const WATCH: Watch[] = [
   { comp: "Pro Kabaddi League Season 13", when: "Dates not yet announced", tv: "Star Sports for Season 12", stream: "JioHotstar for Season 12", status: "tbc", src: LSRC.pklStatus, href: "/leagues", lastVerified: "2026-10-08" },
   { comp: "Hockey India League 2027", when: "January 2027", tv: "Sony Sports Ten 1 and Ten 3 in 2026; 2027 to be confirmed", stream: "Waves and the HIL YouTube channel in 2026", free: "DD Sports in 2026", status: "tbc", src: LSRC.hilTv, href: "/leagues", lastVerified: "2026-10-08" },
   { comp: "LA 2028 Olympics", when: "14 to 30 July 2028", tv: "Indian rights not yet awarded", stream: "The IOC says talks with Indian broadcasters are under way", status: "tbc", src: LSRC.la28Rights, href: "/next-major", lastVerified: "2026-10-08" },
-  { comp: "Asian Games 2026 (replays)", when: "Finished 4 October 2026", tv: "Sony Sports Network", stream: "SonyLIV", free: "DD Sports on DD Free Dish", status: "done", src: LSRC.agTv, href: "/medals/asian-games", lastVerified: "2026-10-08" },
+  { comp: "Asian Games 2026 (replays)", when: "Finished 4 October 2026", tv: "Sony Sports Network", stream: "SonyLIV", free: "DD Sports on DD Free Dish", status: "done", src: LSRC.agTv, href: "/legacy", lastVerified: "2026-10-08" },
 ];
 
 /* ---------- leagues ---------- */

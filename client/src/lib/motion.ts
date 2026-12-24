@@ -143,3 +143,56 @@ export function useFlipList<T extends HTMLElement = HTMLDivElement>(
   }, [signature]);
   return ref;
 }
+
+/** Scroll reveal (v1.4.186 §2/§8/§9): observe every `.mi-reveal`
+ * descendant of the scoped root and add `.mi-in` once it enters the
+ * viewport (the CSS in mi-premium.css does the fade/rise). The root
+ * itself may carry `.mi-reveal` too. Reveals at once when
+ * IntersectionObserver is unavailable or motion is reduced, and a
+ * 1500 ms safety net adds `.mi-in` to everything so content can
+ * never stay hidden if the observer stalls. Pass `deps` when the
+ * revealed content renders after data loads (e.g. the athletes
+ * featured grid) so the scan re-runs once it exists. The Lite
+ * switch is honoured in CSS (html.lite forces .mi-reveal visible),
+ * so Lite visitors never depend on this hook. */
+export function useRevealScope<T extends HTMLElement = HTMLDivElement>(
+  deps: unknown[] = [],
+): RefObject<T> {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const els = Array.from(root.querySelectorAll<HTMLElement>(".mi-reveal"));
+    if (root.classList.contains("mi-reveal")) els.unshift(root);
+    if (els.length === 0) return;
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      prefersReducedMotion()
+    ) {
+      els.forEach((el) => el.classList.add("mi-in"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const en of entries) {
+          if (en.isIntersecting) {
+            (en.target as HTMLElement).classList.add("mi-in");
+            io.unobserve(en.target);
+          }
+        }
+      },
+      { threshold: 0.05, rootMargin: "0px 0px 80px 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    const safety = window.setTimeout(
+      () => els.forEach((el) => el.classList.add("mi-in")),
+      1500,
+    );
+    return () => {
+      io.disconnect();
+      window.clearTimeout(safety);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+  return ref;
+}

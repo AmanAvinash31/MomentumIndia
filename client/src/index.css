@@ -4,9 +4,9 @@
 
 /* LIGHT MODE */
 :root, [data-theme="light"] {
-  --bg: #FBF8F3;
+  --bg: #F5F5F7;
   --surface: #ffffff;
-  --surface-2: #F3EEE6;
+  --surface-2: #EBEBF0;
   --surface-hover: #F3EEE6;
   --text: #0F172A;
   --text-muted: #55607A;
@@ -88,12 +88,12 @@
 }
 
 .dark, [data-theme="dark"] {
-  --bg: #07090e;
-  --surface: #0d111a;
-  --surface-2: #131926;
-  --surface-hover: #182030;
-  --text: #F4F6FB;
-  --text-muted: #A8B1C7;
+  --bg: #0A0F1D;
+  --surface: #0F172A;
+  --surface-2: #162033;
+  --surface-hover: #1E293B;
+  --text: #FFFFFF;
+  --text-muted: #CBD5E1;
   /* --accent (hex) removed here too: shadowed by the HSL --accent below
      in the same block, never reached a consumer. See light block. */
   --accent-small: var(--mi-saffron-text);
@@ -112,29 +112,29 @@
   --elevate-1: rgba(255, 255, 255, 0.03);
   --elevate-2: rgba(255, 255, 255, 0.06);
 
-  --background: 228 33% 4%;
-  --foreground: 227 48% 97%;
-  --border: 0 0% 100% / 0;
-  --card: 220 33% 8%;
-  --card-foreground: 227 48% 97%;
-  --card-border: 0 0% 100% / 0;
-  --sidebar: 228 33% 4%;
-  --sidebar-foreground: 227 48% 97%;
-  --sidebar-border: 0 0% 100% / 0;
+  --background: 224 49% 8%;
+  --foreground: 0 0% 100%;
+  --border: 215 28% 22%;
+  --card: 222 47% 11%;
+  --card-foreground: 0 0% 100%;
+  --card-border: 215 28% 22%;
+  --sidebar: 224 49% 8%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-border: 215 28% 22%;
   --sidebar-primary: 27 100% 58%;
   --sidebar-primary-foreground: 222 47% 11%;
-  --sidebar-accent: 221 33% 11%;
-  --sidebar-accent-foreground: 227 48% 97%;
-  --sidebar-ring: 27 100% 58%;
-  --popover: 220 33% 8%;
-  --popover-foreground: 227 48% 97%;
-  --popover-border: 0 0% 100% / 0;
-  --primary: 27 100% 58%;
-  --primary-foreground: 222 47% 11%;
-  --secondary: 221 33% 11%;
-  --secondary-foreground: 227 48% 97%;
-  --muted: 221 33% 11%;
-  --muted-foreground: 224 23% 72%;
+  --sidebar-accent: 221 33% 14%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-ring: 199 89% 60%;
+  --popover: 222 47% 11%;
+  --popover-foreground: 0 0% 100%;
+  --popover-border: 215 28% 22%;
+  --primary: 24 95% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 221 33% 14%;
+  --secondary-foreground: 210 40% 96%;
+  --muted: 221 33% 14%;
+  --muted-foreground: 213 27% 84%;
   --accent: 221 33% 11%;
   --accent-foreground: 227 48% 97%;
   --destructive: 2 74% 56%;
@@ -311,7 +311,7 @@
   --mi-rose-300: #FDA4AF;
   --mi-alert: #C81E1E;
   /* --- surfaces / text / borders (per theme) --- */
-  --mi-paper: #FBF8F3;
+  --mi-paper: #F5F5F7;
   --mi-surface: #FFFFFF;
   --mi-surface-2: #F3EEE6;
   --mi-card: #FFFFFF;
@@ -368,6 +368,39 @@
   --mi-muted: #A8B1C7;
   --mi-line: #2A3157;
   --mi-line-strong: #3A4370;
+}
+
+/* ============================================================================
+   v1.4.189 §E1 — BRAND TOKENS (CTO/designer review, "current usable identity")
+   Background #FBF8F3 · primary #FF9933 · accent #138808 · text #070A14 ·
+   display Clash Display · body Satoshi · mono JetBrains Mono.
+   These are NEW tokens for components and redesigned surfaces only.
+   They alias the canonical --mi-* values wherever the review's value
+   already exists (--mi-paper #FBF8F3, --mi-saffron #FF9933, --mi-green
+   #138808, --font-sans/--font-serif/--font-mono), so nothing already
+   built moves. ONE divergence, flagged, not silently resolved:
+   the review's text #070A14 is NOT the canonical --mi-ink (#0F172A
+   light / #EEF1FB dark), which the whole site is built on. --mi-ink
+   is deliberately NOT re-pointed — doing so would restyle every page.
+   --mi-brand-text carries the review's #070A14 for new light editorial
+   surfaces only; in dark mode it resolves to the existing dark text so
+   a brand-token component never renders dark-on-dark. The homepage
+   stays dark navy by design, the Games pages stay dark navy, and no
+   existing page reads these tokens — a page that wants the light
+   editorial identity must opt in explicitly (a later worker's call).
+   ========================================================================== */
+:root, [data-theme="light"] {
+  --mi-brand-bg: var(--mi-paper);
+  --mi-brand-primary: var(--mi-saffron);
+  --mi-brand-accent: var(--mi-green);
+  --mi-brand-text: #070A14;
+  --mi-brand-font-display: var(--font-serif);
+  --mi-brand-font-body: var(--font-sans);
+  --mi-brand-font-mono: var(--font-mono);
+}
+.dark, [data-theme="dark"] {
+  --mi-brand-bg: var(--mi-night);
+  --mi-brand-text: #F4F6FB;
 }
 
 @layer base {
@@ -558,9 +591,7 @@
   .cv-auto { content-visibility: auto; contain-intrinsic-size: 600px; }
 }
 
-.ticker-track:hover { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none !important; }
   html { scroll-behavior: auto; }
 }
 
@@ -1436,41 +1467,6 @@ html[data-theme="light"] .mi-section-elevated, html:not(.dark) .mi-section-eleva
 @keyframes mi-svg-pin-drop { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: translateY(0); } }
 .mi-svg-pin { animation: mi-svg-pin-drop .5s cubic-bezier(.3,1.6,.5,1) both; }
 
-/* --- /medals page body class (white-stripe rule): its own dark tone,
- * #0c1226 — never another page's colour. Same four-selector pattern as
- * the Games pages. --- */
-.dark body.medals-page,
-html[data-theme="dark"] body.medals-page,
-html[data-theme="light"] body.medals-page,
-html:not(.dark) body.medals-page {
-  background-color: #0c1226;
-  background-image: none;
-}
-
-/* --- Target 4: Games journey timeline (/medals) --- */
-.gj { position: relative; }
-.gj-track { position: relative; margin-top: 2.5rem; }
-.gj-line { position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: rgba(255,255,255,.14); }
-.gj-line-fill { position: absolute; inset: 0; background: linear-gradient(90deg, #f2b705, #e8590c); transform-origin: left; transform: scaleX(var(--gj-p, 0)); }
-.gj-stops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
-.gj-stop { position: relative; padding-top: 1.75rem; opacity: .35; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease; }
-.gj-stop.on { opacity: 1; transform: translateY(0); }
-.gj-dot { position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: #0c1226; border: 2px solid rgba(255,255,255,.35); }
-.gj-stop.on .gj-dot { background: #f2b705; border-color: #f2b705; }
-.gj-year { display: block; font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: .02em; color: #fff; }
-.gj-games { display: block; margin-top: .15rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #f2b705; }
-.gj-total { display: block; margin-top: .6rem; font-size: 1.05rem; font-weight: 800; color: #fff; }
-.gj-note { display: block; margin-top: .35rem; font-size: .85rem; line-height: 1.45; color: rgba(255,255,255,.72); }
-.gj-stop .mi-bar-grow { margin-top: .6rem; }
-.gj-next { display: inline-block; margin-top: .6rem; border: 1px dashed rgba(255,255,255,.4); border-radius: 999px; padding: .3rem .8rem; font-size: .8rem; font-weight: 700; color: #fff; }
-@media (max-width: 767px) {
-  .gj-stops { grid-template-columns: 1fr; gap: 2rem; }
-  .gj-line { left: 7px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
-  .gj-line-fill { transform-origin: top; transform: scaleY(var(--gj-p, 0)); }
-  .gj-stop { padding-top: 0; padding-left: 2rem; }
-  .gj-dot { top: 2px; }
-}
-
 /* --- v1.4.175 explicit reduced-motion rules (the v1.4.172 catch-all
  * above already zeroes every animation/transition; these make the
  * intent explicit and keep the ticker at its start position. --- */
@@ -1478,6 +1474,41 @@ html:not(.dark) body.medals-page {
   .mi-ticker-track, .mi-pin-drop, .mi-svg-pin { animation: none; }
   .mi-gleam::after { display: none; }
   .mi-tilt { transform: none; }
-  .gj-line-fill { transform: none; }
-  .gj-stop { opacity: 1; transform: none; }
+}
+
+/* Apple Light Mode Polish */
+html[data-theme="light"], html:not(.dark) {
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-2: #F0F0F5;
+  --mi-paper: #F5F5F7;
+  --mi-card: #FFFFFF;
+  --mi-ink: #1D1D1F;
+  --mi-muted: #6E6E73;
+  --text: #1D1D1F;
+  --text-muted: #6E6E73;
+}
+html[data-theme="light"] body, html:not(.dark) body {
+  background-color: #F5F5F7 !important;
+  color: #1D1D1F !important;
+}
+
+/* Apple Keynote Scroll Choreography */
+.apple-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.apple-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .apple-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

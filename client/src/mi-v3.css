@@ -1,0 +1,183 @@
+/*
+ * MOMENTUM INDIA V3.0 — editorial quality layer
+ * Uses the canonical --mi-* tokens from index.css. This layer is intentionally
+ * additive: existing routes, data contracts, page modules and interactions remain intact.
+ */
+:root {
+  --mi-v3-radius: 20px;
+  --mi-v3-radius-sm: 13px;
+  --mi-v3-shadow: 0 18px 48px rgba(8, 19, 43, .10);
+  --mi-v3-shadow-hover: 0 24px 58px rgba(8, 19, 43, .16);
+  --mi-v3-content: 1320px;
+}
+
+html { scroll-behavior: smooth; }
+body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--mi-saffron-ui); color: var(--mi-ink-on-accent); }
+:focus-visible { outline: 3px solid var(--mi-saffron-ui) !important; outline-offset: 3px; }
+
+/* Shared site shell: quieter, tighter, more editorial. */
+.site.mi-site-v18 {
+  background: color-mix(in srgb, var(--mi-navy) 94%, transparent);
+  border-bottom: 1px solid rgba(255,255,255,.11);
+  box-shadow: 0 8px 30px rgba(4, 10, 25, .16);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.site.mi-site-v18 .header-in { min-height: 74px; }
+.site.mi-site-v18 .brand { transition: transform .22s ease, opacity .22s ease; }
+.site.mi-site-v18 .brand:hover { transform: translateY(-1px); }
+.site.mi-site-v18 .primary > a,
+.site.mi-site-v18 .primary > .nav-drop > summary {
+  border-radius: 999px;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.site.mi-site-v18 .primary > a:hover,
+.site.mi-site-v18 .primary > .nav-drop > summary:hover { transform: translateY(-1px); }
+.site.mi-site-v18 .primary > a.is-active,
+.site.mi-site-v18 .primary > .nav-drop.is-active > summary {
+  background: rgba(255,255,255,.11);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.site.mi-site-v18 .drop-panel {
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 18px;
+  box-shadow: 0 22px 60px rgba(0,0,0,.28);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.site.mi-site-v18 .drop-panel a { border-radius: 11px; }
+
+/* Shared content rhythm. */
+.mi-page-in { min-height: 60vh; }
+.mi-page-in h1 { letter-spacing: -.045em; text-wrap: balance; }
+.mi-page-in h2 { letter-spacing: -.035em; text-wrap: balance; }
+.mi-page-in p { text-wrap: pretty; }
+.mi-page-in :where(button, a, input, select, textarea) { -webkit-tap-highlight-color: transparent; }
+.mi-page-in :where(a, button) { transition-timing-function: cubic-bezier(.2,.75,.25,1); }
+.mi-page-in :where(button, a[role="button"]) { touch-action: manipulation; }
+
+/* Homepage: protect its existing F1-inspired editorial layout while sharpening hierarchy. */
+.mi-home-v20 .f1-wrap { max-width: var(--mi-v3-content); }
+.mi-home-v20 .mi-reveal { content-visibility: auto; contain-intrinsic-size: 1px 520px; }
+.mi-home-v20 .f1-hero,
+.mi-home-v20 .hero-main,
+.mi-home-v20 .hero-panel { isolation: isolate; }
+.mi-home-v20 :where(.f1-card, .mi-home-card, .story-card, .feat-card, .strip-cell) {
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+.mi-home-v20 :where(.f1-card, .mi-home-card, .story-card, .feat-card):hover {
+  transform: translateY(-3px);
+  box-shadow: var(--mi-v3-shadow-hover);
+}
+.mi-home-v20 :where(a, button):focus-visible { outline-offset: 4px; }
+
+/* Athlete directory: bring the directory to the front, not the explanatory copy. */
+[data-mi-route="/athletes"] .mi-wrap { max-width: 1360px; }
+[data-mi-route="/athletes"] .mi-wrap > h1 { max-width: 900px; font-size: clamp(2.8rem, 6vw, 5.7rem); line-height: .94; }
+[data-mi-route="/athletes"] .mi-wrap > p:first-of-type { max-width: 760px; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.55; }
+[data-mi-route="/athletes"] [data-testid="athletes-glance"] {
+  margin-top: 2.2rem; padding: 1.6rem 0;
+  border-top: 1px solid var(--mi-line); border-bottom: 1px solid var(--mi-line);
+}
+[data-mi-route="/athletes"] [data-testid="athletes-glance"] > * { padding: .25rem 1.2rem; }
+[data-mi-route="/athletes"] [data-testid="athletes-glance"] > * + * { border-left: 1px solid var(--mi-line); }
+[data-mi-route="/athletes"] .sticky {
+  border: 1px solid var(--mi-card-line); border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(8,19,43,.08);
+}
+[data-mi-route="/athletes"] [data-testid^="row-athlete-"] {
+  min-height: 86px; border-radius: 16px; padding: 14px;
+  background: var(--mi-card); box-shadow: 0 3px 12px rgba(8,19,43,.035);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+[data-mi-route="/athletes"] [data-testid^="row-athlete-"]:hover {
+  transform: translateY(-2px); box-shadow: var(--mi-v3-shadow); border-color: var(--mi-saffron-ui);
+}
+
+/* Legacy: keep the bespoke dark legacy experience, improve legibility and controls. */
+[data-mi-route="/legacy"] .legacy-hub { isolation: isolate; }
+[data-mi-route="/legacy"] .legacy-hub :where(button, a) { transition: transform .2s ease, filter .2s ease, box-shadow .2s ease; }
+[data-mi-route="/legacy"] .legacy-hub :where(button, a):hover { filter: brightness(1.08); }
+[data-mi-route="/legacy"] .legacy-hub :where(button, a):focus-visible { outline-color: #ff9a45 !important; }
+[data-mi-route="/legacy"] .legacy-hub :where(.card, .moment-card, .athlete-card, .sport-card) { border-radius: 16px; }
+
+/* Events hub: make the search and filter system feel like one product surface. */
+[data-mi-route="/events"] .eh-page { background: var(--mi-paper, var(--bg)); }
+[data-mi-route="/events"] .eh-wrap { max-width: 1360px; }
+[data-mi-route="/events"] .eh-hero { padding-top: clamp(2.6rem, 6vw, 5.5rem); padding-bottom: 2rem; }
+[data-mi-route="/events"] .eh-hero h1 { max-width: 920px; font-size: clamp(2.8rem, 6vw, 5.8rem); line-height: .94; letter-spacing: -.055em; }
+[data-mi-route="/events"] .eh-sub { max-width: 700px; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.6; }
+[data-mi-route="/events"] .eh-searchbox {
+  border: 1px solid var(--mi-card-line); border-radius: 22px;
+  box-shadow: var(--mi-v3-shadow); background: var(--mi-card);
+}
+[data-mi-route="/events"] .eh-filtergroup,
+[data-mi-route^="/events/"] .eh-filtergroup { border-radius: 16px; }
+[data-mi-route="/events"] .eh-options button,
+[data-mi-route="/events"] .eh-options a { border-radius: 999px; }
+[data-mi-route="/events"] .eh-event-card,
+[data-mi-route="/events"] .event-card { border-radius: 18px; overflow: hidden; }
+
+/* Event taxonomy pages and details share the light editorial canvas. */
+[data-mi-route^="/events/"] .pv-events .pv-wrap { max-width: 1320px; }
+[data-mi-route^="/events/"] .pv-events .pv-section { padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(24px, 4vw, 48px); }
+[data-mi-route^="/events/"] .pv-events :where(.rounded-\[14px\], .rounded-xl, .rounded-2xl) { box-shadow: 0 5px 20px rgba(8,19,43,.045); }
+
+/* Fan Zone: stronger tab and game surfaces; preserve vote/prediction mechanics. */
+[data-mi-route="/fan-zone"] .mi-container,
+[data-mi-route="/fan-zone"] main { max-width: 1360px; }
+[data-mi-route="/fan-zone"] [role="tablist"] {
+  padding: 6px; border: 1px solid var(--mi-card-line); border-radius: 999px;
+  background: var(--mi-card); box-shadow: 0 8px 26px rgba(8,19,43,.07);
+}
+[data-mi-route="/fan-zone"] [role="tab"] { border-radius: 999px; min-height: 42px; }
+[data-mi-route="/fan-zone"] .rounded-xl.border.border-border.bg-card,
+[data-mi-route="/fan-zone"] .rounded-xl.border.border-dashed { border-radius: 18px; }
+
+/* Vision 2030: research-first reading surface, restrained panel system. */
+[data-mi-route="/india-sports-vision-2030"] .mi2030-wrap { max-width: 1320px; }
+[data-mi-route="/india-sports-vision-2030"] .mi2030-panel {
+  border-radius: 18px; box-shadow: 0 8px 26px rgba(8,19,43,.055);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+[data-mi-route="/india-sports-vision-2030"] .mi2030-panel:hover { transform: translateY(-2px); box-shadow: var(--mi-v3-shadow); }
+[data-mi-route="/india-sports-vision-2030"] .mi2030-kick { letter-spacing: .14em; }
+
+/* News, athlete profiles and sport pages: consistent reading measure and card finish. */
+[data-mi-route^="/news"] article,
+[data-mi-route^="/athletes/"] article,
+[data-mi-route^="/sports/"] article { border-radius: var(--mi-v3-radius); }
+[data-mi-route^="/news"] :where(.prose, .article-body) { max-width: 74ch; line-height: 1.78; }
+[data-mi-route^="/athletes/"] :where(.mi-card, [class*="rounded-xl"]) { border-radius: 17px; }
+
+/* Buttons and controls: clear tactile states without glossy overload. */
+.mi-page-in :where(.mi-btn, button[class*="rounded-full"], a[class*="rounded-full"]) {
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.mi-page-in :where(.mi-btn, button[class*="rounded-full"]):active { transform: translateY(1px) scale(.985); }
+.mi-page-in input:not([type="checkbox"]):not([type="radio"]),
+.mi-page-in select, .mi-page-in textarea {
+  border-radius: 12px;
+}
+.mi-page-in input:focus, .mi-page-in select:focus, .mi-page-in textarea:focus {
+  border-color: var(--mi-saffron-ui); box-shadow: 0 0 0 3px rgba(var(--mi-saffron-ui-rgb), .13);
+}
+
+/* Responsive safeguards. */
+@media (max-width: 767px) {
+  .site.mi-site-v18 .header-in { min-height: 64px; }
+  [data-mi-route="/athletes"] .mi-wrap { padding-top: 2rem; }
+  [data-mi-route="/athletes"] [data-testid="athletes-glance"] { gap: 1.2rem 0; }
+  [data-mi-route="/athletes"] [data-testid="athletes-glance"] > * { padding: .25rem .8rem; }
+  [data-mi-route="/athletes"] [data-testid="athletes-glance"] > *:nth-child(odd) { border-left: 0; }
+  [data-mi-route="/events"] .eh-hero { padding-top: 2.2rem; }
+  [data-mi-route="/fan-zone"] [role="tablist"] { border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mi-page-in *, .mi-page-in *::before, .mi-page-in *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}

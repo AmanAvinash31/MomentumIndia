@@ -1,11 +1,14 @@
 import cron from "node-cron";
 import { sportsAgent } from "./sports-agent";
-import { agentStorage, cronLocks } from "./storage";
+import { agentStorage, cronLocks, sqlite, DB_PATH } from "./storage";
 import { providerManager } from "./providers/manager";
 import { dynamicSyncEngine } from "./dynamic-sync";
 import { eventsSyncEngine } from "./events-sync";
 import { eventsWatcher } from "./events-watcher";
 import { runFanZoneWeeklyRefresh } from "./routes-fanzone";
+import { backupDb, backupDir } from "./backup";
+import { runReconcile } from "./reconcile";
+import { indexNowUrl, notifyIndexNow } from "./indexnow";
 
 export function initCronJobs() {
   console.log("[cron] cron started: news (10m), results (2h), calendar (daily), medals (15m live/6h ended), fixtures (30m)");
@@ -18,8 +21,13 @@ export function initCronJobs() {
     }
     try {
       console.log(`[cron ${new Date().toISOString()}] Running news fetch job...`);
+      const beforeNews = agentStorage.stats().totalNews;
       const res = await sportsAgent.fetchLatestNews();
-      console.log(`[cron] news job finished: ingested ${res.count} new items. Total news stored: ${agentStorage.stats().totalNews}`);
+      const afterNews = agentStorage.stats().totalNews;
+      console.log(`[cron] news job finished: ingested ${res.count} new items. Total news stored: ${afterNews}`);
+      if (afterNews > beforeNews) {
+        void notifyIndexNow([indexNowUrl("/news"), indexNowUrl("/match-centre")]);
+      }
     } catch (err: any) {
       console.warn("[cron] news job error:", err?.message || err);
     }
@@ -35,8 +43,13 @@ export function initCronJobs() {
     }
     try {
       console.log(`[cron ${new Date().toISOString()}] Running results fetch job (IST schedule)...`);
+      const beforeResults = agentStorage.stats().totalResults;
       const res = await sportsAgent.fetchLatestResults();
-      console.log(`[cron] results job finished: ingested ${res.count} new results. Total results stored: ${agentStorage.stats().totalResults}`);
+      const afterResults = agentStorage.stats().totalResults;
+      console.log(`[cron] results job finished: ingested ${res.count} new results. Total results stored: ${afterResults}`);
+      if (afterResults > beforeResults) {
+        void notifyIndexNow([indexNowUrl("/match-centre")]);
+      }
     } catch (err: any) {
       console.warn("[cron] results job error:", err?.message || err);
     }
@@ -118,6 +131,36 @@ export function initCronJobs() {
       runFanZoneWeeklyRefresh();
     } catch (err: any) {
       console.warn("[cron] fan-zone weekly refresh error:", err?.message || err);
+    }
+  }, {
+    timezone: "Asia/Kolkata"
+  });
+
+  // 8. Nightly on-disk backup (v1.4.185 §5.5): VACUUM INTO a dated
+  // copy, 7-day retention, ON-DISK ONLY. An off-disk copy needs
+  // Aman (A9, held). Skipped silently when there is no database
+  // file yet (dev before the first import).
+  cron.schedule("0 2 * * *", async () => {
+    if (!cronLocks.canRun("cron_backup", 12 * 60 * 60 * 1000)) return;
+    try {
+      const dest = backupDb({ dbPath: DB_PATH, dir: backupDir() });
+      console.log(`[cron] nightly backup ${dest ? `written: ${dest}` : "skipped (no database file)"}.`);
+    } catch (err: any) {
+      console.warn("[cron] nightly backup error:", err?.message || err);
+    }
+  }, {
+    timezone: "Asia/Kolkata"
+  });
+
+  // 9. Nightly medal reconciliation (v1.4.185 §5.3): assertion
+  // against 41 / 864 / 602. Warn-only — the report is logged, the
+  // job never fails the boot or the night.
+  cron.schedule("0 3 * * *", async () => {
+    if (!cronLocks.canRun("cron_reconcile", 12 * 60 * 60 * 1000)) return;
+    try {
+      runReconcile(sqlite);
+    } catch (err: any) {
+      console.warn("[cron] nightly reconcile error:", err?.message || err);
     }
   }, {
     timezone: "Asia/Kolkata"

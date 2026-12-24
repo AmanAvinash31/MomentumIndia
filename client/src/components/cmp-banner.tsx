@@ -73,7 +73,10 @@ export function CmpBanner() {
       role="region"
       aria-label="Cookie and Privacy Consent"
       data-testid="cmp-banner"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-primary/30 bg-card/95 shadow-2xl backdrop-blur-md"
+      // On mobile (< lg), sit cleanly above the fixed tab-bar dock (.mi-203-dock)
+      // so [data-testid="tab-menu"] and bottom navigation remain 100% clickable
+      // even before consent is dismissed.
+      className="fixed inset-x-3 bottom-[88px] z-[65] rounded-2xl border border-primary/30 bg-card/95 shadow-2xl backdrop-blur-md lg:inset-x-0 lg:bottom-0 lg:rounded-none lg:border-x-0 lg:border-b-0 lg:border-t"
     >
       <div className="mx-auto flex max-w-xl items-start gap-3 px-4 py-4 sm:px-5">
         <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">

@@ -27,6 +27,8 @@ import { type DirectoryPageEvent } from "./events-types";
 import { type EventCounts } from "./event-counters";
 import { eventDateLine } from "./events-directory";
 import { liveStatus } from "@shared/events-directory";
+import { sportImage } from "@/data";
+import { hubEventSportImage } from "./events-hub-model";
 import { cn } from "@/lib/utils";
 import { responsiveSrcSet } from "@/lib/image-fit";
 
@@ -41,12 +43,12 @@ interface FollowListProps {
   onSelectEvent: (event: DirectoryPageEvent) => void;
 }
 
-/** Photo for the featured card, by sport (the site's own real photos). */
+/** Photo for the featured card, by sport (the site's own real discipline photos). */
 function featuredPhoto(ev: DirectoryPageEvent): string {
   const s = (ev.sport || "").toLowerCase();
   if (s.includes("badminton")) return "/img/badminton-rally.webp";
   if (s.includes("running") || s.includes("marathon") || s.includes("athletic")) return "/img/relay.webp";
-  return "/img/stadium.webp";
+  return hubEventSportImage(ev.sport, ev.event_id) ?? sportImage(ev.sport);
 }
 
 /** Client-side .ics download for one event (no server round-trip). */
@@ -115,7 +117,7 @@ function FollowButton({
       </button>
       <span className="inline-flex items-center gap-1 text-xs text-[var(--mi-muted)]">
         <Users className="h-3.5 w-3.5" />
-        {n.toLocaleString()} {n === 1 ? "person" : "people"} following
+        {(Number(n ?? 0) || 0).toLocaleString()} {n === 1 ? "person" : "people"} following
       </span>
     </span>
   );

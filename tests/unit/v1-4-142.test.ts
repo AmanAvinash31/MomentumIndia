@@ -29,7 +29,7 @@ const read = (p: string) => fs.readFileSync(path.join(ROOT, p), "utf8");
 const QA_DATA = () => read("client/src/data/qa-weekly.ts");
 const SEED = () => JSON.parse(read("server/data/qa-weekly-seed.json"));
 const STORAGE = () => read("server/storage.ts");
-const ROUTES = () => read("server/routes.ts");
+const ROUTES = () => read("server/routes-desk.ts"); // v1.4.185 B3: the Q&A routes moved from routes.ts into routes-desk.ts; routes.ts is now a thin orchestrator.
 const VALIDATOR = () => read("server/qa-sets.ts");
 const EXPLORE = () => read("client/src/pages/explore.tsx");
 const NOTES = () => read("PATCH_NOTES.md");
@@ -219,7 +219,7 @@ describe("v1.4.142 — DB table + seed (server/storage.ts)", () => {
   });
 });
 
-describe("v1.4.142 — routes (server/routes.ts)", () => {
+describe("v1.4.142 — routes (server/routes-desk.ts since the v1.4.185 B3 split)", () => {
   it("serves the active set publicly at GET /api/qa-weekly, 404 when empty", () => {
     const src = ROUTES();
     expect(src).toContain('app.get("/api/qa-weekly"');

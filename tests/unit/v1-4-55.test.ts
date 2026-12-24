@@ -145,31 +145,30 @@ describe("masonryColumnCount", () => {
 });
 
 describe("Desk grid wiring (news.tsx)", () => {
-  it("the Desk grid renders through MasonryGrid", () => {
-    expect(NEWS_TSX).toContain(
-      'import { MasonryGrid } from "@/components/masonry-grid"',
-    );
-    expect(NEWS_TSX).toContain(
-      '<MasonryGrid className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" testId="desk-masonry-grid">',
-    );
-    // The old plain Desk grid div is gone — the class string now
-    // appears exactly once, as the MasonryGrid's own className.
-    expect(
-      NEWS_TSX.split('className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"').length - 1,
-    ).toBe(1);
+  it("the Desk grid renders through the newsroom layout (v1.4.189)", () => {
+    // v1.4.189 §B2: the MasonryGrid Desk grid was replaced by the
+    // approved newsroom layout — lead card, top-4 grid, date-grouped
+    // article list. MasonryGrid is no longer used on the page.
+    expect(NEWS_TSX).not.toContain("MasonryGrid");
+    expect(NEWS_TSX).toContain('data-testid="news-lead-story"');
+    expect(NEWS_TSX).toContain('data-testid="news-top-four"');
+    expect(NEWS_TSX).toContain('data-testid="news-article-list"');
   });
 
   it("the archive grid stays a plain grid (out of scope, §55)", () => {
     expect(NEWS_TSX).toContain(
       'className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"',
     );
-    // Only one MasonryGrid usage on the page: the Desk grid.
-    expect(NEWS_TSX.split("<MasonryGrid").length - 1).toBe(1);
+    // No MasonryGrid usage on the page at all since v1.4.189.
+    expect(NEWS_TSX.split("<MasonryGrid").length - 1).toBe(0);
   });
 
   it("image frames unchanged — no cropping (v1.4.22 rule stands)", () => {
     expect(newsCardAspectClass("/img/cricket.webp")).toBe("aspect-[2/3]");
     expect(newsCardAspectClass("/img/lakshya-sen.webp")).toBe("aspect-[16/9]");
-    expect(NEWS_TSX).toContain("newsCardAspectClass(img)");
+    // v1.4.189: the lead card still uses the orientation-aware frame —
+    // the call takes the desk-images lookup now, not a bare `img`.
+    expect(NEWS_TSX).toContain("newsCardAspectClass(");
+    expect(NEWS_TSX).toContain("newsCardAspectClass(deskImages.get(leadStory.slug)");
   });
 });

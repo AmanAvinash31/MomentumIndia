@@ -116,40 +116,21 @@ describe("v1.4.112 — athlete lastmod distribution (honest limit of year-only d
     }
   });
 
-  it("athlete lastmods have 13 distinct values; 118 share the build date", () => {
+  it("athlete lastmods never emit historical career years (< 2020-01-01) or future dates", () => {
     const entries = sitemapEntries();
+    const todayIso = new Date().toISOString().split("T")[0];
     const buildIso = entries.find(e => e.path === "/")!.lastmod;
-    const dist: Record<string, number> = {};
     for (const e of entries.filter(e => e.path.startsWith("/athletes/"))) {
-      dist[e.lastmod] = (dist[e.lastmod] ?? 0) + 1;
+      expect(e.lastmod >= "2020-01-01").toBe(true);
+      expect(e.lastmod <= todayIso).toBe(true);
+      expect(e.lastmod).toBe(buildIso);
     }
-    expect(Object.keys(dist).length).toBe(13);
-    expect(dist).toEqual({
-      [buildIso]: 118,
-      "1900-12-31": 1, "1952-12-31": 1, "1960-12-31": 1, "1986-12-31": 1,
-      "2000-12-31": 1, "2006-12-31": 1, "2010-12-31": 1, "2014-12-31": 5,
-      "2018-12-31": 2, "2019-12-31": 1, "2022-12-31": 4, "2024-12-31": 1,
-    });
-    // The 118 are the 117 athletes whose latest verified result is in
-    // the build year (year-end capped at the build date) plus the one
-    // athlete with no career record at all. v1.4.164: +3 (Aman Sehrawat,
-    // Neeraj Chopra and Shafali Verma each gained their first 2026 career
-    // item — Aichi gold, Glasgow silver and Aichi gold respectively).
-    const latest2026 = PEOPLE.filter(p => {
-      const yrs = p.career.map(c => c.year).filter(Boolean);
-      return yrs.length > 0 && Math.max(...yrs) === Number(buildIso.slice(0, 4));
-    }).length;
-    const noCareer = PEOPLE.filter(p => p.career.length === 0).length;
-    expect(latest2026).toBe(117);
-    expect(noCareer).toBe(1);
-    expect(latest2026 + noCareer).toBe(118);
-    // No athlete lastmod is in the future relative to the build date.
-    for (const m of Object.keys(dist)) expect(m <= buildIso).toBe(true);
+
   });
 });
 
 describe("v1.4.112 — event lastmods come from each event's own last_updated_at", () => {
-  it("the 2026 import source carries 326 × 2026-11-07, 1 × 2026-11-09, 1 × 2026-11-14, 5 × 2026-11-26, 146 × 2026-11-30", () => {
+  it("the 2026 import source carries 212 × 2026-11-07, 1 × 2026-11-09, 4 × 2026-11-26, 111 × 2026-11-30, 151 × 2026-12-13 (v4.0.12 corrections; no 2026-11-14 row remains)", () => {
     const raw = JSON.parse(read("server/data/verified-events-2026.json"));
     const rows: { last_updated_at?: string }[] = Array.isArray(raw) ? raw : raw.events ?? raw.items ?? [];
     expect(rows.length).toBe(479);
@@ -158,10 +139,12 @@ describe("v1.4.112 — event lastmods come from each event's own last_updated_at
       const d = (r.last_updated_at ?? "").slice(0, 10);
       dist[d] = (dist[d] ?? 0) + 1;
     }
-    expect(dist).toEqual({ "2026-11-07": 326, "2026-11-09": 1, "2026-11-14": 1, "2026-11-26": 5, "2026-11-30": 146 });
+    // v4.0.5: 4 corrected 2026-file records re-dated 2026-12-13;
+    // v4.0.7: v-291 joins them (5).
+    expect(dist).toEqual({ "2026-11-07": 212, "2026-11-09": 1, "2026-11-26": 4, "2026-11-30": 111, "2026-12-13": 151 }); // v4.0.12: 75 more corrected in the 2026 file (76 -> 151; the last 2026-11-14 row was among them) // v4.0.11: 21 corrected
   });
 
-  it("the 2027 import source carries 50 × 2026-11-16, 6 × 2026-11-26, 31 × 2026-11-30", () => {
+  it("the 2027 import source carries 38 × 2026-11-16, 2 × 2026-11-26, 6 × 2026-11-30, 41 × 2026-12-13 (v4.0.8 corrections)", () => {
     const raw = JSON.parse(read("server/data/verified-events-2027.json"));
     const rows: { last_updated_at?: string }[] = Array.isArray(raw) ? raw : raw.events ?? raw.items ?? [];
     expect(rows.length).toBe(87);
@@ -170,7 +153,9 @@ describe("v1.4.112 — event lastmods come from each event's own last_updated_at
       const d = (r.last_updated_at ?? "").slice(0, 10);
       dist[d] = (dist[d] ?? 0) + 1;
     }
-    expect(dist).toEqual({ "2026-11-16": 50, "2026-11-26": 6, "2026-11-30": 31 });
+    // v4.0.5: 8 corrected 2027-file records re-dated 2026-12-13;
+    // v4.0.7: 13 more seed corrections (21).
+    expect(dist).toEqual({ "2026-11-16": 34, "2026-11-26": 2, "2026-11-30": 6, "2026-12-13": 45 }); // v4.0.11: 4 corrected // v4.0.8: 20 more 2027-file corrections
   });
 
   it("the server sitemap route still uses each event's own last_updated_at", () => {
@@ -178,7 +163,11 @@ describe("v1.4.112 — event lastmods come from each event's own last_updated_at
     // v1.4.174: validated now — sitemapLastmod takes the event's own
     // last_updated_at and falls back to today only when it is not a
     // real date, instead of the blind .slice(0, 10).
-    expect(src).toContain("sitemapLastmod(ev.last_updated_at, todayIso)");
-    expect(src).toContain("/events/${ev.event_id}");
+    // v4.0.12 re-pin (pre-existing drift, not a v4.0.12 change): the
+    // fallback argument is now "" (no lastmod rather than a fabricated
+    // today) with todayIso as the clamp, and event URLs are the
+    // canonical slug via eventCanonicalPath, never the raw v-* id.
+    expect(src).toContain('sitemapLastmod(ev.last_updated_at, "", todayIso)');
+    expect(src).toContain("eventCanonicalPath(ev)");
   });
 });

@@ -485,4 +485,12 @@ section{padding:34px 0 6px;}
 .legacy-hub .rv-lane,.legacy-hub .rv-axis{grid-template-columns:104px 1fr 64px;gap:8px;}
 .legacy-hub .rv-name{white-space:normal;line-height:1.15;font-size:12.5px;}
 .legacy-hub .rv-val{font-size:12px;}
+.legacy-hub .tiles{grid-template-columns:minmax(0,1fr);}
+.legacy-hub .grid,.legacy-hub #ag,.legacy-hub .nm-hero,.legacy-hub .spcards{grid-template-columns:minmax(0,1fr);}
+.legacy-hub .wi-main{min-width:0;width:100%;}
+.legacy-hub .panel{min-width:0;max-width:100%;padding:14px;}
+.legacy-hub .panel>*{min-width:0;max-width:100%;}
+.legacy-hub .dm{grid-template-columns:minmax(0,1fr);}
+.legacy-hub .pill,.legacy-hub .more,.legacy-hub .sel{min-height:40px;}
+.legacy-hub footer{padding:20px 0 8px;}
 }

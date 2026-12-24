@@ -449,7 +449,7 @@ export const AICHI: EditionDefiningDays = {
     atMark: "Level with <em>6.46 m</em>. The result is disputed, and this is the question the appeal asks.",
     pastBronze: "<em>{gap} cm</em> past the bronze mark. The Indian camp says this is the jump she took.",
     goldTerritory: "<em>Gold territory.</em> Huang Yingying won with 6.55 m, and the Indian camp says her fourth jump was ahead of the gold-winning mark.",
-    warn: "Disputed: the Indian camp says officials measured the wrong mark. The Athletics Federation of India appealed to CAS (pending on 9 Oct 2026). Tan Mengyi took bronze at 6.46 m and Huang Yingying gold at 6.55 m. Re-check before publishing.",
+    warn: "Disputed: the Indian camp says officials measured the wrong mark. The Athletics Federation of India appealed to the Court of Arbitration for Sport; the appeal was pending on 9 Oct 2026. Tan Mengyi took bronze at 6.46 m and Huang Yingying gold at 6.55 m. Status last checked 9 Oct 2026.",
   },
   whiskers: [
     { score: "143–144", name: "Chikitha Taniparthi", event: "Compound individual · quarter-final", detail: "Lost to Indonesia’s Nurisa Dian Ashrifah by a single point, a day after winning two golds in the team events.", kept: false, tag: "No medal" },
@@ -486,7 +486,7 @@ export const AICHI: EditionDefiningDays = {
     flags: "Flag-bearers: Pramod Bhagat and Simran Sharma (opening), Nishad Kumar and Mona Agarwal (closing). India crossed 100 medals for the second time running.",
   },
   sources:
-    "Medal results, events, dates and athlete names come from published results tables (Wikipedia’s India at the 2026 Asian Games, cross-checked with Outlook India, Olympics.com and Khel Now). Event scores and margins are quoted from those tables and reports. Day totals add up to 21 gold, 27 silver and 37 bronze. The nations table, gender split and records are from the same published tables. The Shaili Singh result is disputed and the CAS appeal outcome was not found; re-check before publishing.",
+    "Medal results, events, dates and athlete names come from published results tables (Wikipedia’s India at the 2026 Asian Games, cross-checked with Outlook India, Olympics.com and Khel Now). Event scores and margins are quoted from those tables and reports. Day totals add up to 21 gold, 27 silver and 37 bronze. The nations table, gender split and records are from the same published tables. The Shaili Singh result is disputed: the Indian camp challenged the measurement and the Athletics Federation of India appealed to the Court of Arbitration for Sport. The appeal was pending on 9 Oct 2026 and no outcome had been found by then. Status last checked 9 Oct 2026.",
   paraSources:
     "Para Games figures come from the separate Wikipedia page “India at the 2026 Asian Para Games”, cross-checked with Times of India and Indian Express.",
 };

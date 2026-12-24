@@ -200,6 +200,8 @@ describe("FIX 2 — states & UTs headline counts Indian states & UTs only", () =
     ] as DirectoryEventInput[];
     expect(all).toHaveLength(566);
     const summaries = buildStateSummaries(all, "2026-11-16");
+    // v4.0.12: v-188/v-206/v-224 state null -> mapped "Multiple" (skipped
+    // by buildStateSummaries); re-measured 37 regions, 36 Indian.
     expect(summaries).toHaveLength(37);
     expect(countIndianStates(summaries)).toBe(36);
     expect(summaries.find((s) => s.state === "Chungcheong")?.country).toBe("South Korea");
@@ -249,7 +251,7 @@ describe("FIX 3 — TBA marker on date lines", () => {
     expect(eventDateLine(ev({ start_date: "2026-11-15", end_date: "2026-11-15" }) as any, TODAY)).toBe("15 Nov 2026");
   });
 
-  it("real directory: exactly 10 TBA events, and the proposed-window rule splits them 2 / 8", () => {
+  it("real directory: exactly 8 TBA events, and the proposed-window rule splits them 1 / 7 (v4.0.8: v-347 dated)", () => {
     const log = { defaultedCoordinates: [], defaultedStateCity: [], defaultedDates: [], mappedGender: [], mappedCompleteness: [], unmappedFollowOrParticipate: [] };
     const raw2026 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../server/data/verified-events-2026.json"), "utf8")) as any[];
     const raw2027 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../server/data/verified-events-2027.json"), "utf8")) as any[];
@@ -258,12 +260,14 @@ describe("FIX 3 — TBA marker on date lines", () => {
       ...raw2027.map((r) => mapVerifiedEvent2027(r, log)),
     ] as DirectoryEventInput[];
     const tba = all.filter((e) => liveStatus(e, TODAY) === "tba");
+    // v4.0.5: v-298 (Feb 2027 month window) in, v-351 (confirmed
+    // Sep 2027) out — exactly 10; v4.0.7: v-368 dated Aug 2027 — 9.
     expect(tba.map((e) => e.event_id).sort()).toEqual([
-      "v-322", "v-347", "v-351", "v-365", "v-368",
+      "v-298", "v-322", "v-365", // v4.0.8: v-347 MONTH dated
       "v-384", "v-385", "v-386", "v-388", "v-389",
     ]);
     const proposed = tba.filter((e) => hasProposedWindow(e));
-    expect(proposed.map((e) => e.event_id).sort()).toEqual(["v-347", "v-365"]);
+    expect(proposed.map((e) => e.event_id).sort()).toEqual(["v-365"]); // v4.0.8: v-347 dated
     for (const e of proposed) {
       expect(eventDateLine(e as any, TODAY)).toMatch(/^Proposed /);
     }

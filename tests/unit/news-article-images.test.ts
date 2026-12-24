@@ -11,7 +11,7 @@
  * v1.3.65 adds the SAFF Championship semi-final and the
  * Syed Mushtaq Ali Trophy opening day (both 14 Nov 2026); neither
  * slug/title carries its sport's keyword, so "saff" maps to the
- * stadium photo and "mushtaq" to the cricket photo. v1.3.66 adds
+ * football photo and "mushtaq" to the cricket photo. v1.3.66 adds
  * the Under-19 Asia Cup final (14 Nov 2026); its slug/title carry
  * no "cricket", so "u19" maps to the cricket photo. v1.3.67 adds the
  * seven "missed" Desk stories (13–14 Nov 2026): Atiqa Mir and the
@@ -35,8 +35,8 @@
  * so the chess and table-tennis stories stay clear), chess (Chola
  * Open), kabaddi (PKL), cycling (Monduro / Tawang), triathlon (IRONMAN
  * Goa) and the medal-table explainer blog get real photos (Wikimedia
- * Commons); squash and table tennis share the badminton
- * photo; the Hangzhou 2022 benchmark story joins the Asian Games hub
+ * Commons). Squash and table tennis now have dedicated
+ * photos, and the Hangzhou 2022 benchmark story joins the Asian Games hub
  * image ("hangzhou"); and the Khelo India outlay story finally lands
  * on youth training — its "khelo" branch used to sit after the
  * "olympic" branch (which always fired first on that title) and
@@ -48,7 +48,7 @@
  * ("archery"), Sayan Ghosh SMAT ("smat" — neither slug nor title
  * carries "cricket" or "mushtaq"), Chanmari–Dempo IFL
  * ("ifl"), the U20 women's rugby bronze ("rugby" — new branch, shares
- * the stadium photo, no rugby photo in the library) and the SAFF
+ * the dedicated rugby photo) and the SAFF
  * final preview ("saff").
  */
 import { describe, it, expect } from "vitest";
@@ -70,10 +70,10 @@ const EXPECTED: Record<string, string> = {
   "manu-bhaker-esha-singh-divya-25m-pistol-team-gold-issf-worlds": "/img/shooting.webp",
   "india-dakar-youth-olympics-2026-10-medals": "/img/celebration.webp",
   "india-boxing-golden-double-dakar-youth-olympics": "/img/boxing.webp",
-  "india-lose-5-0-new-zealand-football-friendly-auckland": "/img/stadium.webp",
+  "india-lose-5-0-new-zealand-football-friendly-auckland": "/img/football.webp",
   "pranesh-wins-chola-chess-open-chennai": "/img/chess-olympiad-2026.webp",
-  "east-bengal-beat-gokulam-kerala-iwl-opener-fazila": "/img/stadium.webp",
-  "shillong-lajong-beat-sreenidi-deccan-2-1-ifl": "/img/stadium.webp",
+  "east-bengal-beat-gokulam-kerala-iwl-opener-fazila": "/img/football.webp",
+  "shillong-lajong-beat-sreenidi-deccan-2-1-ifl": "/img/football.webp",
   "india-womens-hockey-squad-asian-champions-trophy-bhopal-2026": "/img/hockey.webp",
   "priyansh-parneet-top-compound-qualification-national-archery": "/img/archery.webp",
   "rishabh-pant-cleared-joins-india-test-squad-new-zealand-cricket": "/img/cricket.webp",
@@ -83,8 +83,8 @@ const EXPECTED: Record<string, string> = {
   "india-to-miss-sultan-azlan-shah-cup-2026-hockey": "/img/hockey.webp",
   "ranji-trophy-round-4-tripura-stun-saurashtra-cricket": "/img/cricket.webp",
   "bihar-win-senior-womens-t20-trophy-plate-final-cricket": "/img/cricket.webp",
-  "velavan-senthilkumar-wins-czech-open-squash-title": "/img/badminton.webp",
-  "manav-thakkar-wins-wtt-feeder-chennai-maiden-title": "/img/badminton.webp",
+  "velavan-senthilkumar-wins-czech-open-squash-title": "/img/squash.webp",
+  "manav-thakkar-wins-wtt-feeder-chennai-maiden-title": "/img/table-tennis.webp",
   // --- v1.3.63: Lakshya Sen, Kumamoto Masters final (14 Nov 2026) ---
   "lakshya-sen-kumamoto-masters-final-2026": "/img/lakshya-sen.webp",
   // --- v1.3.72: Lakshya Sen wins the Kumamoto Masters title (15 Nov 2026) ---
@@ -92,7 +92,7 @@ const EXPECTED: Record<string, string> = {
   // --- v1.3.64: Gaganjeet Bhullar, Phoenix Invitational Hyderabad (13 Nov 2026) ---
   "bhullar-wins-phoenix-invitational-hyderabad-playoff": "/img/golf-mcilroy-players-2014.webp",
   // --- v1.3.65: SAFF Championship semi-final + Syed Mushtaq Ali Trophy opening day (14 Nov 2026) ---
-  "india-beat-bhutan-saff-championship-final-2026": "/img/stadium.webp",
+  "india-beat-bhutan-saff-championship-final-2026": "/img/football.webp",
   "syed-mushtaq-ali-trophy-opening-day-2026": "/img/cricket.webp",
   // --- v1.3.66: Under-19 Asia Cup final (14 Nov 2026) ---
   "india-beat-pakistan-u19-asia-cup-final-2026": "/img/cricket.webp",
@@ -107,9 +107,9 @@ const EXPECTED: Record<string, string> = {
   // --- v1.4.11: five Desk stories (15–16 Nov 2026) ---
   "kumkum-chikitha-national-archery-finals-shillong-2026": "/img/archery.webp",
   "sayan-ghosh-4-28-karnataka-smat-2026": "/img/cricket.webp",
-  "chanmari-beat-dempo-stoppage-time-winner-ifl-2026": "/img/stadium.webp",
-  "india-u20-women-bronze-asia-rugby-sevens-2026": "/img/stadium.webp",
-  "india-pakistan-saff-championship-final-preview-2026": "/img/stadium.webp",
+  "chanmari-beat-dempo-stoppage-time-winner-ifl-2026": "/img/football.webp",
+  "india-u20-women-bronze-asia-rugby-sevens-2026": "/img/rugby.webp",
+  "india-pakistan-saff-championship-final-preview-2026": "/img/football.webp",
   // --- v1.4.29: two Desk stories (16 Nov 2026) ---
   "patidar-135-madhya-pradesh-smat-round-2-2026": "/img/cricket.webp",
   "mahimkar-double-crown-maharashtra-open-badminton-2026": "/img/badminton.webp",
@@ -159,6 +159,6 @@ describe("articleImage mappings", () => {
 
   it("does not let 'chennai' alone trigger the tennis photo (chess and table tennis stay clear)", () => {
     expect(articleImage(ARTICLES.find(x => x.slug === "pranesh-wins-chola-chess-open-chennai")!)).toBe("/img/chess-olympiad-2026.webp");
-    expect(articleImage(ARTICLES.find(x => x.slug === "manav-thakkar-wins-wtt-feeder-chennai-maiden-title")!)).toBe("/img/badminton.webp");
+    expect(articleImage(ARTICLES.find(x => x.slug === "manav-thakkar-wins-wtt-feeder-chennai-maiden-title")!)).toBe("/img/table-tennis.webp");
   });
 });

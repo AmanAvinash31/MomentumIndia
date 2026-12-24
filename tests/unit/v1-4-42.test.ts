@@ -174,13 +174,16 @@ describe("v1.4.42 — Dhoni card photo", () => {
     // (crowd 5, boxing 3, stadium 1, chess-olympiad-2026 1,
     // stadium-nagoya 1, cricket 1); Dhoni, the Blind final and Shami
     // stay off page 1.
+    // v1.4.196: twenty new Desk stories (9 Dec 2026, ids 173–192)
+    // lead the page — distinct rises 5 → 6; Dhoni, the Blind final
+    // and Shami stay off page 1.
     const today = new Date("2026-11-16T12:00:00+05:30");
     const desk = ARTICLES.filter((a) => a.kind === "news" && storyWindow(a.date, today) === "desk").slice(0, 12);
     const assigned = assignListImages(desk);
     expect(desk.map((a) => a.slug)).not.toContain(DHONI_SLUG);
     expect(desk.map((a) => a.slug)).not.toContain("pakistan-beat-india-blind-t20-asia-cup-final-2026");
     expect(desk.map((a) => a.slug)).not.toContain("shami-traded-rajasthan-royals-curran-lucknow-2026");
-    expect(new Set(assigned.values()).size).toBe(6); // v1.4.169: the sixteen 1–2 Dec stories lead the page — distinct rises 5 → 6 (crowd, stadium, boxing, chess-olympiad-2026, stadium-nagoya, cricket). // v1.4.110: Abhay's own photo leaves with the squash story (pushed off page 1 by the new U19 women preview) → 4. v1.4.120: the Usha story joins page 1 with her own photo (a new distinct image) → 5.
+    expect(new Set(assigned.values()).size).toBe(6); // v1.4.196: the 20 new Desk stories (9 Dec) lead the page — distinct rises 5 → 6 (crowd, shooting, cricket, chess-olympiad-2026, youth-training, stadium). // v1.4.190: the 43 new Desk stories (6–8 Dec) lead the page — distinct falls 6 → 5 (crowd, hockey, chess-olympiad-2026, lakshya-sen, cricket). // v1.4.169: the sixteen 1–2 Dec stories lead the page — distinct rises 5 → 6 (crowd, stadium, boxing, chess-olympiad-2026, stadium-nagoya, cricket).
   });
 
   it("the Dhoni story text is untouched", () => {

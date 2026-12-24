@@ -88,9 +88,11 @@ export const DATE_STATUS_VALUES = ["CONFIRMED", "TENTATIVE", "TBA"] as const;
 export type DateStatus = (typeof DATE_STATUS_VALUES)[number];
 
 /** Event status as stored in the directory JSONs (canonical, uppercase).
- * The DB record also permits POSTPONED / CANCELLED, which only the
- * admin add-event form can set — the import never writes them. */
-export const EVENT_STATUS_VALUES = ["COMPLETED", "ONGOING", "UPCOMING"] as const;
+ * POSTPONED / CANCELLED joined the JSON vocabulary in v4.0.5 (v-315
+ * Elite Men's National Boxing, postponed with no confirmed revised
+ * dates): the import now writes them through instead of throwing, so
+ * a re-import cannot resurrect a postponed event as upcoming. */
+export const EVENT_STATUS_VALUES = ["COMPLETED", "ONGOING", "UPCOMING", "POSTPONED", "CANCELLED"] as const;
 export type EventStatus = (typeof EVENT_STATUS_VALUES)[number];
 
 /** Verification status. Only these two labels exist in the directory. */
@@ -293,6 +295,8 @@ export function normaliseEventStatus(v: unknown): EventStatus {
   const s = String(v ?? "upcoming").toLowerCase();
   if (s === "completed") return "COMPLETED";
   if (s === "ongoing") return "ONGOING";
+  if (s === "postponed") return "POSTPONED";
+  if (s === "cancelled") return "CANCELLED";
   return "UPCOMING";
 }
 

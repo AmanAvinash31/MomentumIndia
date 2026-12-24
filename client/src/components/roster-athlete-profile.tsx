@@ -1,3 +1,4 @@
+import { athleteDirectoryHref } from "@/lib/seo";
 /**
  * v1.4.124 batch 2 — profile page for roster-only athletes.
  *
@@ -26,7 +27,7 @@
  * - Thin rows (no verified medals, no years, no photo) carry a
  *   "Details being verified" note and nothing else invented.
  *
- * No countdown, no LA 2028 qualification path, no Follow button and no
+ * No countdown, no LA 2028 qualification path and no
  * "similar athletes" rail: none of those can be verified for a roster-only
  * row (most are retired or have no Games record to rank from). No
  * "needs-check" label ever reaches visitors — verification status is data,
@@ -46,23 +47,23 @@ import {
   type SportContext,
   type MergedAthlete,
 } from "@/data/athletes-all-core";
-import { rosterProfileSeo } from "@/lib/seo";
+import { rosterProfileSeo, updateClientSeo } from "@/lib/seo";
 import { personalPhoto } from "@/data";
 import { hubSportOf, slugify } from "@shared/events-hubs";
 
 /**
- * v1.4.149 — Games → the site's medals / para page for that Games.
+ * v1.4.149 — Games → the site's Legacy / para page for that Games.
  * Only the five Games labels the roster ever carries, each to an
- * existing page: the three /medals/:games pages, and /para, the para
+ * existing page: /legacy for the three Games, and /para, the para
  * hub (LA 2028 Paralympics countdown + the Asian Para Games medal
  * table), which /paralympics already redirects to. Labels name the
  * destination page, nothing invented.
  */
 const GAMES_LINKS: Record<string, { href: string; label: string }> = {
-  Olympics: { href: "/medals/olympics", label: "India's Olympic medals" },
-  "Asian Games": { href: "/medals/asian-games", label: "India's Asian Games medals" },
+  Olympics: { href: "/legacy", label: "India's Olympic medals" },
+  "Asian Games": { href: "/legacy", label: "India's Asian Games medals" },
   "Commonwealth Games": {
-    href: "/medals/commonwealth",
+    href: "/legacy",
     label: "India's Commonwealth Games medals",
   },
   "Asian Para Games": { href: "/para", label: "Asian Para Games medals" },
@@ -172,7 +173,11 @@ export function RosterAthleteProfile({
   m,
   peers = [],
   sportCtx = null,
+  follow,
+  calendar,
 }: {
+  follow?: React.ReactNode;
+  calendar?: React.ReactNode;
   m: MergedAthlete;
   /** v1.4.182: directory-wide figures for this athlete's sport (sportContext). */
   sportCtx?: SportContext | null;
@@ -180,38 +185,11 @@ export function RosterAthleteProfile({
   peers?: MergedAthlete[];
 }) {
   const r = m.roster!;
-  // v1.4.124 batch 3 — tab title / meta for roster profiles. seoFor()
-  // only knows the on-site PEOPLE records, so App.tsx leaves these pages
-  // titled "Page not found". Once the merged athlete is available, set
-  // the title and description (+ og:title, og:description) from the same
-  // rosterProfileSeo() the server uses, mirroring App.tsx's setMeta
-  // approach (querySelector + setAttribute, create the tag if missing).
-  // Rendering is untouched — this effect only writes document metadata.
+  // Apply the same metadata after client-side navigation as on direct loads.
   useEffect(() => {
     if (!m.roster) return;
     const s = rosterProfileSeo(m.roster, m.sport);
-    document.title = s.title;
-    const setMeta = (sel: string, attr: string, val: string, create: () => HTMLElement) => {
-      let el = document.head.querySelector(sel) as HTMLElement | null;
-      if (!el) {
-        el = create();
-        document.head.appendChild(el);
-      }
-      el.setAttribute(attr, val);
-    };
-    setMeta('meta[name="description"]', "content", s.description, () =>
-      Object.assign(document.createElement("meta"), { name: "description" }),
-    );
-    setMeta('meta[property="og:title"]', "content", s.title, () => {
-      const el = document.createElement("meta");
-      el.setAttribute("property", "og:title");
-      return el;
-    });
-    setMeta('meta[property="og:description"]', "content", s.description, () => {
-      const el = document.createElement("meta");
-      el.setAttribute("property", "og:description");
-      return el;
-    });
+    updateClientSeo(s.path, s);
   }, [m]);
   const sports = allSports(r);
   const primary = primarySport(r);
@@ -254,11 +232,12 @@ export function RosterAthleteProfile({
       : null;
   const relatedLinks: { href: string; label: string }[] = [];
   if (sportHref) relatedLinks.push({ href: sportHref, label: `${primary} events` });
+  if (primary) relatedLinks.push({ href: athleteDirectoryHref(primary), label: `Indian ${primary} athletes` });
   for (const g of r.games) {
     const gl = GAMES_LINKS[g];
-    if (gl) relatedLinks.push(gl);
+    if (gl && !relatedLinks.some(l => l.href === gl.href)) relatedLinks.push(gl);
   }
-  if (medals) relatedLinks.push({ href: "/medals", label: "India's medal history" });
+  if (medals && !relatedLinks.some(l => l.href === "/legacy")) relatedLinks.push({ href: "/legacy", label: "India's medal history" });
   const hasRelated = relatedLinks.length > 0 || peers.length > 0;
   const summary = rosterProfileSummary(r, sportCtx);
 
@@ -282,13 +261,13 @@ export function RosterAthleteProfile({
           aria-label={`${m.name} profile`}
           className="relative overflow-hidden rounded-3xl bg-[#0b1226] text-white"
         >
-          <div className={`relative grid gap-0 ${photo ? "lg:grid-cols-[1.25fr_.75fr]" : ""}`}>
+          <div className="relative grid grid-cols-1 gap-0 lg:grid-cols-[1.25fr_.75fr]">
             <div className="px-6 py-7 md:px-8">
               <p className="flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.14em] text-[#ffb37f]">
                 <span aria-hidden="true" className="inline-block h-[3px] w-7 -skew-x-[18deg] bg-[#ff6712]" />
                 India · {primary || "Sport being verified"}
               </p>
-              <h1 className="mt-3 font-display text-[clamp(2.5rem,1.2rem+6vw,4.5rem)] font-black uppercase leading-[0.95] tracking-[-0.01em]">
+              <h1 className="mt-3 [overflow-wrap:anywhere] font-display text-[clamp(2.25rem,1.2rem+6vw,4.5rem)] font-black uppercase leading-[0.95] tracking-[-0.01em]">
                 {m.name}
               </h1>
               {sports.length > 0 ? (
@@ -325,21 +304,47 @@ export function RosterAthleteProfile({
                   Chess Grandmaster{r.gm_year ? ` · ${r.gm_year}` : ""}
                 </p>
               )}
+              {follow && <div className="mt-5">{follow}</div>}
             </div>
-            {photo && (
-              <div className="flex items-stretch p-5 md:p-6">
-                <img
-                  src={photo}
-                  alt={m.name}
-                  data-testid="roster-athlete-photo"
-                  loading="lazy"
-                  className="h-full min-h-[280px] w-full rounded-2xl object-cover"
-                />
+            {photo ? (
+              <div className="flex items-center justify-center p-5 md:p-6">
+                <div className="aspect-[4/5] w-full max-w-[340px] mx-auto overflow-hidden rounded-2xl bg-[#09122a]">
+                  <img
+                    src={photo}
+                    alt={m.name}
+                    data-testid="roster-athlete-photo"
+                    loading="lazy"
+                    className="h-full w-full object-cover object-[50%_20%]"
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center justify-center p-5 md:p-6">
+                <div
+                  data-testid="roster-athlete-placeholder"
+                  aria-label={`${m.name} portrait pending`}
+                  className="flex aspect-[4/5] w-full max-w-[260px] mx-auto flex-col items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-br from-[#132044] via-[#0b1226] to-[#1a1f36] px-6 text-center"
+                >
+                  <span className="font-display text-5xl font-black tracking-tight text-[#ffb37f]">
+                    {m.name
+                      .split(/\s+/)
+                      .filter(Boolean)
+                      .slice(0, 2)
+                      .map((w) => w[0]?.toUpperCase() ?? "")
+                      .join("")}
+                  </span>
+                  <span className="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-white/60">
+                    {primary || "Indian Athlete"}
+                  </span>
+                  <span className="mt-1 text-xs text-white/45">Portrait pending verification</span>
+                </div>
               </div>
             )}
           </div>
         </section>
       </div>
+
+      {calendar}
 
       {/* Verified medal record — only when verified, only non-zero parts. */}
       {medals && (

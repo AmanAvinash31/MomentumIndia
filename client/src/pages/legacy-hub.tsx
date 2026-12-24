@@ -64,9 +64,9 @@ export function LegacyHub() {
     if (toggle) {
       const applyWhatIf = (on: boolean) => {
         const hero = host.querySelector("#tot");
-        if (hero) hero.textContent = on ? "1,662" : (1507).toLocaleString("en-IN");
+        if (hero) hero.textContent = on ? "1,662" : ((Number(1507) ?? 0) || 0).toLocaleString("en-IN");
         const big = host.querySelector("#witotal");
-        if (big) big.textContent = on ? "1,662" : (1507).toLocaleString("en-IN");
+        if (big) big.textContent = on ? "1,662" : ((Number(1507) ?? 0) || 0).toLocaleString("en-IN");
         const sub = host.querySelector("#wisub");
         if (sub) {
           sub.innerHTML = on

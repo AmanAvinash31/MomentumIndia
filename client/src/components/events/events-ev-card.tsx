@@ -17,7 +17,7 @@
  */
 import { eventDateLine, levelPillClass, shareEvent, countdownLabel } from "./events-directory";
 import type { DirectoryPageEvent } from "./events-types";
-import { liveStatus } from "@shared/events-directory";
+import { eventPlaceLabel, liveStatus } from "@shared/events-directory";
 import { useEventResult } from "./event-results";
 
 interface EvCardProps {
@@ -56,7 +56,11 @@ export function EvCard({ ev, today, onSelectEvent }: EvCardProps) {
         {eventDateLine(ev, today)}
       </p>
       <p className="text-sm leading-snug text-[var(--mi-muted)]">
-        {ev.city}, {ev.state_or_union_territory}
+        {/* v4.0.6: placeholder state/city ("Multiple"/"TBC") is not a
+            place — v-351 hub cards read "Lahore and Islamabad,
+            Multiple". eventPlaceLabel drops placeholders, invents
+            nothing; real city/state render exactly as before. */}
+        {eventPlaceLabel(ev.city, ev.state_or_union_territory)}
         {ev.venue ? ` · ${ev.venue}` : ""}
       </p>
       {ev.organizer && (

@@ -79,10 +79,19 @@ function normaliseForLive(row: Record<string, unknown>): Record<string, unknown>
   if (end && !start) start = end;
   if (!start || !end) {
     const w = NO_DATE_WINDOWS[String(e.event_id)];
-    if (!w) throw new Error(`${e.event_id} has no dates and no documented window`);
-    start = w.start;
-    end = w.end;
-    e.date_precision = w.precision;
+    if (!w) {
+      // v4.0.5: a dateless TBA record (v-322, postponed v-315)
+      // stores NULL dates, exactly as the 2026 import maps it.
+      if (precision !== "TBA") {
+        throw new Error(`${e.event_id} has no dates and no documented window`);
+      }
+      start = null;
+      end = null;
+    } else {
+      start = w.start;
+      end = w.end;
+      e.date_precision = w.precision;
+    }
   }
   e.start_date = start;
   e.end_date = end;
@@ -92,6 +101,8 @@ function normaliseForLive(row: Record<string, unknown>): Record<string, unknown>
     e.date_status = "TBA";
   } else if (statusRaw === "completed") e.event_status = "COMPLETED";
   else if (statusRaw === "ongoing") e.event_status = "ONGOING";
+  else if (statusRaw === "postponed") e.event_status = "POSTPONED";
+  else if (statusRaw === "cancelled") e.event_status = "CANCELLED";
   else e.event_status = "UPCOMING";
   e.verification_status = String(e.verification_status ?? "").toUpperCase();
   return e;
@@ -290,40 +301,41 @@ describe("v1.4.130 — 'The years, counted' computes the screenshotted figures",
   const directory = loadLiveDirectory();
   const n = insightsNumbers(directory);
 
-  it("monthly bars: 2026 + 2027, total 551 (5 pre-2026, 10 no fixed start)", () => {
+  it("monthly bars: 2026 + 2027, total 552 (5 pre-2026, 9 no fixed start; v4.0.8 v-347 dated)", () => {
     expect(n.years).toEqual([2026, 2027]);
-    expect(n.monthly.slice(0, 12)).toEqual([51, 53, 63, 36, 26, 26, 11, 38, 31, 43, 55, 44]);
-    expect(n.monthly.slice(12)).toEqual([18, 16, 6, 4, 3, 6, 2, 4, 7, 7, 0, 1]);
-    expect(n.monthlyTotal).toBe(551);
+    // v4.0.5 directory corrections (Dec 43, Jan 17, Sep 2027 8).
+    expect(n.monthly.slice(0, 12)).toEqual([48, 52, 62, 36, 25, 26, 11, 38, 29, 42, 52, 44]); // v4.0.12 // v4.0.11: v-165 May 2026 -> Jul 2027 // v4.0.10
+    expect(n.monthly.slice(12)).toEqual([23, 18, 7, 4, 3, 5, 3, 5, 10, 8, 0, 1]); // v4.0.12 // v4.0.11: v-165 Jul 2027 // v4.0.10 roll-forward // v4.0.8: v-358 Jan, v-347 Mar fixed
+    expect(n.monthlyTotal).toBe(552); // v4.0.8: v-347 fixed start
     expect(n.pre2026Starts).toBe(5);
-    expect(n.noFixedStart).toBe(10);
+    expect(n.noFixedStart).toBe(9); // v4.0.8: v-347 MONTH fixed
   });
 
-  it("state totals total 523 (43 nationwide) with the v1.4.146 top 10", () => {
-    expect(n.stateTotal).toBe(523);
-    expect(n.nationwide).toBe(43);
+  it("state totals total 516 (50 nationwide) with the v1.4.146 top 10 (v4.0.12)", () => {
+    expect(n.stateTotal).toBe(516); // v4.0.12 // v4.0.11: v-165 South Korea // v4.0.9: v-203
+    expect(n.nationwide).toBe(50); // v4.0.12 // v4.0.11 // v4.0.9: v-203
     const topStates = [...n.stateTotals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
     expect(topStates).toEqual([
-      ["Karnataka", 57],
-      ["Maharashtra", 55],
-      ["Tamil Nadu", 43],
+      ["Karnataka", 55], // v4.0.12
+      ["Maharashtra", 54], // v4.0.12
+      ["Tamil Nadu", 44], // v4.0.12
       ["Uttar Pradesh", 34],
       ["Punjab", 29],
       ["Delhi", 28],
       ["Rajasthan", 24],
-      ["Haryana", 21],
+      ["Haryana", 22], // v4.0.5: v-298 Meghalaya -> Haryana
       ["Odisha", 21],
       ["Madhya Pradesh", 20],
     ]);
   });
 
-  it("top sports: Athletics 129 leads; Kabaddi before Cycling on the 16–16 tie, Hockey before Badminton on the 13–13 tie", () => {
+  it("top sports: Athletics 124 leads (v4.0.12); Kabaddi before Cycling on the 16–16 tie, Hockey before Badminton on the 13–13 tie", () => {
     const sportCounts = new Map<string, number>();
     for (const e of directory) sportCounts.set(e.sport, (sportCounts.get(e.sport) ?? 0) + 1);
     const topSports = [...sportCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
     expect(topSports).toEqual([
-      ["Athletics", 129],
-      ["Running", 38],
+      ["Athletics", 124], // v4.0.12 // v4.0.10: v-034 Running
+      ["Running", 43], // v4.0.12
       ["Cricket", 30],
       ["Chess", 20],
       ["Football", 18],
@@ -335,25 +347,25 @@ describe("v1.4.130 — 'The years, counted' computes the screenshotted figures",
     ]);
   });
 
-  it("verification 278/288 and season status 411 completed / 145 to come / 10 TBA", () => {
+  it("verification 272/294 and season status 398 completed / 158 to come / 8 TBA / 2 postponed (v4.0.12)", () => {
     const crossVerified = directory.filter((e) => e.verification_status === "CROSS-VERIFIED").length;
     const confirmed = directory.filter((e) => e.verification_status === "CONFIRMED").length;
     // v1.4.141 re-tag (rubric: two independent sources AND an official URL).
-    expect(crossVerified).toBe(278);
-    expect(confirmed).toBe(288);
+    expect(crossVerified).toBe(272); // v4.0.12 // v4.0.11 downgrades // v4.0.7: v-561 downgraded
+    expect(confirmed).toBe(294); // v4.0.12 // v4.0.11
     const completed = directory.filter((e) => liveStatus(e, TODAY) === "completed").length;
     const stillToCome = directory.filter((e) => {
       const s = liveStatus(e, TODAY);
       return s === "upcoming" || s === "ongoing";
     }).length;
     const tba = directory.filter((e) => liveStatus(e, TODAY) === "tba").length;
-    expect(completed).toBe(411);
-    expect(stillToCome).toBe(145);
-    expect(tba).toBe(10);
+    expect(completed).toBe(398); // v4.0.12 // v4.0.11: v-165 // v4.0.10 roll-forward
+    expect(stillToCome).toBe(158); // v4.0.12 // v4.0.11 // v4.0.10 roll-forward
+    expect(tba).toBe(8); // v4.0.8: v-347 dated
   });
 
-  it("heatmap totals 519 with the v1.4.146 top rows", () => {
-    expect(n.heatmapTotal).toBe(519);
+  it("heatmap totals 513 with the v1.4.146 top rows (v4.0.12)", () => {
+    expect(n.heatmapTotal).toBe(513); // v4.0.12 // v4.0.11: v-165 // v4.0.9: v-203
     const heatStates = [...n.heatmap.entries()]
       .sort((a, b) => {
         const ta = a[1].reduce((x, y) => x + y, 0);
@@ -362,9 +374,9 @@ describe("v1.4.130 — 'The years, counted' computes the screenshotted figures",
       })
       .slice(0, 10);
     expect(heatStates.map(([s, row]) => [s, row.reduce((x, y) => x + y, 0)])).toEqual([
-      ["Karnataka", 57],
-      ["Maharashtra", 55],
-      ["Tamil Nadu", 43],
+      ["Karnataka", 55], // v4.0.12
+      ["Maharashtra", 54], // v4.0.12
+      ["Tamil Nadu", 44], // v4.0.12
       ["Uttar Pradesh", 34],
       ["Punjab", 29],
       ["Delhi", 26],
@@ -376,7 +388,7 @@ describe("v1.4.130 — 'The years, counted' computes the screenshotted figures",
     // Maharashtra Jan–Jul 2026 now reads 6, 7, 2, 4, 2, 2, 1 (the
     // fold adds one Maharashtra event in each of Jan, Feb, May and Jun).
     const maharashtra = n.heatmap.get("Maharashtra")!;
-    expect(maharashtra.slice(0, 7)).toEqual([6, 7, 2, 4, 2, 2, 1]);
+    expect(maharashtra.slice(0, 7)).toEqual([6, 7, 1, 4, 2, 2, 1]); // v4.0.10: v-114 Mar 2026 -> Feb 2027
   });
 });
 

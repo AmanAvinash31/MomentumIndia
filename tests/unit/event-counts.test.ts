@@ -180,23 +180,25 @@ describe("follow toggle + dedupe", () => {
 
 describe("going toggle + server-side enforcement", () => {
   it("allows going on an open event: 0 -> 1 -> 0, two visitors both count", () => {
-    storage.eventsStorage.upsert(baseEvent() as any);
-    expect(storage.eventsStorage.toggleGoing("v-263", VISITOR_A, TODAY)).toEqual({
+    // Synthetic unprofiled id (v-263 gained a Batch 2 profile in
+    // v4.0.12, so its Going is profile-gated closed at TODAY).
+    storage.eventsStorage.upsert(baseEvent({ event_id: "v-995", event_name: "Open Entry Test" }) as any);
+    expect(storage.eventsStorage.toggleGoing("v-995", VISITOR_A, TODAY)).toEqual({
       ok: true,
       going: 1,
       going_by_you: true,
     });
-    expect(storage.eventsStorage.toggleGoing("v-263", VISITOR_A, TODAY)).toEqual({
+    expect(storage.eventsStorage.toggleGoing("v-995", VISITOR_A, TODAY)).toEqual({
       ok: true,
       going: 0,
       going_by_you: false,
     });
-    storage.eventsStorage.toggleGoing("v-263", VISITOR_A, TODAY);
-    storage.eventsStorage.toggleGoing("v-263", VISITOR_B, TODAY);
-    expect(storage.eventsStorage.getEventCounts("v-263").going).toBe(2);
+    storage.eventsStorage.toggleGoing("v-995", VISITOR_A, TODAY);
+    storage.eventsStorage.toggleGoing("v-995", VISITOR_B, TODAY);
+    expect(storage.eventsStorage.getEventCounts("v-995").going).toBe(2);
   });
 
-  it("rejects going for Kaveri (override: registration closed, live organiser page)", () => {
+  it("rejects going for Kaveri (profile-gated closed, v4.0.12; override also closed)", () => {
     storage.eventsStorage.upsert(
       baseEvent({
         event_id: "v-270",
@@ -207,14 +209,16 @@ describe("going toggle + server-side enforcement", () => {
       }) as any,
     );
     expect(storage.eventsStorage.getGoingEligibility("v-270", TODAY).allowed).toBe(false);
-    expect(storage.eventsStorage.getGoingEligibility("v-270", TODAY).reason).toBe("override_closed");
+    // v4.0.12: the researched profile layer wins over the override
+    // table in the going rule, so the reason is profile_closed.
+    expect(storage.eventsStorage.getGoingEligibility("v-270", TODAY).reason).toBe("profile_closed");
     const out = storage.eventsStorage.toggleGoing("v-270", VISITOR_A, TODAY);
     expect(out.ok).toBe(false);
-    expect(out.reason).toBe("override_closed");
+    expect(out.reason).toBe("profile_closed"); // v4.0.12
     expect(storage.eventsStorage.getEventCounts("v-270").going).toBe(0);
   });
 
-  it("rejects going when the deadline has passed (Goa Swimathon pattern)", () => {
+  it("rejects going for Goa Swimathon (profile-gated closed, v4.0.12; deadline also passed)", () => {
     storage.eventsStorage.upsert(
       baseEvent({
         event_id: "v-259",
@@ -226,7 +230,7 @@ describe("going toggle + server-side enforcement", () => {
     );
     const out = storage.eventsStorage.toggleGoing("v-259", VISITOR_A, TODAY);
     expect(out.ok).toBe(false);
-    expect(out.reason).toBe("deadline_passed");
+    expect(out.reason).toBe("profile_closed"); // v4.0.12: profile layer wins over the passed 31 Oct deadline
   });
 
   it("rejects going for a Follow-only event (Syed Modi pattern)", () => {
@@ -245,35 +249,39 @@ describe("going toggle + server-side enforcement", () => {
   });
 
   it("un-marking going is always allowed, even after entries close", () => {
-    storage.eventsStorage.upsert(baseEvent({ event_id: "v-300", event_name: "Closes Mid-Test" }) as any);
-    expect(storage.eventsStorage.toggleGoing("v-300", VISITOR_A, TODAY).ok).toBe(true);
+    // Synthetic unprofiled id (v-300 gained a Batch 0 profile in
+    // v4.0.4, so its Going is profile-gated from the start).
+    storage.eventsStorage.upsert(baseEvent({ event_id: "v-998", event_name: "Closes Mid-Test" }) as any);
+    expect(storage.eventsStorage.toggleGoing("v-998", VISITOR_A, TODAY).ok).toBe(true);
     // Entries close: the deadline moves into the past.
     storage.eventsStorage.upsert(
-      baseEvent({ event_id: "v-300", event_name: "Closes Mid-Test", registration_deadline: "2026-11-01" }) as any,
+      baseEvent({ event_id: "v-998", event_name: "Closes Mid-Test", registration_deadline: "2026-11-01" }) as any,
     );
-    expect(storage.eventsStorage.getGoingEligibility("v-300", TODAY).allowed).toBe(false);
-    const out = storage.eventsStorage.toggleGoing("v-300", VISITOR_A, TODAY);
+    expect(storage.eventsStorage.getGoingEligibility("v-998", TODAY).allowed).toBe(false);
+    const out = storage.eventsStorage.toggleGoing("v-998", VISITOR_A, TODAY);
     expect(out).toEqual({ ok: true, going: 0, going_by_you: false });
   });
 });
 
 describe("counts payload + batch + persistence", () => {
   it("getCountsForVisitor returns counts, own state and going eligibility together", () => {
-    storage.eventsStorage.upsert(baseEvent({ event_id: "v-301", event_name: "Payload Test" }) as any);
-    storage.eventsStorage.toggleFollow("v-301", VISITOR_A);
-    storage.eventsStorage.toggleFollow("v-301", VISITOR_B);
-    storage.eventsStorage.toggleGoing("v-301", VISITOR_A, TODAY);
-    storage.eventsStorage.toggleGoing("v-301", VISITOR_B, TODAY);
-    const before = storage.eventsStorage.getCountsForVisitor("v-301", VISITOR_A, TODAY);
+    // Synthetic unprofiled id (v-301 gained a Batch 1 profile in
+    // v4.0.7, so its Going is profile-gated).
+    storage.eventsStorage.upsert(baseEvent({ event_id: "v-996", event_name: "Payload Test" }) as any);
+    storage.eventsStorage.toggleFollow("v-996", VISITOR_A);
+    storage.eventsStorage.toggleFollow("v-996", VISITOR_B);
+    storage.eventsStorage.toggleGoing("v-996", VISITOR_A, TODAY);
+    storage.eventsStorage.toggleGoing("v-996", VISITOR_B, TODAY);
+    const before = storage.eventsStorage.getCountsForVisitor("v-996", VISITOR_A, TODAY);
     expect(before).toMatchObject({
-      event_id: "v-301",
+      event_id: "v-996",
       following: 2,
       going: 2,
       following_by_you: true,
       going_by_you: true,
       going_allowed: true,
     });
-    const anon = storage.eventsStorage.getCountsForVisitor("v-301", null, TODAY);
+    const anon = storage.eventsStorage.getCountsForVisitor("v-996", null, TODAY);
     expect(anon.following_by_you).toBe(false);
     expect(anon.going_by_you).toBe(false);
     expect(anon.following).toBe(2);
@@ -292,13 +300,15 @@ describe("counts payload + batch + persistence", () => {
   });
 
   it("counts survive a restart: a fresh connection to the same DB file sees them", () => {
-    storage.eventsStorage.upsert(baseEvent({ event_id: "v-312", event_name: "Restart Test" }) as any);
-    storage.eventsStorage.toggleFollow("v-312", VISITOR_A);
-    storage.eventsStorage.toggleFollow("v-312", VISITOR_B);
-    storage.eventsStorage.toggleGoing("v-312", VISITOR_A, TODAY);
+    // Synthetic unprofiled id (v-312 gained a Batch 0 profile in
+    // v4.0.4, so its Going is profile-gated).
+    storage.eventsStorage.upsert(baseEvent({ event_id: "v-997", event_name: "Restart Test" }) as any);
+    storage.eventsStorage.toggleFollow("v-997", VISITOR_A);
+    storage.eventsStorage.toggleFollow("v-997", VISITOR_B);
+    storage.eventsStorage.toggleGoing("v-997", VISITOR_A, TODAY);
     const fresh = new UniversalSqlite(DB_PATH);
-    const f = fresh.prepare("SELECT COUNT(*) as n FROM event_follows WHERE event_id = ?").get("v-312") as { n: number };
-    const g = fresh.prepare("SELECT COUNT(*) as n FROM event_going WHERE event_id = ?").get("v-312") as { n: number };
+    const f = fresh.prepare("SELECT COUNT(*) as n FROM event_follows WHERE event_id = ?").get("v-997") as { n: number };
+    const g = fresh.prepare("SELECT COUNT(*) as n FROM event_going WHERE event_id = ?").get("v-997") as { n: number };
     expect(Number(f.n)).toBe(2);
     expect(Number(g.n)).toBe(1);
   });

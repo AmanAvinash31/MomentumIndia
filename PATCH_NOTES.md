@@ -1,3 +1,9731 @@
+## v4.0.12 — Batch 2 sets 4–6: 75 templates (268 profiles)
+
+Batch 2 (approved by Aman 13 Dec 2026; scope International and
+National only, Regional/State skipped) sets 4, 5 and 6: 75
+profiles folded into `shared/event-profiles.ts` EVENT_PROFILES
+exactly as researched, 193 → 268 profiled events. Insertion is
+mechanical per set (each research ```ts block indented two
+spaces, appended in queue order); de-indenting each inserted
+block reproduces its research block byte-for-byte (set 4:
+375,014 bytes, md5 131283f851de450ff5d2d5afe4507305; set 5:
+423,647 bytes, md5 0d04e4229fdfe3e7917acdffc00e12ed; set 6:
+397,966 bytes, md5 84bb48de8abf83f207d4b264440c4ec3). No fact
+was added, softened or reworded in the 75. Not deployed by this
+patch; the live panel was not contacted. VERSION still reads
+3.0.0, preserved.
+
+The 75, in queue order — set 4: v-284 Devils Circuit Mumbai,
+v-286 Guwahati Marathon, v-268 Junior Kho Kho, v-411 Para
+Ranking Table Tennis, v-271 Powerlifting Federation Cup,
+v-332 Robusta Rally, v-266 National Squash, v-269 Yoddha Race
+Mumbai, v-270 Kaveri Trail Marathon, v-258 Junior Badminton,
+v-520 SBI Green Visakhapatnam, v-260 YAI Senior Sailing,
+v-243 Senior Women's T20, v-403 Rhythmic Gymnastics, v-254
+Senior Archery, v-402 Aerobic Gymnastics, v-256 Car Racing
+Round 3, v-259 Goa Swimathon, v-264 Devils Circuit Pune,
+v-265 UST Trivandrum Marathon, v-398 HCL Cyclothon Hyderabad,
+v-255 Para Swimming, v-263 Chandigarh Half Marathon, v-234
+National School Games Delhi, v-249 Women's U19 Challenger.
+Set 5: v-248 Track Cycling, v-390 Junior Kabaddi Boys, v-245
+Youth Basketball, v-238 Junior Squash, v-240 Short Course
+Swimming, v-242 Thang-Ta, v-231 Junior Archery, v-429 Junior
+Athletics, v-232 Police Archery, v-224 Women's U19 T20,
+v-207 Car Racing Round 1, v-237 MTB Shimla, v-241 Udupi 113
+Triathlon, v-226 Hockey Senior Men, v-228 U15 Chess, v-503
+Junior Roll Ball, v-428 U23 Athletics, v-223 National Open
+Athletics, v-227 Tigerman Gurugram, v-519 SBI Green Lucknow,
+v-399 HCL Cyclothon Chennai, v-498 Junior Soft Tennis, v-219
+U17 Chess, v-220 AIPA Pickleball, v-397 National MTB. Set 6:
+v-214 Sub-Junior Basketball, v-221 Bergman Ozar Triathlon,
+v-222 Ultrawarrior Nainital, v-225 Solang SkyUltra, v-218
+Sub-Junior Softball, v-215 Mallakhamb, v-217 Wipro Bengaluru
+Marathon, v-401 Trampoline & Tumbling, v-206 Junior Girls'
+NFC, v-211 Rally of Coimbatore, v-204 Kickboxing, v-200
+Kalinga Arrows Cup, v-423 Athletics Final Series, v-201 U13
+Chess, v-202 Bergman Bengaluru, v-422 Youth Athletics,
+v-444 Athletics Series-15, v-198 Hyderabad Marathon, v-564
+Mumbai Half Marathon, v-199 Tigerman Pune, v-197 BMF
+Triathlon, v-327 NTPC Archery Bokaro, v-443 Athletics
+Series-14, v-188 Durand Cup, v-195 UTT Table Tennis Kanpur.
+2 researched (v-260, v-243) / 73 partial; 470 sources; 395
+explicit Not-published ledger items; 293 directory
+corrections; 171 conflict notes; 6 key facts and 4 highlight
+tiles each; generic hero imagery labelled generic, no invented
+credits. Previous-edition fees/prizes stay labelled previous
+edition; aggregator-only fees suppressed; authorised/official
+fees published labelled; nothing is labelled LIVE. Entry at
+13 Dec 2026: v-398 closed, the other 74 unavailable; Going
+withheld on all 75. Queue after these sets: 204 in-scope
+National events remain (9 Regional + 72 State skipped).
+
+### Duplicate reconciliation / cross-links
+
+`EVENT_EDITION_LINKS` grows 20 → 35 directional entries;
+edition cards render at the top of Related events and paired
+records are excluded from the scored related list (v4.0.10
+mechanism, unchanged). Same-series/round/leg pairs, one page
+per record, no merges: v-284 ↔ v-264 Devils Circuit Mumbai/
+Pune legs; v-207 ↔ v-256 Indian National Car Racing
+Championship Rounds 1/3 (circuit championship — v-211/v-332
+are the separate INRC rally series, cross-linked Round 2 ↔
+Round 3); Athletics Series chain v-443 (leg 14) → v-444
+(leg 15) → v-423 (Final), v-423 → v-444; v-221 ↔ v-202
+Bergman Ozar/Bengaluru legs; v-199 ↔ v-227 Tigerman Pune/
+Gurugram legs; v-398 ↔ v-399 HCL Cyclothon Hyderabad/Chennai
+legs. Carried: v-403 ↔ v-400 rhythmic previous edition —
+v-400 is not in these sets, left untouched for its own set.
+SBI legs (v-520/v-519) keep the suppression policy as
+researched; v-520 authorised-partner fees are published
+labelled, aggregator AIMS/AFI/prize material suppressed.
+
+### Record rolled forward (1) / postponed (1) / kept completed
+
+Rolled: v-260 YAI Senior National Sailing Championships →
+Sail India 2027, 27 Jan–2 Feb 2027, Girgaon Chowpatty,
+Mumbai (YAI notice of race; no separate Sail India record
+exists, so the record rolls rather than duplicating; 2027
+fees/deadline/classes not published). Canonical slug changes
+with the 2027 name; the old slug will not resolve — no
+redirect built (Aman's pending call, as v-560/v-165/v4.0.10
+rolls). Postponed: v-520 SBI Green Visakhapatnam — cyclone
+AKVAN postponement from 22 Nov 2026; official series site
+lists RK Beach 31 Jan 2027 while the authorised partner still
+says revised date TBA, so the seed carries POSTPONED +
+TENTATIVE 31 Jan 2027, entry closed (reopening unverified).
+v-234 School Games Delhi window extended to cover scheduled
+phase 3 (28 Jan–3 Feb 2027, UPCOMING). Verified/provisional
+next editions for v-428 (Ranchi 2–4 Oct 2027), v-223
+(Bhubaneswar 25–28 Sep 2027), v-221 (17 Oct 2027) and others
+are recorded in profiles/descriptions; records keep their
+latest completed editions (no separate next-edition records
+created, no entry opened). All other records keep their
+latest completed edition; no next edition is announced for
+them in primary sources checked.
+
+### Authority disputes shipped labelled as researched
+
+v-220 Pickleball: AIPA authority disputed prominently — IPA
+is the recognised NSF and stated AIPA is not recognised;
+the dispute is carried in the governing-federation field,
+description and profile level label (seed competition_level
+stays canonical "National").
+v-218 Sub-Junior Softball: directory-recorded edition with
+no SBAI circular, news, fixtures or champions verified —
+templated as unverified, verification downgraded, champions
+Not published. v-215 Mallakhamb: MFI recognition withdrawn
+02.09.2022 (Parliament/MYAS) — organiser/venue suppressed,
+titles not presented as verified national titles. v-401
+Trampoline: Delhi HC selection dispute displayed. v-204
+Kickboxing: WAKO India on MYAS recognised list vs IAKO claim
+displayed unresolved. Unknown champions/winners ship as Not
+published throughout (v-242, v-498, v-397, v-403, v-402,
+v-255, v-200 and others), never inferred.
+
+### Seed-source directory corrections
+
+All 75 records corrected at seed source (verified-events-2026
+.json 75 records; verified-events-2027.json unchanged;
+data.db events_2026 diff exactly the 75 rows, other tables
+identical). Each stamped last_verified_at/last_updated_at
+2026-12-13 with a v4.0.12 note. Headline identity fixes:
+v-256 Bengaluru/November record superseded by Coimbatore
+11–13 Dec 2026; v-399 HCL Chennai held 18 Oct 2026, not
+directory 11 Oct; v-260 roll-forward and v-520 postponement
+above; v-224 Nagpur knockouts-only/multi-city; v-188 Durand
+multi-city; v-198 sport Athletics → Running; v-232 seed
+residue (Dimapur/Nagaland) removed; v-248 CFI URL corrected;
+v-206 end date 25 Sep → 6 Oct. Net counts: COMPLETED
+409 → 425, UPCOMING 151 → 136, ONGOING 5 → 3, POSTPONED
+1 → 2; follow 323 → 343, participate 121 → 110, both
+122 → 113; fee-published 76 → 73; deadline-published
+62 → 72; venue 372 → 380; governing 501 → 495; official-URL
+395 → 413; recurring 442 → 447. Verification rubric: three
+records drop CROSS-VERIFIED → CONFIRMED (official URL removed
+or edition unverified, incl. v-256 and v-218); 2026 split
+246/233 → 243/236, import script assertions updated to match;
+2027 split unchanged 29/58. 429-ledgered gaps from research
+(v-218 Instagram, fragment-29 fetches) remain labelled gaps;
+no retry-around was attempted in this patch.
+
+Renderer fix found by rendered checks: sets 4–6 profiles
+carry prize rows as {label, value} where sets 1–3 used
+{label, detail}; 60 pages crashed on the undefined detail.
+PrizeItem now accepts detail or value (validator requires
+one), event-detail reads detail ?? value, and the
+Not-published check guards undefined. Profiles themselves
+remain byte-faithful as researched.
+
+## v4.0.11 — Batch 2 set 3: 25 templates (193 profiles) + Desk news bake (29 stories) + GSC SportsEvent fix
+
+Batch 2 (approved by Aman 13 Dec 2026; scope International and
+National only, Regional/State skipped) set 3: 25 profiles folded
+into `shared/event-profiles.ts` EVENT_PROFILES exactly as
+researched, 168 → 193 profiled events. Insertion is mechanical
+(the research ```ts block indented two spaces, appended after
+v-006 in queue order); de-indenting the inserted block reproduces
+the research block byte-for-byte (412,068 bytes, md5
+1127f7c604d3ed8f065d7a1f8754d985). No fact was added, softened or
+reworded in the 25. Not deployed by this patch; the live panel
+was not contacted. VERSION still reads 3.0.0, preserved.
+
+The 25, in queue order: v-389 Archery Asia Cup Leg 2 Delhi,
+v-384 ISSF World Cup Final Daegu, v-385 FIFA U-17 World Cup
+Qatar, v-386 FIFA U-17 Women's World Cup Morocco, v-165 Asian
+Weightlifting Championships, v-496 Asian Junior Soft Tennis,
+v-529 Sub-Junior Kabaddi Boys, v-289 National Women Chess,
+v-288 National Chess, v-295 Roller Skating Skateboarding,
+v-532 Inter-Railways Kabaddi, v-515 Bharat Midnight Marathon,
+v-293 Senior Mixed Netball, v-273 Senior Women's Interzonal
+T20, v-281 Senior Fencing, v-262 Women's U23 T20, v-404 Youth
+Artistic Gymnastics, v-412 Para Wheelchair Rugby, v-279
+Kalaripayattu, v-283 Malnad Ultra, v-274 Junior Girls Handball,
+v-277 Junior Kabaddi Girls, v-512 Pink City Half Marathon,
+v-521 SBI Green Chandigarh, v-280 Sport Climbing. 3 researched /
+22 partial; 193 sources; 125 explicit Not-published ledger
+items; 88 directory corrections; 59 conflict notes; 6 key facts
+and 4 highlight tiles each; generic hero imagery labelled
+generic, no invented credits. Previous-edition fees/prizes stay
+labelled previous edition; aggregator-only fees suppressed;
+nothing is labelled LIVE. Entry at 13 Dec 2026: v-515 closed,
+the other 24 unavailable; Going withheld on all 25. Queue after
+this set: 279 in-scope National events remain (9 Regional + 72
+State skipped per scope). Immediate rechecks: v-385 on
+2026-12-14 (2026 final result, pending on research day) and
+v-295 on 2026-12-20 (RSFI skateboarding results).
+
+### Duplicate reconciliation (2 pairs, cross-linked)
+
+`EVENT_EDITION_LINKS` grows 16 → 20 directional entries; the
+edition card renders at the top of Related events and the paired
+record is excluded from the scored related list (v4.0.10
+mechanism, unchanged).
+- v-295 ↔ v-294: same 64th National Roller Skating
+  Championships — v-295 is the skateboarding segment (5–8 Dec,
+  Chintamani, completed), v-294 the whole championships (5–15
+  Dec, Karnataka). One page per record, cross-linked as
+  "Whole championships" / "Skateboarding segment"; no second
+  whole-event page.
+- v-279 ↔ v-128: same Kalaripayattu series — v-279 is the 19th
+  edition (27–29 Nov 2026), v-128 the 18th (27–29 Mar 2026;
+  research queue id m-067, renumbered v-128 in the shipped
+  directory). Cross-linked "Previous edition · history" /
+  "Next edition". Both editions fell in 2026; no annual month
+  is projected.
+- SBI Green legs: v-521 (Chandigarh, completed) ships with
+  aggregator fees/prizes and AFI/AIMS claims suppressed
+  (`fee_tiers: []`, governing federation nulled at seed),
+  consistent with the suppression policy in the researched
+  profile. Flag: earlier profiled legs (v-523/v-524/v-526)
+  publish ticketing-partner fees labelled as such and v-523/
+  v-524 still carry AFI in the directory seed — left untouched
+  (byte-faithful profiles, out of set scope); one consistent
+  policy across all legs is Aman's call.
+- v-165 Jeonju 2027: verified next edition with no separate
+  directory record, so the record rolls forward (below) rather
+  than creating a duplicate record.
+
+### Record rolled forward (1) / kept completed or TBA
+
+Rolled: v-165 Asian Weightlifting Championships → 2–11 Jul
+2027, Jeonju, South Korea (AWF calendar; venue/fees/deadlines
+not published; Gandhinagar 2026 fees suppressed, not carried
+forward). Canonical slug changes with the 2027 name; the old
+slug will not resolve — no redirect built (Aman's pending
+call, as v-560 and the v4.0.10 rolls). The rolled record stays
+in verified-events-2026.json (v-298 precedent); 479 + 87 = 566.
+Kept TBA (no verified dates): v-389 (PTI-reported Delhi award
+only), v-384 (ISSF host confirmed, 10–15 Nov 2027 provisional
+local reporting, not ISSF-confirmed), v-385/v-386 (FIFA dates/
+venues unpublished; conflicting social graphics suppressed).
+All other 20 keep their latest completed edition; no next
+edition is announced for them in primary sources checked.
+
+### Seed-source directory corrections
+
+All 25 records corrected at seed source (verified-events-2026
+.json 21 records + verified-events-2027.json 4 records +
+data.db events_2026; DB diff exactly the 25 rows, other tables
+identical). Each stamped last_verified_at/last_updated_at
+2026-12-13 with a v4.0.11 note. Themes: stale UPCOMING/ONGOING
+→ COMPLETED for 17 finished editions (net COMPLETED 393 → 409,
+UPCOMING 165 → 151, ONGOING 7 → 5 after the v-165 roll); lane
+to follow where entry is association/team only (v-389, v-529,
+v-289, v-288, v-532, v-281; follow 317 → 323, participate
+124 → 121, both 125 → 122); unverified fees suppressed
+(v-289, v-165) and previous-edition fees labelled (v-288,
+v-515, v-512; fee-published 78 → 76); deadlines filled
+(v-288 22 Nov, v-295 20 Nov) and unverified deadline removed
+(v-279; deadline-published 59 → 62 net with the v-165 roll);
+venues filled (v-529, v-273, v-281, v-262, v-280, v-279;
+venue 368 → 372 net); official URLs filled from researched
+sources (v-385, v-386, v-273, v-262, v-165) and wrong ones
+nulled (v-532 AKFI, v-293 Instagram, v-515/v-512/v-521 AFI
+governing claims; official-URL 386 → 395 across v4.0.10–11,
+393 → 395 here); recurring flags corrected (435 → 442);
+v-283 sport Athletics → Running (Running separate from
+Athletics; Running 41 → 42, Athletics 126 → 125); v-404 end
+date 1 Dec → 30 Nov (trial day removed) and participants
+~700 → 491 championship participants; unverified participant
+counts suppressed (v-279, v-283; expected 24 → 22); identity
+fixes (v-279 19th edition name, v-412 name, v-288 Open not
+Mixed, v-496 ASTF governing body). v-412 gender stays "Mixed"
+in the seed vocabulary although the trophy is described as
+Men's and no women's/mixed division is verified — flagged,
+not asserted either way (v-550 precedent).
+Verification rubric: v-293 and v-532 drop CROSS-VERIFIED ->
+CONFIRMED because their wrong official URLs were nulled (the
+rubric requires an official URL); split 277/289 -> 275/291
+(2026 file 246/233), and the 2026 import script's asserted
+counts move with it. v-165 coordinates removed with the
+Gandhinagar venue (coordinate_source nulled; coords 265 -> 264).
+
+### Desk news bake — 29 stories into code (ARTICLES 193 → 222)
+
+Aman's 13 Dec decision ("Bake all: 18 live + 10 approved + U13
+draft"): the 18 panel stories (runs 111/112/114), the 10
+approved run-115/116 drafts and the run-118 U13 badminton
+draft are baked into `client/src/data/content.json` ARTICLES
+as code-seeded stories with their original story dates (12 Dec
+× 12, 11 Dec × 16, 10 Dec × 1), so they survive deploy/reset
+and the panel copies may coexist: the News page merge dedupes
+by slug and the seeded date wins over the panel publish date.
+Texts are verbatim from the approved drafts (push_run111/112/
+114.py DRAFTS, push_run115_116_drafts.json with the approved
+push-script transforms — KIYG image weightlifting.webp, TPL
+image tennis-montevideo-2021.webp, and the run-117 PVL day-13
+amendment folding Kolkata–Kochi into the Mumbai–Telugu story
+with its retitle — and the run-118 U13 draft in
+fresh-news-pending.md). Nothing rewritten, nothing invented;
+all 29 found verbatim, none missing. Image fields are /img/…
+library paths (never null); g is "asian" as with the existing
+seeded Desk stories. Story 183 Gymnasiade (20 vs verified 43
+medals) is NOT fixed in this patch — separate call, flagged.
+The v-291 PTI error was not encountered in this set.
+Board knock-ons computed, not hardcoded: the Match Centre
+snapshot/today move 11 -> 12 Dec (newest baked story date),
+trend window rolls to 6-12 Dec, score cards roll to the latest
+result per sport (20 cards; football/volleyball/shooting/
+badminton/hockey now auto cards from baked stories), and the
+trend topics' boardIds follow the rolled cards.
+
+### GSC structured-data fix (server/seo.ts)
+
+From Aman's 13 Dec Search Console screenshot (missing
+organizer.url + eventStatus, non-critical): the SportsEvent
+JSON-LD now carries `eventStatus:
+https://schema.org/EventScheduled` and `organizer.url` only
+from the verified `official_event_url` (http/https), never
+invented; where no verified URL exists the organizer stays
+{name} only. The v1.4.189 rule is respected: POSTPONED /
+CANCELLED rows still get no SportsEvent block at all, so
+EventPostponed/EventCancelled never reach a block. Tests cover
+both fields, the missing/invalid-URL cases and the no-block
+rule.
+
+### Flags / calls pending
+
+- v-165 rolled-record slug change (+ v-560 and v4.0.10 rolls):
+  redirects are Aman's call, not built.
+- SBI leg fee/AFI policy inconsistency across earlier legs
+  (above); v-412 gender vocabulary gap.
+- Unknown champions/results ship as Not published: v-293 and
+  v-279 champions, v-521 winners, v-280 complete podium,
+  v-496 complete medal table.
+- Provisional/specialist evidence ships labelled: v-389
+  PTI-only award, v-384 Korean LOC dates, v-512 provisional
+  winners, v-532 specialist-only third place.
+- Hero-image licences unverified for the 25 generic images.
+- Story 183 Gymnasiade correction still pending (separate
+  call); panel copies of the 29 baked stories can be retired
+  by Aman — dedupe makes coexistence safe meanwhile.
+- Logo/wordmark/tagline/menu titles untouched.
+
+## v4.0.10 — Batch 2 set 2: 25 recurring templates + duplicate-edition merges + seed-source directory corrections
+
+Batch 2 of the amplified event pages programme (approved by Aman
+13 Dec 2026; scope confirmed 13 Dec ~18:38 SGT: International and
+National only, Regional/State skipped) continues: set 2's 25
+International recurring templates are researched and folded into
+`shared/event-profiles.ts` EVENT_PROFILES exactly as researched,
+joining the 143 existing profiles for 168 profiled events in total.
+Insertion is mechanical (the research ```ts block indented two
+spaces, appended after v-189 in directed order); de-indenting the
+inserted block reproduces the research block byte-for-byte
+(404,676 bytes, md5 fd222919ac88b0401ab723e5b251258d). No fact was
+added, softened or reworded in the 25. Not deployed by this patch;
+the live panel was not contacted.
+
+The 25, in directed order: v-187 HYROX Delhi, v-186 Quantbox
+Chennai Grand Masters, v-174 360 ONE Global Chess Festival, v-172
+SAFF Women's Championship, v-406 Indian Open Para Athletics,
+v-159 TCS World 10K Bengaluru, v-149 HCL India Squash Tour Chennai,
+v-143 HYROX Bengaluru, v-126 Hero Indian Open, v-114 JSW Indian
+Open (Squash), v-405 New Delhi World Para Athletics Grand Prix,
+v-058 ICC Men's T20 World Cup, v-079 Pune Challenger, v-070 KPB
+Trust ITF Women's Open, v-071 Delhi Open, v-061 Chennai Open
+Challenger, v-064 FIH Men's Pro League Rourkela leg, v-057 Davis
+Cup India home tie, v-053 L&T Mumbai Open, v-395 Track Asia Cup
+Chennai, v-034 Tata Mumbai Marathon, v-028 India Open (Badminton),
+v-020 Tata Steel Chess India, v-015 Bengaluru Open, v-006 Chennai
+Grandmaster Open. 7 researched / 18 partial; 182 sources; 97
+explicit Not-published ledger items; 72 directory corrections; 62
+conflict notes; 6 key facts and 4 highlight tiles each; generic
+hero imagery labelled generic, no invented credits. Previous-
+edition fees/prizes/tickets stay labelled previous edition;
+aggregator-only fees suppressed; nothing is labelled LIVE.
+
+Directed extras: v-070, v-057 and v-053 were directed into this
+set although not in the Batch 2 queue; they ship as templates
+labelled as researched — v-057 as India's Davis Cup home-tie
+pattern (opponent/venue change per tie), v-053 keeping the Mumbai
+title with the WTA-listed February 2027 Pune slot (L&T Maha Open)
+flagged in the profile and directory record; no Mumbai return is
+presented as announced. Queue arithmetic: 385 queue events remain.
+
+Entry at 13 Dec 2026: open only on v-034 Tata Mumbai Marathon
+(charity/fundraising bibs, raise ₹2 lakh+ by 18 Dec 2026, plus
+Virtual Run to 8 Jan 2027) and v-006 Chennai Grandmaster Open
+(17th edition entry ₹10,000, free for titled/2400+, to 27 Dec
+2026); Going is offered on those two and withheld on the other
+23 with researched reasons. Server Going gate
+(`server/registration-overrides.ts`): a researched profile whose
+entry is genuinely open now wins over the lane/completed field
+checks (v-034's record is the completed 2026 edition, v-006's
+lane is follow) — refusals unchanged, and at 13 Dec 2026 only
+v-034/v-006 are affected. Rechecks fall due 20 Dec 2026
+(v-034/v-020/v-015), 26 Dec (v-028) and 28 Dec (v-006) — entry
+states for v-034 (18 Dec charity deadline) and v-006 (27 Dec)
+go stale within days and must flip on those dates.
+
+### Duplicate-edition merges (8 pairs)
+
+Eight templates describe the same next edition as an already-
+profiled record: v-159↔v-355 (TCS World 10K), v-126↔v-349 (Hero
+Indian Open), v-143↔v-552 (HYROX Bengaluru), v-405↔v-348 (World
+Para Athletics Grand Prix), v-034↔v-343 (Tata Mumbai Marathon),
+v-028↔v-345 (India Open), v-064↔v-346 (FIH Pro League India
+stage), v-395↔v-394 (Track Asia Cup Chennai/Delhi legs). No
+edition gets two pages: the completed-edition template stays the
+history/template record and the 2027 record stays the next-edition
+page, cross-linked both ways via `EVENT_EDITION_LINKS` in
+`shared/event-profiles.ts` (kept outside the profiles so the
+researched profiles stay byte-faithful), rendered as an edition
+card at the top of Related events on both pages; the paired
+record is excluded from the scored related list so it never
+appears twice.
+
+Reconciliation — where the template's researched facts were richer
+than the next-edition profile, sourced facts were added to the
+next-edition profile only (append-only; no existing fact
+overwritten):
+- v-355: 2026 total prize purse USD 210,000 (past edition),
+  source procam-2026-open (v-159 template).
+- v-349: 2026 winner's euro payout €375,811.55 and Race to Dubai
+  points 3,500 total / 585 to the winner (past edition), source
+  dp-prize-2026 (DP World Tour breakdown, v-126 template); the
+  secondary-only "Race to Dubai points" Not-published item was
+  removed because that primary now publishes the 2026 figures
+  (2027 points remain not published, stated in the added item).
+- v-552: Adaptive category featured in 2026, 2027 confirmation
+  awaited (publicEntry false), source tribune-2026 (v-143
+  template); the Not-published item stays, as 2027 confirmation
+  is still awaited.
+- v-346: conflict note that Hockey India announced free entry
+  for all Rourkela matches in Feb 2026 (free virtual tickets via
+  Ticketgenie) and aggregator paid stand prices contradicting it
+  are suppressed, source khelnow-tickets-2026 (v-064 template).
+No additions for v-348 (template and profile agree; the eight-vs-
+nine-stops season conflict is already noted on both), v-343
+(template deadline variants — Marathon 8 Nov, Dream Run 2 Nov —
+are already conflict-noted on v-343 against its category-page
+dates, and the charity 18 vs 22 Dec conflict is likewise already
+noted; nothing overwritten), v-345 (profile richer than template)
+and v-394 (Chennai's USD 10,000 is explicitly not transferable to
+the Delhi leg; Bangkok 2027 rotation is not a Delhi fact).
+
+### Roll-forwards and identity
+
+Rolled forward at seed source (JSON + data.db + import mapping),
+next edition verified and no separate next-edition record:
+- v-114 JSW Indian Open 2027 — 9–13 Feb 2027, Mumbai Gymkhana,
+  UPCOMING, women PSA Silver (first in India) / men Copper.
+- v-070 KPB Trust ITF Women's Open W100 Bengaluru 2027 —
+  14–21 Feb 2027, S.M. Krishna Tennis Stadium, US$100,000,
+  recurring flag corrected false→true.
+- v-020 Tata Steel Chess India Rapid and Blitz 2027 — 7–10 Jan
+  2027, Dhono Dhanyo Auditorium (announced; players/format/
+  prize/tickets not yet published, 2026 format labelled previous
+  edition).
+- v-015 Bengaluru Open 2027 (ATP Challenger 125) — 4–9 Jan 2027,
+  free spectator entry to the quarter-finals, paid 8–9 Jan; purse
+  conflict (US$235,000 vs US$236,250) displayed, not settled.
+- v-006 Chennai International Open Grandmaster Chess Tournament
+  2027 — 2–9 Jan 2027, Hotel Ramada Egmore, ₹10,000 / free
+  titled, entry deadline 27 Dec 2026, Going open.
+
+Kept completed-edition identity: the 8 paired templates above
+(next edition already a separate profiled record); v-058 T20
+World Cup 2026 (next edition Australia & New Zealand, 12 Oct–
+12 Nov 2028 — outside the 2026–27 directory window, so the
+completed India/Sri Lanka record stays, recurring corrected
+false→true, unverified 300 participants suppressed; rolling to
+2028 is a coordinator/Aman call); provisional aggregator next
+dates stay provisional (v-172 SAFF 2027 host TBD, v-079 Pune
+22–28 Feb 2027, v-071 Delhi 15–21 Feb 2027, v-061 Chennai
+8–14 Feb 2027 — none primary-confirmed, none rolled); no next
+edition announced (v-187, v-186, v-174 Season 10 dates
+unpublished, v-406, v-149); identity moves flagged not rolled
+(v-053 Mumbai→Pune slot, v-057 next home tie vs Canada Feb 2027
+venue unconfirmed, v-395 Chennai→Bangkok rotation).
+
+Slug consequence: canonical slug derives from event name, so the
+five renamed rolled records change slugs (2026→2027). Old slugs
+will not resolve without redirects; redirects NOT built — Aman's
+call, same as v-560 and the v4.0.9 rolled records. Rolled
+records stay in `verified-events-2026.json` despite 2027 starts
+(precedent v-298/v4.0.9); file counts remain 479 + 87 = 566.
+
+### Seed corrections
+
+All 25 records corrected at seed source (shipped JSON + data.db +
+import mapping), `[v4.0.10, 13 Dec 2026:…]` notes, verified/
+updated 2026-12-13. DB row diff vs the v4.0.9 base = exactly 25
+rows, all in `events_2026`; the other 62 tables identical.
+
+- Identity/venue/organiser/format: v-187 second Delhi edition +
+  official calendar URL; v-186 FIDE rating/Circuit vs MGD1
+  organiser, single round-robin, no Challengers, official site;
+  v-174 champions, count conflict, late-fee window, previous-
+  edition fee label; v-172 group composition, AIFF host,
+  recurring true; v-406 format filled, no participation fee,
+  entry window to 15 May 2026; v-159 Majja Run 4.2 km, Manekshaw
+  flag-off, participants suppressed to profile figures; v-149
+  lane participate→follow, official name, SAI support; v-143
+  Hall 4 is 2027-only, debut identity; v-126 co-sanction
+  governing/organiser; v-405 World Para Athletics sanction vs
+  PCI host, staging dev-stag URL replaced; v-058 recurring true,
+  300 suppressed, eight-venue footprint; v-079 sponsored name,
+  full venue, qualifying start 22 Feb; v-071 DLTA venue filled,
+  Delhi Open name, qualifying start 15 Feb; v-061 TNTA primary
+  URL, generic ATP registration URL removed, Challenger 50;
+  v-064 FIH primary URL; v-057 KSLTA tie URL replacing broadcast
+  page; v-053 recurring true, venue conflict displayed; v-395
+  TNCA/SDAT/CFI organiser, UCI/ACC governing, format filled;
+  v-034 sport Athletics→Running, Dream/Virtual categories,
+  70,065 suppressed, route landmarks removed; v-028 Main Arena
+  (Gymnastic Hall) venue wording.
+
+### Computed count changes (from JSON before/after, never hardcoded)
+
+- Total 566 unchanged (479 + 87). Profiled 143 → 168.
+- Status COMPLETED 398 → 393; UPCOMING 160 → 165; ONGOING 7.
+- Lane follow 316 → 317; participate 125 → 124; both 125.
+- Sport Running 40 → 41; Athletics 127 → 126.
+- Fee-published 76 → 78; deadline-published 59 → 61;
+  venue-published 368 → 369; governing federation 504;
+  expected participants present 27 → 24; recurring flag
+  431 → 435; official URL 386 → 393; registration URL 50 → 49;
+  coordinates 265 unchanged.
+- Start months Jan 2026 51 → 48; Feb 2026 53 → 52; Mar 2026
+  63 → 62; Jan 2027 18 → 21; Feb 2027 17 → 19.
+- Verification unchanged CROSS-VERIFIED 277 / CONFIRMED 289.
+
+### Flags
+
+- Hero-image licences unverified for the 25 generic images
+  (incl. tennis-montevideo-2021.webp, squash.webp/squash-2.webp,
+  golf-mcilroy-players-2014.webp, marathon-austin-2019.webp) —
+  confirm licences or swap before deploy; no credits invented.
+- Reported/specialist evidence shipped labelled as researched:
+  HYROX winners/times (v-187, v-143), v-020 2027 announcement
+  (wire + FIDE registration), v-057 Chennai-likely venue.
+- Aggregator-fee suppression held (HYROX, TCS 10K ₹950, FIH
+  tickets) per standing policy.
+- Paired templates display their verified next edition beside a
+  completed directory record (hero chip reads Completed) — the
+  cross-link card is the route to the next-edition page.
+- Logo/wordmark/tagline/menu titles untouched; duplicate
+  breadcrumb untouched; no slug redirects.
+- Scoped not built: deploying; set 3 research; Regional/State
+  queue (skipped per Aman); Batch 3; Gymnasiade 183;
+  panel/persistence; parked designs.
+
+## v4.0.9 — Batch 2 first 25 recurring templates + seed-source directory corrections + next-edition roll-forward
+
+Batch 2 of the amplified event pages programme (approved by Aman
+13 Dec 2026) begins in code: the first 25 International recurring
+templates (queue #1–25 of 432) are researched and folded into
+`shared/event-profiles.ts` EVENT_PROFILES exactly as researched,
+joining the 118 existing profiles for 143 profiled events in total.
+Insertion is mechanical (the research ```ts block indented two
+spaces, appended after v-554 in queue order); de-indenting the
+inserted block reproduces the research block byte-for-byte
+(458,398 bytes, md5 ccb9179d5862d5368c1d45657dc81cfa). No layout or
+page changes. Not deployed by this patch.
+
+The 25, in queue order: v-297 Tour of Nilgiris, v-504 Junior Roll
+Ball World Cup, v-296 Pune International Marathon, v-272 Syed Modi
+India International, v-285 Adani Ahmedabad Marathon, v-287 JBG
+Kolkata Marathon, v-267 Women's Asian Champions Trophy, v-275 HYROX
+Gujarat, v-261 Asia Rugby U20 Sevens, v-253 Monduro 6.0, v-251
+Chennai Open (WTA 250), v-247 Chola Chess Open, v-244 Men's Asian
+Champions Trophy, v-246 Himalayan 100 Mile Stage Race, v-250
+IRONMAN 70.3 Goa, v-236 Western Asian Youth and Junior Chess, v-392
+Commonwealth Kabaddi Championship, v-235 Hero Women's Indian Open,
+v-230 Vedanta Delhi Half Marathon, v-210 HYROX Mumbai, v-205 Ladakh
+Marathon & Khardung La Challenge, v-203 Global Chess League, v-196
+BWF World Championships, v-421 Indian Open Continental Tour, v-189
+Commonwealth Table Tennis Championships. Status split: 3 researched
+(v-272, v-267, v-261), 22 partial. Entry states at 13 Dec 2026: 1
+open with Going offered (v-246, balance deadline 31 Aug 2027), 24
+unavailable with stated reasons. Nothing is labelled LIVE;
+tournaments in progress would read Ongoing.
+
+### Next-edition identity (roll-forward decision)
+
+Where the profile displays a verified next edition and no separate
+next-edition directory record exists, the directory record rolls
+forward at the seed source so hero chips and listings agree with the
+profile display:
+
+- v-205 Ladakh Marathon: 10–13 Sep 2026, Leh, COMPLETED ->
+  9–12 Sep 2027, Leh, UPCOMING, renamed "Ladakh Marathon &
+  Khardung La Challenge 2027", sport Athletics -> Running, seven
+  2027 races (incl. invitation-led 180 km Siachen Ultra), organiser
+  2027 Type II fees at seed, stale 2026 deadline and 6,000
+  participant figure removed, governing federation AIMS -> null
+  (AIMS membership is an affiliation). Registration window not yet
+  published; Going withheld. Sources: organiser rules/fees/about
+  pages (primary).
+- v-203 Global Chess League: Season 4, 5–13 Sep 2026, Bengaluru,
+  COMPLETED -> Season 5, 3–11 Sep 2027, UPCOMING, renamed "Tech
+  Mahindra Global Chess League Season 5"; city/state/venue/
+  coordinates nulled (Season 5 venue and city not published;
+  country "Host to be announced", import maps city/state to the
+  Multiple placeholder), Season 4 format carried labelled as such.
+  Source: FIDE Season 5 confirmation (primary).
+- v-246 Himalayan 100: 35th edition 29 Oct–2 Nov 2026, COMPLETED
+  -> 36th edition, package 22–29 Oct 2027 (race 24–28 Oct),
+  UPCOMING, renamed "Himalayan 100 Mile Stage Race 2027"; 2027
+  package US$2,399 with US$500 early discount before 15 Dec 2026,
+  US$625 deposit, balance before 31 Aug 2027 at seed. Entry is open
+  on the balance deadline and Going is offered; no entry closing
+  date is published and none is invented (seed deadline null).
+  **Refresh needed 16 Dec 2026:** the early-discount emphasis
+  stales after 15 Dec 2026 (profile next_recheck_at 2026-12-16);
+  remove it and re-check closing date/capacity then. Source:
+  organiser 2027 package/schedule pages (primary).
+
+Three announced next editions deliberately do NOT roll forward.
+v-272 Syed Modi (2027 Super 100, 27 Jul–1 Aug 2027, Lucknow) and
+v-196 BWF World Championships (Mississauga, 14–25 Jul 2027) already
+exist as separate profiled directory records (v-364 and v-387,
+Batch 1), and their Batch 2 profiles display the completed 2026
+edition — rolling the 2026 records forward would duplicate the 2027
+records and contradict the profile display. v-285 Adani Ahmedabad's
+profile likewise displays the completed 10th edition; the announced
+11th edition (28 Nov 2027, organiser social, registration not open)
+is stated in the profile and seed description, and the record keeps
+completed-edition identity until registration opens or Aman directs
+otherwise. Provisional next editions also stay put: v-421 (10 Jul
+2027 in AFI's tentative calendar) and v-230 (AIMS-listed 17 Oct
+2027) keep completed-edition records with provisional labelling in
+profile and seed description.
+
+Renaming the three rolled records changes their canonical slugs
+(ladakh-marathon-and-khardung-la-challenge-2026 -> -2027,
+tech-mahindra-global-chess-league-season-4 -> -season-5,
+himalayan-100-mile-stage-race-2026 -> -2027); old slugs will not
+resolve without redirects — Aman's call, same as the renamed v-560
+slug, which remains untouched.
+
+### Directory corrections (seed source + shipped DB)
+
+As in v4.0.7/v4.0.8, corrections are applied at the seed source —
+`server/data/verified-events-2026.json` (all 25 records live there;
+the 2027 file is byte-identical) — and to the matching
+`events_2026` rows in the shipped `data.db`, so listings, cards,
+sorting, hero, map and search stop advertising stale records and
+re-running the imports does not revert them. No record moved files
+(479 + 87 = 566 before and after). Corrected records carry
+last_verified_at/last_updated_at 2026-12-13 and a dated correction
+note in `notes` (JSON only). The data.db row diff against v4.0.8 is
+exactly the 25 corrected rows; every other table and row is
+identical. Sources are the Batch 2 research report 01–25 and
+profile source lists (13 Dec 2026).
+
+- Stale statuses: v-297, v-504, v-296, v-272, v-285, v-287, v-267,
+  v-275, v-261, v-253 (UPCOMING) and v-251, v-247 (ONGOING) ->
+  COMPLETED, with results in the seed descriptions (India's fourth
+  Women's Asian Champions Trophy title, Hong Kong China's U20
+  sevens double, Monduro winners, Linette's Chennai title, Pranesh
+  M's Chola win, and the rest as researched).
+- v-504 Junior Roll Ball: end date 10 Dec -> 9 Dec 2026, venue
+  filled (Utkarsh Bal Vinay Mandir School, Nehru Park, Indore),
+  organiser/governing split IRBF organised / RBFI hosted, age
+  qualified (under-17 at the 2025 inaugural; 2026 cut-off not
+  published). Girls' final score and country count stay displayed
+  conflicts in the profile.
+- v-251 Chennai Open: end date 8 Nov -> 9 Nov 2026 as played,
+  recurring flag -> false (final Chennai edition; Manila move
+  news-reported only, no WTA/TNTA primary), organiser roles and
+  WTA tournament URL at seed.
+- Unverified figures suppressed at seed: v-287 and v-275 fees ->
+  null (directory figures unconfirmed against primaries); v-272
+  expected participants 250 -> null; v-250 governing federation
+  pairing and 2,000 participants -> null (reported actual labelled
+  in the description; World Championship slots 25 + 25 at seed);
+  v-210 invented federation, 3,000 participants, 15 Feb 2026
+  deadline and BKC address/coordinates -> null, venue address
+  corrected to NESCO Goregaon, official name and lane (both)
+  corrected; v-230 41,000 participants -> null (pre-race organiser
+  figure, labelled); v-392 "400+" -> null (pre-event figure,
+  labelled); v-247 governing AICF -> null (FIDE-rated, AICF-listed)
+  and lane follow -> both (2250+ rated entry when announced).
+- Identity/venue/organiser/format: v-297 stage race -> supported
+  cycling tour, Breakaway Sports Unlimited organiser, Mysuru->Ooty
+  venue; v-296 Suresh Kalmadi official name, Tilak Road start,
+  Trust organiser, wheelchair 3/3.5 km conflict shown; v-272 venue
+  address corrected to Gomti Nagar 226010, Super 300-last /
+  Super 100-next stated; v-285 official URL filled, governing AFI
+  -> null (organiser-reported recognition; AIMS-listed), 2026
+  fees/window labelled previous edition; v-287 format adds
+  elite/open split, Cosplay Run and Special Heroes; v-267 venue
+  name order Nathu Barkheda, host/presenting partner added; v-275
+  HEC Hall 5 & 6; v-261 Asia Rugby organiser / Rugby India host;
+  v-253 Drekhang finish, Women's category, Tourism aegis; v-244
+  city Jalandhar -> "Jalandhar & Mohali", AHF added; v-236 fee
+  split corrected (no youth/junior registration split), ACF
+  governing / AICF host; v-392 format (13 men's / 10 women's
+  teams) and IKF governing; v-235 field corrected to 114 from
+  approximately 31 countries, official URL filled; v-230 sport
+  Athletics -> Running (site convention), format adds Senior
+  Citizens' Run and virtual categories, Procam URL corrected;
+  v-196 format adds draw sizes and the 2027 group-stage redesign;
+  v-421 venue Kalinga Stadium filled, governing World Athletics
+  Continental Tour, 18-event programme; v-189 venue spelling
+  Thyagraj, 25 nations (not "over 35"), organiser roles, official
+  URL and both entry deadlines.
+
+Every correction above is expressible in the seed vocabulary, so
+none needed a display-layer-only fallback. The profiles'
+`directory_corrections` records are unchanged — they now describe
+corrections the seed itself carries. Data md5s:
+verified-events-2026.json b82d135bda473ca21f97e0dd5df85572 ->
+d820651c290bfc6ec6f3802b57bf5135; verified-events-2027.json
+6ad76e7e8fdd9f9597b924a3dd647e35 (unchanged); data.db
+5ac1986794866e2f9b272a0c49b8d848 ->
+bdfdb5e4f32a314d1c7504c5b0ae2f22 (exactly the 25 corrected rows
+changed). live_news_archive.json
+(34f5fc2dff8c2c5d8e5f3b0c28b5c99b) and
+client/src/data/content.json
+(e2862c7631cfbe9e5fb889180d1619a4) are byte-identical.
+
+### Count changes (computed, never hardcoded)
+
+Total stays 566 (479 + 87). Profiled events 118 -> 143. Lane:
+follow 318 -> 316, participate 125 unchanged, both 123 -> 125
+(v-247, v-210). Verification unchanged (CROSS-VERIFIED 277,
+CONFIRMED 289). Event status: COMPLETED 389 -> 398, UPCOMING
+167 -> 160, ONGOING 9 -> 7 (twelve stale statuses completed, three
+records rolled forward to UPCOMING). Sport: Running 38 -> 40,
+Athletics 129 -> 127 (v-205, v-230). Event type: Stage race 3 -> 2,
+Supported cycling tour 0 -> 1 (v-297), Championship 11 -> 10,
+Fitness race 6 -> 7 (v-210). Age: Junior 28 -> 27 plus one
+descriptive junior age (v-504). City: Bengaluru 38 -> 37 and null
+25 -> 26 (v-203 rolled, venue unpublished), Jalandhar 4 -> 3 plus
+"Jalandhar & Mohali" 0 -> 1 (v-244); state Karnataka 57 -> 56,
+null 44 -> 45; country India 533 -> 532, "Host to be announced"
+1 -> 2 (v-203). Records with a published fee 77 -> 76; with a
+deadline 62 -> 59; with a venue 366 -> 368; with a governing
+federation 509 -> 504; with expected participants 33 -> 27;
+recurring flag 432 -> 431 (v-251). Start months: Sep 2026 31 -> 29,
+Oct 2026 43 -> 42, Sep 2027 8 -> 10, Oct 2027 7 -> 8. Open entries
+(Going allowed) among the 25: only v-246.
+
+### Flags (Aman's calls pending, defaults applied)
+
+Next-edition identity for v-272/v-196/v-285 (kept completed, above)
+and the three rolled records' slug changes (redirects not built);
+v-246 Going on a balance-payment deadline with the 16 Dec 2026
+early-discount refresh; v-421 provisional AFI-calendar display kept
+labelled; reported/specialist evidence shipped labelled (v-251
+Manila move news-reported, v-275 winners from specialist results
+media, v-247 prize-fund conflict); aggregator-only fees suppressed
+(v-287, v-275) per the standing line; inaugural templates v-247/
+v-392 kept as completed-edition templates with rechecks;
+hero-image licences for generic images without a documented credit
+(cycling-mtb-alpine v-297/v-253, roller-sports v-504, running
+v-296/v-287/v-230/v-205/v-246, marathon-austin-2019 v-285, hockey
+v-267/v-244, functional-fitness v-275/v-210, stadium v-261,
+tennis-montevideo-2021 v-251, chess-olympiad-2026 v-247/v-236/
+v-203, triathlon-challenge-taiwan-2013 v-250, kabaddi-asian-games-
+2006 v-392, golf-mcilroy-players-2014 v-235, badminton-rally
+v-272/v-196, hero-javelin v-421, table-tennis v-189). Duplicate
+breadcrumb and the renamed v-560 slug redirect remain untouched.
+Logo/wordmark/tagline/menu titles untouched.
+
+### Verification
+
+npm ci + build green. Full suite and rendered results are recorded
+in the builder PROGRESS.md for this patch (suite vs the v4.0.8
+baseline 3,048 passed / 39 pre-existing V4 failures, failing-set
+diff; rendered check 1440/390 light/dark from a disposable smoke
+copy; fresh-copy full-zip and patch-zip diffs). data.db and
+live_news_archive.json restored from pristine corrected copies
+after every suite/smoke run; md5s above. Not deployed.
+
+Batch 2 stands at 25/432 profiled (143 profiled events in total;
+407 queue events remain). Not in this patch: deploy, Batch 2 set 2,
+Batch 3, the Gymnasiade correction, panel/persistence changes.
+
+
+## v4.0.8 — Batch 1 sets 5–6 (final 20 profiles, Batch 1 complete) + seed-source directory corrections + v-522 fee-policy alignment
+
+Batch 1 of the amplified event pages programme (approved by Aman
+13 Dec 2026) completes in code: sets 5–6 — the final 20 Nationals
+(profiles 61–80) — are researched and folded into
+`shared/event-profiles.ts` EVENT_PROFILES exactly as researched,
+joining the 98 existing profiles for 118 profiled events in total
+(38 Batch 0 + 80 Batch 1 = every upcoming/ongoing event).
+Insertion is mechanical (each research ```ts block indented two
+spaces, appended after v-561 in set order); de-indenting the
+inserted block reproduces the concatenated research blocks
+byte-for-byte (350,011 bytes, md5
+1112a6edb9c6230e5b1f200f87aeb1b6; per set 257,709 /
+e106145fbb805754af03f1caeacf0e49 and 92,301 /
+3aa72ef1ecfc66b1aa95a8603420ae45). No layout or page changes.
+Not deployed by this patch.
+
+The 20, in set order: v-566 Mumbai Half Marathon – Bandra West,
+v-516 HCL Cyclothon Bengaluru, v-525 SBI Green Marathon
+Ahmedabad, v-557 Devils Circuit Chennai, v-562 Kolkata Full
+Marathon, v-526 SBI Green Marathon Delhi, v-563 Times Internet
+Half Marathon Mumbai, v-530 6th Senior Federation Cup (kabaddi),
+v-531 National Circle Style Kabaddi, v-565 SBI Green Marathon
+Mumbai, v-514 Cognizant New Delhi Marathon, v-527 SBI Green
+Marathon Chennai, v-558 Devils Circuit Kolkata, v-528 SBI Green
+Marathon Jaipur, v-347 39th National Games; v-559 Devils Circuit
+Delhi NCR, v-517 HCL Cyclothon Noida, v-358 IHAI Women's League &
+Selection Trials, v-513 NMDC Hyderabad Marathon, v-554 Bergman
+Ozar Pune Triathlon. Status split: 1 researched (v-516), 19
+partial. Entry states at 13 Dec 2026: 2 open with Going offered
+(v-516 amateur/MTB/Green Ride to 26 Jan 2027; v-514 charity
+marathon/half to 31 Dec 2026), 18 unavailable with stated
+reasons. v-523/v-524 Going (to 27 Jan) carries over. Ongoing
+events are labelled Ongoing, never LIVE.
+
+### v-522 aggregator-fee policy alignment (deliberate deviation)
+
+**This is the single deliberate deviation from exact insertion.**
+The Batch 1 nationals line suppresses aggregator-only fees and
+withholds Going; v-522 SBI Green Marathon Thiruvananthapuram
+(Batch 0) published labelled aggregator fees with Going. One
+policy should win, so v4.0.8 applies the Batch 1 line as the
+default — **Aman's call is still pending; if he prefers the
+labelled-aggregator line, this profile (and the suppressed
+Batch 1 fees) should be revisited together.** Exact changes to
+the v-522 profile, minimally necessary to stay truthful: the
+three aggregator fee tiers are removed (`fee_tiers: []`);
+categories carry no fee, deadline or deadline label and
+`publicEntry` is false; entry instructions/rows now read fee and
+deadline "Not published — official ticketing 'Coming Soon'";
+an entry-state label states the same; the Not-published ledger,
+directory-correction record and source labels no longer carry
+the aggregator figures; `going_reason` now withholds Going.
+Entry state recomputes from open to unavailable; Going is no
+longer offered. Seed side: `price_or_registration_fee` and
+`registration_deadline` were already null and stay null; the
+description now states both timed races AIMS-labelled and
+ticketing "Coming Soon" instead of "Registration open via
+ticketing partners".
+
+### Directory corrections (seed source + shipped DB)
+
+As in v4.0.7, corrections are applied at the seed source —
+`server/data/verified-events-2027.json` (all 21 corrected
+records live there; the 2026 file is byte-identical) — and to
+the matching `events_2026` rows in the shipped `data.db`, so
+listings, cards, sorting, hero, map and search stop advertising
+stale records and re-running the imports does not revert them.
+No record moved files (479 + 87 = 566 before and after).
+Corrected records carry last_verified_at/last_updated_at
+2026-12-13 and a dated correction note in `notes` (JSON only).
+The data.db row diff against v4.0.7 is exactly the 21 corrected
+rows (the 20 researched events + v-522); every other table and
+row is identical. Sources are the Batch 1 research reports
+61–75 and 76–80 and profile source lists (13 Dec 2026).
+
+- v-347 39th National Games: proposed 10–30 Mar 2027 exact
+  window (TBA/TBA), lane participate, age Senior, organiser IOA
+  -> tentative March 2027 month window (2027-03-01–31,
+  MONTH/TENTATIVE; exact dates unconfirmed — state proposal
+  10–30 Mar, 11–20 Mar opening reports and a 10–18 Mar
+  inauguration window awaiting PMO communication are
+  conflict-noted in the profile, none asserted), lane follow
+  (state-team entry), age null (sport-by-sport eligibility not
+  announced), organiser IOA with Government of Meghalaya (lead
+  host; Shillong/Tura/Jowai proposed). Sources: PIB and
+  Meghalaya government primaries, GTCC/CM reporting.
+- v-530 6th Senior Federation Cup: event_type "National
+  Championship", lane participate, "top teams from the
+  nationals" -> event_type "Federation Cup" (AKFI kabaddi,
+  distinct from the Senior Nationals), lane follow (federation
+  team entry), qualified-team basis awaited; city/venue stay
+  null (Maharashtra host state only; aggregator Pune claim
+  unconfirmed). Source: AKFI calendar/AGM/circulars.
+- v-531 National Circle Style Kabaddi: lane participate, age
+  Senior -> lane follow, age null (calendar title carries no
+  "Senior"; 2026 circular set no age restriction); city/venue
+  stay null (Punjab host state only). Source: AKFI calendar.
+- v-358 IHAI Women's League: invented exact 2027-06-01–10-31
+  window, lane participate, age Senior -> tentative stage
+  window 2027-01-01–10-31 (TBA/TENTATIVE; League Jan–Mar, Long
+  List Jun, Final 20 Sep/Oct 2027 at month precision — "Final
+  20" is a 20-player squad stage, not 20 September), lane
+  follow (selection-only, no public entry route), age null,
+  description carries the three stages and the three-way
+  recognition position (IOA-listed, IIHF member since 1989, no
+  Sports Ministry-recognised ice-hockey body). Source: IHAI
+  official graphic 23 Oct 2026, IOA/IIHF listings.
+- v-559 Devils Circuit Delhi NCR: governing federation
+  "Spectacom Global", flat ₹2,500 fee, EXACT/CONFIRMED 13–14
+  Mar, Instagram URL -> governing federation null (Spectacom is
+  the producer), fee null (starting-price/aggregator figure,
+  unconfirmed), date_status TENTATIVE (Sunday 14 Mar Grand
+  Finale organiser-confirmed; Saturday 13 Mar aggregator-listed
+  and provisional), competition format and organiser GetMyBib
+  URL at seed. Same federation/fee/format/URL treatment for
+  v-557 Chennai (date stays CONFIRMED 7 Feb; venue unannounced)
+  and v-558 Kolkata (date_status TENTATIVE — 28 Feb is
+  aggregator-listed only, official page carries no date).
+- v-513 NMDC Hyderabad Marathon: venue "People's Plaza",
+  governing AFI, "World Athletics Label" -> venue null (2027
+  venue/route unpublished; People's Plaza was the 2026 start),
+  governing null (AFI unverified in primaries), description
+  states Label confirmed for 2026 not yet 2027, Saturday 28 Aug
+  2027 as race-weekend date with category days TBC, and
+  registration not open/published. Sources: organiser, AIMS,
+  World Athletics.
+- v-554 Bergman Ozar Pune Triathlon: aggregator Tier-1 fees
+  (₹10,499/₹14,499), governing ITF, temple venue -> fee null
+  (aggregator-only, listings conflict), governing null (no ITF
+  sanction found), venue "Ozar, Junnar taluka, Pune district
+  (dam-backwater swim)", organiser "Bergman Triathlon (Deccan
+  Sports Club series)". Sources: Bergman official page, ITF
+  site, MTDC locality geography.
+- SBI Green Marathon legs v-525 Ahmedabad, v-526 Delhi, v-565
+  Mumbai, v-527 Chennai, v-528 Jaipur (and v-522 above):
+  governing AFI -> null on every leg (no sanction found);
+  "Half (AIMS-certified) plus 10K timed" -> both timed races
+  labelled AIMS Certified (organiser-stated); "Registration
+  open via ticketing partners" -> official ticketing "Coming
+  Soon" with fee/deadline not published (v-525/v-527/v-528,
+  aggregator fees suppressed), partner fees ₹900/₹1,200/₹1,500
+  plus taxes at seed (v-526, official-linked partner), and
+  BookMyShow-listed totals ₹1,062/₹1,416/₹1,770 replacing the
+  directory base fees (v-565; BookMyShow partner status
+  unconfirmed — flagged in the profile). Source: official
+  greenmarathon.in home/race pages per leg.
+- v-566 Mumbai Half Marathon – Bandra West: aggregator fee
+  range, 3 Jan deadline, governing AFI, 5:00/5:30 start times
+  -> fee/deadline/governing null (no primary organiser source
+  exists; sellers disagree), organiser "Omega Events
+  (listing-reported)", venue naming-conflict label, description
+  states listing-reported status and provisional conflicting
+  times. "National" level and amplified shipping for a
+  listing-only race remain Aman's call.
+- v-516 HCL Cyclothon Bengaluru: deadline 24 Jan -> 26 Jan
+  2027, venue null -> KIADB Phase II near Chanakya University,
+  organiser HCL Sports under CFI aegis, category distances and
+  inclusive ₹1,699/₹699 fees at seed. Sources: official race
+  page/FAQ and HCL announcement.
+- v-562 Kolkata Full Marathon: fee range ₹500–1,750, governing
+  AFI, venue null, "8th edition" -> "Entries from ₹500 onwards
+  (NEB Sports); category fees not published", governing null,
+  venue "Salt Lake, Kolkata (precise start point TBA)", edition
+  omitted (8th vs 14th counts conflict; official site silent).
+- v-563 Times Internet Half Marathon Mumbai: aggregator
+  early-bird fees, governing AFI, age Open -> fee null,
+  governing null, age "10K minimum age 14+; other categories
+  not published"; description states no closing deadline and
+  fees not primary-confirmed.
+- v-514 Cognizant New Delhi Marathon: stale "registration
+  closed (all categories)" and base fees -> charity
+  marathon/half entries open on MySamay to 31 Dec 2026
+  (registration_deadline 2026-12-31), charity totals
+  ₹5,720/₹4,540 at seed, 10K/5K closed. AFI aegis and AIMS
+  certification are primary-confirmed and kept. Prize money
+  stays Not published (secondary transcription only — Aman's
+  call).
+- v-517 HCL Cyclothon Noida: organiser "HCL Group (under CFI
+  aegis)", governing CFI -> organiser "HCL Group; professional
+  entry via CFI", governing null (CFI aegis confirmed
+  2023–2026, not restated for 2027), category distances,
+  registration 10 Jan–28 Feb 2027 not yet open, inclusive fees
+  at seed. The profile carries `publicEntry: false` until
+  registration opens; flip on/after 10 Jan 2027 (recheck date).
+- v-522: see the policy-alignment section above.
+
+Every correction above is expressible in the seed vocabulary,
+so none needed a display-layer-only fallback; the one
+vocabulary limit is v-358/v-347 month-precision staging, carried
+as documented tentative windows (MONTH/TENTATIVE and
+TBA/TENTATIVE) with the exact staging in the description and
+profile. The profiles' `directory_corrections` records are
+unchanged — they now describe corrections the seed itself
+carries. The 2027 import doc comment now records the v-347 and
+v-358 windows; its asserted verification split is unchanged
+(29 CROSS-VERIFIED / 58 CONFIRMED). Data md5s:
+verified-events-2026.json b82d135bda473ca21f97e0dd5df85572
+(unchanged); verified-events-2027.json
+1a4374b9654f3cbeb5b06bcc20ca0bda ->
+6ad76e7e8fdd9f9597b924a3dd647e35; data.db
+891faedb5fc9807d8ce177968f4d454c ->
+5ac1986794866e2f9b272a0c49b8d848 (exactly the 21 corrected rows
+changed). live_news_archive.json
+(34f5fc2dff8c2c5d8e5f3b0c28b5c99b) and
+client/src/data/content.json
+(e2862c7631cfbe9e5fb889180d1619a4) are byte-identical.
+
+### Count changes (computed, never hardcoded)
+
+Total stays 566 (479 + 87). Profiled events 98 -> 118. Lane:
+follow 314 -> 318, participate 129 -> 125, both 123
+(v-347/v-358/v-530/v-531). Verification unchanged
+(CROSS-VERIFIED 277, CONFIRMED 289). Date precision TBA 11 ->
+10, MONTH 4 -> 5 (v-347); date status CONFIRMED 546 -> 544,
+TENTATIVE 9 -> 12 (v-347/v-558/v-559), TBA 11 -> 10. Age:
+Senior 261 -> 258, Open 66 -> 65, null 0 -> 3, one descriptive
+age (v-563). Event type: National Championship 186 -> 185,
+Federation Cup 0 -> 1 (v-530). Records with a published fee
+82 -> 77; with a deadline 62 unchanged (−v-566, +v-514); with a
+venue 365 -> 366; with a governing federation 523 -> 509.
+Knock-ons: Insights monthly total 551 -> 552, heatmap total
+518 -> 519, still-to-come 145 -> 146, upcoming KPI 133 -> 134,
+TBA 9 -> 8, can-enter 252 -> 248, with-fees/Paid 72 -> 67,
+hub enumeration 3,582 -> 3,591 (sport-month 399 -> 402,
+sport-state-month 632 -> 635, sport-city-month 661 -> 664),
+1 Dec lane split follow 100 -> 105 / participate 24 -> 19,
+lane chips 107/31 -> 112/26, January 2027 facet 22 -> 23 /
+June 2027 6 -> 5 (v-358), next-30-days window 34 -> 35
+(v-358). Open entries (Going allowed) among the 20: only
+v-516 and v-514; v-522 Going is withdrawn by the policy
+alignment.
+
+### Flags (Aman's calls pending, defaults applied)
+
+Aggregator-fee policy (v-522 above; v-565 BookMyShow totals sit
+between the lines); Going exception for
+registration-open-but-no-deadline events (withheld); v-514
+prize-money transcription (held); v-566 National level /
+amplified shipping without a primary source; v-517
+`publicEntry` flip on 10 Jan 2027; hero-image licences for
+`/img/cycling-mtb-alpine.webp` (v-516/v-517, no credit entry),
+`/img/kabaddi-asian-games-2006.webp` (v-530/v-531, no credit
+entry), `/img/triathlon-challenge-taiwan-2013.webp` (v-554)
+and the v-358 ice-hockey hero credit; edition-label restraint
+(v-517, v-513, v-562). Duplicate breadcrumb and the renamed
+v-560 slug redirect remain untouched. Logo/wordmark/tagline/
+menu titles untouched.
+
+### Verification
+
+npm ci + build green (dist/index.cjs 5,000,897 bytes, 3
+pre-existing import.meta warnings). Full suite and rendered
+results are recorded in the builder PROGRESS.md for this patch
+(suite vs the v4.0.7 baseline 3,033 passed / 39 pre-existing
+V4 failures, failing-set diff; rendered check 1440/390
+light/dark from a disposable smoke copy; fresh-copy full-zip
+and patch-zip diffs). data.db and live_news_archive.json
+restored from pristine corrected copies after every suite/
+smoke run; md5s above. Not deployed.
+
+Batch 1 stands at 80/80 profiled (118 profiled events in
+total). Not in this patch: deploy, Batch 2/3, the Gymnasiade
+correction, panel/persistence changes, the v-291 news-story
+correction.
+
+
+## v4.0.7 — Batch 1 sets 2–4 (45 profiles) + seed-source directory corrections + v-291 chip fix
+
+Batch 1 of the amplified event pages programme (approved by Aman
+13 Dec 2026) continues in code: sets 2–4 — the 11 ongoing
+nationals pulled forward plus the next nationals (profiles
+16–30), Internationals queue #16–30 (31–45) and the remaining
+Internationals plus v-561 (46–60) — are researched and folded
+into `shared/event-profiles.ts` EVENT_PROFILES exactly as
+researched, joining the 53 existing profiles for 98 profiled
+events in total. Insertion is mechanical (each research ```ts
+block indented two spaces, appended after v-355 in set order);
+de-indenting the inserted block reproduces the concatenated
+research blocks byte-for-byte (713,295 bytes, md5
+d056d2ee211ff27a76baf4226e437e3a; per set 261,941 /
+5504e02363fc948fbc93e9396ecf1c32, 216,515 /
+914d230fa99d6804639fdd79a4ecc5c4, 234,837 /
+f1913eee6a4f654b8f8b3f639407e4ff). No layout or page changes
+beyond the chip fix below. Not deployed by this patch.
+
+The 45, in set order: v-257 Indian Women's League, v-276
+National Shooting Pistol, v-282 National Shooting Rifle, v-290
+Prime Volleyball League, v-294 National Roller Skating, v-299
+Senior National Wushu, v-301 National Junior Chess, v-302
+Khelo India Youth Games, v-303 Devils Circuit Bengaluru, v-304
+Sub-Junior National Judo, v-499 Senior National Soft Tennis,
+v-533 National Cross-Country, v-556 Devils Circuit Kochi,
+v-523 SBI Green Marathon Bengaluru, v-524 SBI Green Marathon
+Pune; v-368 Asian Relay Championships, v-552 HYROX Bengaluru,
+v-356 ITTF World Championships Finals, v-357 Asian Athletics
+Championships, v-359 World Judo Championships, v-360 ICC World
+Test Championship Final, v-361 World Para Athletics
+Championships, v-362 FIFA Women's World Cup, v-363 World
+Aquatics Championships, v-387 BWF World Championships, v-364
+Syed Modi India International, v-365 Archery World Cup Final,
+v-366 FISU Summer World University Games, v-367 U17 World
+Wrestling Championships, v-369 U20 World Wrestling
+Championships; v-370 World Athletics Championships, v-371
+World Wrestling Championships, v-372 FIFA U-20 World Cup,
+v-373 World Archery Championships, v-374 World Weightlifting
+Championships, v-375 ISSF World Championship Shotgun, v-376
+World Artistic Gymnastics Championships, v-377 ICC Men's
+Cricket World Cup, v-378 Veteran World Wrestling
+Championships, v-379 Vedanta Delhi Half Marathon, v-380 U23
+World Wrestling Championships, v-381 ISSF World Championship
+Rifle/Pistol, v-382 Commonwealth Youth Games, v-383 Asian
+Rifle/Pistol Championship, v-561 Bengaluru Mountain Festival.
+Status split: 4 researched (v-290, v-370, v-377, v-382), 41
+partial. Entry states at 13 Dec 2026: 2 open with Going
+offered (v-523 and v-524, both to 27 Jan 2027), 43 unavailable
+with stated reasons. Ongoing events are labelled Ongoing,
+never LIVE.
+
+### Directory corrections (seed source + shipped DB)
+
+Unlike v4.0.6's display-layer corrections, these are applied
+at the seed source — `server/data/verified-events-2026.json` /
+`verified-events-2027.json` — and to the matching `events_2026`
+rows in the shipped `data.db`, so listings, cards, sorting,
+hero, map and search stop advertising stale records and
+re-running the imports does not revert them (every corrected
+value passes the existing import mapping/vocabulary unchanged;
+the one count the import asserts, the 2027 verification split,
+moves with v-561 below). No record moved files (479 + 87 = 566
+before and after). Corrected records carry
+last_verified_at/last_updated_at 2026-12-13 and a dated
+correction note in `notes` (JSON only; notes are not
+imported). The data.db row diff against v4.0.6 is exactly the
+14 corrected rows. Sources are the Batch 1 research reports
+and profile source lists (13 Dec 2026).
+
+- v-368 Asian Relay Championships: May 2027 month window
+  (2027-05-01–31, MONTH/TBA), lane participate -> 12–13 Aug
+  2027, Chandigarh, EXACT/TENTATIVE, lane follow; description
+  states the AFI-calendar dates, the superseded May
+  announcement and that AAA confirmation of the move was not
+  found. Source: AFI 2027 calendar published 11 Dec 2026
+  (primary), reversing the directory note that had treated
+  12–13 Aug as a superseded secondary figure. TENTATIVE (not
+  CONFIRMED) because the AAA has not confirmed the move in
+  sources checked — the profile schedule is likewise
+  provisional. EXACT+TENTATIVE carries no "(Tentative)"
+  date-line suffix (v-341 precedent: exact listed dates,
+  happening unconfirmed); the provisional state is stated in
+  the description and profile.
+- v-387 BWF World Championships: description "30th edition,
+  venue TBC" -> 31st edition at Mississauga Sport and Event
+  Centre; organiser BWF with Badminton Canada as host.
+  Sources: Government of Canada (31st), Badminton Canada
+  (venue), BWF (host).
+- v-364 Syed Modi India International: lane participate ->
+  follow. Super 100, Member Association entry only, no public
+  entry. Source: BWF World Tour calendar 2027–2028.
+- v-365 Archery World Cup Final: name "Archery World Cup
+  Final 2027", country "TBC" -> "21st Hyundai Archery World
+  Cup Final 2027", official name carries "(tentative dates,
+  host TBA)", country "Host to be announced" (free-text seed
+  field; the import passes it through, and the card place
+  line drops the Multiple city/state placeholders so no
+  country is invented). Source: World Archery 2027 calendar
+  update.
+- v-366 FISU Summer World University Games: city null / state
+  Chungcheong / venue opening-only / age Open / note "Open
+  entry for India" -> city "Daejeon, Sejong,
+  Chungcheongbuk-do and Chungcheongnam-do", state null
+  (import maps to the Multiple placeholder, dropped by the
+  card place line), venue "Opening: Daejeon World Cup
+  Stadium; closing: Sejong Central Park; competition venues
+  across four areas", age "Student-athletes 18-25", official
+  name "Chungcheong 2027 FISU World University Games (33rd
+  Summer edition)", description states no public entry.
+  Sources: FISU and the Chungcheong 2027 Organising
+  Committee.
+- v-367 U17 / v-369 U20 World Wrestling Championships:
+  discipline "Freestyle and Greco-Roman" -> "Men's freestyle,
+  men's Greco-Roman and women's wrestling". Source: UWW
+  rules (three styles).
+- v-561 Bengaluru Mountain Festival: date_status CONFIRMED,
+  aggregator fees (₹999/₹1,699/₹1,899), governing federation
+  AFI, verification CROSS-VERIFIED -> TENTATIVE/provisional,
+  fee removed, governing federation null, verification
+  CONFIRMED, organiser "Mountain Festival Adventures (event
+  listed on Zen Mountain)", description states the date,
+  distances, flag-offs, fees and registration are provisional
+  and not yet confirmed by the organiser. Sources: RacesIndia
+  and Endurace listings labelling everything provisional; no
+  AFI sanction found. The 2027 import's asserted verification
+  split moves 30/57 -> 29/58 with this downgrade.
+- v-382 Commonwealth Youth Games: venue two named venues
+  (incl. "Marsa Sports Complex"), organiser Commonwealth
+  Games Federation, para_sport false, note "Open entry for
+  India" -> seven-venue set across Malta and Gozo (Cottonera
+  Indoor Pool, Tal-Qroqq National Pool, Marsa Athletics
+  Stadium, Marsa Sports Centre, Mellieha Bay, Gozo Indoor
+  Sports Pavilion, Marsalforn Bay), organiser Commonwealth
+  Sport Malta with Commonwealth Sport, governing federation
+  Commonwealth Sport, para_sport true, description states
+  national-team entry only. Source: NOC Malta/Commonwealth
+  Sport release, 19 Mar 2026.
+- v-518 AU Jaipur Marathon: directory fees (₹3,000/2,500/
+  1,500/1,000 +GST) removed at seed — not primary-confirmed
+  (aggregator/guide pages only), so cards no longer show
+  them; the profile already suppressed them at display.
+- v-291 India A Women vs England A Women: city Pune, venue
+  null, "three ODIs in Navi Mumbai" -> city "Pune & Mumbai",
+  venue "MCA Stadium, Pune · Wankhede Stadium, Mumbai",
+  three one-day matches at the Wankhede and a four-day match
+  there 19–22 Dec, competition format corrected, BCCI
+  official URL added. Sources: BCCI November release and ECB
+  schedule. City-level coordinates stay Pune's; none invented
+  for the two-city series.
+- v-510 HYROX Noida: start 15 Jan 2027, name "HYROX Noida
+  2027", "tickets to go live soon" -> start 16 Jan 2027
+  (16–17 Jan, two days), "MuscleBlaze HYROX Noida 2027",
+  entries on sale with closing date/prices not published,
+  per-event official URL. Sources: official HYROX event page
+  and title-partner announcement.
+- v-378 Veteran World Wrestling Championships: gender Mixed
+  -> Men; discipline "Men's freestyle and men's Greco-Roman
+  (ages 35-60, divisions A-E)". Source: UWW veteran
+  regulations.
+- v-372 FIFA U-20 World Cup: "24 teams across 6 venues" /
+  "24 teams; 6 venues, cities not yet announced" -> "24
+  teams; host cities and venues not yet published" in both
+  description and competition_format; the 6-venue count was
+  not primary-confirmed anywhere. Sources: FIFA and AFFA.
+
+Every correction above is expressible in the seed vocabulary
+(free-text name/city/venue/organiser/discipline/age fields,
+canonical lane/gender/date/para/verification values), so none
+needed a display-layer-only fallback. The profiles'
+`directory_corrections` records are unchanged — they now
+describe corrections the seed itself carries. Data md5s:
+verified-events-2026.json fba49c36adeda3c781115090a40f1fe3 ->
+b82d135bda473ca21f97e0dd5df85572; verified-events-2027.json
+8c1fbc5d27d4cb031006931551afb003 ->
+1a4374b9654f3cbeb5b06bcc20ca0bda; data.db
+be63446e08c2ab44a24aa302d9b9432c ->
+891faedb5fc9807d8ce177968f4d454c (exactly the 14 corrected
+rows changed). live_news_archive.json
+(34f5fc2dff8c2c5d8e5f3b0c28b5c99b) and
+client/src/data/content.json
+(e2862c7631cfbe9e5fb889180d1619a4) are byte-identical.
+
+### Count changes (computed, never hardcoded)
+
+Total stays 566 (479 + 87). Lane: follow 312 -> 314,
+participate 131 -> 129, both 123 (v-364, v-368). Verification:
+CROSS-VERIFIED 278 -> 277, CONFIRMED 288 -> 289 (v-561).
+Para-sport records 23 -> 24 (v-382). Gender Mixed 338 -> 337,
+Men 67 -> 68 (v-378). Records with a published fee 84 -> 82
+(v-518, v-561 fees removed). Date status CONFIRMED 547 ->
+546, TBA 12 -> 11, TENTATIVE 7 -> 9 (v-368, v-561); precision
+EXACT 548 -> 549, MONTH 5 -> 4 (v-368). Start-month buckets:
+May 2027 4 -> 3, August 2027 4 -> 5 (v-368). Distinct cities
+191 -> 193 (Pune & Mumbai; the FISU four-area city), Profiled events
+53 -> 98; open entries (Going allowed) among the 45: only
+v-523/v-524. Knock-ons: Insights monthly total 550 -> 551,
+heatmap total 517 -> 518, live TBA 10 -> 9, upcoming KPI
+132 -> 133, can-enter 254 -> 252, with-fees 74 -> 72, hub
+enumeration 3,575 -> 3,582 (focused stays 101; Pune city hub
+19 -> 18, May 2027 focused month 10 -> 9), map tiers city
+183 -> 182 / state-hub 135 -> 136 (v-291 two-city name),
+1 Dec lane chips follow 105 -> 107 / participate 33 -> 31,
+venue coverage 363 -> 365, official-URL coverage 381 -> 382.
+
+### v-291 duplicate Ongoing chip
+
+The v-291 hero showed the page's Ongoing status chip beside
+the profile's own researched "Ongoing" chip. Fixed at the
+render derivation, not in the researched data: new
+`dedupeHeroChips()` in event-detail-helpers drops any hero
+chip that exactly repeats the status chip (and exact
+duplicates within the list), preserving order and text;
+event-detail uses it for profiled and unprofiled heroes
+alike. The duplicate breadcrumb is untouched and the renamed
+v-560 slug still has no redirect (both Aman's calls pending).
+Logo/wordmark/tagline/menu titles untouched.
+
+### Verification
+
+npm ci + build green (dist/index.cjs, 3 pre-existing
+import.meta warnings). Full suite 3,033 passed / 39 failed
+(226 files) vs v4.0.6 baseline 3,012 / 39: the 39 failures are
+the identical pre-existing V4 set (failing-set diff empty);
+the +21 are the new v4-0-7 tests. Rendered check from a
+disposable smoke copy (port 5261, killed by PID; events-sync
+"566 verified rows match the JSONs"): 9 pages x 1440/390 x
+light/dark — v-302 KIYG, v-290 PVL, v-377 ICC World Cup,
+v-368 (12-13 Aug 2027 chip), v-291 (exactly one Ongoing
+chip, Wankhede shown), /events listing, January 2027 hub
+(HYROX Noida 16-17 Jan, no 15 Jan), February 2027 hub
+(Jaipur Marathon present, no suppressed fee), v-566
+unprofiled. All HTTP 200, correct h1, no horizontal overflow,
+event pages keep the dark page-scoped body background
+(rgb(5,13,41)) with footer gap 0 and no white stripe in light
+mode at 1440 and 390, no LIVE labels, Going unavailable on
+the profiled pages and "I'm going" on v-566. 0 page errors;
+the only console errors were HTTP 429 rate-limit responses
+on the last pages after 36 rapid smoke visits. Cropped
+section screenshots in verify-shots/ (126 shots). Fresh-copy
+verification: full zip extracted, diff vs work tree 0,
+npm ci + build green, full suite zero new failures; patch
+zip applied onto a fresh v4.0.6 base, diff vs work tree 0.
+data.db and live_news_archive.json restored from pristine
+corrected copies after every suite/smoke run; md5s above.
+Not deployed.
+
+Batch 1 stands at 60/80 profiled (98 profiled events in
+total). Not in this patch: deploy, sets 5–6 (20 Nationals),
+the Gymnasiade correction, panel/persistence changes, the
+v-291 news-story correction.
+
+
+## v4.0.6 — Batch 1 first 15 profiles + v-351 hub-card place fix
+
+Batch 1 of the amplified event pages programme (approved by Aman
+13 Dec 2026) begins in code: the first 15 Batch 1 queue events
+(remaining upcoming/ongoing directory events, International
+first, earliest start first) are researched and folded into
+`shared/event-profiles.ts` EVENT_PROFILES exactly as researched,
+joining the 38 specimen/Batch 0 profiles for 53 profiled events
+in total. Insertion is mechanical (the research ```ts block
+indented two spaces, appended after v-342 in queue order);
+de-indenting the inserted block reproduces the research block
+byte-for-byte (243,881 bytes, md5
+ef783325d73ed3185b3b5b68f7740dd9). No layout or page changes.
+Not deployed by this patch.
+
+The 15, in queue order: v-291 India A Women vs England A Women
+2026, v-510 MuscleBlaze HYROX Noida 2027, v-343 Tata Mumbai
+Marathon 2027, v-344 ICC U19 Women's T20 World Cup 2027, v-345
+YONEX India Open 2027, v-346 FIH Hockey Pro League 2026-27
+India leg, v-509 IRONMAN 70.3 Amdavad 2027, v-518 AU Jaipur
+Marathon 2027, v-348 World Para Athletics Grand Prix 2027 New
+Delhi, v-349 Hero Indian Open 2027, v-350 ITTF Singles World
+Cup Montpellier 2027, v-352 World Boxing Championships 2027,
+v-353 BWF Sudirman Cup Finals 2027, v-354 ISSF World Cup 2027
+New Delhi, v-355 TCS World 10K Bengaluru 2027. Status split:
+7 researched (v-291, v-343, v-344, v-345, v-348, v-350,
+v-352), 8 partial (v-510, v-346, v-509, v-518, v-349, v-353,
+v-354, v-355). Entry states at 13 Dec 2026: 2 open with Going
+offered (v-343 to 18 Dec — charity bibs + Virtual Run, general
+on-ground entries closed; v-518 to 5 Feb 2027), 13 unavailable
+with stated reasons. v-291 is Ongoing (one-day series level
+1–1, decider 14 Dec; four-day match 19–22 Dec), never LIVE.
+
+### Directory corrections (display layer only)
+
+Unlike v4.0.5's seed-source corrections, every Batch 1
+correction in this patch lives at the profile/display layer
+(`directory_corrections` + `suppress_directory_fields` +
+`display` overrides); no shipped data file is mutated.
+data.db (be63446e08c2ab44a24aa302d9b9432c),
+live_news_archive.json (34f5fc2dff8c2c5d8e5f3b0c28b5c99b),
+client/src/data/content.json
+(e2862c7631cfbe9e5fb889180d1619a4) and both verified-events
+JSONs are byte-identical to v4.0.5. Sources are the Batch 1
+research report and profile source lists (13 Dec 2026).
+
+- v-291: one-day/four-day venue Navi Mumbai (stale May plan) ->
+  Wankhede Stadium, Mumbai; city Pune -> Pune & Mumbai;
+  "ODIs" -> one-day matches; suppress
+  description/city/venue/state at display.
+- v-510: dates 15–17 Jan -> 16–17 Jan 2027 (2 days);
+  MuscleBlaze title partner in the display name; suppress
+  start_date/description. Entries on sale with no published
+  closing date, so Going is withheld under the strict rule.
+- v-343: flag-off Chhatrapati Shivaji Terminus confirmed
+  (directory "venue unpublished" superseded); per-category
+  fees/deadlines filled; Half/Open 10K/CWD fees are
+  secondary-reported from official fee pages and labelled as
+  such in the profile, pending a live-page check.
+- v-344: competition_format completed (Super Six/play-offs);
+  old format suppressed.
+- v-345: venue "Indira Gandhi Arena" -> Main Arena
+  (Gymnastic Hall), Indira Gandhi Sports Complex; official
+  name YONEX; member-association entry only; suppress
+  venue/description. "25th edition" is directory/secondary
+  only, not in the prospectus/BWF calendar, and is labelled
+  as such — keep-or-drop remains Aman's call.
+- v-346: Rajgir/Rourkela venues and fixtures are consistent
+  November fixture reporting, labelled as reporting with a
+  visible conflict note (FIH's 9 Nov guide still listed India
+  venues TBC); no FIH/Hockey India primary venue confirmation
+  is claimed. Ship-labelled vs hold remains Aman's call.
+- v-509: directory fee primary-confirmed and published with
+  relay tiers; organiser "franchise" wording dropped. No
+  closing deadline published, so Going is withheld.
+- v-518: directory fees (₹3,000/2,500/1,500/1,000 +GST) are
+  not primary-confirmed (aggregator/guide pages only) —
+  `price_or_registration_fee` suppressed at display,
+  fee_tiers empty, "Not published — confirm at official
+  checkout"; ~1 lakh is labelled organiser expectation only.
+- v-348: organiser -> Paralympic Committee of India host
+  under World Para Athletics; delegation entry only.
+- v-349: organiser -> DP World Tour + Hero title partner +
+  IGU; closed professional field. The US$2.55m circulating
+  for 2027 is the 2026 purse, labelled past-edition only.
+- v-350: name -> ITTF Singles World Cup Montpellier 2027;
+  organiser -> FFTT with WTMG+ITTF; type -> World Cup
+  (singles).
+- v-352: organiser -> World Boxing sanctioning / Kazakhstan
+  Boxing Federation host; date display shows the event
+  window around the 12–25 Apr competition.
+- v-355: edition 20th -> 19th (Procam calls 2026 the 18th);
+  venue not yet announced, no side picked in the
+  Kanteerava/RSI conflict; registration not yet open.
+- v-353, v-354: no corrections, no fields suppressed.
+
+Flagged, not acted on: the site's own 12 Dec news story
+repeats PTI's wrong "unassailable 2–0" one-day lead for
+v-291 (BCCI scorecards: 1–1) — news correction is main-chat
+territory. Generic hero-image credits for golf (v-349) and
+boxing (v-352) were not found in the credits file by
+research; the images are labelled generic with no credit
+line, as researched — licence/credit confirmation is an
+Aman-call item before deploy. Listing/hub cards still read
+directory fields (e.g. v-518's suppressed fee, v-291's Pune
+city, v-510's 15 Jan start) — the profile display layer
+governs the event page, as in Batch 0; seed-source fixes
+for these records are a later patch decision.
+
+### v-351 hub-card place fix
+
+v4.0.5 cosmetic defect: hub cards for v-351 South Asian
+Games read "Lahore and Islamabad, Multiple" — the DB state
+placeholder "Multiple" (null state in the seed JSON) leaking
+into the EvCard place line, which rendered raw
+`{city}, {state}`. Fixed at the display derivation: new
+shared `eventPlaceLabel()` in `shared/events-directory.ts`
+drops "Multiple"/"TBC" placeholders and nulls, appends the
+country only when a real city/state survives, and invents
+nothing; the EvCard (directory + hub cards) uses it, and the
+event-detail `placeLabel()` now delegates to the same
+derivation so surfaces cannot diverge. Real city/state cards
+render exactly as before ("Mumbai, Maharashtra"); v-351 now
+reads "Lahore and Islamabad". No data change. The renamed
+v-560 slug still has no redirect and the duplicate
+breadcrumb is untouched (both Aman's calls pending).
+Logo/wordmark/tagline/menu titles untouched.
+
+### Verification
+
+npm ci + npm run build green (dist/index.cjs 3.8 MB; 3
+pre-existing esbuild import.meta warnings). Full suite:
+3,012 passed / 39 failed — the failing set is identical to
+the v4.0.5 baseline (2,999 passed / 39 pre-existing V4
+failures; +13 new v4.0.6 tests, zero new failures, zero
+fixed). One honest knock-on pin: the v1.4.124 stale-count
+sweep allowlists three genuine Batch 1 figures (cricket
+score 141 in v-291, EUR 140–210 hotel rate in v-352, and
+the US$3,575 India Open doubles prize in v-345, which
+collided with the stale "3,575" athlete total; every
+occurrence in the profile file must carry the US$ prize
+context). Rendered check from a disposable smoke copy
+(headless Chromium, 1440 + 390, light + dark, 24 visits):
+v-291 (Ongoing, Wankhede, Going unavailable), v-343
+(CSMT flag-off, I'm going), v-345 (YONEX, Indira Gandhi
+Sports Complex, Going unavailable), the v-351 hub cards on
+/events/city/lahore-and-islamabad and /events/month/2027-09
+("Lahore and Islamabad", no "Multiple"), and unprofiled
+v-368 (honest collapse). All HTTP 200, correct h1, no
+horizontal overflow, event-page footer-bottom gap 0 in
+light and dark at both widths (no white stripe), 0 page
+errors, 0 console errors, 0 failed requests, no LIVE
+label. Observed, untouched: duplicate breadcrumb (Aman's
+call pending); v-291 hero shows the Ongoing status chip
+beside the profile's own Ongoing chip; listing/hub cards
+still read directory fields for profile-corrected records
+(see above).
+
+## v4.0.5 — Batch 0 complete (remaining 25 profiles) + directory-data corrections
+
+Batch 0 of the amplified event pages programme (approved by Aman
+13 Dec 2026) completes in code: the remaining 25 next-30-days
+events (queue 11–35) are researched and folded into
+`shared/event-profiles.ts` EVENT_PROFILES exactly as researched,
+joining the three v4.0.3 specimens and the first ten Batch 0
+profiles for 38 profiled events in total. Insertion is mechanical
+(each research ```ts block indented two spaces, appended after
+v-313 in queue order 11–20, 21–30, 31–35); de-indenting the
+inserted block reproduces the concatenated research blocks
+byte-for-byte (469,627 bytes, md5 7457a73d134f4a426b1d9a9208bc19d6).
+No layout or page changes. Not deployed by this patch.
+
+The 25, in queue order: v-325 Senior National Wrestling, v-315
+Elite Men's National Boxing, v-550 Senior Roll Ball, v-551
+Korfball Nationals, v-316 Garhwal Highline, v-317 Senior National
+Netball (Women), v-318 Senior Women's Handball, v-298 Junior
+Boys' Handball, v-319 National Road Cycling, v-500 Sub-Junior
+Soft Tennis, v-320 Kaziranga Trail Ultra, v-321 Sub-Junior
+Kabaddi (Girls), v-505 Sub-Junior Roll Ball, v-545 Rajasthan
+Cross Country, v-324 Senior National Judo, v-351 South Asian
+Games, v-338 Hockey India League, v-339 IHAI League & Selection
+Trials, v-340 Freshworks Chennai Marathon, v-341 Senior National
+Kabaddi (Men), v-553 ITF Super Sprint Triathlon, v-522 SBI Green
+Marathon Thiruvananthapuram, v-555 Devils Circuit Hyderabad,
+v-560 The Goan Coastal Odyssey, v-342 Badminton Asia Mixed Team
+Championship. Status split of the 25: 3 researched (v-316, v-324,
+v-545), 22 partial. Entry states at 13 Dec 2026: 19 unavailable,
+3 closed (v-316, v-320, v-340), 3 open with Going offered
+(v-553 to 23 Dec, v-522 to 6 Jan, v-560 to 4 Jan); v-555 entries
+are on sale but no closing date is published, so Going is
+withheld under the strict rule.
+
+Single deliberate deviation from exact insertion: v-313
+research_status "researched" -> "partial", matching its Batch 0
+research report (single primary source, the KSBA schedule PDF;
+flagged in v4.0.4). That is the only change to existing profile
+data.
+
+### Directory-data corrections (seed source + shipped DB)
+
+Unlike v4.0.4's display-layer corrections, these are applied at
+the seed source — `server/data/verified-events-2026.json` /
+`verified-events-2027.json` — and to the matching `events_2026`
+rows in the shipped `data.db`, so listings, sorting, hero, map
+and search stop advertising stale records and re-running the
+imports does not revert them. No record moved files (479 + 87 =
+566 before and after). Sources are the Batch 0 research reports
+and profile source lists (13 Dec 2026).
+
+- v-315 Elite Men's National Boxing: UPCOMING, Patna (Bihar),
+  21–27 Dec 2026, CONFIRMED/EXACT, lane both, deadline 1 Dec ->
+  POSTPONED, no dates (TBA/TBA), no city/state/venue, lane
+  follow, deadline cleared; description states the postponement
+  and that BFI seeks a January 2027 venue, unconfirmed. Source:
+  PTI 10 Dec 2026 quoting BFI executive director Col Arun Malik,
+  The Hindu 10 Dec, HT 9 Dec (BFI email to state associations).
+  POSTPONED joined the JSON vocabulary in this patch
+  (`shared/events-vocabulary.ts`, both import scripts,
+  normaliser); `next3Events` and hero eligibility now exclude
+  postponed/cancelled rows, so Patna December is never advertised
+  as upcoming. The DB row maps city/state to the import's
+  "Multiple" placeholder.
+- v-298 Junior Boys' Handball: 26 Dec 2026, Meghalaya,
+  EXACT-but-TBA -> February 2027, Haryana, exact dates/city/venue
+  unpublished, stored as a MONTH-precision TBA window
+  (1–28 Feb are month bounds, not exact dates). Source: current
+  HFI calendar, checked 13 Dec 2026.
+- v-351 South Asian Games: year-placeholder 1 Jan–31 Dec 2027,
+  TBA, no city, "postponed for a sixth time" -> 18–27 Sep 2027,
+  Lahore and Islamabad, Pakistan, CONFIRMED/EXACT; Indian
+  participation still not finally confirmed. Sources: Pakistan
+  Olympic Association 27 Nov 2026 and Olympic Council of Asia
+  29 Nov 2026 primaries. No coordinates (Lahore/Islamabad are not
+  in shipped coordinate data; the map is India-only).
+- v-545 Rajasthan Cross Country: 28–29 Dec 2026, Tonk ->
+  23–24 Dec 2026, Alwar. Source: Rajasthan Athletic Association
+  circular. No Alwar coordinates in shipped data; none invented.
+- v-339 IHAI League & Selection Trials: exact 1 Jan–20 Feb 2027
+  -> tentative months only, Dec 2026–Feb 2027, stored as a
+  MONTH-precision TENTATIVE window; "Final 20" is the 20-player
+  squad in February, not 20 February. Source: IHAI graphic,
+  23 Oct 2026.
+- v-338 Hockey India League: exact 1–7 Jan 2027,
+  APPROXIMATE/TENTATIVE -> first week of January 2027 tentative
+  window only, stored as a MONTH-precision TENTATIVE January
+  window; exact dates/fixtures/venue not published. Source:
+  Hockey India announcement 26 Nov 2026 (news-reported
+  Mohali/exact spans unconfirmed, not recorded).
+- v-341 Senior National Kabaddi (Men): 7–10 Jan 2027 Mandya
+  CONFIRMED -> same circular dates kept, date_status TENTATIVE,
+  description states AKFI's own calendar lists 15–18 Jan 2027
+  and the conflict is unresolved. Sources: AKFI circular
+  19 Oct 2026 vs AKFI events calendar.
+- v-560: "Goa Aquatic Crown - Goan Coastal Odyssey 2027" ->
+  "The Goan Coastal Odyssey 2027" (Aquatic Crown is a different
+  event); governing_federation "Swimming Federation of India" ->
+  null (unsupported). Source: Goa Open Water Swimming Club
+  organiser site. The canonical slug changes with the name.
+- v-522 SBI Green Marathon Thiruvananthapuram: venue
+  "Shankhmugham Beach" -> "Lulu Mall"; governing_federation
+  "Athletics Federation of India (AFI)" -> null (unsupported).
+  Source: official SBI Green Marathon site. City-level
+  coordinates retained.
+- v-555 Devils Circuit Hyderabad: governing_federation
+  "Spectacom Global" -> null (Spectacom is the producer/
+  organiser, not a federation). Source: Batch 0 research.
+- v-553 ITF Super Sprint Triathlon: venue null -> "Anna Swimming
+  Pool, Chepauk"; registration_deadline null -> 23 Dec 2026.
+  Source: Indian Triathlon Federation event pages.
+- v-550 Senior Roll Ball: CONFIRMED, Shirdi, "Mixed" ->
+  provisional (date_status TENTATIVE; the Roll Ball Federation
+  of India events page does not list the championship, absence
+  not presented as cancellation), city Kokamthan near Shirdi,
+  separate Senior Men/Women categories stated in the
+  description. gender_category stays "Mixed" because the
+  canonical vocabulary has no separate-men-and-women value —
+  flagged, not silently resolved. No Kokamthan coordinates in
+  shipped data; none invented.
+
+Corrected records carry last_verified_at/last_updated_at
+2026-12-13 and a dated correction note in `notes` (JSON only;
+notes are not imported). Data md5s: verified-events-2026.json
+deb6d868d4681b531a666a594ed215fd -> fba49c36adeda3c781115090a40f1fe3;
+verified-events-2027.json a6b3dcc01375a6a615dc70b81a5a1124 ->
+8c1fbc5d27d4cb031006931551afb003; data.db
+87ce7b9d638227016eca52e2eb93a0a1 -> be63446e08c2ab44a24aa302d9b9432c
+(exactly the 12 corrected rows changed). live_news_archive.json
+(34f5fc2dff8c2c5d8e5f3b0c28b5c99b) and client/src/data/content.json
+(e2862c7631cfbe9e5fb889180d1619a4) are byte-identical.
+
+### Count changes (computed, never hardcoded)
+
+Total stays 566. Start dates inside the 13 Dec 2026 – 12 Jan
+2027 window drop 38 -> 34 (v-315 postponed, v-298 to February,
+v-351 to September, v-339 to a December-starting tentative
+window). At 13 Dec 2026 across the 566: upcoming 99 -> 97,
+ongoing 15 -> 16 (v-339 tentative window), TBA 10 -> 10
+(v-298 in, v-351 out), postponed 0 -> 1, still-to-come
+114 -> 113, can-enter lane 255 -> 254 (v-315 both -> follow),
+open entries (Going allowed) 55 -> 48 from profile gating.
+At the 9 Nov 2026 reference date on the 479-event 2026 file:
+open entries 28 -> 25 (v-315, v-319, v-321 leave; Participate
+25 / Follow 454), upcoming 92 -> 90, TBA 1 -> 2, Insights
+monthly 473 -> 471, map plotted 413 -> 412 (postponed v-315 has
+no city). Pinned counts in
+`tests/unit/events-directory-port.test.ts` are updated with
+v4.0.5 comments; no assertion was weakened.
+
+Batch 0 research is complete: 38/38 queue events profiled.
+Not in this patch: deploy, Batch 1, the Gymnasiade correction,
+panel changes.
+
+Verifier note (v4.0.5): the full suite surfaced eight further
+knock-on pins from the twelve corrections, updated honestly with
+v4.0.5 comments and no assertion weakened — events-watcher lane
+counts (v-315 both -> follow), v1-4-112 last_updated_at
+distributions (4 + 8 records re-dated 2026-12-13), v1-4-128
+snapshot week 28 -> 29 (v-339 window starts 1 Dec) and
+closing-soon 3 -> 2 (v-315 deadline cleared), v1-4-135 inventory
+md5s, and the v1-4-54/v1-4-60 hub enumeration 3,595 -> 3,575
+(v-351 placeholder year collapses to Sep 2027; Patna/Bihar and
+Meghalaya hubs go; Alwar, Kokamthan and Lahore-and-Islamabad
+arrive; focused set stays 101, month counts Dec 55 / Jan 28 /
+Feb 24 / Mar 12 / Apr 10 / May 10). The v4.0.4 base tree's
+shipped data.db md5 is 770859eb9e5221e8090fae3d95e78d68 (the
+87ce7b9d figure above was the builder's starting copy); the
+row-level diff against the base tree is exactly the twelve
+corrected events_2026 rows either way.
+
+## v4.0.4 — Batch 0 event profiles (first 10 next-30-days events)
+
+Batch 0 of the amplified event pages programme (approved by Aman
+13 Dec 2026) lands in code: the first 10 next-30-days events are
+researched and folded into `shared/event-profiles.ts`
+EVENT_PROFILES exactly as researched, joining the three v4.0.3
+specimens (v-314, v-308, v-310) for 13 profiled events in total.
+No layout or page changes in this patch; the v4.0.3 common layout
+now renders researched profiles for these 10 events instead of
+the directory fallback. Not deployed by this patch.
+
+The 10, in queue order (start date, then International >
+National > State): v-306 SKF Goa River Marathon, v-307 Sri Lanka
+tour of India (men), v-305 Bajaj Pune Marathon, v-300 10th Elite
+Women's National Boxing Championship, v-394 Track Asia Cup II
+New Delhi, v-309 Senior National Badminton Championships, v-333
+50th K1000 Rally (INRC Round 4), v-311 The Border Ultra Marathon
+Jaisalmer, v-312 Senior Women's One Day Trophy, v-313 93rd
+National Billiards & Snooker Championship. Each carries sourced
+facts, an explicit public "Not published" ledger, conflict notes
+shown rather than resolved, and display-layer directory
+corrections; the shipped directory data is untouched.
+
+Research status as inserted: 5 researched (v-306, v-307, v-394,
+v-312, v-313) and 5 partial (v-305, v-300, v-309, v-333, v-311).
+Flagged discrepancy: the Batch 0 research report describes v-313
+as partial (a 4 researched / 6 partial split) because it rests on
+a single primary source (the KSBA schedule PDF), but the profile
+data itself carries research_status "researched" for v-313. The
+profile is inserted exactly as researched and the discrepancy is
+recorded here and in tests, not silently corrected; flipping
+v-313 to "partial" is a one-word change awaiting a call.
+
+v-300 ships as a partial, news-corroborated profile with honest
+on-page labelling: the rescheduled 15–20 Dec Chhatrapati
+Sambhajinagar window is corroborated by four independent news
+sources, the superseded Guwahati plan and the federation faction
+context are stated on the page, the schedule is provisional, and
+the absence of an accessible BFI primary release is named in the
+ledger. Entry state at 13 Dec 2026 is closed or unavailable for
+all 10 (v-306 closed; the other nine unavailable, each with its
+researched label), so the Going counter is offered on none of
+them.
+
+Directory corrections applied at the display layer (shipped data
+byte-identical): v-307 stale Delhi opener corrected to
+Visakhapatnam and single venue/city/state suppressed in favour
+of six venues, official URL added, no broadcaster published
+while secondary sources conflict (Star vs Sony); v-305
+unconfirmed venue suppressed, women's half-price directory fees
+suppressed (current listing is same price for men and women),
+organiser and level corrected; v-300 unverified fee and bout
+format suppressed; v-394 title corrected to Track Asia Cup II
+and age_category suppressed (Elite + Junior, not Senior); v-309
+full title including the 79th Inter State–Inter Zonal, organiser
+BAI, entry lane corrected to closed member-association entry,
+single-secondary ₹60 lakh prize not published; v-333
+"third-oldest rally / since 1975" history and gravel surface
+suppressed (no primary confirmation); v-311 directory fees
+suppressed (not on the official registration page as retrieved),
+edition shown organiser-stated, registration closed; v-312
+city/state suppressed (Chennai is Elite knockouts only, not the
+tournament city); v-313 closing event corrected to Masters
+Snooker (16–20 Jan 2027), organiser/host clarified; v-306 only
+the official URL filled, directory otherwise verified. Prize
+money is verified only for v-306; entry fees only for v-306 and
+v-305; tickets and broadcast stay Not published wherever no
+primary source states them.
+
+Knock-on from profile gating: v-300, v-305, v-309 and v-311
+were previously counted as open entries in the directory; their
+researched profiles show team-only entry or no public entry
+route published, so Going is now gated on all four and the
+directory open-entry count at the 9 Nov 2026 reference date
+drops 32 → 28 (Participate lane 28, Follow 451). The pinned
+counts in `tests/unit/events-directory-port.test.ts` and two
+synthetic fixture ids in `tests/unit/event-counts.test.ts`
+(v-300/v-312, now profiled) are updated to match; no product
+code changed for this.
+
+Queue: 38 events start in the 13 Dec 2026 – 12 Jan 2027 window
+(the brief's 37 excludes 12 Jan). With the 3 specimens and these
+10, 13 are profiled and 25 remain queued for later batches.
+Shipped data files (data.db, live_news_archive.json,
+client/src/data/content.json) are byte-identical to v4.0.3.
+
+## v4.0.3 — amplified individual event pages
+
+Aman approved the individual-event-page preview 13 Dec 2026
+("Yes" / "Go ahead"). The event detail page is rebuilt to that
+preview's common layout for every event: breadcrumb; image hero
+(generic sport imagery with dark overlay + tricolour line, sport ·
+level kicker, large title, researched dek, honest
+Upcoming/Ongoing/Completed status chip — never "LIVE" for a
+tournament — date/venue/entry-state chips, verification chip,
+Follow / Going / Official source actions); overlapping key-facts
+strip; numbered sections 01 About (researched copy + highlight
+tiles), 02 Schedule & format (timeline, provisional timings
+labelled, format bullets), 03 How to enter (entry-state badge,
+eligibility, fee, deadline, entry route, conflicts shown plainly),
+04 Prize money & tickets, 05 Past editions & winners, 06 Related
+events; sticky rail (At a glance key facts, Organiser, Follow/Going,
+"Not published" honesty ledger, Primary sources). Dark by design in
+both themes with a page-scoped `body.event-page` background
+(#050d29, the preview tone) so no white stripe shows in light mode;
+the rail stacks on mobile with bottom clearance for the floating
+pill nav. Existing plumbing is reused unchanged: /api/events/:id +
+/api/events/directory, SSR init, meta/canonical, EventCounters,
+verified-result matching, event FAQs, related-events scoring.
+
+Defaults on record (Aman, 13 Dec 2026): sources and the
+"Not published" rail cards are public-facing as in the preview;
+images are generic site imagery clearly treated as generic
+(captioned, credited where the licence needs it; event-specific only
+where licensed, with credit); research order is next-30-days events
+first (Batch 0 follows; not in this patch).
+
+### Profile data model
+
+`shared/event-profiles.ts` — repo-seeded researched profiles keyed
+by event_id (seed data in code, NOT panel storage, so they survive
+a free-tier deploy wipe), usable by client and server. Types +
+`EVENT_PROFILES` + pure helpers: `getEventProfile(id)`,
+`computeEntryState` (open / virtual-open / closed / unavailable
+from category deadlines, with label), Going gating (only where a
+genuine entry route is open), `unpublishedLedger`, and
+`validateEventProfiles()` (every amplified fact/schedule/category/
+prize/past-edition carries >= 1 resolving sourceId, ids match keys,
+dates sane, non-generic hero needs a credit). Profile fields: dek,
+about_long, history, edition_label, significance_long,
+format_summary/bullets, eligibility_summary, entry_instructions,
+entry_rows, ticket_spectator_info, prize_summary, venue_notes,
+organiser_notes, organiser, hero image {src, generic, credit},
+display overrides, highlight tiles, research_status,
+last_researched_at, next_recheck_at, conflict_notes; repeatable
+schedule_items, categories, fee_tiers, prizes, past_editions,
+sources, unpublished_items, directory_corrections,
+suppress_directory_fields. Format documented in
+`docs/event-profile-format.md` (schema, publication rules, minimal
+example skeleton for research batches). The server Going rule
+(`server/registration-overrides.ts`) now consults the profile for
+profiled events, so the button and the API agree and Going closes
+by itself when the last genuine route's deadline passes.
+EventCounters gains a "hero" variant plus researched Going labels
+and cross-instance sync (hero + rail counters never disagree);
+default/modal behaviour unchanged.
+
+### Seeded specimens (exactly as researched in the preview)
+
+- v-314 Tata Steel World 25K Kolkata 2026 (major): 11th edition,
+  Sun 20 Dec 2026, world's first World Athletics Gold Label 25K,
+  Red Road / Indira Gandhi Sarani Maidan, Procam International.
+  Eight categories (World 25K Elite; 25K open 5:34 am, timing
+  certificate, 4h30 cut-off; Open 10K 6:55 am; Champions with
+  Disability ~2.3 km 8:20 am; Senior Citizens' Run ~2.3 km 8:20 am
+  60+; Ananda Run ~4.8 km 9:00 am 12+; Corporate Run ~4.8 km
+  8:58 am; Virtual Run 13–20 Dec via HDOR, registration to 18 Dec).
+  Fees incl. GST: 25K ₹2,500/US$50, 10K ₹1,400/US$30, Ananda
+  ₹499/US$15, Senior ₹300/US$10, Champions ₹300 + buddy ₹300.
+  On-ground registration closed 27 Nov 2026; Virtual open — Going
+  is Virtual-only. Prize purse US$174,296 equal men/women, top-3
+  US$15k/10k/7k, record bonus US$8,000, Indian top-3
+  ₹2.5L/2L/1.5L + ₹1L Indian record bonus (published as stated,
+  not merged). PLAYSCAPE Expo, Netaji Indoor Stadium, 17 Dec
+  12–7 / 18 Dec 10–7 / 19 Dec 10–5, with the conflict note (entry
+  rules still say 18–19 Dec; check the booked slot). YouTube
+  livestream 5 am 20 Dec; spectator tickets Not published.
+  History/records/winners as researched (2014 launch, first Silver
+  Label 25K 2017, now first Gold Label; Ebenyo 1:11:13 / Kebede
+  1:18:47 in 2023; Indian records Gulveer 1:12:06 / Seema 1:26:04
+  in 2025; Cheptegei/Azimeraw 2025, Kissa/Kebede 2024).
+- v-308 Hockey India Senior Women National Championship 2026
+  (national): 16th edition, 16–27 Dec 2026, Vivekananda Yuba
+  Bharati Hockey Stadium, Salt Lake, Kolkata; Hockey India; senior
+  women state/UT teams, 28 teams (Div A 12 / B 10 / C 6), 46
+  matches, pools and points 3/1/0 as researched, Division A
+  shootouts, QF 24 Dec, SF 25 Dec, final 27 Dec 3:30 pm — timings
+  provisional and labelled. Defending champions Hockey Jharkhand
+  (beat Haryana 1–1, 4–3 shootout, 2025 Panchkula); 2024 Haryana;
+  three-division format since 2025. Fee/prize/tickets/broadcast/
+  entry deadline/eligibility specifics: Not published. Going
+  unavailable (closed team championship).
+- v-310 4th Mr Tripura Bodybuilding and Physique Sports
+  Championship 2026 (state): 19–20 Dec 2026, weighing 19 Dec
+  11 am, competition 20 Dec 12 pm, Hall No. 1, Rabindra
+  Satabarshiki Bhawan, Agartala. Categories Senior / Junior /
+  Men's Physique by height / Women's Model Physique open /
+  Masters 40+; senior classes up to 55 kg to above 70 kg
+  (boundaries not published); eight districts entry; district
+  registration day 22 Nov 2026 (not a universal hard deadline);
+  prize total ₹3,00,000, breakdown Not published; entry fee Not
+  published; tickets/past winners/exact classes Not published.
+  Going unavailable.
+
+### Directory corrections (display layer only; shipped data untouched)
+
+- v-314: Ananda Run 4.5 km (directory competition_format) →
+  approximately 4.8 km; unverified 18,000 expected_participants →
+  suppressed, never displayed (verified participant total: Not
+  published); Senior Citizens' Run, Corporate Run and Virtual Run
+  categories added.
+- v-308: title gains the 16th-edition ordinal; format "National
+  championship tournament" → 28 teams, three divisions, 46 matches.
+- v-310: organiser "Tripura Bodybuilding and Fitness Association"
+  → Tripura Bodybuilders and Fitness Association (TBFA); venue
+  "Rabindra Bhavan" → Hall No. 1, Rabindra Satabarshiki Bhawan;
+  flat INR 500 fee → Not published (unconfirmed, suppressed);
+  2026-11-22 "deadline" → district registration day; IBBF
+  affiliation attributed to TBFA, not independently confirmed.
+
+### Other 563 events
+
+No profile → the new layout from directory data with honest
+collapse: key-facts rail shows populated facts only; sections with
+nothing verified collapse (no hollow past-editions shell);
+decision-critical gaps (fee/deadline/tickets/eligibility) stay
+visible as "Not published" in How to enter / Prize & tickets and
+the ledger; verified result, FAQ, related events and counters keep
+working. Related events show the preview's three cards (scoring
+unchanged).
+
+### Data integrity
+
+data.db md5 87ce7b9d638227016eca52e2eb93a0a1,
+live_news_archive.json 34f5fc2dff8c2c5d8e5f3b0c28b5c99b,
+client/src/data/content.json e2862c7631cfbe9e5fb889180d1619a4 —
+all byte-identical to the v4.0.2 base. VERSION still reads 3.0.0
+(Aman's, preserved). Logo/wordmark/tagline/menu titles untouched.
+Tests: tests/unit/v4-0-3-event-pages.test.ts (validation, specimen
+facts, entry-state/Going gating, ledger, fallback collapse, page
+structure); the v4.0.2 PATCH_NOTES head pin flipped from startsWith
+to contains at the same strength.
+
+## v4.0.2 — /medals removed, relinked to /legacy
+
+Aman, 12 Dec 2026 ~20:38 SGT: "Just remove /medals and relink to
+/legacy". The distinct Medals sections (edition-by-edition tables,
+progression, Paralympics record, search/compare, per-Games greats,
+downloads/methodology) were NOT folded into Legacy — they went with
+the page, per his explicit choice over the fold-in option.
+
+### What changed
+
+- Routes /medals and /medals/:games removed from App.tsx. The LEGACY
+  redirect table (client router + server 301) now maps /medals,
+  /medals/overview, /medals/olympics, /medals/asian-games,
+  /medals/commonwealth, /medals/history, /medals-table, /medal-story,
+  /medal-history, /india-medal-history, /olympic-history,
+  /cwg-history and /history to /legacy. The 2026 short paths
+  /asian-games-2026 and /games/asian-games-2026 now land on the
+  Aichi-Nagoya recap, mirroring /glasgow-2026.
+- Every internal link to /medals* repointed to /legacy (homepage
+  tally widget and essentials circle, athlete profiles, guide,
+  explore, fan zone, para page, sport pages, polls archive, watch
+  list, rise timeline, LA28 cluster, SEO crumbs/links/crawl nav,
+  event FAQs, IndexNow notify, llms.txt). Misleading labels
+  adjusted: "Asian/Commonwealth medals page", "Full … table",
+  "See all 41 medals", per-Games "record" links and the sport-page
+  "Medals" card now read Legacy / India's medal legacy; duplicate
+  /legacy links on the para page and athlete profiles merged.
+- Deleted: client/src/pages/medals.tsx,
+  client/src/components/tally-hub.tsx,
+  client/src/components/games-journey.tsx,
+  client/src/components/charts.tsx,
+  client/src/data/medal-progression.ts, the body.medals-page CSS
+  tone and the .gj-* Games-journey styles, the /medals SSR block in
+  server/seo.ts, the four medals SEO page entries and their sitemap
+  paths. Sitemaps no longer list any /medals URL.
+- Kept: /api/medals/* data endpoints and medals-canonical data (the
+  homepage tally widget reads them), the 1,507 pinned total and all
+  figures unchanged, Aman's V4 changes and the menu-flash fix intact.
+
+## v4 — menu-flash fix (on Aman's v 4 base)
+
+Aman, 12 Dec 2026 ~20:28 SGT: "Take this as base now. Fix loading
+of homepage and other pages shows a menu for split second..fix
+that". His uploaded v 4 zip is the V3.0.1 + v1.4.203–208 tree plus
+his own 22-file changes (eager page imports, menu submenus, SEO and
+service-worker hardening, events/news/medals page edits). All of
+his changes are preserved exactly; this patch is the bug fix only.
+
+### Root cause
+
+The server injects a crawler shell into #root on every page
+(server/seo.ts shell(): site header, breadcrumb, H1, body text and
+the "Primary" nav menu). A JS browser painted that shell — on a
+phone, a full screen of orange menu links — for the split second
+before the JS bundle loaded and React replaced it. The eager
+imports in v 4 enlarged the main bundle, which made the flash
+longer and impossible to miss.
+
+### Fix (client/index.html only)
+
+- The existing inline head script now adds .js to <html> before
+  first paint.
+- The critical CSS gains one rule:
+  html.js .seo-shell { display: none !important; }
+- JS visitors therefore never see the shell; the first paint is
+  the themed background, then the app. No-JS visitors and crawlers
+  that do not run JS still receive the full shell, byte-for-byte
+  as before — the shell markup and server code are untouched.
+- If the app bundle fails to load, the existing boot fallback
+  still replaces #root with the honest error screen.
+- Settled pages are unchanged at every viewport; no layout shift
+  is introduced (the shell no longer paints at all for JS users).
+
+### Files
+
+- client/index.html (critical CSS rule + one line in the inline
+  head script)
+- tests/unit/v4-menu-flash.test.ts (new, 4 tests)
+- tests/unit/v3-0-1-plus-203-208.test.ts (PATCH_NOTES head pin
+  flipped from startsWith to contains, same strength)
+- PATCH_NOTES.md (this section prepended; history kept)
+
+### Verification
+
+- Suite: 2,925 passed / 39 failed (2,964 tests, 220 files). The
+  same 39 failures exist on Aman's untouched v 4 base (2,921
+  passed / 39 failed, 2,960 tests) — they pin the pre-v4 menu
+  rows, lazy routes and sitemap/SEO shape that his v 4 changes
+  intentionally replaced. This fix adds 4 passing tests and
+  breaks nothing; the failing sets are identical.
+- Build green. Rendered check with the JS bundle delayed 2.5s:
+  before the fix the crawler shell (orange menu) painted first on
+  /, /news and /events at 390 and 1440; after the fix first paint
+  is the plain themed background on all six, settled pages
+  unchanged, no-JS shell still visible, light-mode bottom gap
+  clean at 390 (footer.site flush).
+
+## V3.0.1 + v1.4.203–208 — integration record
+
+Aman uploaded `Momentum_India_V3.0.1_Cleaner_Typography.zip` on
+12 Dec 2026 and asked for the v1.4.203–208 patch to be applied on
+that version. This tree is the result: the delivered v1.4.208
+feature state merged onto his V3.0.1 base, preserving his V3
+editorial/typography layer and his other V3.0.1 changes. NOT
+deployed.
+
+### Base inspection (before changing anything)
+
+- His zip is the delivered v1.4.202 tree plus a small V3 layer.
+  It already contains the 202 chess card/WCC lens fix at the final
+  7.5–5.5, so 202 did not need to be re-applied.
+- None of v1.4.203–208 was present: `mobile-nav.tsx` still
+  existed; there was no tab-bar component, no latest-result
+  circle module, Popular Destinations was still in desktop search,
+  and the trend window was still fixed at 2–8 Dec 2026.
+- Compared with the v1.4.202 tree, his only differences were:
+  seven added files (`VERSION`, `V3.0.1-EDITORIAL-UPDATE.md`,
+  `client/src/mi-v3.css`, `client/src/mi-v3-editorial.css`, and
+  three V3 docs), four changed files (`PATCH_NOTES.md`,
+  `client/src/App.tsx`, `client/src/main.tsx`,
+  `client/src/pages/home.tsx`), and no deletions.
+- His typography/editorial layer is additive CSS:
+  `mi-v3.css` (9,871 bytes, md5
+  `c00d4e7c47a14fd03a8ea6b93bfe4220`) adds the 1320px content
+  measure, quieter shell/header treatment, heading letter-spacing,
+  route-scoped Athletes/Events/Legacy/Fan Zone/Vision/news
+  refinements, card/button/input polish and responsive safeguards.
+  `mi-v3-editorial.css` (4,197 bytes, md5
+  `da1c617adde8e2427d355efa91721ad9`) sets Satoshi body/headings,
+  15px/1.58 body type (14.5px on mobile), calmer h1/h2/h3 scales,
+  0.075em uppercase tracking, softer card borders/shadows,
+  reduced Athletes/Events intro scale, quieter homepage cards and
+  more comfortable mobile spacing. `main.tsx` imports both after
+  `mi-premium.css`, in that order; `App.tsx` adds
+  `data-mi-route={loc}` so the route-scoped rules can match.
+- His other changes were also preserved: the homepage no longer
+  pins expired 22 Nov registration-deadline notes to event IDs,
+  and Grassroots participation counts render loading labels until
+  the live directory loads instead of stale fallback counts.
+- His appended PATCH_NOTES heading “v1.4.203 — premium quality
+  and data-honesty pass” is his V3 homepage note, not the
+  v1.4.203 tab-bar patch. It is retained verbatim at the end of
+  this file to avoid losing his record; §203 below is the tab-bar
+  patch.
+- `VERSION` in his zip reads `3.0.0`, although the zip and update
+  note say V3.0.1. It was preserved byte-for-byte and flagged in
+  the delivery report rather than silently rewritten.
+
+### Data state
+
+His data was already identical to the v1.4.208 tree, so no story
+regression exists and no data swap was made:
+
+- `data.db`: 8,654,848 bytes, md5
+  `87ce7b9d638227016eca52e2eb93a0a1` (634 event rows, 7 article
+  rows, 6 athlete rows in the shipped DB).
+- `live_news_archive.json`: 96,132 bytes, md5
+  `34f5fc2dff8c2c5d8e5f3b0c28b5c99b`.
+- `client/src/data/content.json`: 689,773 bytes, md5
+  `e2862c7631cfbe9e5fb889180d1619a4`, ARTICLES 193; newest story
+  is the 11 Dec Sindarov Game 13 title story.
+
+### What was applied
+
+The complete delivered v1.4.203–208 state:
+
+- 203: floating frosted pill (Home, Events, News, Search, Menu);
+  drawer, hamburger and old floating button removed. The
+  changed-files patch cannot delete files, so applying it to his
+  zip requires manually deleting
+  `client/src/components/mobile-nav.tsx`.
+- 204: More grid and Popular Destinations removed, including from
+  desktop search.
+- 205: Search and Lite mode rows removed from the menu panel;
+  panel is Legacy, Events, News, Vision2030, Next Major, Fun plus
+  Light mode. Search remains on the pill tab; Lite mode remains
+  in the footer.
+- 206: trend badge/window and Match Centre score cards derive
+  automatically from the live Desk wire merged with shipped
+  stories (latest result per sport; shipped fallback).
+- 207: homepage essentials circle derives from the live latest
+  result; no hardcoded Wellington event remains.
+- 208: Match Centre sport filter is ALL plus only sports with
+  cards that day, with spacing and favourite stars kept.
+
+Merge method: start from the delivered 208 tree, restore every
+V3.0.1-only file byte-for-byte, restore his `main.tsx` and
+`home.tsx` byte-for-byte, and merge only his
+`data-mi-route={loc}` attribute into the 208 `App.tsx`. His CSS
+files and import order therefore survive exactly; the 203–208
+code is not overwritten by his older base files. Logo, wordmark,
+tagline and menu titles are untouched.
+
+### Verification
+
+- `npm ci` green; `npm run build` green; full suite
+  2,960/2,960 (219 files) on the merged tree — 208's 2,953 plus
+  7 new integration tests. Data files were restored from his base
+  after the suite (the suite mutates them while running) and
+  hash-verified.
+- Independent rendered check (disposable smoke copy, production
+  build, 390px + 1440px, light + dark): PASS. Five-tab frosted
+  pill, no drawer/hamburger/old floating button; menu panel is
+  exactly six rows + Light mode; no Popular Destinations in mobile
+  or desktop search; Match Centre trend badge reads
+  "STORIES THIS WEEK · 5–11 DEC 2026", snapshot 21 results /
+  20 sports, WCC lens 7.5–5.5, sport filter ALL + 20 carded
+  sports with favourite stars and no paging/galaxy; homepage
+  circle reads CHESS / RESULT with the Sindarov Game 13 story and
+  no Wellington label; body computed type is Satoshi at 15px
+  desktop / 14.5px mobile, Athletes/Events h1s are Satoshi at
+  66.96px (1440) / 37.05px (390), and `data-mi-route` matches the
+  route; no horizontal overflow in any checked combination; no
+  white stripe/bottom-gap failure in light mode at 390 or 1440
+  (dark page-scoped body backgrounds intact); 0 app JS errors.
+  Evidence: `~/workspace/v301-plus-203-208/verify-shots/`
+  (28 cropped screenshots + `rendered-results.json`).
+- Fresh-copy build/suite, patch-apply diff and zip hashes are
+  recorded in `~/workspace/v301-plus-203-208/PROGRESS.md`.
+- The integration test `tests/unit/v3-0-1-plus-203-208.test.ts`
+  pins the CSS hashes/import order, Satoshi rules, route
+  attribute, homepage honesty edits, five-tab/six-row navigation,
+  automatic trend window, live circle, 7.5–5.5 lens and shipped
+  story-data hash. The v1.4.208 cumulative-notes pin now asserts
+  containment because this integration record is prepended.
+- `npm run check` still reports 10 pre-existing TypeScript errors
+  in files byte-identical across his base, this tree and 208; not
+  introduced by the merge and outside this authorised scope.
+
+### Held / not built
+
+Deploying; Gymnasiade story-183 correction; ID cleanup;
+panel/persistence work; homepage declutter (parked). Match
+Centre, Ahmedabad 2030, Medal tally, Schedule, /watch, /leagues
+and the 2026 Games recaps still have no mobile menu/search entry
+after 204–205, as in delivered 208.
+
+## §208.0 What changed (summary)
+
+Match Centre sport filter slimmed to sports with cards only
+(Aman, 11 Dec 2026 ~18:31 SGT: the 53-sport paged slider felt
+redundant next to the trend filter and a ~21-card board; he
+chose slimming over removal). The filter is now one
+horizontally scrollable row — ALL first, then only the sports
+with a derived board card right now, in palette (FILTER_SPORTS)
+order: 20 sports today (chess, aquatics, archery, badminton,
+boxing, football, golf, gymnastics, hockey, rowing,
+rugby-sevens, shooting, table-tennis, tennis, triathlon,
+volleyball, weightlifting, wrestling, cricket, squash). No
+paging arrows, no "Page 1 of 11", no zero-count dimmed sports.
+ALL now shows the full board (it used to open the 53-sport
+galaxy overlay, which is removed with its state and CSS). The
+row derives from the live board counts (cardedSportRow), so a
+newly published result adds its sport with no patch and no
+hardcoded list. Bubble look, sport colours, v1.4.206 ample
+spacing, active state and favourite stars are kept; filtering
+behaviour and shareable URLs are unchanged — a shared link
+naming a sport with no card today keeps the honest empty state.
+Trend section, lens, cards and timezone selector untouched.
+Logo, wordmark, tagline and menu titles untouched. NOT
+deployed. Deploy gate: publish the 44 pending panel stories
+BEFORE any deploy.
+
+## §208.1 What changed (files)
+
+- client/src/lib/mc-sport-slider.ts — slider paging helpers
+  (SPORT_SLIDER_PAGE_SIZE, sliderSportOrder, sliderPageCount,
+  sliderPageItems, sliderPageForSport, sliderClampPage) deleted;
+  cardedSportRow(paletteOrder, sports) added (carded sports in
+  palette order). Trend-web geometry helpers unchanged.
+- client/src/pages/agent.tsx — sportPage state, slider swipe
+  refs, galaxy state/overlay and the paging nav deleted;
+  cardedSports derives via cardedSportRow(FILTER_SPORTS,
+  sportInfo); ALL bubble shows the full board and counts carded
+  sports; orbs render only for carded sports (empty/dimmed
+  branch deleted); follow stars kept.
+- client/src/pages/mc-sport-slider.css — rewritten as the slim
+  scroll row (mc-sport-row*): overflow-x auto, 28px gaps desktop
+  / 10px phone (206 spacing kept), 76px bubbles desktop, 52px
+  phone, 48px ALL phone; paging chrome CSS deleted.
+- client/src/pages/match-centre.css — galaxy/overlay CSS and
+  the dead empty-orb rules deleted.
+- client/src/lib/match-centre-board.ts — comment only (galaxy
+  reference updated; category field stays as board data).
+- tests/unit/v1-4-208-slim-filter.test.ts (new) — today's 20
+  in palette order, empty 33 absent, row updates with counts,
+  ALL first/no paging/stars kept, spacing + tap targets, URL
+  round-trip + no-card honest empty, §208 cumulative pin.
+- tests/unit/v1-4-196-slider.test.ts — paging pins flipped to
+  the slim row at the same strength; 20/33 split and trend
+  collision pins unchanged.
+- tests/unit/v1-4-199.test.ts, v1-4-200.test.ts — slider-page
+  pins flipped to the 20-sport slim row.
+- tests/unit/v1-4-195.test.ts — galaxy pin flipped to absence;
+  ALL label counts carded sports.
+- tests/unit/v1-4-206-auto-cards.test.ts — spacing pins
+  repointed at the slim-row classes, same gaps.
+- tests/unit/v1-4-207-live-circle.test.ts — §207 cumulative
+  test -> contains.
+
+## §208.2 Verification
+
+- Suite: 2,953/2,953 (218 files; baseline 2,946) on the work
+  tree, data.db and live_news_archive.json restored from base
+  afterwards (md5s 87ce7b9d... / 34f5fc2d..., unchanged);
+  fresh-extract suite + build recorded in DELIVERY.md.
+- Build: npm run build green.
+- Rendered check (disposable smoke copy, production build,
+  server stopped by PID after): Match Centre 390x844 — ALL +
+  20 carded sports in palette order, track scrolls, 52px
+  bubbles, 10px gaps, 20 follow stars, no paging text, no
+  overflow; tapping Shooting filters the board (?bsport=
+  shooting), tapping ALL restores the full board, no galaxy.
+  Desktop 1440 — same row, 76px bubbles, 28px gaps, no
+  overflow. Light mode 390 /news bottom gap clean (footer
+  reaches the viewport bottom, no white stripe). Zero console
+  errors.
+
+## §207.0 What changed (summary)
+
+Homepage essentials circle live — latest result (Aman, 11 Dec
+2026 ~18:18 SGT, chose "Make the circle live (latest result)"
+over removing it). The circle was hardcoded to the Wellington
+Test (19–23 Nov 2026) and had sat static on "TEST RESULT /
+Wellington result" since 23 Nov. It now derives from the merged
+Desk wire + shipped ARTICLES set with the v1.4.206 board
+classifier, result detector and shipped-date guard
+(latestResultStory / latestResultCircle): the newest qualifying
+result story wins, elections/awards/squads/previews/multi-sport
+wraps never qualify, a re-published shipped story counts on its
+shipped date, the shipped set is the wire-empty fallback, and
+no qualifying result hides the circle. Face is the sport plus
+the title's own scoreline (else "RESULT"); the sub-label is a
+brief excerpt of the story title; tapping opens the same
+overlay pattern with the live story. Today it resolves to the
+Sindarov world-title story (CHESS / RESULT, 11 Dec). No event,
+slug or date is hardcoded for the circle. The other five
+circles and the Badminton-fan reordering are untouched. Logo,
+wordmark, tagline and menu titles untouched. NOT deployed.
+Deploy gate: publish the 44 pending panel stories BEFORE any
+deploy.
+
+## §207.1 What changed (files)
+
+- client/src/lib/latest-result-circle.ts (new) —
+  latestResultCircle(wireRows, shipped): merges wire + shipped
+  (mergeBoardArticles), selects via latestResultStory, derives
+  face lines (short sport label; title scoreline or "RESULT")
+  and the brief sub-label; null when nothing qualifies.
+- client/src/lib/match-centre-board.ts — latestResultStory
+  exported (single latest result across sports, same classifier
+  / detector / shipped-date guard as the cards);
+  latestResultBySport now shares the orderedByStoryDate sort.
+- client/src/components/stories-row.tsx — Wellington slug, test
+  window, live dot and frozen labels deleted; desk-wire fetch
+  starts on mount (the circle derives from it; YDAY modal
+  unchanged); circle renders only when a result qualifies;
+  overlay shows the live story (sport · Latest result · date,
+  title, dek, read-story link).
+- tests/unit/v1-4-207-live-circle.test.ts (new) — today's
+  Sindarov resolution, newer wire result takes the circle,
+  non-results excluded, wire-empty fallback + hide-when-none,
+  re-publish guard, short labels, no-hardcode pins, §207
+  cumulative pin.
+- tests/unit/v1-4-206-auto-cards.test.ts — §206 cumulative
+  test -> contains; re-publish guard test's PVL slug corrected
+  to the real shipped slug (pvl-day-6-...) so the guard is
+  actually exercised.
+
+## §207.2 Verification
+
+- Suite: 2,946/2,946 (217 files) on the work tree, data.db and
+  live_news_archive.json restored from base afterwards (md5s
+  87ce7b9d... / 34f5fc2d..., unchanged); fresh-extract suite +
+  build recorded in DELIVERY.md.
+- Build: npm run build green.
+- Rendered check (disposable smoke copy, production build):
+  homepage 390x844 — six essentials circles, live circle reads
+  CHESS / RESULT with "Sindarov draws Game 13 to..." under it,
+  no frozen Wellington label, no horizontal overflow; tap opens
+  the Latest result overlay (Chess · 11 Dec, Sindarov title and
+  dek, CTA to the story slug); light-scheme bottom gap clean
+  (footer bottom flush at 844/844, no white stripe); desktop
+  1440 homepage circle resolves the same, no overflow; no
+  console errors. Screenshots in
+  ~/workspace/patch-207-live-circle/check-*.png.
+
+## §206.0 What changed (summary)
+
+Automatic trend badge, automatic Match Centre score cards, ample
+sport-filter spacing (Aman, 11 Dec 2026 ~18:13 SGT: "Make the
+trend badge change automatically also the match centre score
+cards. For sports filter on match centre give ample spacing
+between each sport buttons"). (1) The trend window rolls: the
+7 days ending on the newest story date in the merged wire +
+shipped set (5–11 Dec 2026 today). The badge label, trend
+counts, Desk-signals week count (64) and coverage range
+(5–11 Dec) all derive from it; the fixed 2–8 Dec window
+constants are deleted. Publishing a newer Desk story rolls
+everything with no patch. (2) Score cards derive at runtime:
+the latest result story per sport in the merged set
+(classifyBoardSport + isBoardResultStory — elections, awards,
+group draws, squads, previews and multi-sport wraps never
+card), scores only, no fixture cards. Curated spec copy renders
+where it exists for the selected slug; a newer story without
+curated copy renders a generated card from its own title/dek
+(score extracted from the title, never invented). On today's
+shipped set the derivation selects exactly the 21 curated cards
+(20 sports) — no sport's card changes — and a re-published
+shipped story counts on its shipped date, so a re-publish date
+cannot outrank a genuinely newer result. Board totals are
+computed from the derived cards. The WCC lens stays manual
+(untouched). (3) Sport slider spacing roughly doubles: track
+gap 14 -> 28px and ALL-to-track gap 14 -> 28px on desktop
+(track basis 444 -> 540px so bubbles keep their size), phone
+gaps 6/8 -> 14/16px. Logo, wordmark, tagline and menu titles
+untouched. NOT deployed. Deploy gate: publish the 44 pending
+panel stories BEFORE any deploy.
+
+## §206.1 What changed (files)
+
+- client/src/lib/match-centre-board.ts — trendWindow /
+  trendWindowStart / trendWindowEnding (rolling 7-day window);
+  TREND_WINDOW_START/END deleted; trendTopics, deskSignals,
+  boardCoverageRange and trendWindowLabel(articles) derive from
+  the rolling window; PVL/shooting trend blurbs no longer pin
+  counts. classifyBoardSport (53-sport keyword table, first
+  match wins; motorsport/snooker/rollball/kho kho/multi-sport
+  map to no board sport), isBoardResultStory (curation
+  exclusions + scoreline/verb/medal-count/placing patterns),
+  boardStoryDate (shipped date wins over re-publish date),
+  latestResultBySport, generatedCard (title/dek copy, extracted
+  scoreline + competition), buildBoard rewritten as derivation
+  with curated specs as copy overrides; same-date order keeps
+  curated spec order.
+- client/src/lib/match-centre-wire.ts — header limitations
+  updated: cards derived, trend window rolling, lens manual
+  (stale "(7–5)" corrected to the 7.5–5.5 final).
+- client/src/pages/agent.tsx — trend badge and coverage fallback
+  pass the merged stories to trendWindowLabel(boardArticles).
+- client/src/pages/mc-sport-slider.css — ample spacing (above).
+- tests/unit/v1-4-206-auto-cards.test.ts (new) — rolling window
+  + badge + counts, derivation selects today's 21, newer result
+  updates its sport's card, first-result sport gains a card,
+  non-results never card, classification, wire-empty fallback,
+  re-publish date guard, spacing pins, §206 cumulative pin.
+- tests/unit/v1-4-194/196-news/198/201/202 — trend counts,
+  Desk-signals week, coverage range and badge pins moved to the
+  rolling-window values at the same strength (exact counts:
+  Shooting 6, PVL 5, chess topics 4; week 64; coverage
+  5–11 Dec; badge "5–11 Dec 2026"); v1-4-198 wire-doc pin
+  flipped to the derived/rolling wording; §205 cumulative-notes
+  test -> contains.
+
+## §206.2 Verification
+
+- Suite: 2,938/2,938 (216 files) on the work tree, data.db and
+  live_news_archive.json restored from base afterwards (md5s
+  87ce7b9d... / 34f5fc2d..., unchanged); fresh-extract suite +
+  build recorded in DELIVERY.md.
+- Build: npm run build green.
+- Rendered check (disposable smoke copy, production build):
+  Match Centre 390x844 + 1440 — badge "Stories this week ·
+  5–11 Dec 2026", derived cards render (21 results / 20 sports,
+  chess final leads), sport-field gaps measured 10px edge gaps
+  with 46px bubbles at 390 and 36px edge gaps with 76px bubbles
+  at 1440, no horizontal overflow, no console errors; light
+  scheme bottom gap clean (mc-page dark body, footer flush).
+  Screenshots in ~/workspace/patch-206-auto-cards/check-*.png.
+
+## §205.0 What changed (summary)
+
+Two rows removed from the tab-bar menu panel (Aman, 11 Dec
+2026 ~18:03 SGT: "Remove the search and one lite mode from
+Menu"). Nothing else changes; nothing replaces either row.
+(1) The panel's Search row ("Search / Athletes, sports,
+pages") is removed. The pill's Search tab stays exactly as
+is and search itself is untouched. (2) The panel's Lite mode
+row and its toggle are removed. The Lite mode feature itself
+stays: the footer LiteToggle (site.tsx, every viewport)
+still toggles it and prefs.tsx still owns the state — the
+menu row was not the only toggle. The panel now carries the
+six menu rows (Legacy, Events, News, Vision2030, Next
+Major, Fun) + the Light mode switch, with one separator
+above the switch. The panel height is content-ruled under
+its viewport cap, so the shorter panel has no dead space.
+Logo, wordmark, tagline and menu titles untouched. NOT
+deployed. Deploy gate: publish the 44 pending panel stories
+BEFORE any deploy.
+
+## §205.1 What changed (files)
+
+- client/src/components/tab-bar.tsx — Search row button and
+  Lite mode row button (+ its separator) removed from the
+  menu panel; now-unused Feather import, lite/setLite prefs
+  destructure and MenuIcon "search" case removed; header
+  comment updated. Pill tabs, shrink, indicator, theme
+  switch untouched.
+- client/src/components/tab-bar-203.css — panel-cap comment
+  updated for the shorter panel; no rule changes.
+- tests/unit/v1-4-205-menu-rows.test.ts (new) — both
+  removals pinned total, pill Search tab + footer LiteToggle
+  + prefs pinned intact; §205 cumulative-notes pin.
+- tests/unit/v1-4-196-mobile-nav.test.ts,
+  tests/unit/v1-4-203-tab-bar.test.ts,
+  tests/unit/v1-4-75-chrome.test.ts,
+  tests/unit/v1-4-204-remove-grids.test.ts — Search/Lite
+  panel-row pins flipped to absence at the same strength;
+  §204 cumulative-notes test -> contains.
+
+## §205.2 Tests
+
+Full suite on a fresh extract of the full zip: 2,924/2,924
+(215 files; baseline v1.4.204: 2,918; +6 new v1-4-205 tests,
+Search/Lite panel-row pins flipped to absence at the same
+strength in v1-4-75-chrome/196/203/204, §204 cumulative-notes
+test -> contains). npm run build green on a fresh extract.
+Rendered check at 390x844 (disposable smoke copy, production
+build): pill unchanged (366x70 at a 14px bottom gap, five
+tabs, no horizontal overflow); menu panel shows the six rows
++ Light mode switch only (panel 484px, no Search row, no Lite
+row, no dead space); footer LiteToggle still present; search
+sheet opens from the pill Search tab with input + quick chips
+and results render (Neeraj -> athlete rows); light-mode
+bottom gap clean on /news (footer navy to the bottom edge
+behind the light pill, no white stripe). Desktop 1440: nav
+unchanged, dock hidden, search opens with trending chips.
+Console errors were sandbox proxy tunnel failures on external
+resources only (pre-existing, unrelated).
+
+## §205.3 Follow-ups and held
+
+- /match-centre, /games/ahmedabad-2030, /medals, /schedule
+  and the 2026 Games recaps still have no mobile nav entry
+  (§204.3, unchanged). Lite mode now toggles from the footer
+  only. Wire-driven WCC lens/cards, Gymnasiade 183
+  correction, trend badge roll, Match Centre ID cleanup:
+  unchanged, still open.
+
+## §204.0 What changed (summary)
+
+Two removals (Aman, 11 Dec 2026 ~17:48 SGT: "Remove More and
+popular destinations grid"). Nothing else changes; nothing
+replaces either grid. (1) The tab-bar menu panel's "More"
+secondary grid (Match Centre, Ahmedabad 2030, Medal tally,
+Schedule — added in v1.4.203 §203.2 so the drawer/FAB/long-press
+leftovers kept a mobile home) is removed: heading, grid, its CSS
+rules and the lib's SECONDARY_ITEMS data. The panel keeps the six
+menu rows (Legacy, Events, News, Vision2030, Next Major, Fun),
+the Search row, the Light mode switch and the Lite mode row,
+exactly as previewed in v1.4.203. The four destinations keep
+their routes and still light the Menu tab (Match Centre still
+lights News); they simply have no panel entry any more — on
+mobile they are reachable via in-page links, search results and
+direct URL, as /watch and /leagues already were (§203.2).
+(2) The Popular Destinations quick-links card in global search
+(unified-search.tsx empty state, shared desktop + mobile) is
+removed whole — Match Centre, medal history, Asian Para Games,
+both 2026 Games story pages and Fan Zone quick links. Search
+input, trending chips, recents, results sections, keyboard nav
+and the athlete-scoped variant are unchanged. Consequence noted
+for the record: the two 2026 Games recaps lose the search
+quick-link path §203.2 counted on; they remain reachable via
+desktop nav, the medals pages' story banners and direct URL.
+Logo, wordmark, tagline and menu titles untouched. NOT deployed.
+Deploy gate: publish the 44 pending panel stories BEFORE any
+deploy.
+
+## §204.1 What changed (files)
+
+- client/src/components/tab-bar.tsx — "More" heading + grid
+  removed from the menu panel (the separator above the Lite row
+  stays); SECONDARY_ITEMS import and the four now-unused
+  MenuIcon cases (match-centre, ahmedabad, medals, schedule)
+  removed; header comment updated.
+- client/src/components/tab-bar-203.css — .mi-203-more-head /
+  .mi-203-more-grid / .mi-203-more-item rules removed (47 lines).
+  Pill, panel, sheet and light-token rules untouched.
+- client/src/lib/tab-bar-203.ts — SECONDARY_ITEMS data removed;
+  TAB_ITEMS, MENU_ITEMS, SEARCH_QUICK_CHIPS, dockCompact and
+  tabKeyForLocation unchanged (former grid destinations still
+  light Menu; comment updated).
+- client/src/components/unified-search.tsx — Popular
+  Destinations card removed from the empty state (52 lines);
+  §21 scope comment updated; the pre-existing unused Link import
+  removed with it. Search logic, results and desktop/mobile
+  presentation otherwise untouched.
+- tests/unit/v1-4-204-remove-grids.test.ts (new) — both
+  removals pinned total (markup, CSS, lib data, testids) with
+  everything around them intact; §204 cumulative-notes pin.
+- tests/unit/v1-4-203-tab-bar.test.ts — secondary-grid pins
+  flipped to absence at the same strength; §203 notes test ->
+  contains.
+- tests/unit/v1-4-196-mobile-nav.test.ts,
+  tests/unit/v1-4-194-nav.test.ts, tests/unit/v1-4-184.test.ts —
+  Match Centre / secondary-destination panel-entry pins flipped
+  to absence at the same strength.
+- tests/unit/v1-4-158.test.ts — Popular Destinations pin flipped
+  to absence at the same strength.
+
+## §204.2 Tests
+
+Full suite on a fresh extract of the full zip: 2,918/2,918
+(214 files; baseline v1.4.203: 2,911; +7 new v1-4-204 tests,
+secondary-grid and Popular Destinations pins flipped to absence
+at the same strength in v1-4-68/158/184/194/196/203, §203
+cumulative-notes test -> contains). One earlier run flaked on
+the known shared-data.db race (v1-4-189-dataset copied a torn
+DB: "database disk image is malformed", its 38 tests skipped);
+the re-run on a fresh extract with pristine data.db was clean.
+npm run build green on a fresh extract. Rendered check at
+390x844 (disposable smoke copy, production build): pill
+unchanged (366x70 at a 14px bottom gap, five tabs, no
+horizontal overflow); menu panel shows the six rows + Search +
+Light mode + Lite mode with no More heading, grid, secondary
+testids or destination text; search sheet shows input + quick
+chips with no Popular Destinations card, and results render
+(Neeraj -> athlete rows); light-mode bottom gap clean on /news
+(footer navy to the bottom edge behind the light pill, no white
+stripe). Desktop 1440: nav unchanged, dock hidden, search opens
+with trending chips and no Popular Destinations card. Console
+errors were sandbox proxy tunnel failures on external resources
+only (pre-existing, unrelated).
+
+## §204.3 Follow-ups and held
+
+- /match-centre, /games/ahmedabad-2030, /medals, /schedule and
+  the 2026 Games recaps now have no mobile nav entry and no
+  search quick link (Aman's removal, above). If he wants any of
+  them back in the panel, it is a small follow-up patch.
+- Wire-driven WCC lens/cards, Gymnasiade 183 correction, trend
+  badge roll, Match Centre ID cleanup: unchanged, still open.
+
+## §203.0 What changed (summary)
+
+Tab-bar port (Aman, 11 Dec 2026 ~17:28 SGT: "Lets do it" — the
+approved preview is ~/workspace/tab-bar-preview/index.html, built
+from his reel reference of 10 tab-bar ideas; the five strongest
+were previewed and approved). Mobile only (below lg, 1024px);
+desktop nav, header and search presentation are unchanged. The
+floating frosted pill (Home / Events / News / Search / Menu,
+sliding saffron indicator, animated active icon) shrinks on
+scroll down and restores on scroll up (preview thresholds:
+compact past 140px on a >4px downward delta, restore on a >4px
+upward delta or above 90px, frozen while the menu/search is
+open). Menu expands the pill itself into the frosted menu panel
+(Legacy, Events, News, Vision2030, Next Major, Fun in the fixed
+order, plus Search and a Light mode switch driving the real
+theme) — the bar becomes a menu. Search opens the preview's
+bottom sheet (grab handle, backdrop, Cancel, swipe-down, quick
+chips Neeraj Chopra / ISL / Asian Games / Lakshya Sen) around
+the real UnifiedSearch engine; the preview's static list is not
+shipped. The v1.4.196 push-over drawer, the + FAB quick menu,
+the 500ms long-press shortcuts and the header hamburger are
+removed: the tab bar is the only mobile navigation. The
+shrinking header + mini-title + collapsing page titles from
+v1.4.196 already existed and are unchanged (the preview's
+collapsing title was not re-ported over them). Logo, wordmark,
+tagline and menu titles untouched. NOT deployed. Deploy gate:
+publish the 44 pending panel stories BEFORE any deploy.
+
+## §203.1 What changed (files)
+
+- client/src/lib/tab-bar-203.ts (new) — pure logic: preview
+  scroll thresholds + dockCompact rule, TAB_ITEMS (five slots),
+  MENU_ITEMS (six rows, preview sub-labels, real routes),
+  SECONDARY_ITEMS (drawer leftovers, §203.2), SEARCH_QUICK_CHIPS,
+  tabKeyForLocation (Match Centre lights News; panel destinations
+  light Menu; anything else lights nothing).
+- client/src/components/tab-bar.tsx (new) — MobileTabBar: dock,
+  backdrop, expanding menu panel, tablist with sliding indicator
+  and pop/draw-on icon animation (preview SVG paths verbatim).
+  Theme switch drives the real prefs theme; Lite row drives the
+  real Lite pref. Imports tab-bar-203.css + mobile-nav-196.css.
+- client/src/components/tab-bar-203.css (new) — preview CSS
+  verbatim (glass rgba(13,20,40,.72), pill min(398px,100%) /
+  compact min(308px,86%), radius 30px/28px, bottom 14px +
+  safe-area, indicator gradient, sheet min(430px,100%) radius
+  26px max-height 82dvh), mi-203- prefixed, below-lg only; light
+  tokens key off html[data-theme="light"] (homepage stays dark
+  navy in both modes by design); prefers-reduced-motion honoured.
+  Two adaptations beyond the preview, both forced by real
+  content: the menu panel cap is viewport-bound
+  (min(760px, 100dvh - 96px), inner list scrolls on short screens) because the
+  panel also carries the secondary grid + Lite row; the theme
+  sub-label reads "Switch the site theme" (preview: "Switch the
+  preview theme").
+- client/src/components/mobile-nav.tsx — DELETED (replaced by
+  tab-bar.tsx). A changed-files-only patch zip cannot delete
+  files: delete this file by hand after applying the patch zip,
+  or use the full zip (deletion already applied).
+- client/src/components/mobile-nav-196.css — pruned to what
+  survives (shrinking header, mini-title, collapsing titles,
+  board-tab swipe); drawer/pill/FAB/pop/scrim/page-push and the
+  old search-sheet rules removed.
+- client/src/lib/mobile-nav-196.ts — pruned to SCROLL_SHRINK_PX,
+  SWIPE_MIN_PX, swipeNextTabIndex, miniTitleForLocation.
+- client/src/App.tsx — Shell loses the drawer state, push-over
+  wrapper and tap-to-close capture; renders MobileTabBar with
+  the shared search state. Header loses onMenu/drawerOpen.
+- client/src/components/site.tsx — Header hamburger removed
+  (mobile only; it never rendered at lg+); footer mobile bottom
+  padding 72px -> 96px (tab bar is 68px tall at a 14px offset);
+  back-to-top button mobile offset bottom-20 -> bottom-24 so it
+  clears the pill. Desktop unchanged.
+- client/src/components/cmp-banner.tsx — consent banner z-50 ->
+  z-[65] so it sits above the tab-bar dock (z-60) and its buttons
+  are never blocked by the floating pill (found in the rendered
+  check); search sheet (z-[70]) stays above it.
+- client/src/components/unified-search.tsx — mobile sheet chrome
+  (backdrop, grab handle with swipe-down past 70px, preview
+  quick chips, searchbox restyle hooks); search logic, results,
+  keyboard nav and desktop presentation untouched. The trending
+  row hides on mobile (the preview chips replace it); recents
+  and Popular Destinations stay.
+
+## §203.2 Drawer inventory — where everything went
+
+Everything the removed drawer / pill / FAB / long-press carried,
+and its new mobile home (nothing silently lost):
+- Drawer menu Legacy / Events / News / Vision2030 / Next Major /
+  Fun -> panel six rows (preview). Events/News also tabs.
+- Drawer Match Centre (News sub-entry) + pill slot + FAB "Live
+  now" -> panel secondary grid, "Match Centre" -> /match-centre.
+- Drawer search entry -> Search tab + panel Search row.
+- Drawer ThemeToggle -> panel Light mode switch (real theme;
+  header toggle also remains).
+- Drawer LiteToggle -> panel Lite mode row (real Lite pref;
+  footer toggle also remains).
+- FAB "This week" -> /events (Events tab). FAB "Medal tally" ->
+  panel secondary "Medal tally" -> /medals. FAB Search -> sheet.
+- Long-press Events This week/Near me -> /events (tab);
+  Calendar -> panel secondary "Schedule" -> /schedule (it was
+  /schedule's only mobile nav path). Long-press News
+  Latest/Desk/Archive -> /news (tab).
+- Ahmedabad 2030 (desktop Next Major submenu + footer; the
+  drawer did not carry it) -> panel secondary row ->
+  /games/ahmedabad-2030, per the build brief.
+- Not restored (not carried by the drawer; lost their mobile
+  path in v1.4.197 on Aman's "Remove 1,2,3"): /watch, /leagues
+  and the two 2026 Games recaps. They remain reachable via
+  desktop nav, search Popular Destinations (recaps), footer
+  (neither) and direct URL. Flagged for Aman's call.
+
+## §203.3 Tests
+
+Full suite on a fresh extract: 2,911/2,911 (baseline v1.4.202:
+2,896; +19 new v1-4-203 tests, v1-4-196 rewritten for what
+survives, old drawer/pill/FAB pins repointed at the same
+strength in v1-4-28/41/66/67/68/75/95/124/166/184/194, §202
+cumulative-notes test -> contains). npm run build green on a
+fresh extract. Rendered check at 390x844 against the preview
+screenshots: pill 366x70 at a 14px bottom gap, compact 308x64
+with labels hidden, restore on scroll up, menu panel rows and
+search sheet matching the preview (secondary grid + Lite row
+below the preview rows; real search body instead of the static
+list), light-mode bottom gap clean on /news and /legacy (22px
+footer clearance, no white stripe), desktop 1440 nav unchanged
+and dock hidden. The rendered check caught the consent banner
+blocked by the pill — fixed by the z-[65] raise (§203.1).
+
+## §203.4 Follow-ups and held
+
+- Wire-driven WCC lens/cards, Gymnasiade 183 correction, trend
+  badge roll, Match Centre ID cleanup: unchanged, still open.
+- /watch, /leagues, Games recaps mobile paths: Aman's call
+  (§203.2).
+- Search sheet close is instant (open slides up .38s as
+  previewed; swipe-down drags with the finger). A closing slide
+  would need delayed unmount in UnifiedSearch — not done.
+
+## §202.0 What changed (summary)
+
+World Chess Championship final (Aman, 11 Dec 2026 ~14:04 SGT:
+"Yes, build 202 with the WCC fix" — scope is the WCC fix ONLY).
+Game 13, played Thu 10 Dec in Geneva, was drawn in 69 moves in
+about five and a half hours (threefold repetition); Sindarov takes
+the match 7.5–5.5 and becomes world champion — the first Uzbek
+world champion, the 19th undisputed. Game 14 was NOT played; no
+tiebreaks. Sindarov won Games 5, 6 and 12; Gukesh won Game 11
+only; nine draws. The chess model card (Game 12, 7–5) and the WCC
+lens (7–5, "one draw from the title") were both stale after Game
+13; both now read the final. The Game 13 Desk story (panel record
+id 213, published 11 Dec 2026) is backfilled into the shipped
+ARTICLES as the newest story (11 Dec), and the chess card reads
+from it. Snapshot and board-today move 9 Dec -> 11 Dec; coverage
+2–9 Dec -> 2–11 Dec; top stories 20 -> 1 (the Game 13 story);
+Desk signals today 20 -> 1 (week stays 51). The trend badge stays
+"2–8 Dec" (deliberate fixed window). The Gymnasiade correction
+(story 183) is NOT in this patch — Aman chose WCC-only. NOT
+deployed.
+
+HONESTY NOTE — read before showing the board: the scores are the
+Desk's reported results from the live wire, NOT a live ticker — no
+real-time feed exists. A score appears on the board only after the
+Desk publishes the result; nothing here updates itself between
+Desk publishes. The board is a snapshot dated Fri 11 Dec 2026.
+
+## §202.1 What changed (files)
+
+- client/src/data/content.json — the Game 13 Desk story backfilled
+  as ARTICLES idx 0 (title "Sindarov draws Game 13 to dethrone
+  Gukesh and become world champion", slug
+  sindarov-draws-game-13-beats-gukesh-world-chess-champion-2026,
+  date 2026-12-11, image /img/chess-olympiad-2026.webp — the
+  generic chess image from the panel push, flagged at the time;
+  text verbatim from the approved panel draft, score separators
+  in the site's en-dash house style). ARTICLES 192 -> 193.
+  Nothing else in the file changes; data.db and
+  live_news_archive.json are untouched.
+- client/src/lib/match-centre-board.ts — chess model card
+  chess-g12 -> chess-final ("Sindarov ½–½ Gukesh", score "½–½",
+  11 Dec, Game 13 event line, Game 13 slug); WCC_LENS 7 / 5 ->
+  7.5 / 5.5 with the Game 13 result in nextGame.detail, Game 14
+  "Not played" and tiebreaks "not needed"; the LENS SOURCE
+  comment rewritten (the final state is now IN the tree — the
+  §201.4 staleness observation is fixed here, not just the
+  numbers); TREND_SPECS blurbs for gukesh / chess / sindarov
+  rewritten to the final, boardIds chess-g12 -> chess-final;
+  RECORD_BOOK Game 11 68-move entry replaced by the Game 13
+  69-move entry (longest game of the match); BOARD_ANSWERS Game
+  12 (keeps the 33-move fact, adds the final), Game 13, "this
+  week", "biggest story" and "records" rewritten to the final;
+  summariseBoard first sentence is the final; BOARD_SNAPSHOT_DATE
+  / BOARD_SNAPSHOT_INSTANT / BOARD_TODAY 9 Dec -> 11 Dec with
+  their comments; header counts 192 -> 193 stories. The lens's
+  Game 12 recap, the Game 13/14 published instants
+  (WCC_GAME13_STARTS_AT / WCC_GAME14_STARTS_AT) and the "Next six
+  days" schedule entries are untouched — they are the published
+  schedule, not the result. Trend window stays 2–8 Dec.
+- client/src/pages/agent.tsx — hero brief "Biggest story" and
+  "Next up" -> the final ("The finish"); lens player subs
+  ("Challenger, leading" -> "World champion"; "Champion, White
+  in Game 12" -> "Defending champion"); the Game 12 result
+  block's trailing sentence -> the final; the lens block heading
+  "What is next" -> "The finish"; the header comment's lens state
+  -> 7.5–5.5 (panel id 213). The page hero title ("What
+  happened. What is next.") is page framing, not a WCC claim,
+  and is untouched; layout and design are untouched. The now
+  unused WCC_GAME13_STARTS_AT import is removed (the lens badge
+  still renders through wccGameLabel, which owns the instant).
+- client/src/lib/match-centre-time.ts — one doc comment: the
+  formatSnapshotLabel example no longer calls Game 13 a future
+  fixture (it is a result now).
+- tests/unit/v1-4-202.test.ts — NEW: the final, end to end (see
+  §202.3).
+- Tests updated at the same strength (see §202.3): v1-4-194,
+  v1-4-195, v1-4-196-timezone, v1-4-196-news, v1-4-198, v1-4-199,
+  v1-4-200, v1-4-201, plus the article-count pin 192 -> 193 in
+  21 files and the +1 ARTICLES index shift in the position-pinned
+  tests (103, 107–110, 114, 120, 127, 169, 174, 190, 196-news,
+  news-window, v1-4-18).
+
+## §202.2 Snapshot, rail and coverage (derivation, not re-hardcoding)
+
+The snapshot, rail date and coverage range still derive from the
+merged story data (v1.4.198/201), so they move with the backfill:
+snapshot 9 Dec -> 11 Dec, rail date 9 Dec -> 11 Dec, coverage
+2–9 Dec -> 2–11 Dec. One subtlety the derivation tests now pin:
+deriveBoardSnapshotDate caps the newest story at "today", so a
+test that passes today "2026-12-10" gets 10 Dec, not 11 Dec —
+the cap, not a stale constant (v1-4-198, v1-4-200, v1-4-201).
+topStories becomes the single 11 Dec story and deskSignals today
+20 -> 1; the week count stays 51 because the trend window is
+fixed at 2–8 Dec by design. The 9 Dec story count stays 20 and
+the board stays 21 results / 20 sports / 0 fixtures — the Game 13
+story maps to chess, which already had a card, so no sport gains
+or loses a card and no empty-sport count moves.
+
+## §202.3 Tests
+
+- NEW tests/unit/v1-4-202.test.ts: chess-final card (id, score,
+  slug, date, title, detail carrying 7.5–5.5); board still 21
+  results / 20 sports / 0 fixtures, chess still one card; lens
+  7.5 / 5.5, firstTo 7.5, Game 12 recap kept, Game 13 result in
+  nextGame.detail, Game 14 not played, tiebreaks not needed,
+  sourceNote citing panel id 213; snapshot / BOARD_TODAY
+  2026-12-11; topStories length 1 (the Game 13 story);
+  deskSignals { today: 1, week: 51 }; coverage 2–11 Dec; trend
+  badge still "2–8 Dec"; Game 12 / Game 13 / biggest-story
+  answers carry the final; the Game 13 backfilled story has a
+  full verified body, paras == [body], dek > 50 chars, g "asian";
+  PATCH_NOTES starts with the §202.0 header and keeps the full
+  history below it.
+- Updated pins (same strength, new values): the 194 lens test
+  (7.5 / 5.5, tiebreaks "not needed"), record-book longest-game
+  phrase (69 moves, title 7.5–5.5), desk signals (1 / 51),
+  topStories (1 story, 11 Dec), summariseBoard first sentence;
+  the 195 snapshot tests (Fri 11 Dec, latest result 11 Dec);
+  the 196-timezone tiebreak label/detail; the 196-news verdict
+  tests (latest 11 Dec, BOARD_TODAY 11 Dec, signals 1 / 51, top
+  stories 1); the 198 derivation tests (10 Dec cap) and
+  topStories / deskSignals defaults (1); the 199 ordering list
+  (chess-final first); the 200 EXPECTED_BOARD chess entry, model
+  list, title, snapshot (11 Dec) and lens (7.5–5.5); the 201
+  EXPECTED_BOARD_201 chess entry, chess tie test (Game 13 idx 0,
+  11 Dec; Game 12 idx 1; Narayanan idx 9), rail date (11 Dec),
+  coverage (2–11 Dec), and the PATCH_NOTES header test (201
+  section asserted present in history, not startsWith — 202
+  asserts startsWith). The 192-article count pin moves to 193
+  in 21 files; ARTICLES indices shift +1 wherever a test pins a
+  position (the prepend moves every story one place); the 15 Nov
+  Desk split moves 173 -> 174; the 169 Desk count 81 -> 82.
+- Full suite: 2,896 / 2,896 green on a fresh extract (baseline
+  2,885 + 11 new v1.4.202 tests; run 11 Dec 2026, ~14:31 SGT,
+  /tmp/suite-202-r3.log — the 2,898 figure in that log includes
+  2 throwaway temp-test probes, deleted before zipping).
+  Build: green on a fresh extract (npm run build, exit 0,
+  /tmp/build-202.log). Rendered check: the Match Centre page
+  served from the built tree shows the hero brief ("Sindarov drew
+  Game 13 in 69 moves on Thu 10 Dec to take the World Chess
+  Championship 7.5–5.5"), the lens at 7.5 / 5.5 with Sindarov
+  "World champion" and Gukesh "Defending champion", and the board
+  snapshot "Fri 11 Dec 2026, 5:30 pm IST. 21 results, 20 sports."
+  (Playwright, 1440px, /tmp/mc-202-full.png).
+
+## §202.4 Follow-ups and held
+
+- The §201.4 lens-comment staleness is FIXED in this patch
+  (LENS SOURCE comment rewritten; the final state is now in the
+  tree). The wire-driven lens follow-up stays open: the board
+  reads the live wire but the lens stays patch-driven — a newer
+  wire story still creates no new board card.
+- Still open, not built (as in §200/201): the drawer-itself
+  question; the story-183 Gymnasiade 43-medal correction
+  (verified final tally 43 medals — 13 gold, 11 silver, 19
+  bronze — vs 20 in the shipped list; 196 re-cut vs later patch
+  — Aman's call); ID cleanup; rolling the trend window
+  (currently fixed 2–8 Dec); the AI fallback wording call in
+  §201.2 (counted-stories span vs full board-card span).
+- Deploy gate: publish the 91 re-pushed panel stories (ids
+  130–220, pending since 11 Dec) BEFORE any deploy. NOT
+  deployed.
+
+# PATCH_NOTES — v1.4.202 (on v1.4.182)
+
+Base: the merged v1.4.201 tree (delivered + verified 11 Dec 2026).
+content.json gains one backfilled story (md5
+e2862c7631cfbe9e5fb889180d1619a4, ARTICLES 193); data.db stays
+byte-identical (md5 87ce7b9d638227016eca52e2eb93a0a1) and
+live_news_archive.json identical
+(34f5fc2dff8c2c5d8e5f3b0c28b5c99b). Totals pinned at 1,507
+(41 / 864 / 602); no cascade.
+
+## §201.0 What changed (summary)
+
+Refresh the 10 model cards to the absolute latest Desk result per
+sport + fix the stale rail date by derivation (Aman, 10 Dec 2026
+~19:04 SGT: "Yes, refresh the 10 cards to the latest results" — he
+was told the consequences, mechanical rule and marquee demotions,
+and still said yes). Seven of the 10 model cards change, three do
+not (rowing, badminton, table-tennis — no newer result story in the
+tree). The board stays scores-only: 21 result cards, 20 sports, 0
+fixture cards. The rail's Top stories date was hardcoded "8 Dec
+2026" while the newest board story is 9 Dec, so the Gyaneshwari
+story read "8 Dec" in the rail but "9 Dec" on its card; the rail
+date now derives from the merged story data (the same derivation
+the board snapshot uses), and the coverage range derives from the
+min–max story dates of the counted stories — 2–9 Dec 2026 today.
+No hardcoded date or range remains at those sites. The WCC lens
+(7–5) is untouched, the 198 wire merge is untouched, the snapshot
+rule is untouched, and the six-days panel is untouched. NOT
+deployed.
+
+HONESTY NOTE — read before showing the board: the scores are the
+Desk's reported results from the live wire, NOT a live ticker — no
+real-time feed exists. A score appears on the board only after the
+Desk publishes the result; nothing here updates itself between
+Desk publishes. The board is a snapshot dated Wed 9 Dec 2026.
+
+## §201.1 The 10 swaps (old card → new card)
+
+Rule (the same one v1.4.200 applied to its 11 cards): latest Desk
+result story per sport — latest by story date; same-date ties by
+ARTICLES array order (the standing same-date rule). Applied
+mechanically; nothing hand-picked, no marquee protected. A story
+that is not a result (preview, draw, announcement, award, trade)
+never wins. Full evidence in tests/unit/v1-4-201.test.ts.
+
+1. Chess — Game 11 → Game 12. OLD: "Gukesh 1–0 Sindarov"
+   (gukesh-beats-sindarov-world-chess-championship-game-11-2026,
+   8 Dec). NEW: "Sindarov 1–0 Gukesh" (chess-g12;
+   gukesh-loses-sindarov-world-chess-championship-game-12-2026,
+   9 Dec; Sindarov wins in 33 moves with black to lead 7–5). Tie:
+   two 9 Dec chess results — Game 12 (ARTICLES idx 0) beats the
+   S. L. Narayanan El Llobregat Open win (idx 8) on array order.
+   The card now matches the WCC lens (7–5), which already carried
+   Game 12. (Aarit Kapil's IM title and Sharvaanica's WIM norm,
+   also 9 Dec, are titles, not results.)
+2. Volleyball — Day 8 (two cards) → Day 9 (one card). OLD:
+   "Kolkata Thunderbolts 3–0 Delhi Toofans" (pvl-kol) and
+   "Chennai Blitz 3–2 Mumbai Meteors" (pvl-che), both Day 8,
+   8 Dec. NEW: "Goa Guardians 3–2 Telugu Black Hawks"
+   (pvl-day9-goa;
+   pvl-season-5-day-9-goa-telugu-five-set-thriller-2026, 9 Dec;
+   14–16, 15–13, 14–16, 16–14, 15–9; Aravindhan most valuable
+   player). Day 9 has ONE match, so volleyball goes from two cards
+   to one; the board total stays 21 because football gains one
+   (see 4). No later PVL story exists.
+3. Shooting — Rome pistol silver → rifle Nationals golds. OLD:
+   "Simranpreet Kaur Brar: silver, 35 hits" (issf-pistol;
+   simranpreet-silver-esha-sixth-25m-pistol-final-rome-2026,
+   8 Dec). NEW: "Tomar 358.9, Waghmare 349.2: 50m rifle 3P golds"
+   (rifle-nationals-3p;
+   aishwary-tomar-vedant-waghmare-50m-rifle-3p-golds-nationals-2026,
+   9 Dec; Tomar senior gold 358.9, 2.5 clear of Rudrankksh Patil;
+   Waghmare junior gold 349.2). Note: the 9 Dec Esha Singh
+   "athlete of the year" story (ARTICLES idx 2) is EARLIER in
+   array order than the rifle story (idx 9) but is an AWARD, not a
+   result, so it cannot win — the rule only ever picks result
+   stories.
+4. Football — Chanmari → IFL matchweek 7 (one story, two cards).
+   OLD: "Chanmari FC 3–2 Nagaland United" (ifl-chanmari;
+   chanmari-beat-nagaland-united-3-2-hornbill-clash-2026, 8 Dec).
+   NEW: "Dempo SC 3–0 Rajasthan United" (ifl-dempo) and "Real
+   Kashmir 1–0 Gokulam Kerala" (ifl-realkashmir), both from
+   ifl-matchweek-7-dempo-real-kashmir-wins-2026, 9 Dec (Dempo's
+   three goals in the first 23 minutes; Real Kashmir away win).
+   Tie: two 9 Dec football results — the IFL story (idx 7) beats
+   East Bengal's 0–3 AFC Champions League Two exit to Al Shorta
+   (idx 15) on array order. (The India U20 AFC draw, also 9 Dec,
+   is a draw, not a result.)
+5. Rowing — UNCHANGED. "India: 15 medals" (rowing-pune;
+   india-15-medals-asian-rowing-championships-pune-2026, 8 Dec)
+   stays: no rowing story after 8 Dec in the tree.
+6. Cricket — SMAT final → blind T20 sweep (the flagged demotion).
+   OLD: "Baroda 154/3 beat Andhra 150" (smat-final;
+   baroda-beat-andhra-smat-final-third-title-2026, 7 Dec). NEW:
+   "India Women 5–0 Nepal: blind T20 sweep" (blind-t20-sweep;
+   india-women-sweep-nepal-5-0-blind-t20-series-2026, 9 Dec;
+   six-wicket win in the fifth T20I, Sunita Srathe 57 not out
+   off 50 chasing 129). Tie reasoning: two 9 Dec cricket results
+   — the blind sweep (ARTICLES idx 5) beats the Jammu & Kashmir
+   deaf championship win (idx 6) because the earlier array entry
+   wins the tie. The SMAT final is demoted, not deleted: it is
+   still a Desk story in the tree, just no longer cricket's latest
+   result. (Pant's Vijay Hazare availability and the IPL trade,
+   both 9 Dec, are not results.)
+7. Badminton — UNCHANGED. "Isharani Baruah 21–15, 21–12 Tanvi
+   Sharma" (guwahati-w;
+   isharani-baruah-beats-tanvi-sharma-guwahati-masters-2026,
+   6 Dec) stays: the only later badminton story is the 7 Dec
+   World Tour Finals draw (a draw, not a result).
+8. Table-tennis — UNCHANGED. "India 8–7 Sweden" (ittf-sweden;
+   india-beat-sweden-8-7-finish-13th-mixed-team-world-cup-2026,
+   6 Dec) stays: no table-tennis story after 6 Dec in the tree.
+9. Wrestling — 30-gold clean sweep → Greco-only sweep (the
+   flagged demotion — and the tie rule truly yields it). OLD:
+   "India: 30 golds, 59 medals" (cwg-wrestling;
+   india-30-gold-clean-sweep-commonwealth-wrestling-2026, 7 Dec).
+   NEW: "India: 10 Greco-Roman golds" (cwg-wrestling-greco;
+   india-sweep-10-greco-roman-golds-commonwealth-wrestling-2026,
+   7 Dec; all 10 senior Greco-Roman golds — 10 gold, 9 silver).
+   Tie reasoning: both stories are dated 7 Dec; the Greco-only
+   story is ARTICLES idx 42 and the 30-gold story is idx 49, so
+   the earlier array entry wins under the standing same-date rule.
+   The 30-gold sweep still happened: it stays in the standings
+   table (30/27/2/59) and final placings ("30 golds —
+   Commonwealth Wrestling") as a verified historical fact, not as
+   the board card — the card is the latest result story, the
+   table is the championship tally.
+
+Result: 10 model cards (chess-g12, pvl-day9-goa,
+rifle-nationals-3p, ifl-dempo, ifl-realkashmir, rowing-pune,
+blind-t20-sweep, guwahati-w, ittf-sweden, cwg-wrestling-greco),
+still 21 board items with the 11 untouched 200 cards. The 11
+200 cards were re-verified against the same rule in this patch
+and still match: no newer Desk result story exists for any of
+the 11 sports. The only later keyword hits are non-results — the
+ISF U18 Gymnasiade 20-medal multi-sport wrap (gymnastics; also
+excluded as multi-sport, and its total is the wrong one — see
+§201.4) and, for hockey, a World Cup bid, a TOISA team award, an
+election and a captaincy.
+
+IDs: a refreshed card takes a NEW id (the id names the card's
+content, following the 200 shape — keeping "chess-g11" on a Game
+12 card or "smat-final" on a blind-cricket card would be a lie
+the next reader would trip on). The three unchanged cards keep
+their 194 ids. Consequences, all moved with the refresh:
+- TREND_SPECS boardIds re-point to the new ids (chess topics →
+  chess-g12; PVL → pvl-day9-goa; Shooting → rifle-nationals-3p;
+  w30 → cwg-wrestling-greco, relabelled "10 Greco-Roman golds";
+  the w30 topic ID itself is kept for ?btrend=w30 share-URL
+  stability). Five topics are DROPPED because their card is gone
+  and a trend with no card filters the board to nothing: Baroda,
+  Simranpreet, Kolkata Thunderbolts, Chennai Blitz, Chanmari FC.
+  The web is 14 → 9 topics; the window counts of the nine that
+  remain are unchanged (PVL 5, Shooting 4, the rest 2 or 1). The
+  dropped topics' window stories still exist — only the
+  board-linked topics render. Old ?btrend= links to a dropped id
+  now resolve to NO filter (the full board) instead of keeping
+  the stale topic object, which filtered to an empty board
+  (agent.tsx trendFilterResolved fallback `?? null`).
+- The board-only answers (BOARD_ANSWERS) move with the cards:
+  medals, PVL (Day 9), shooting (rifle Nationals), wrestling
+  (Greco), cricket (blind sweep), football (IFL matchweek 7) and
+  biggest-story answers are rewritten; the dropped teams' terms
+  are removed, not re-pointed, so "Kolkata Thunderbolts",
+  "Chanmari FC", "Baroda" and "Simranpreet" now answer nothing
+  instead of answering with another team's result. The Tue-8-Dec
+  "who won what" answer stays (it is 8 Dec history, not a card),
+  as do the Game 12 / Game 13 / this-week / rowing / badminton /
+  table-tennis answers and the record-book branch. RECORD_BOOK,
+  FINAL_PLACINGS and STANDING_TABLES are untouched: they are
+  historical records and tallies, not board cards (the SMAT title
+  and the 30-gold sweep remain true there).
+- The Gukesh/Rowing trend-label collision: Rowing now holds the
+  rank-6 slot Baroda held, at the same coordinates, so the pair
+  that collides is Gukesh/Rowing (Rowing shifts down 16).
+
+## §201.2 Rail date and coverage range (derivation, not re-hardcoding)
+
+- Rail date (agent.tsx:1867, was `<small>8 Dec 2026, …`): now
+  `{railDateLabel}` — `shortDateLabel(boardToday)`, where
+  boardToday is the derived snapshot date (newest story date
+  among the merged wire+ARTICLES list, clamped to today). The
+  rail date and the board snapshot date agree by construction;
+  they cannot drift apart again. Rendered today: "9 Dec 2026".
+- Coverage range (agent.tsx:823/834 AI fallback strings, 1995
+  footer): now `{coverageLabel}` — `coverageRangeLabel` over
+  `boardCoverageRange(boardArticles, boardToday)`, the min–max
+  story dates of the merged Desk stories the board's counts are
+  drawn from (trend-window stories, 2 Dec onwards, up to the
+  snapshot date). Rendered today: "2–9 Dec 2026". The 2023
+  Hangzhou benchmark story is outside the set by construction —
+  the board's counts never covered it, so the range never reaches
+  back to it. An empty merged list falls back to the trend-window
+  label, so the sentence never renders an empty range.
+- Trend badge (agent.tsx:1312, "Stories this week · 2–8 Dec
+  2026"): now `{trendWindowLabel()}`, rendered from the
+  TREND_WINDOW constants. It deliberately still reads "2–8 Dec
+  2026": the trend web counts that FIXED window by design, and a
+  badge reading the coverage range (to 9 Dec) would mislabel the
+  web's counts. Rolling the trend window itself is a separate
+  follow-up, not this patch.
+- Deliberately left alone: seo.ts's "Results and fixtures
+  verified by the Momentum India Desk…" line — it describes the
+  whole page, which still carries fixtures feed tabs and the
+  six-days panel. The BOARD_SNAPSHOT_DATE / BOARD_TODAY fallback
+  constants and the 198 wire merge are untouched, as is the WCC
+  lens (7–5).
+- Looseness flagged, not silently fixed: the AI fallback sentence
+  ("The board covers the Desk's verified results from 2–9 Dec
+  2026…") describes the counted-stories span; the board's result
+  cards themselves reach back to 1 Nov (triathlon). If the
+  sentence should instead state the full span of board cards, that
+  is a wording call for the coordinator — the derivation is in
+  place either way.
+
+## §201.3 Tests
+
+- New tests/unit/v1-4-201.test.ts (18 tests): the full refreshed
+  21-card board (id, sport, score, slug, date per card, newest
+  first); the four tie calls pinned explicitly (cricket blind idx
+  5 < deaf idx 6; wrestling Greco idx 42 < 30-gold idx 49; chess
+  Game 12 idx 0 < Narayanan idx 8; football IFL idx 7 < East
+  Bengal idx 15); the shooting award exclusion (Esha idx 2 is
+  not a result); volleyball two-cards → one; the three unchanged
+  cards; the 11 200-cards re-verified; zero fixture cards still
+  (21 results, 20 sports, 33 empty); the six-days panel boundary;
+  the nine-topic trend web (every boardIds entry resolves; the
+  five dropped topics absent); the moved board-only answers plus
+  the four dropped-team questions answering nothing; the rail
+  date agreeing with the snapshot (9 Dec 2026) with no hardcoded
+  "8 Dec 2026" / "2–8 Dec 2026" left in agent.tsx; the coverage
+  range 2–9 Dec 2026; the trend badge still 2–8 Dec from its
+  constants; and the DERIVATION test — a synthetic 10 Dec story
+  moves the snapshot, the rail date and the range end to 10 Dec
+  (range "2–10 Dec 2026") while the trend window stays 2–8 Dec.
+- Updated pins in the 194/195/196/198/199/200 tests (all to 201's
+  true values, no implementation change to make a test pass):
+  200 (EXPECTED_BOARD refreshed; the "model cards kept verbatim"
+  test rewritten as the refresh test; PATCH_NOTES startsWith →
+  contains for §200.0); 199 (board ordering list); 194 (trend
+  counts 14 → 9 topics; the absent-design-items test drops
+  Dempo/Gokulam/Rajasthan United/Day 9, now real board content);
+  195 (chess id chess-g12; the Simranpreet share-link test
+  reworked as the Shooting share link → rifle-nationals-3p, plus
+  a dropped-trend-id fallback test; shooting/cricket answers;
+  top-10 test 14 → 9 topics, Baroda → "10 Greco-Roman golds");
+  196-news (trend counts 14 → 9); 196-slider (Gukesh/Rowing
+  collision — Rowing holds Baroda's old rank-6 slot and shifts
+  down 16; resolver doc comment updated). The 198 test needed no
+  pin change.
+- Suite: 2,871 / 2,872 (210 files) — full run on the work tree after
+  the pin updates (two further missed pins surfaced by the full
+  suite itself and fixed the same run: the ?btrend=simran share
+  links in the 195 and 200 tests, which parseBoardShare now
+  resolves to null since "simran" left the trend web — both moved
+  to ?btrend=shoot). The 1 failure is the pre-existing
+  events-watcher failure (events-watcher.test.ts, "creates one
+  grouped, corroborated alert…", expected ['end_date',
+  'start_date', 'venue'], got ['start_date', 'venue']), identical
+  to the 198/199/200 trees — not a 201 regression, not fixed or
+  weakened. npm ci exit 0; npm run build exit 0 (3 esbuild warnings
+  about import.meta in server/storage.ts, a file this patch does not
+  touch — warnings only, build green).
+
+## §201.4 Follow-ups and held
+
+- The 10 v1.4.194 model cards are refreshed (this patch) — the
+  §200.4 follow-up is DONE. The wrestling tie is settled by the
+  rule (Greco-only story, idx 42 < idx 49); the cricket tie by
+  the rule (blind sweep, idx 5 < idx 6).
+- Still open, not built (as in §200): the drawer-itself question;
+  the story-183 Gymnasiade 43-medal correction (verified final
+  tally 43 medals — 13 gold, 11 silver, 19 bronze — vs 20 in the
+  shipped list; 196 re-cut vs later patch — Aman's call); ID
+  cleanup; the wire-driven lens/fixture-cards follow-up (board
+  reads the live wire but the WCC lens stays patch-driven at 7–5;
+  a newer wire story still creates no new board card); a
+  real-time live-score feed (no feed exists — see the honesty
+  note in §201.0). PLUS, new from this patch: rolling the trend
+  window (currently fixed 2–8 Dec) so the trend web's counts move
+  with new stories — a follow-up, not built here; and the AI
+  fallback wording call in §201.2 (counted-stories span vs full
+  board-card span).
+- Deploy gate: publish panel stories 198–199 before any deploy
+  (193–197 published 10 Dec). NOT deployed.
+- Observation (not changed, for the coordinator): the WCC lens
+  comment in match-centre-board.ts still says the Game 12 result
+  "is NOT in any tree source" — it IS in the tree now (the Game
+  12 story was backfilled into content.json in v1.4.196, ARTICLES
+  idx 0). The lens numbers are correct (7–5); only its source
+  comment is stale. Left alone per the brief (do not touch the
+  lens); a comment-only correction can ride a later patch.
+
+# PATCH_NOTES — v1.4.201 (on v1.4.182)
+
+Base: the v1.4.200 tree (delivered + verified 10 Dec 2026). No data
+change: content.json untouched (md5 07a3cc00b680077b1fac0db1a7b8f0e6,
+ARTICLES 192); data.db stays byte-identical
+(md5 87ce7b9d638227016eca52e2eb93a0a1) and live_news_archive.json
+identical (34f5fc2dff8c2c5d8e5f3b0c28b5c99b). Totals pinned at
+1,507 (41 / 864 / 602); no cascade.
+
+## §200.0 What changed (summary)
+
+Scores only (Aman, 10 Dec 2026 ~18:27 SGT: "scores only, remove all
+fixture cards"). The Match Centre board carries result/score cards
+only — zero fixture cards. The 2 Desk fixtures (WCC Game 13, BWF
+World Tour Finals window) and the 15 directory fixtures added in
+v1.4.199 are removed from the board, and the board's fixture render
+path is deleted (BoardKind "fixture", FIXTURE_SPECS,
+DIRECTORY_FIXTURE_SPECS, the fixture sort, the fixture summary
+sentence, boardFixtures, fixtureState, the Fixtures board tab "f",
+the "Starting soon" orb marker, the directory provenance block).
+Each sport now shows its latest Desk result/score: the 10 v1.4.194
+model result cards are kept verbatim, and 11 more Desk results are
+added — one per additional sport with a Desk result story, each the
+latest such story for its sport (latest by story date; same-date
+ties by ARTICLES array order, the standing same-date rule). The
+board is 21 results across 20 sports; 33 sports stay honestly
+empty (no Desk result story in the tree — see §200.3). The
+53-sport BOARD_SPORTS set stays. Slider counts and palette counts
+now reflect results only (20 with items, 33 at 0; still 11 pages
+of 5). Board paging (10 → +5 → pages of 15) keeps working with
+the smaller list (15 + 6). Shareable board URLs, the scored AI
+matcher, the IST/SGT/Local timezone selector, aria-live markers,
+the mobile trend strip and the mobile nav keep working. The 198
+live-wire merge (/api/desk-wire live first, shipped fallback) is
+unchanged. Snapshot date rule untouched: still derived from the
+newest STORY date only — Wed 9 Dec 2026. The WCC lens (7–5) is a
+SCORE display and stays untouched. No data change: content.json
+untouched (md5 07a3cc00b680077b1fac0db1a7b8f0e6, ARTICLES 192);
+data.db stays byte-identical (md5 87ce7b9d638227016eca52e2eb93a0a1)
+and live_news_archive.json identical
+(34f5fc2dff8c2c5d8e5f3b0c28b5c99b). NOT deployed.
+
+HONESTY NOTE — read before showing the board: the scores are the
+Desk's reported results from the live wire, NOT a live ticker — no real-time feed exists.
+A score appears on the board only after the
+Desk publishes the result; nothing here updates itself between
+Desk publishes. The board is a snapshot dated Wed 9 Dec 2026.
+
+BOUNDARY (untouched, by the brief): the "Next six days" panel
+KEEPS its schedule entries (verified directory events +
+MARQUEE_SCHEDULE — WCC Games 13/14, tiebreaks, BWF Finals
+window). Nothing in the panel changed; its entries are asserted
+intact in tests/unit/v1-4-200.test.ts.
+
+## §200.1 What changed (files)
+
+- client/src/lib/match-centre-board.ts — RESULT_SPECS kept (10
+  model cards verbatim) + RESULT_SPECS_200 added (11 new cards, one
+  per additional sport); FIXTURE_SPECS and
+  DIRECTORY_FIXTURE_SPECS deleted; BoardKind is "result" only;
+  BoardItem drops the fixture-only fields (time / startsAt /
+  source / eventId / endDate / datesApproximate); board
+  dateRangeLabel deleted (the panel's own copy in
+  match-centre-schedule.ts stays); buildBoard builds results only,
+  newest first (stable sort, so same-date results keep spec
+  order); boardFixtures deleted; fixtureState + FixtureState
+  deleted; summariseBoard drops its fixture sentence (two
+  sentences now); BoardTab loses "f" (old ?btab=f links fall back
+  to "all"); TREND_SPECS boardIds drop the removed chess-g13
+  (gukesh/chess/sindarov topics now point at chess-g11 only).
+- client/src/pages/agent.tsx — board card renders results only
+  (status always "Final", Desk provenance only, Desk story link
+  only); BOARD_TABS loses ["f", "Fixtures"]; the "Show fixtures"
+  command and the palette "Fixture" kind are gone; the
+  "Starting soon" orb marker and its three-day computation are
+  gone (the "New result" marker stays); the snapshot line reads
+  "{resultsCount} results, {sportsWithItems} sports."; the Board
+  panel sub reads "Results verified by the Momentum India Desk.";
+  the Live / Starting soon / Final / Reported / News view tabs and
+  the fixtures-feed cards (BoardFixtureCard) are untouched — they
+  are the feed, not the board.
+- client/src/lib/mc-sport-slider.ts — comment only: slider order
+  is the 20 sports with items, then the 33 zero-count sports.
+- client/src/lib/match-centre-wire.ts — comment only: the fixed
+  spec list is now RESULT_SPECS + RESULT_SPECS_200 (21 items).
+- client/src/lib/match-centre-schedule.ts — comments only: the
+  marquee entries now cite WCC_LENS / the Desk draw story instead
+  of the deleted board FIXTURE_SPECS. No panel behaviour changed.
+- tests/unit/v1-4-194.test.ts, v1-4-195.test.ts,
+  v1-4-196-timezone.test.ts, v1-4-196-slider.test.ts,
+  v1-4-196-news.test.ts, v1-4-198.test.ts, v1-4-199.test.ts —
+  every pin that moved (see §200.2). tests/unit/v1-4-200.test.ts
+  is new.
+
+## §200.2 Tests
+
+- New tests/unit/v1-4-200.test.ts: zero fixture cards on the board
+  from any source (kind, fields, module source, card render,
+  snapshot line); the full 21-card board list with sport, score
+  and story slug per card; latest-result-per-sport selection
+  (rival-candidate dates per new sport) incl. the same-date
+  ARTICLES-order tie rule (boxing 2 Dec, hockey 22 Nov); the 33
+  empty sports with reasons; slider/palette counts reflect results
+  only (20/33, page 11 = sepak-takraw, teqball, wushu); paging
+  with the smaller list (10 → 15 → pages of 15: 15 + 6); snapshot
+  date unchanged (9 Dec); six-days panel entries intact
+  (MARQUEE_SCHEDULE 6 entries, Game 13 + BWF final day from
+  10 Dec, a verified directory event still enters the panel).
+- Updated pins: 194 (21 results / 0 fixtures; 20 of 53 sports;
+  fixtureState test rewritten as a no-fixture audit; "Results
+  verified" line); 195 (palette 20/33; chess filters to 1 result;
+  paging 21 items; snapshot latest result 9 Dec, no fixture date;
+  "f" falls back to "all"; Starting-soon marker gone, New-result
+  marker stays); 196-timezone (Game 13 converts via the lens/panel
+  instant, not a board card; summary converts with no fixture
+  sentence; panel `it.startsAt` form); 196-slider (20/33 split,
+  page-11 last three); 196-news (board 21 results, 0 fixtures);
+  198 (buildBoard yields 21 results, 0 fixtures); 199 (fixture
+  describes converted to removal assertions; PATCH_NOTES
+  startsWith → contains for §199.4, since §200 now prepends).
+- Suite: 2,852 / 2,853 (209 files) — run on the work tree after
+  the 111/188-copy pin updates. The 1 failure is the pre-existing
+  events-watcher failure (events-watcher.test.ts, "creates one
+  grouped, corroborated alert…", end_date/start_date/venue), identical
+  to the 198/199 trees — not a 200 regression, not fixed or weakened.
+  npm ci exit 0; npm run build exit 0 (3 esbuild warnings about
+  import.meta in server/storage.ts, a file this patch does not touch
+  — warnings only, build green).
+
+## §200.3 Board list and empty sports
+
+Final board — 21 result cards, newest first (sport, score, story
+slug, story date). Every score is the Desk story's own reported
+result; nothing invented.
+
+1. Weightlifting — 203kg — Gyaneshwari Yadav: 3 national records,
+   203kg — gyaneshwari-yadav-three-national-records-iwf-qualifier-doha-2026 — 2026-12-09
+2. Chess — 1–0 — Gukesh 1–0 Sindarov (Game 11) —
+   gukesh-beats-sindarov-world-chess-championship-game-11-2026 — 2026-12-08
+3. Volleyball — 3–0 — Kolkata Thunderbolts 3–0 Delhi Toofans —
+   pvl-season-5-day-8-kolkata-chennai-wins-2026 — 2026-12-08
+4. Volleyball — 3–2 — Chennai Blitz 3–2 Mumbai Meteors —
+   pvl-season-5-day-8-kolkata-chennai-wins-2026 — 2026-12-08
+5. Shooting — 35 hits — Simranpreet Kaur Brar: silver, 35 hits —
+   simranpreet-silver-esha-sixth-25m-pistol-final-rome-2026 — 2026-12-08
+6. Football — 3–2 — Chanmari FC 3–2 Nagaland United —
+   chanmari-beat-nagaland-united-3-2-hornbill-clash-2026 — 2026-12-08
+7. Rowing — 15 medals — India: 15 medals —
+   india-15-medals-asian-rowing-championships-pune-2026 — 2026-12-08
+8. Cricket — 154/3 — Baroda 154/3 beat Andhra 150 —
+   baroda-beat-andhra-smat-final-third-title-2026 — 2026-12-07
+9. Wrestling — 30 golds — India: 30 golds, 59 medals —
+   india-30-gold-clean-sweep-commonwealth-wrestling-2026 — 2026-12-07
+10. Tennis — 6–3, 6–1 — Digvijay Pratap Singh 6–3, 6–1 Madhwin Kamath —
+    digvijay-pratap-singh-defends-itf-gwalior-title-2026 — 2026-12-07
+11. Badminton — 21–15, 21–12 — Isharani Baruah 21–15, 21–12 Tanvi Sharma —
+    isharani-baruah-beats-tanvi-sharma-guwahati-masters-2026 — 2026-12-06
+12. Table tennis — 8–7 — India 8–7 Sweden —
+    india-beat-sweden-8-7-finish-13th-mixed-team-world-cup-2026 — 2026-12-06
+13. Golf — double crown — Vizag Dolphins: double crown —
+    vizag-dolphins-double-crown-indian-golf-premier-league-2026 — 2026-12-06
+14. Boxing — 4 finalists — 4 finalists: Jyoti, Poonam, Saneh, Alfiya reach
+    the World Boxing Cup Finals —
+    jyoti-poonam-saneh-alfiya-world-boxing-cup-finals-2026 — 2026-12-02
+15. Gymnastics — 2 all-around titles — Samara Shankar, Tianna Crasto win
+    2 all-around titles —
+    samara-shankar-tianna-crasto-youth-gymnastics-nationals-grade-10-2026 — 2026-12-02
+16. Squash — 3–0 — Abhay Singh 3–0 Chotrani; Salunkhe 3–0 Riaz
+    (Abhay's third senior National crown; Akanksha's maiden crown) —
+    abhay-singh-akanksha-salunkhe-national-squash-champions-2026 — 2026-11-22
+17. Hockey — 1–0 — India win Centenary Series 1–0 —
+    india-win-hockey-centenary-series-new-zealand-2026 — 2026-11-22
+18. Archery — 6 medals — India: 6 medals, 5th overall —
+    india-fifth-archery-asia-cup-hangzhou-six-medals-2026 — 2026-11-21
+19. Rugby sevens — 27–0 — India U20 women 27–0 Sri Lanka —
+    india-u20-women-bronze-asia-rugby-sevens-2026 — 2026-11-15
+20. Aquatics — 1 silver, 1 bronze — 1 silver, 1 bronze: Sahana Begum,
+    Krishna Das win para-swimming medals —
+    assam-sahana-begum-krishna-das-para-swimming-medals-bhopal — 2026-11-13
+21. Triathlon — 4:24:29 — Biten Singh wins IRONMAN 70.3 Goa in 4:24:29,
+    a course record —
+    biten-singh-ironman-703-goa-course-record — 2026-11-01
+
+Sports that stay empty (33) and why — verified by title scan +
+keyword grep over all 192 ARTICLES; every card above is the
+latest Desk result story for its sport.
+
+- No Desk story for the sport at all (29): breaking, canoeing,
+  equestrian, fencing, handball, judo, modern-pentathlon, sailing,
+  skateboarding, sport-climbing, surfing, taekwondo, netball,
+  bowls, boccia, goalball, wheelchair-rugby, powerlifting,
+  baseball, softball, esports, ju-jitsu, karate, kurash,
+  mixed-martial-arts, padel, sepak-takraw, teqball, wushu.
+- Desk stories exist but none reports a result (4): athletics
+  (TOISA honours only — awards, not results), basketball (IBL 3x3
+  launch announcement only), kabaddi (PKL-skip report only),
+  cycling (MRF K1000 Rally is motorsport, not cycling; Monduro
+  6.0 flags off — an event start, not a result).
+- Excluded on purpose, not mapped to a sport: previews, draws,
+  squad/announcement stories, awards and honours (TOISA, ISSF
+  shooter of the year), elections, trades, multi-sport round-ups
+  (Dakar Youth Olympics 10 medals; ISF U18 Gymnasiade 20 medals —
+  multi-sport, NOT gymnastics), motorsport (F4, karting, MRF
+  K1000 Rally, FIA Girls on Track) and snooker (IBSF) — none is a
+  board sport.
+- Same-date tie calls (first in ARTICLES order wins): boxing
+  2 Dec — the four-finalists story beats the Naina/Harsh bronze
+  story; hockey 22 Nov — the Centenary Series win beats the 7–0
+  Thailand rout.
+
+## §200.4 Follow-ups and held
+
+- The 10 v1.4.194 model cards are kept verbatim, but five of them
+  have a newer Desk result story in the tree (all 9 Dec): chess
+  Game 12 (Sindarov beats Gukesh — the lens already carries 7–5),
+  PVL day 9 (Goa beat Telugu), rifle Nationals (Tomar/Waghmare
+  50m rifle 3P golds), IFL matchweek 7 (Dempo + Real Kashmir
+  wins), blind/deaf cricket (blind T20 5–0 sweep; deaf
+  championship). Refreshing the model cards to the absolute
+  latest is a follow-up call — Aman's / coordinator's word. The
+  wrestling same-date pair (Greco sweep vs 30-gold clean sweep,
+  both 7 Dec) is likewise left as the model card.
+- Still open, not built (as in §199): the drawer-itself question;
+  the story-183 Gymnasiade 43-medal correction (verified final
+  tally 43 medals — 13 gold, 11 silver, 19 bronze — vs 20 in the
+  shipped list); ID cleanup; the wire-driven lens follow-up; a
+  real-time live-score feed (no feed exists — see the honesty note
+  in §200.0).
+- Deploy gate: publish panel stories 198–199 before any deploy
+  (193–197 published 10 Dec). NOT deployed.
+
+# PATCH_NOTES — v1.4.200 (on v1.4.182)
+
+Base: the v1.4.199 tree (delivered + verified 10 Dec 2026). No data
+change: content.json untouched (md5 07a3cc00b680077b1fac0db1a7b8f0e6,
+ARTICLES 192); data.db stays byte-identical
+(md5 87ce7b9d638227016eca52e2eb93a0a1) and live_news_archive.json
+identical (34f5fc2dff8c2c5d8e5f3b0c28b5c99b). Totals pinned at
+1,507 (41 / 864 / 602); no cascade.
+
+## §199.4 Verification (independent, 10 Dec 2026)
+
+Independent rendered check by a second worker, from a disposable
+smoke copy (~/workspace/smoke-199-check, cp of work-199, never
+edited) — nothing below takes the implementation report on trust.
+NOT deployed. Live panel untouched. No admin token was available,
+used, stored or asked for. Data restored from base-182 in the
+smoke copy (md5s verified 87ce7b9d638227016eca52e2eb93a0a1 /
+34f5fc2dff8c2c5d8e5f3b0c28b5c99b); npm ci + build green; server
+on port 5141 (PID 12700, killed by PID afterwards; port free).
+Production start needed a dummy MANAGE_SECRET env value
+(smoke-test-secret-123) — smoke-only, not a patch defect;
+production requires MANAGE_SECRET by design. Route confirmed
+/match-centre (SportsAgentPage, App.tsx:170). Headless Chromium
+via the tree's Playwright. Evidence:
+~/workspace/v199-verify-shots/ (13 screenshots + report.json
+with full DOM extracts).
+
+- **15/15 directory fixture cards PASS.** Board order in the DOM:
+  10 Desk results + 2 Desk fixtures first, then the 15 directory
+  fixtures, total 27 items. Every directory card carries
+  "Source: India Sports Events directory", "Confidence: VERIFIED
+  — fixture as published", and a "View in the directory →" link
+  to the exact /events/<id>. Each card's name/date/venue/detail
+  was checked against the live /api/events/directory response
+  from the smoke server (566 events, today: 2026-12-10) — all
+  match exactly, including v-374 weightlifting, which carries
+  the explicit marking twice ("…Yerevan, Armenia. Dates
+  approximate." and "Dates: approximate, 21 Sep–3 Oct 2027").
+- **Palette / slider PASS.** Galaxy overlay reads verbatim "53
+  sports. 24 have items on the board." Slider paged through all
+  11 pages by clicking Next ("Page 1 of 11" → "Page 11 of 11";
+  Previous disabled on p.1, Next disabled on p.11; 5 orbs on
+  pages 1–10, 3 orbs on page 11 — Sepak takraw, Squash, Teqball,
+  all "none yet"). Swipe works (pointer drag moved p.1 → p.2).
+- **Board paging PASS.** 10 items on load with "Show more" →
+  15 items, pagination buttons 1, 2 → page 2 shows the remaining
+  12 items (15 + 12 = 27).
+- **Snapshot + lens PASS.** Snapshot line (both widths, both
+  themes): "Board snapshot: Wed 9 Dec 2026, 5:30 pm IST.
+  10 results, 17 fixtures, 24 sports." — 9 Dec, unmoved by
+  fixtures. WCC lens: Sindarov 7, Gukesh 5, first to 7.5;
+  Game 13 · Thu 10 Dec, 7:30 pm IST; Game 14 · Fri 11 Dec;
+  Tiebreaks · Sat 12 Dec.
+- **"Next six days" panel PASS.** Rendered rows verbatim:
+  Thu 10 Dec, Today (WCC Game 13 — Sindarov has White —
+  7:30 pm IST; 8 directory entries incl. National Shooting
+  Pistol/Rifle "continues", National Women Chess "ends",
+  PVL "continues", Hornbill "ends", Roll Ball "ends");
+  Fri 11 Dec, Tomorrow (WCC Game 14; Junior Chess "begins",
+  Kolkata; Khelo India Youth Games "begins", Hyderabad);
+  Sat 12 Dec (WCC tiebreaks; Tour of Nilgiris "ends"; Kabaddi
+  "ends"; Devils Circuit "begins"; Judo "begins"; Soft Tennis
+  "begins"); Sun 13 Dec (BWF Finals final day, Hangzhou; two
+  marathons; Sri Lanka tour "begins"); Mon 14 Dec ("No events
+  listed" — honest empty); Tue 15 Dec (Roller Skating "ends";
+  Wushu "ends"; Boxing "begins"). All 21 directory entries
+  verified one-by-one against /api/events/directory (21 events
+  overlap 10–15 Dec; every entry matches its record's name,
+  dates, city and begins/ends/continues placement; all 21 carry
+  correct /events/v-xxx hrefs). No "8 Dec" text anywhere in the
+  panel. All four required marquee entries present with correct
+  dates/times.
+- **Overflow / bottom gap / JS errors PASS.** No horizontal
+  overflow at 1440 or 390, light or dark (scrollW = clientW).
+  Footer ends flush with the viewport in light mode at both
+  widths — no white stripe / bottom gap (page-scoped dark body
+  rgb(5, 7, 17) holds in both themes). 0 app JS errors, 0 failed
+  requests in all five page sessions (including the event-detail
+  visit).
+- **Directory link navigation PASS.** /events/v-314 loads the
+  event detail: H1 "Tata Steel World 25K Kolkata 2026",
+  "ATHLETICS · INTERNATIONAL", "Sunday 20 Dec 2026",
+  "10 days to go", "Upcoming", "Cross-verified", "Kolkata,
+  West Bengal, India".
+- **Defects: none.** Every item verified as specified.
+
+## §199.5 Zips (final cut, after the §199.4 fill)
+
+Patch zip: ~/workspace/patch-186-on-182/momentum-india-v1.4.199-patch.zip
+Full zip: ~/workspace/patch-186-on-182/momentum-india-v1.4.199-full.zip
+(Sizes, md5s, file counts and testzip results recorded in
+~/workspace/patch-186-on-182/PROGRESS.md; the §199.4 fill changed
+PATCH_NOTES.md, so these are a re-cut of the first-cut zips.)
+
+# PATCH_NOTES — v1.4.199 (on v1.4.182)
+
+Base: the v1.4.198 tree (delivered + verified 10 Dec 2026: suite
+2,796/2,797, 206 files, build green — the 1 failure is the
+pre-existing events-watcher failure, identical on the untouched
+197 tree). Authorisation from Aman, 10 Dec 2026, main chat, in
+three steps: (1) ~16:51 SGT "Yes, fill the empty sports with
+directory fixtures" — the 6 empty BOARD_SPORTS; (2) ~16:53 SGT
+"Yes expand" — BOARD_SPORTS grows 15 → all 53 palette sports
+(this SUPERSEDES the original "do NOT expand BOARD_SPORTS to 53"
+boundary); (3) ~16:54 SGT "Also make this dynamic" (with a
+screenshot of the "Next six days" panel) — the panel's six-day
+window computes from the visitor's current date. One patch, one
+verification. No data change: content.json untouched
+(md5 07a3cc00b680077b1fac0db1a7b8f0e6, ARTICLES 192, same as
+work-198); data.db stays byte-identical
+(md5 87ce7b9d638227016eca52e2eb93a0a1) and live_news_archive.json
+identical (34f5fc2dff8c2c5d8e5f3b0c28b5c99b). Totals pinned at
+1,507 (41 / 864 / 602); no cascade. NOT in scope: the 183
+Gymnasiade 43-medal correction, the drawer-itself question, ID
+cleanup, the wire-driven lens/fixture-cards follow-up — all still
+Aman's calls. Deploy gate: publish panel stories 198–199 before
+any deploy (193–197 published 10 Dec).
+
+## §199.0 What changed (summary)
+
+1. **The board grows to all 53 palette sports — but the honest
+   board total is 27 items, NOT 56.** BOARD_SPORTS goes 15 → 53
+   (the 52 Games sports + Chess = every FILTER_SPORTS entry).
+   The 9 sports with Desk items keep them (12 items: 10 results
+   + 2 fixtures). Every other sport gets its next 1 upcoming
+   verified directory fixture — but only 15 of the 38 newly-listed
+   sports HAVE one. The directory does not hold an upcoming
+   verified fixture for the other 29, so the board is 12 Desk +
+   15 directory = 27 items across 24 sports, and 29 sports stay
+   honestly empty (see point 3). Nothing was invented to reach
+   56: the brief's 56 assumed every empty sport had a fixture,
+   and it does not.
+2. **The 15 directory fixtures** (each re-verified against
+   data.db events_2026, the served source; earliest upcoming,
+   end_date >= 2026-12-09, the board snapshot date; v-xxx ids
+   used — the DB also holds slug-id twins for 6 events):
+   - Cycling — Tour of Nilgiris 2026, 6–12 Dec 2026, "Club
+     Mahindra, Mysuru (pre-tour briefing 5 Dec)", Mysuru,
+     Karnataka — v-297 (CROSS-VERIFIED; already running at the
+     9 Dec snapshot, qualifies under the rollover rule).
+   - Kabaddi — 36th Sub-Junior National Kabaddi Championship -
+     Boys 2026, 9–12 Dec 2026, Haridwar, Uttarakhand (no
+     venue) — v-529 (CROSS-VERIFIED).
+   - Wushu — 35th Senior National Wushu Championship 2026,
+     9–15 Dec 2026, "DK Hall, Chimpu, Itanagar", Itanagar,
+     Arunachal Pradesh — v-299 (CONFIRMED).
+   - Judo — Sub-Junior National Judo Championships 2026-27,
+     12–16 Dec 2026, "Bharat Ratna Shri Atal Bihari Vajpayee
+     Multipurpose Hall, K.D. Singh Babu Stadium", Lucknow,
+     Uttar Pradesh — v-304 (CROSS-VERIFIED).
+   - Boxing — 10th Elite Women's National Boxing Championship
+     2026, 15–20 Dec 2026, Chhatrapati Sambhajinagar,
+     Maharashtra (no venue) — v-300 (CONFIRMED).
+   - Hockey — Hockey India Senior Women National Championship
+     2026, 16–27 Dec 2026, "Vivekananda Yuba Bharati Hockey
+     Stadium, Salt Lake, Kolkata", Kolkata, West Bengal —
+     v-308 (CROSS-VERIFIED).
+   - Athletics — Tata Steel World 25K Kolkata 2026, 20 Dec
+     2026, "Red Road, Kolkata Maidan", Kolkata, West Bengal —
+     v-314 (CROSS-VERIFIED; v-xxx used over the identical
+     slug-id twin).
+   - Netball — 44th Senior National Netball Championship
+     (Women) 2026-27, 25–27 Dec 2026, "Shree Balaji Senior
+     Secondary School, Kalinga, Bhiwani", Bhiwani, Haryana —
+     v-317 (CROSS-VERIFIED).
+   - Handball — 55th HFI Senior Women's National Handball
+     Championship 2026, 25–29 Dec 2026, "Mastuana Sahib,
+     Sangrur", Sangrur, Punjab — v-318 (CROSS-VERIFIED).
+   - Triathlon — ITF Super Sprint Triathlon National
+     Championship 2027, 9–10 Jan 2027, Chennai, Tamil Nadu
+     (no venue) — v-553 (CROSS-VERIFIED).
+   - Golf — Hero Indian Open 2027, 18–21 Mar 2027, "DLF Golf
+     & Country Club", Gurugram, Haryana — v-349 (CONFIRMED).
+   - Aquatics — World Aquatics Championships 2027, 26 Jun–
+     18 Jul 2027, "MVM Dome (swimming, water polo); Duna
+     Arena (diving, artistic swimming)", Budapest — v-363
+     (CONFIRMED).
+   - Archery — World Archery Championships 2027, 20–27 Sep
+     2027, Medellín, Colombia (no venue) — v-373 (CONFIRMED;
+     TBA-dated v-389 and v-365 skipped).
+   - Weightlifting — World Weightlifting Championships 2027,
+     21 Sep–3 Oct 2027, Yerevan (no venue) — v-374
+     (CONFIRMED, dates TENTATIVE/APPROXIMATE — the ONLY
+     approximate-dated fixture, marked "Dates approximate" in
+     the card detail and provenance block; no EXACT-dated
+     alternative exists).
+   - Gymnastics — World Artistic Gymnastics Championships
+     2027, 29 Sep–8 Oct 2027, "Dong'an Lake Multi-purpose
+     Pavilion", Chengdu — v-376 (CONFIRMED).
+   Cards are marked as directory fixtures (label + "View in the
+   directory →" link to /events/<id>), dates/venues/names copied
+   exactly from the directory record, no invented scores or
+   details. Status stays "Time unpublished" (no startsAt). Desk
+   items keep their existing order first; the 15 directory
+   fixtures follow, sorted by (start, end, eventId). The board
+   stays Desk-led.
+3. **The 29 empty sports and why** (asserted in tests, recorded
+   in the DIRECTORY_FIXTURE_SPECS comment):
+   - No directory sport value / no events (10): breaking,
+     equestrian, modern-pentathlon, bowls, boccia, goalball,
+     kurash, mixed-martial-arts, padel, teqball.
+   - Events exist but all concluded before 9 Dec 2026 (19,
+     last end date): basketball 3 Nov 2026, canoeing 5 Feb
+     2026, fencing 2 Dec 2026, rugby-sevens (DB "Rugby")
+     15 Nov 2026, sailing 20 Nov 2026, skateboarding 8 Dec
+     2026 (one day short), sport-climbing 29 Nov 2026,
+     surfing 12 Apr 2026, taekwondo 21 Aug 2026, tennis
+     8 Nov 2026, wheelchair-rugby 30 Nov 2026, powerlifting
+     24 Nov 2026, baseball 29 May 2026, softball 30 Sep 2026,
+     esports 7 Jun 2026, ju-jitsu 24 Apr 2026, karate 24 Oct
+     2026, sepak-takraw 14 Mar 2026, squash 22 Nov 2026.
+4. **The "Next six days" panel is now dynamic.** The static
+   panel still said "Tue 8 Dec, Today" on 10 Dec. The window
+   now computes from the VISITOR'S current date: day 0 "Today",
+   day 1 "Tomorrow", days 2–5 weekday + date; past days never
+   appear; the window rolls daily with no code change. Entries
+   come from data: (a) verified directory events starting,
+   ending or ongoing each day — each event appears exactly
+   once ("begins" / "ends" / "continues" wording kept, (v-xxx)
+   directory links kept, only CONFIRMED/CROSS-VERIFIED with
+   fixed start dates, TBA/null excluded, place = city, else
+   state/UT, else country, sorted by (start, end, id));
+   (b) marquee Desk fixtures NOT in the directory, from an
+   explicit small list MARQUEE_SCHEDULE
+   (client/src/lib/match-centre-schedule.ts:112): BWF World
+   Tour Finals begins 9 Dec + final day 13 Dec; WCC rest day
+   9 Dec; Game 13 10 Dec (7:30 pm IST, Sindarov has White);
+   Game 14 11 Dec; tiebreaks 12 Dec. Only the two WCC games
+   carry a published start instant (startsAt); times render
+   through the 196 timezone selector (IST/SGT/Local). Marquee
+   entries render first within a day. A day with no entries
+   from either source shows its row honestly with no items —
+   nothing invented. This settles the open §192.4
+   marquee-fixtures question for this panel. Look/layout
+   unchanged.
+5. **Snapshot vs window — two different dates, recorded so a
+   future reader doesn't conflate them.** The snapshot date
+   still derives from the newest STORY date only (198's rule;
+   fixture dates are never snapshot inputs — the newest
+   directory fixture ends 8 Oct 2027 and the snapshot stays
+   9 Dec 2026). The six-day window is the VISITOR'S date.
+   The WCC lens (7–5) and results counts are untouched. The
+   198 live-wire merge is untouched: board data = /api/desk-wire
+   merged with shipped ARTICLES, live first, shipped fallback;
+   directory fixtures are a third, clearly-marked source for
+   fixture cards only.
+6. **What keeps working:** sport slider pages 53 sports in
+   pages of 5 (11 pages); palette counts 24 with items / 29
+   empty; board paging 10 → +5 → pages of 15 (27 items = 2
+   pages); shareable board URLs (?btab=&bsport=&btrend=);
+   scored AI matcher; IST/SGT/Local timezone selector;
+   aria-live markers; mobile trend strip; mobile nav. The
+   Sport-field follow galaxy grows with BOARD_SPORTS (38 new
+   sports, categories Team/Racket/Individual/Combat per the
+   brief) — a consequence of the expansion, not a separate
+   change.
+7. **Known wart (flagged, not fixed):** two `dateRangeLabel`
+   helpers now exist — the board module's (with year, e.g.
+   "15–20 Dec 2026") and the schedule module's (without year,
+   e.g. "9–12 Dec", per the static panel). Same name, different
+   formats, no import conflict (separate modules). Unification
+   is a later decision; the formats serve different contexts
+   (board cards span into 2027, panel days sit inside one
+   six-day window whose year is in the day label).
+
+## §199.1 What changed (files)
+
+- `client/src/lib/match-centre-board.ts` — BOARD_SPORTS 15 → 53
+  (the design's 15 first, then the other 38 in FILTER_SPORTS
+  order with briefed categories); BoardItem gains `source` /
+  `eventId` / `endDate` / `datesApproximate`; new `dateRangeLabel`
+  helper (with year); new `DIRECTORY_FIXTURE_SPECS` (15 specs,
+  with the 29 empty-sport reasons in its comment);
+  `buildBoard` appends the directory fixtures sorted by
+  (start, end, eventId) after the untouched Desk order;
+  NEXT_SIX_DAYS + ScheduleDay removed (moved to
+  match-centre-schedule.ts); stale 15-sport comments updated.
+- `client/src/lib/match-centre-schedule.ts` — NEW (286 lines):
+  `addDays`, `sixDayWindow` (UTC date math, day 0 "Today", day 1
+  "Tomorrow"), `dateRangeLabel` (no year, per the static panel),
+  `MARQUEE_SCHEDULE` (the explicit marquee list — BWF Finals,
+  WCC rest day, Games 13/14, tiebreaks), `eventPlace`,
+  `placeDirectoryEvent` (each event exactly once: begins/ends/
+  continues), `buildSixDaySchedule` (marquee first within a day,
+  then directory entries).
+- `client/src/lib/mc-sport-slider.ts` — header comment 15 sports /
+  3 pages → 53 sports / 11 pages (logic unchanged).
+- `client/src/pages/agent.tsx` — `dateRangeLabel` import;
+  `renderBoardCard` directory branch (Source: India Sports Events
+  directory; "Event dates: {range}" or "Dates: approximate,
+  {range}"; "View in the directory →" → `/events/${eventId}`;
+  no Desk story link — slug-gated, directory items have no slug);
+  schedule section now queries GET /api/events/directory
+  (public, cached) and builds the panel with
+  `buildSixDaySchedule(scheduleToday, events)` where
+  `scheduleToday = directoryData?.today ?? istDateOf(now)`;
+  same panel structure/classes, (v-xxx) ids as real links,
+  loading/error/empty-day states. Desk cards byte-unchanged in
+  behaviour.
+- `tests/unit/v1-4-199.test.ts` — NEW, 16 tests (per-sport
+  DB-verified fixture assertions, 29 empty sports with reasons,
+  snapshot untouched by directory fixtures, slider pages = 11,
+  palette recount, 27-item paging, directory provenance/link
+  assertions on agent.tsx source).
+- `tests/unit/v1-4-199-schedule.test.ts` — NEW, 23 tests (window
+  computation incl. rollover and month/year boundaries, date-range
+  labels, directory placement incl. exactly-once and unverified/
+  TBA exclusion, marquee entries, built-schedule ordering and
+  honest empty days).
+- Pin updates: `tests/unit/v1-4-194.test.ts` (10+2→10+17, total
+  12→27; 9/15→24/53 sports); `tests/unit/v1-4-195.test.ts`
+  (BOARD_ITEMS 12→27 ×3, BOARD_SPORTS 15→53, palette 9/44→24/29
+  with the full 24-sport list, 0-count loop now
+  boccia/breaking/bowls/goalball, paging test now 27 items → 2
+  pages of 15; latest-fixture pin 2026-12-10→2027-09-29);
+  `tests/unit/v1-4-196-news.test.ts` (board pin 12→27);
+  `tests/unit/v1-4-196-slider.test.ts` (real-board-data block
+  9/6→24/29, last page now page 11 with 3 items);
+  `tests/unit/v1-4-196-timezone.test.ts` (schedule-query updates);
+  `tests/unit/v1-4-198.test.ts` (board total 12→27; §198.4
+  notes-test startsWith → contains).
+
+## §199.2 Tests
+
+- New `tests/unit/v1-4-199.test.ts`: 16/16 pass standalone.
+  New `tests/unit/v1-4-199-schedule.test.ts`: 23/23 pass
+  standalone; combined run with updated v1-4-194.test.ts and
+  v1-4-196-timezone.test.ts: 70/70.
+- **4 missed pins, found by the coordinator's full-suite run
+  and fixed by the coordinator (not by the workers):** the
+  workers' own test files passed, but the full suite failed 5
+  tests in 4 files. Worker A had reported the 196-slider
+  synthetic tests "still true arithmetic — left untouched";
+  wrong: its real-board-data block pinned 15 sports / 9-with /
+  6-empty / page 3 all-empty. Fixed: 24/29, page 11 (3 items).
+  The 195 snapshot test pinned the latest fixture at Game 13
+  (2026-12-10); fixed to the gymnastics Worlds start
+  (2027-09-29) — the assertion's intent (snapshot never a
+  fixture date) is unchanged. The 196-news board-count test
+  pinned 12 items and was touched by neither worker; fixed to
+  27 with a note that the 196 backfill added no board items.
+  The fifth failure is the pre-existing events-watcher failure
+  (see §199.3), left alone.
+- Full suite in work-199 after the fixes: **2,835 / 2,836
+  (208 files)** — see §199.3.
+
+## §199.3 Verification
+
+- **Build:** `npm ci` + `npm run build` green in work-199
+  (dist/index.cjs 3.0 MB; the 3 esbuild "import.meta" warnings
+  are pre-existing).
+- **Full suite in work-199: 2,835 / 2,836 (208 files).** The one
+  failure is pre-existing, not a 199 defect:
+  events-watcher.test.ts ("creates one grouped, corroborated
+  alert…", expected changed fields [end_date, start_date,
+  venue], got [start_date, venue]). It fails identically
+  standalone on the untouched work-197 tree (1 failed / 22
+  passed in that file), touches nothing this patch changed, and
+  was left alone. No other test failed. (Data restored from
+  base-182 before the run; suite mutates data.db and
+  live_news_archive.json as usual — both restored to base md5s
+  afterwards, see below.)
+- **Data:** data.db md5 87ce7b9d638227016eca52e2eb93a0a1 and
+  live_news_archive.json md5 34f5fc2dff8c2c5d8e5f3b0c28b5c99b
+  (base values) after restore; content.json md5
+  07a3cc00b680077b1fac0db1a7b8f0e6 (ARTICLES 192, unchanged).
+- Rendered check + fresh-copy verification: see §199.4
+  (independent verification, below).
+
+## §198.4 Verification (independent, 10 Dec 2026)
+
+Independent verification by a second worker, re-checked from the
+tree — nothing below takes the implementation report on trust.
+NOT deployed. Live panel untouched. No admin token was available,
+used, stored or asked for.
+
+- **Build:** `npm run build` green in work-198 (dist/index.cjs
+  3.0 MB; the 3 esbuild "import.meta" warnings are pre-existing).
+- **Full suite in work-198: 2,795 / 2,796 (206 files).** The one
+  failure is pre-existing, not a 198 defect:
+  events-watcher.test.ts ("creates one grouped, corroborated
+  alert…", expected changed fields [end_date, start_date,
+  venue], got [start_date, venue]). It fails identically
+  standalone on the untouched work-197 tree (1 failed / 22
+  passed in that file), touches nothing this patch changed, and
+  was left alone. The v1.4.189-dataset #17 flaky parallel race
+  did NOT fail in this run. No other test failed. (Re-run after
+  the §198.4 prepend and its notes-test change: 2,796 / 2,797 —
+  the +1 is the new §198.4 header test — same single
+  pre-existing events-watcher failure, confirmed standalone.)
+- **Implementation claims — all confirmed from the tree:**
+  (1) client/src/lib/match-centre-wire.ts exists with
+  normalizeWireArticle / mergeBoardArticles /
+  deriveBoardSnapshotDate as specified; (2) match-centre-board.ts
+  exports buildBoard; topStories / deskSignals gained the
+  optional `today` param (defaults unchanged); (3) agent.tsx has
+  the ["/api/desk-wire", "board"] query (staleTime Infinity,
+  refetchOnWindowFocus false, no refetchInterval), the derived
+  boardArticles / boardItems / snapshotDate / boardToday /
+  snapshotInstantValue memos, and ZERO remaining uses of
+  BOARD_ITEMS / BOARD_SNAPSHOT_INSTANT / BOARD_TODAY in the page
+  (grep exit 1; only BOARD_SNAPSHOT_DATE remains, as the
+  derivation fallback, and BOARD_SPORTS); both admin mutations
+  invalidate ["/api/desk-wire"] as well as ["/api/agent/news"];
+  (4) endpoint correction confirmed in code —
+  GET /api/desk-wire (server/routes-desk.ts:103) returns
+  published Desk articles only, articlesStorage.list(
+  "published", 50), ORDER BY published_at DESC, provenance
+  confidence "verified", byline "Momentum India Desk"; GET
+  /api/agent/news (server/routes-agent.ts:100) returns the RSS
+  feed (agent_news table, confidence "reported", external
+  publishers) and is NOT merged into the board — the correction
+  is right; (5) tests/unit/v1-4-198.test.ts has 20 tests. The
+  only files differing from work-197 (excl. dist/ and the
+  suite-mutated data files, both restored to base) are
+  PATCH_NOTES.md, match-centre-board.ts, match-centre-wire.ts
+  (new), agent.tsx, and tests v1-4-195 / v1-4-196-timezone /
+  v1-4-197 (pin moves only, verified by diff) plus the new 198
+  test. No other code or data changed. No file deletions.
+- **Data untouched:** content.json md5
+  07a3cc00b680077b1fac0db1a7b8f0e6 in work-198 and work-197,
+  ARTICLES still 192; data.db and live_news_archive.json in
+  work-198 restored from base-182 after the suite run, md5s
+  87ce7b9d638227016eca52e2eb93a0a1 and
+  34f5fc2dff8c2c5d8e5f3b0c28b5c99b. (work-197's data.db differed
+  before restore only because an earlier suite run had mutated
+  it; it was restored to base too.)
+- **Rendered checks (disposable smoke copy of work-198,
+  /tmp/smoke-198, removed afterwards; server port 5140 — 5061
+  is Chromium-blocked — PID 21810, killed by PID, port free;
+  dummy local-only MANAGE_SECRET for the smoke server; evidence
+  ~/workspace/v198-verify-shots/, 15 screenshots + 8 JSON
+  reports). Widths 390 and 1440, light and dark.**
+  - STATE (a) — wire leads. The smoke copy's articles table was
+    seeded with ONE clearly-labelled story, published, slug
+    smoke-seed-gukesh-game-13-2026, title "Smoke seed — Gukesh
+    wins Game 13 (test story)", published_at
+    2026-12-10T05:00:00.000Z (10 Dec IST), never written into
+    the shipped bundle or content.json. Result at 1440 and 390,
+    light and dark: the board's Top stories show the seed; the
+    snapshot label moves to "Thu 10 Dec 2026, 5:30 pm IST"
+    (the 8:00 pm SGT as-of convention); the board still shows
+    its 12 spec items — 10 results + 2 fixtures, 9 sports — no
+    new card is created (article.mc-ev count 10 before Show
+    more, 12 after; button then gone, no pagination, as the
+    195 comment specifies for 12 items). Sport slider: 5
+    bubbles at a time, Page 1 of 3 → Page 2 of 3 on ›, bubbles
+    change. Palette present (53 entries per 195). Board paging
+    as above. Shareable URLs: ?btab=f&bsport=chess retained in
+    the URL and renders exactly the 1 chess fixture ("Gukesh
+    vs Sindarov — Game 13", Thu 10 Dec, 7:30 pm IST); an
+    invalid ?btab=final is correctly dropped to the default
+    (valid values are all/you/f/r/saved). Scored AI matcher:
+    "What happened in Game 12?" answers with the verified
+    Game 12 result and the 7–5 score. Timezone selector:
+    switching to SGT converts displayed times (Game 13 lens
+    7:30 pm IST → 10:00 pm SGT). aria-live markers present
+    (3). Mobile trend strip present; mobile nav pill present;
+    drawer opens as in 197 (menu list, search entry, theme /
+    Lite toggles); search sheet opens with an input; swipeable
+    board tabs work (swipe left: All → For you, URL becomes
+    ?btab=you). 0 app JS errors, 0 failed app requests, no
+    horizontal overflow at either width. Bottom-gap / white-
+    stripe check in light mode at 1440 and 390: footer reaches
+    the viewport bottom, page body background dark
+    (rgb(5, 7, 17)) — no white stripe.
+  - SECOND SEED + RELOAD (mount fetch). A second labelled story
+    was inserted (smoke-seed-2-pvl-day-10-2026, "Smoke seed 2
+    — PVL day 10 (test story)", published_at
+    2026-12-10T12:00:00.000Z) and the page reloaded: both
+    seeds appear in Top stories, snapshot stays 10 Dec. The
+    board picks up new wire rows on mount.
+  - STATE (b) — wire fails / empty (Playwright route
+    interception). Aborting /api/desk-wire, and separately
+    fulfilling {articles: []}: both times the board falls back
+    to shipped data, snapshot derived from shipped data
+    ("Wed 9 Dec 2026, 5:30 pm IST"), 10 results / 2 fixtures /
+    9 sports, no smoke seed, no empty flash, NO error shown to
+    the reader, board fully usable (slider, timezone buttons
+    present). Note: the abort case logs two console
+    "Failed to load resource: net::ERR_FAILED" lines — browser
+    noise from the aborted fetch itself, not an app error (no
+    pageerror, no error UI).
+- **Admin-fetch invalidation — code path only.** Both mutations
+  (refreshResultsMutation, fetchNewsMutation) call
+  invalidateQueries for ["/api/desk-wire"] as well as
+  ["/api/agent/news"] (verified in source, 2 desk-wire
+  invalidations). The token-gated runtime path was NOT
+  exercised: no admin token exists for this verification and
+  none was used, stored or requested. No attempt was made to
+  bypass admin gating.
+- **Known limitations (recorded, not fixed):** fixed 12-item
+  spec list (new wire stories create no new board cards);
+  fixed 2–8 Dec trend window; hardcoded 7–5 WCC lens; 50-row
+  wire cap; fetch-on-mount / invalidation only (no polling);
+  8:00 pm SGT as-of convention; admin-invalidation runtime
+  path not exercised (no token).
+- **Carried items (unchanged):** story-183 Gymnasiade
+  correction (20 medals published vs verified 43: 13 gold,
+  11 silver, 19 bronze); drawer-itself question; ID cleanup;
+  deploy gate — panel stories 184–192 must be published
+  before any deploy. The implementation worker's §198.3 note
+  that "no smoke server was booted" is superseded by the
+  rendered checks above.
+
+## §198.5 Zips (final cut, after the §198.4 fill)
+
+Patch zip: ~/workspace/patch-186-on-182/momentum-india-v1.4.198-patch.zip
+Full zip: ~/workspace/patch-186-on-182/momentum-india-v1.4.198-full.zip
+(Sizes, md5s, file counts and testzip results recorded in
+~/workspace/patch-186-on-182/PROGRESS.md; the §198.4 fill changed
+PATCH_NOTES.md, so these are a re-cut of the first-cut zips.)
+
+# PATCH_NOTES — v1.4.198 (on v1.4.182)
+
+Base: the v1.4.197 tree (delivered + verified 9 Dec 2026: suite
+2,776/2,776, 205 files, build green). Authorisation from Aman,
+10 Dec 2026 ~10:04 SGT, main chat: "Yes, make the board read the
+live wire". One patch, one verification. No data change:
+content.json untouched (md5 07a3cc00b680077b1fac0db1a7b8f0e6, same
+as work-197); data.db stays byte-identical
+(md5 87ce7b9d638227016eca52e2eb93a0a1) and live_news_archive.json
+identical (34f5fc2dff8c2c5d8e5f3b0c28b5c99b). Totals pinned at 1,507
+(41 / 864 / 602); no cascade. NOT in scope: the 183 Gymnasiade
+43-medal correction, the drawer-itself question, ID cleanup —
+all still Aman's calls.
+
+## §198.0 What changed (summary)
+
+1. **The Match Centre board now reads the live Desk wire.**
+   The board used to read only the shipped ARTICLES bundle, with
+   the snapshot date hardcoded at 2026-12-09. It now merges
+   GET /api/desk-wire wire-first with the shipped list, and the
+   snapshot date is derived at runtime from the merged articles
+   (newest story date, clamped to today). No polling, no new
+   stories in this patch.
+2. **⚠️ ENDPOINT CORRECTION — the brief named the wrong wire.**
+   The brief said "/api/agent/news". That is a slip, verified in
+   code — do NOT merge /api/agent/news into the board:
+   - GET /api/desk-wire (server/routes-desk.ts:103) returns
+     published Desk articles ONLY — articlesStorage.list(
+     "published", 50), ORDER BY published_at DESC — mapped to
+     {title, excerpt, slug, g, image, published_at, standfirst,
+     sport, reporting_mode, sources, image_type, image_credit,
+     correction_state, byline: "Momentum India Desk",
+     provenance: {source: "Momentum India Desk", confidence:
+     "verified"}}. THIS is the Desk wire.
+   - GET /api/agent/news (server/routes-agent.ts:100) returns the
+     RSS wire feed (agent_news table, confidence "reported",
+     external publishers, feed provenance). Merging it into the
+     verified board would violate the standing verified-data rule
+     and the brief's own constraint ("Desk-approved panel articles
+     only — no external feeds, no unapproved content").
+   The board merges /api/desk-wire only. The News tab keeps its
+   /api/agent/news query (and its 25s poll) exactly as-is.
+   No evidence was found contradicting this correction: Desk panel
+   stories do not appear in /api/agent/news (different table,
+   different provenance).
+3. **What the merge changes, and what it does not (recorded
+   plainly).** BOARD_ITEMS is a FIXED spec list (RESULT_SPECS +
+   FIXTURE_SPECS, 12 items). New wire stories do NOT create new
+   board cards — there is no spec for them. The merge affects:
+   which spec results render, the article dates used, and the
+   data-driven functions trendTopics / topStories / deskSignals.
+   - Trend window: trendTopics counts the FIXED window 2–8 Dec
+     2026 ("Stories this week"). New stories outside it do not
+     move trend counts; the window was NOT moved.
+   - Lens: WCC_LENS is a hardcoded verified state (7–5). Wire
+     stories do NOT update it.
+   - Wire cap: the desk-wire returns at most the NEWEST 50
+     published rows. That covers the newest story date and
+     today's stories; the shipped list fills everything else via
+     the merge. No server change was needed.
+   - The wire response carries NO body/paras — normalised rows
+     carry body "" and paras [] (board functions never read
+     body/paras: buildBoard uses slug+date, trendTopics uses
+     slug, topStories uses date+slug, deskSignals uses date).
+4. **Fetch contract.** The board wire query fetches on mount +
+   on query invalidation only: staleTime Infinity,
+   refetchOnWindowFocus false, NO refetchInterval (the news-tab
+   query keeps its 25s usePollInterval poll — pre-existing 189
+   behaviour, untouched). Consequence: an already-open page
+   refreshes the board only on admin-fetch invalidation or on
+   reload/navigation. While the wire is pending, erroring or
+   empty, the page renders from shipped data with no flash of
+   empty and no error UI to the reader. Admin refresh/fetch
+   mutations now invalidate ["/api/desk-wire"] as well (the
+   existing ["/api/agent/news"] invalidations are untouched).
+5. **Snapshot derivation.** deriveBoardSnapshotDate takes the
+   newest article date, clamped to today (IST calendar date of
+   now). NEVER a future date, NEVER a fixture date — the input is
+   articles only; fixture dates live in the specs and must never
+   be passed in (Game 13 is 10 Dec; it is a fixture, not the
+   snapshot). With shipped data the derivation gives 2026-12-09:
+   the v1.4.195 warning (derivation would understate at 8 Dec)
+   is now moot — the 196 backfill put 20 stories on 9 Dec
+   (verified in a test). BOARD_SNAPSHOT_DATE / BOARD_TODAY /
+   BOARD_SNAPSHOT_INSTANT stay exported and pinned as fallbacks.
+   The 8:00 pm SGT as-of convention is carried onto derived
+   dates: snapshotInstant(date) appends SNAPSHOT_ASOF_TIME
+   "20:00:00+08:00" and formatSnapshotLabel renders it
+   zone-aware, exactly as before.
+6. **Deploy behaviour.** On a fresh deploy the panel re-seeds
+   from content.json, so the wire initially equals the shipped
+   list and the board reads exactly as before. After panel pushes
+   the wire leads until the next backfill patch. The backfill
+   discipline stays, because the panel wipes on deploy (Render
+   free tier). This patch adds NO new stories to content.json.
+7. **"Last checked" untouched.** The "Last checked" / boardStale
+   logic uses newsData.lastUpdated (the RSS wire's last fetch
+   time) — a separate freshness signal. It is NOT the snapshot
+   date and was not conflated with it.
+
+## §198.1 What changed (files)
+
+- **client/src/lib/match-centre-wire.ts (NEW, pure,
+  unit-testable):** `BoardWireRow` (slug/title/excerpt/g/image/
+  published_at, all nullable); `normalizeWireArticle(row)` —
+  null (skipped) when the slug is missing/empty or published_at
+  yields no IST date, otherwise {slug, title, dek: excerpt,
+  date: istDateOf(published_at), g ?? "asian", img, body: "",
+  paras: [], kind: "news"}; `mergeBoardArticles(wireRows,
+  shipped)` — wire first (newest-first by published_at desc),
+  then every shipped article whose slug is not already present,
+  dedup by slug, either side may be empty, [] only when both are
+  empty (reuses the yday-stories mergeYdayStories shape, no
+  second merge mechanism); `deriveBoardSnapshotDate(articles,
+  fallback, today?)` — newest a.date clamped to today (IST,
+  injectable for tests), fallback when empty or no valid date.
+- **client/src/lib/match-centre-board.ts:** `buildBoard`
+  exported (was module-private) so the page can rebuild items
+  from merged articles; `topStories(articles, today =
+  BOARD_TODAY)` and `deskSignals(articles, today =
+  BOARD_TODAY)` gained the optional `today` param (defaults
+  keep existing tests green). BOARD_ITEMS stays the shipped-data
+  build (fallback value + existing tests). NOT changed:
+  BOARD_SNAPSHOT_DATE / BOARD_TODAY / BOARD_SNAPSHOT_INSTANT
+  (fallback constants, still exported and pinned),
+  snapshotLabel, trendTopics, TREND_WINDOW_*, WCC_LENS,
+  NEXT_SIX_DAYS, RESULT_SPECS / FIXTURE_SPECS,
+  answerBoardQuestion, summariseBoard.
+- **client/src/pages/agent.tsx:** new board wire query next to
+  the news query (queryKey ["/api/desk-wire", "board"], queryFn
+  GET /api/desk-wire → {articles?: BoardWireRow[]}, staleTime
+  Infinity, refetchOnWindowFocus false, no refetchInterval);
+  derived useMemos — `boardArticles =
+  mergeBoardArticles(wireRows ?? [], ARTICLES)`, `boardItems =
+  buildBoard(boardArticles)`, `snapshotDate =
+  deriveBoardSnapshotDate(boardArticles, BOARD_SNAPSHOT_DATE)`,
+  `boardToday = snapshotDate`, `snapshotInstantValue =
+  snapshotInstant(snapshotDate)`; all page uses of the module
+  constants replaced (BOARD_ITEMS → boardItems in counts,
+  filteredBoard, sportInfo, palettes, wire strip, orbs;
+  BOARD_SNAPSHOT_DATE → snapshotDate in sportInfo, whose memo
+  now depends on [boardItems, snapshotDate];
+  BOARD_SNAPSHOT_INSTANT → snapshotInstantValue in both
+  snapshot labels at ~1081 and ~1783; BOARD_TODAY → boardToday
+  in trendTopics(boardArticles), deskSignals(boardArticles,
+  boardToday), topStories(boardArticles, boardToday)). The
+  ?btrend= id is re-resolved against the MERGED trends at render
+  (trendFilterResolved) so counts stay fresh; shareable board
+  URLs (?btab= &bsport= &btrend=) unchanged. Both admin
+  mutations (refreshResultsMutation, fetchNewsMutation) now also
+  invalidate ["/api/desk-wire"], each with a v1.4.198 comment.
+  NOT touched: the news-tab query and its poll, WCC_LENS
+  rendering, NEXT_SIX_DAYS, the sport slider, the 53-sport
+  palette, board paging, shareable URLs, the AI matcher, the
+  timezone selector, aria-live markers, the mobile trend strip,
+  the mobile nav (pill, drawer as it stands in 197, search
+  sheet, long-press shortcuts, swipeable board tabs), the
+  drawer-itself question, the story-183 Gymnasiade correction,
+  ID cleanup.
+- **tests/unit/v1-4-198.test.ts (NEW):** merge (wire wins on
+  same slug; dedup; shipped-only kept; slug-less / dateless
+  rows skipped; empty/undefined wire → shipped unchanged; wire
+  sorted newest-first); derivation (newest wins; clamps to
+  injected today; empty → fallback;
+  deriveBoardSnapshotDate(ARTICLES) === "2026-12-09";
+  buildBoard(merged shipped) still 12 items, 10 results + 2
+  fixtures); topStories/deskSignals honour an explicit `today`
+  (8 Dec: 5 stories, today 5 / week 51); page wiring (desk-wire
+  query shape, no interval, 2 desk-wire invalidations,
+  /api/agent/news invalidations kept, pinned constants gone
+  from the page, news-tab poll untouched); PATCH_NOTES
+  cumulative (§198 header first).
+- **tests/unit/v1-4-197.test.ts:** the notes test's startsWith
+  assertion on the §197 header changed to contains (the 198
+  notes test now asserts startsWith on the §198 header). A later
+  verification step will prepend its own record above §198 and
+  flip these again — that is the standing notes-test rule, not a
+  weakening.
+
+## §198.2 Tests
+
+- **New tests/unit/v1-4-198.test.ts — 20 tests, all pass.**
+  Merge (wire wins on same slug; dedup; shipped-only kept;
+  slug-less / dateless rows skipped; empty/undefined wire →
+  shipped unchanged; wire sorted newest-first); derivation
+  (newest wins; clamps to injected today; empty → fallback;
+  deriveBoardSnapshotDate(ARTICLES) === "2026-12-09", with the
+  20 stories on 9 Dec verified; buildBoard(merged shipped) still
+  12 items, 10 results + 2 fixtures, byte-equal to BOARD_ITEMS);
+  topStories/deskSignals honour an explicit `today` (8 Dec: 5
+  stories, today 5 / week 51); page wiring (desk-wire query
+  shape, no interval, 2 desk-wire invalidations, /api/agent/news
+  invalidations kept, pinned constants gone from the page,
+  news-tab poll untouched); PATCH_NOTES cumulative.
+- **Pins moved (recomputed from the new code, same strength —
+  none weakened):** v1-4-195.test.ts — the palette "Show
+  everything" pin now reads `n: boardItems.length`; the paging
+  reset dep list now reads `[boardItems, boardTab, boardQuery,
+  boardSport, trendFilterResolved, saved, follow]`; the hero
+  as-of pin now reads `formatSnapshotLabel(snapshotInstantValue,
+  tz)` and the sportInfo pins now read `snapshotDate`.
+  v1-4-196-timezone.test.ts — both snapshot-label pins now read
+  `snapshotInstantValue`. v1-4-197.test.ts — the notes-test
+  startsWith on the §197 header changed to contains (the 198
+  notes test asserts startsWith on the §198 header). No
+  date/count pin moved: with shipped data every count is
+  unchanged (20 today, 51 week, 12 board items, 5 on 8 Dec).
+- **Full suite: 2,795 / 2,796 (206 files).** One failure, and it
+  is pre-existing, not a 198 defect: events-watcher.test.ts
+  ("creates one grouped, corroborated alert…", expected changed
+  fields [end_date, start_date, venue], got [start_date,
+  venue]) fails identically on the untouched work-197 tree
+  (full suite there: 2,775 / 2,776, same single failure) and
+  standalone in both trees. It touches nothing this patch
+  changed (watcher alerts, not the board) and was left alone.
+  The v1-4-189-dataset #17 test is a flaky parallel-run race:
+  it copies the work tree's data.db in beforeAll, and a parallel
+  test file can mutate the live data.db mid-copy; it failed in 2
+  of 4 full runs in work-198, passed the other 2, passed
+  work-197's full run, and passes standalone (38/38) in both
+  trees after a base restore. No 198 code touches server, DB or
+  migrations, so the race predates this patch; it was not
+  "fixed" by weakening it.
+- **Targeted re-run of the nine touched test files** (194, 195,
+  196, 196-news, 196-slider, 196-timezone, 196-mobile-nav, 197,
+  198): 172/172 pass.
+
+## §198.3 Verification
+
+- **Build:** `npm run build` green (dist/index.cjs 3.0 MB; the
+  3 esbuild "import.meta" warnings are pre-existing).
+- **Data untouched:** content.json md5 07a3cc00b680077b1fac0db1a7b8f0e6
+  (identical to work-197); data.db and live_news_archive.json
+  restored from base-182 after the suite run (md5s
+  87ce7b9d638227016eca52e2eb93a0a1 and
+  34f5fc2dff8c2c5d8e5f3b0c28b5c99b); data.db-wal/-shm removed.
+- **No smoke server was booted** (no rendered check was needed:
+  the change is data-plumbing — the same 12 board items render
+  from the same shipped data while the wire is pending — and the
+  wiring is pinned by source assertions plus the pure-function
+  tests). The rendered board with a live wire is a verification-
+  step check (boot a smoke copy, publish a panel story, confirm
+  the board re-derives).
+- **Not deployed. Live panel untouched.** No new stories in
+  content.json (ARTICLES stays exactly as in 197).
+
+# PATCH_NOTES — v1.4.197 (on v1.4.182)
+
+Base: the v1.4.196 tree (delivered + verified 9 Dec 2026: suite
+2,775/2,775, 204 files, build green). Instructions from Aman,
+9 Dec 2026, main chat: "Remove 1,2,3" — remove the three blocks
+from the mobile navigation drawer. One patch, one verification.
+No data change: content.json untouched; data.db stays byte-identical
+(md5 87ce7b9d638227016eca52e2eb93a0a1) and live_news_archive.json
+identical (34f5fc2dff8c2c5d8e5f3b0c28b5c99b). Totals pinned at 1,507
+(41 / 864 / 602); no cascade. NOT in scope: the 183 Gymnasiade
+43-medal correction — Aman has not answered that one yet.
+
+## §197.0 What changed (summary)
+
+1. **Block 1 removed — the four top links** (`client/src/components/
+   mobile-nav.tsx`, `MobileDrawer196`): the pills under the "Top
+   Destinations" heading — Match Centre (/match-centre), News
+   (/news), Medals (/medals), Schedule (/schedule). The heading goes
+   with them (it labelled only those pills and the grid below).
+2. **Block 2 removed — the nine destination cards**: the TOP_8 grid
+   (Legacy, Events 2026–27, News, Vision2030, Next Major, Fan Zone
+   & Predictions, Live, Schedule) and the Archives tile below it
+   (Aichi-Nagoya 2026 Asian Games, Glasgow 2026 Commonwealth Games,
+   under a "2026" group). The `TOP_8_DESTINATIONS`,
+   `NEXT_MAJOR_SUBS`, `LIVE_SUBS`, `NEWS_SUBS`, `ARCHIVES_SUBS`,
+   `ARCHIVES_TILE` constants and the shared `ExpandableTile`
+   component go with them (they served only these cards).
+3. **Block 3 removed — the Directories & Guides section**: the three
+   accordions (Athletes & Stories, Grassroots & Next Gen, Community
+   & About) and all 14 links inside them (India's Medallists, Where
+   Champions Began, Sports Directory, State Leaderboards, Pathway
+   for Parents, Build a Sporting Nation, Facilities by State, Para
+   Sport Hub, Women in Sport, Adopt a Ground, Nations Comparison,
+   All-Time Medal Overview, About Momentum, FAQ).
+   `ACCORDION_GROUPS` goes with them.
+4. **What stays in the drawer**: the close button, the "Menu"
+   heading, the preview's menu list `DRAWER_MENU` (Legacy, Events,
+   News, Match Centre as the News sub-item, Vision2030, Next Major,
+   Fun — preview order, real routes), the tagline footer, the
+   search entry (`drawer-search`, opens the bottom sheet), the theme
+   toggle and the Lite toggle. The drawer is NOT empty, so the
+   drawer itself and its header menu-button trigger (`header-menu-
+   button` in `site.tsx`, `drawerOpen` state in `App.tsx`) also
+   stay — see §197.4. Desktop menu untouched.
+5. **Dead code removed with the blocks**: the drawer expand states
+   (`nextMajorOpen`, `liveOpen`, `archivesOpen`, `newsOpen`,
+   `openAccordions`, the route-change reset effect,
+   `toggleAccordion`) and 20 lucide imports used only by the
+   removed blocks (Medal, Flame, Gamepad2, HelpCircle, Info,
+   ChevronDown, ChevronRight, Target, HeartHandshake,
+   Accessibility, BookOpen, Dumbbell, BarChart3, Footprints,
+   Globe2, MapPin, Sprout, Archive, Tv, Radio, plus the
+   pre-existing unused `X`). `mobile-nav.tsx` shrinks 682 -> 311
+   lines. `mobile-nav-196.css` untouched (the drawer styles are
+   still used; only `.mi-196-more-h` is now unreferenced, left in
+   place — harmless). `tsc --noEmit` output is byte-identical to
+   the 196 base (14 pre-existing errors in other files, none in
+   mobile-nav.tsx).
+6. **Reachability consequence (recorded, not fixed here)**:
+   several routes lost their only mobile drawer path — /schedule,
+   /watch, /leagues (Live tile subs), the two 2026 Games recaps
+   (Archives tile), and the 14 directory links (see §197.4 for the
+   full list and the one keyboard-reachability regression:
+   /schedule has no keyboard-reachable link on mobile widths now).
+   The routes themselves are untouched and still resolve; they
+   remain reachable from the desktop nav (≥1024px), in-page links
+   and direct URLs. The pill (Home / Events / News / Match Centre
+   / Fun + Search), the + FAB quick menu, long-press shortcuts and
+   board-tab swipe are untouched.
+
+## §197.1 What changed (files)
+
+Changed files:
+- `client/src/components/mobile-nav.tsx` — 682 -> 311 lines: the
+  three drawer blocks removed (top-links pills, Top-8 grid +
+  Archives tile, Directories & Guides accordions); the constants,
+  `NavDestination`, `ExpandableTile`, drawer expand/accordion
+  state and 20 lucide imports removed with them; header, pill and
+  drawer doc comments rewritten to the 197 state. Drawer, trigger,
+  menu list, search entry, theme / Lite toggles untouched.
+- `client/src/lib/mobile-nav-196.ts` — comment only: the
+  long-press docstring now says /schedule has no keyboard path on
+  mobile widths (the drawer Live tile and Schedule tile are gone);
+  the shortcuts themselves are unchanged (Calendar still points
+  at /schedule).
+- `tests/unit/v1-4-41.test.ts` — the 196 pill test rewritten:
+  Top-8 grid assertions replaced by 197 removal assertions;
+  /fan-zone home count 2 -> 1 (drawer menu only); header comment
+  notes the 197 removal.
+- `tests/unit/v1-4-95.test.ts` — "mobile: the Top 8 stays 8"
+  rewritten as the 197 removal test (drawer menu keeps Next Major).
+- `tests/unit/v1-4-166.test.ts` — TOP8() helper removed; the
+  three mobile tests rewritten as 197 removal tests (Top 8 grid,
+  Archives tile/subs, expandable-tile pattern); desktop Archives
+  dropdown tests untouched.
+- `tests/unit/v1-4-184.test.ts` — LIVE_SUBS + TOP_8 hrefs tests
+  rewritten as 197 removal tests; the four live routes asserted
+  still present in App.tsx.
+- `tests/unit/v1-4-194-nav.test.ts` — TOP8() helper removed;
+  the four mobile tests rewritten as 197 removal tests (NEWS_SUBS,
+  Top-8 grid, tile expand states, Live tile + quick chips); the
+  pill assertions kept.
+- `tests/unit/v1-4-196-mobile-nav.test.ts` — the drawer-content
+  test rewritten as the 197 removal + remainder test (menu list,
+  search entry, toggles, header trigger); the long-press test
+  rewritten: /events + /news still keyboard-reachable via the
+  drawer, /schedule no longer in the drawer (see §197.4).
+- `tests/unit/v1-4-196.test.ts` — notes header assertion
+  startsWith -> contains (§197 prepends above).
+
+New files:
+- `tests/unit/v1-4-197.test.ts` — cumulative-notes test (§197
+  header startsWith; §196/§195 headers present below).
+
+Deliberately unchanged: `client/src/App.tsx` (drawer state,
+`mi-196-page` push wrapper, Esc/resize handling); `client/src/
+components/site.tsx` (header menu button, desktop nav, logo /
+wordmark / tagline); `client/src/components/mobile-nav-196.css`;
+the pill, + FAB quick menu, long-press popovers, bottom search
+sheet, board-tab swipe; all routes; data.db and
+live_news_archive.json (base md5s); totals 1,507; the ID cleanup
+strings ("panel record id 173", "(v-532)").
+
+## §197.2 Tests
+
+Rewritten (each asserts the removal + what stays; see §197.1 for
+the per-file list): v1-4-41 (1 test), v1-4-95 (1), v1-4-166 (3),
+v1-4-184 (2), v1-4-194-nav (4), v1-4-196-mobile-nav (2). New:
+v1-4-197.test.ts (1 notes test). Full-suite count in §197.3.
+
+## §197.3 Verification
+
+- Build: `npm run build` exit 0 in work-197 (3 warnings, same as
+  base). `tsc --noEmit` output byte-identical to the 196 base
+  (14 pre-existing errors in other files, none in mobile-nav.tsx).
+- Full suite: first run 2,772 passed / 4 failed of 2,776, 205
+  files — all four failures were pins asserting removed drawer
+  content in v1-4-28, v1-4-68 and v1-4-75-chrome (2 tests), missed
+  by the first grep because they pin `title:` / `href:` /
+  `aria-expanded={isOpen}` literals rather than the block names;
+  recomputed at the same strength (§197.1). A second full run
+  showed a fifth failure, v1-4-189-dataset #17 — a DB-state
+  artifact (the suite mutates data.db; the file passes 38/38 on a
+  restored base copy), not this patch. Final run after the fixes,
+  from restored base data: **2,776/2,776, 205 files, green**
+  (2,775 at 196 + 1 new notes test). Targeted re-run of the nine
+  touched test files: all pass.
+- Rendered check (disposable smoke copy ~/workspace/v197-smoke,
+  Playwright, port 5140, killed by PID; evidence
+  ~/workspace/v197-verify-shots/results.json + reprobe.json + 12
+  screenshots): 71 checks, 66 pass in the main run; the 5 FAILs
+  are all check-script errors, each re-run and corrected in the
+  reprobe (4 checked computed `display` on the elements instead
+  of their `lg:hidden` ancestor — pill/FAB/trigger are
+  `display:none` via the ancestor at 1440 light and dark; 1 was a
+  measurement artifact — a padded leaf-element box extends to
+  y844 while the glyphs end at y749). Final verdict PASS.
+  (A) The three blocks are gone: drawer text verbatim at 390px
+  light and dark is only "Close menu / MENU / Legacy / Events /
+  News / Match Centre / Vision2030 / Next Major / Fun / Momentum
+  India — the Pulse of Indian Sport. / Cheer · Compete · Climb /
+  Search athletes, sports & news… / Theme / Lite mode"; testids
+  drawer-close, drawer-legacy, drawer-events, drawer-news,
+  drawer-news-match-centre, drawer-vision, drawer-next-major,
+  drawer-fun, drawer-search, button-theme-toggle, button-lite;
+  no "Top Destinations", "Directories & Guides", "Athletes &
+  Stories", "Grassroots & Next Gen", "Community & About" or
+  "Archives" text, no top8-* / more-archives testids, no /medals
+  or /schedule link in the drawer. (B) Drawer still works: page
+  pushes exactly 280px; trigger label Open menu -> Close menu,
+  aria-expanded false -> true, opening it does not open search;
+  all 7 menu items navigate to the right routes and close the
+  drawer; ✕ / Esc / page-tap / trigger all close; drawer-search
+  opens the search sheet; theme toggle flips stored theme light
+  -> dark; Lite toggle present. (C) Pill switches all five
+  views; search "Gukesh" -> 35 mentions, grouped results, click
+  navigates to the Game 12 story; FAB quick menu shows This week
+  / Live now / Medal tally / Search, Medal tally -> /medals;
+  long-press Events/News (700ms) opens the shortcuts popover
+  without navigating, normal tap still navigates; board-tab swipe
+  All -> For you -> All. (D) Desktop 1440: top nav present
+  (Legacy, Events, News, Vision2030, Next Major, Fun, Archives),
+  no pill/FAB/trigger. (E) No horizontal overflow at 390/1440
+  light/dark (home, /match-centre, /news, /next-major, /legacy);
+  bottom gap 0 on /next-major and /legacy at 1440 and 390 light;
+  bottom clearance by glyph measurement: last glyph bottom 749,
+  pill top 763 -> 14px clearance (identical to the 196 re-probe);
+  0 app JS errors, no localhost HTTP >= 400 (87 logged entries
+  are environmental: ERR_TUNNEL_CONNECTION_FAILED for external
+  GA4/ArcGIS, ERR_ABORTED localhost /api/* from rapid navigation
+  — direct curl re-checks all return 200).
+  Pre-existing cosmetic finding, NOT a 197 defect (no fix
+  attempted): at max scroll on 390px the gold + FAB (y716–762)
+  sits over two lines of the footer photo-credits paragraph;
+  visible in the 196 evidence screenshot
+  nav-03-bottom-clearance-390-light.png with byte-identical
+  numbers (/match-centre scrollY 12822, scrollH 13666); 197
+  changed only drawer blocks, not pill/FAB/footer code.
+- Fresh-copy verification (first-cut zips, md5s in §197.5):
+  full zip extracted to ~/workspace/patch-186-on-182/fresh-197,
+  diff vs work-197 = 0 apart from the three excluded-by-
+  convention items (dist/ build output, match-centre-final-
+  design.html reference-only file, node_modules symlink); npm ci
+  exit 0; npm run build exit 0; full suite green 2,776/2,776
+  (205 files) in the fresh copy (run twice from restored base
+  data — the first run's summary lines were cut off by the
+  command's tail, so the count was re-confirmed on the second
+  run); patch-apply onto a fresh work-196 copy (patchtest-197,
+  delete-first unzip per the 196 write-throttle lesson) diff = 0
+  outside dist/; data.db / live_news_archive.json inside both
+  zips at the base md5s; PATCH_NOTES.md inside both zips matches
+  work-197. No deletions. No file deletions in this patch (the
+  drawer removal is code deletion inside files).
+
+## §197.4 Open item — the drawer stays
+
+The brief for this patch assumed the three blocks were the
+drawer's entire content ("after removing them the drawer is
+empty, so remove the drawer itself and its trigger") and told
+the builder to stop and report if the drawer held anything
+beyond the three blocks. It does. After removing blocks 1–3 the
+drawer still holds: the close button, the "Menu" heading, the
+menu list DRAWER_MENU (Legacy, Events, News, Match Centre as the
+News sub-item, Vision2030, Next Major, Fun), the tagline footer,
+the search entry, the theme toggle and the Lite toggle. Removing
+the drawer would also remove those — including the only mobile
+menu entry for Legacy, Vision2030 and Next Major (none of them
+has a pill item; the footer links them, but only at the bottom
+of the page) and the drawer's search entry (the pill Search and
+the header search icon survive, so search itself is not lost).
+The drawer was therefore NOT removed, and its trigger stays.
+The main agent will ask Aman whether the drawer itself should
+go. If he says yes, the follow-up patch removes MobileDrawer196,
+the `drawerOpen` state + push wrapper in App.tsx, the Header
+menu button and the drawer CSS, and must add a mobile entry
+point for Legacy / Vision2030 / Next Major (or accept the
+footer as their only mobile path).
+
+Routes that lost their only mobile drawer path in this patch
+(the routes still resolve; reachability is via desktop nav,
+in-page links or direct URL unless noted):
+- /schedule — also the one keyboard-reachability regression:
+  no keyboard-reachable link on mobile widths now (touch-only
+  long-press "Calendar" shortcut, desktop nav, direct URL).
+- /watch, /leagues — Live tile subs; linked from /explore,
+  /guide and /agent pages.
+- /games/asian-games/aichi-nagoya-2026,
+  /games/commonwealth-games/glasgow-2026 — Archives tile; linked
+  from /medals and /legacy pages; desktop Archives dropdown
+  untouched.
+- /athletes, /stories, /sports, /states, /pathway, /facilities,
+  /para, /women, /adopt-a-ground, /nations, /about, /faq —
+  Directories & Guides accordions; /sporting-nation is also in
+  the footer; /medals is also in the + FAB quick menu; the rest
+  are in-page links only.
+- Theme / Lite toggles survive in the drawer; the site header
+  also carries a theme toggle and the footer a Lite toggle, so
+  neither control is lost on mobile.
+
+## §197.5 Zips (final cut, after the §197.3 fill)
+
+Patch zip: ~/workspace/patch-186-on-182/momentum-india-v1.4.197-patch.zip
+Full zip: ~/workspace/patch-186-on-182/momentum-india-v1.4.197-full.zip
+(Sizes, md5s, file counts and testzip results recorded in
+~/workspace/patch-186-on-182/PROGRESS.md; the §197.3 fill changed
+PATCH_NOTES.md, so these are a re-cut of the first-cut zips.)
+
+# PATCH_NOTES — v1.4.196 (on v1.4.182)
+
+Base: the v1.4.195 tree (delivered + verified 9 Dec 2026: suite
+2,699/2,699, 199 files, build green). Instructions from Aman,
+9 Dec 2026: (~17:20 SGT) "Build v1.4.196 with the sport slider"
+(the Match Centre sport-field bubbles show 5 at a time with an
+arrow button to slide sideways); (~17:21 SGT) "Lets integrate"
+(the approved mobile-nav preview). Scope addition approved in the
+main chat ~17:52 SGT: fold the Desk news backfill (stories 173–192)
+and the story-181 Sharvaanica correction into this patch. The
+timezone selector (carried from 195) and the desktop Gukesh/Baroda
+trend-web label fix are also in. One patch, one verification.
+No data change except the authorised backfill: content.json ARTICLES
+172 -> 192. data.db stays byte-identical
+(md5 87ce7b9d638227016eca52e2eb93a0a1) and live_news_archive.json
+identical (34f5fc2dff8c2c5d8e5f3b0c28b5c99b). Totals pinned at 1,507
+(41 / 864 / 602); no cascade. Snapshot stays 9 Dec 2026 (see
+§196.0 item 6); BOARD_TODAY moves 8 Dec -> 9 Dec with the backfill
+(same section).
+
+## §196.0 What changed (summary)
+
+1. **Sport slider — the Match Centre sport-field orbs page 5 at a
+   time** (`client/src/pages/agent.tsx`,
+   `client/src/lib/mc-sport-slider.ts`,
+   `client/src/pages/mc-sport-slider.css`). Aman's screenshot
+   (9 Dec ~17:12 SGT) showed the orbs stacked in a tall column on a
+   narrow/rotated view. The ALL orb stays pinned first (always
+   visible, outside the paging — same handler, opens the galaxy);
+   then all 15 BOARD_SPORTS page 5 at a time (3 pages): the 9 sports
+   with items in the current orderedOrbs order (followed first, then
+   starting soon, then fresh, then count), then the 6 zero-count
+   sports dimmed ("· none yet") in BOARD_SPORTS order. Real `<button>`
+   ‹ › arrows (aria-labels "Previous sports"/"Next sports", disabled
+   at the ends) paging by 5, plus pointer swipe/drag on the track
+   (40px threshold; a trailing click is suppressed so a swipe cannot
+   tap a bubble; a 20px drag does not page). "Page N of 3" (aria-live).
+   Glossy bubble styling, counts, follow stars and rings kept; orbs
+   are fluid (`width: min(76px, 100%)`, aspect-ratio 1) so 5 always
+   fit — 76px at 1440, 49px at 390. Tap-a-bubble filters the board
+   exactly as before. Selecting a board sport from outside the slider
+   (palette, shared link) jumps to its page. Tapping a 0-count sport
+   shows the board's existing honest empty state, verified live:
+   "No verified results for Boxing on the board this week — the Desk
+   covers it when it happens." No board fix was needed. The 195
+   mobile trend strip (top-10 trend pills below 600px) is untouched —
+   it is trend topics, not sports; both coexist at 390px.
+2. **Timezone selector — IST / SGT / Local in the Match Centre
+   header** (`client/src/lib/match-centre-time.ts`,
+   `client/src/pages/mc-timezone.css`, `agent.tsx`,
+   `client/src/lib/match-centre-board.ts`). Three real buttons
+   (aria-pressed, role="group") in the Match Centre hero, next to the
+   snapshot line (the page has no separate header component; the
+   mc-hero IS the header). Default IST; the choice persists in
+   localStorage under `mc-tz` (same pattern as mc-saved/mc-follow).
+   Every rendered time on the page converts through it, from the two
+   real ISO instants that exist: the snapshot as-of instant
+   (2026-12-09T20:00:00+08:00) and the Game 13 start
+   (2026-12-10T19:30:00+05:30). Converted: snapshot label, Game 13
+   board-card time (BWF card stays "Times not published"), hero
+   "Next up" copy, WCC lens badge + Game 13/14 "What is next" lines
+   (tiebreak has no published time, unchanged), next-six-days Game
+   13/14 lines, Ask-the-board answers (zone param; a staleness bug —
+   stored answers did not re-render on zone switch — was found in
+   verification and fixed with a re-answer effect on `tz`, and the
+   same for the summarise view), the stale panel / strip "Last
+   checked" (relative duration kept, zone-free, + absolute instant
+   appended in the chosen zone), the BoardFixtureCard "Starts HH:MM
+   IST" label, and the news-tab card published time (the old code
+   showed visitor-local time mislabelled "IST"; its date is now also
+   zoned so time/date stay the same day). Left unchanged: BWF/tiebreak
+   "time not published", all date-only renderings, "at the same time"
+   phrasing. Two deliberate rendering changes, no fact changed: the
+   summary's fixture list used to show the dual string "7:30 pm IST ·
+   10:00 pm SGT" — now a single zone time, since the selector owns
+   the zone; the Game 13 answer's "(10:00 pm SGT)" parenthetical is
+   dropped under SGT/Local for the same reason (IST default is
+   byte-identical). Intl `timeZoneName` under en-IN renders Singapore
+   as "GMT+8", so IST/SGT carry fixed labels and only Local takes its
+   abbreviation from Intl (Chromium shows "GMT-5" for
+   America/New_York, not "EST" — recorded, not a bug). Cleanliness
+   rule from the brief: had the selector not been convertible cleanly
+   it would have been left out entirely; it converted cleanly, so it
+   ships.
+3. **Mobile nav integration — the approved preview, ported into the
+   site** (`client/src/components/mobile-nav.tsx` rewritten,
+   `client/src/lib/mobile-nav-196.ts`,
+   `client/src/components/mobile-nav-196.css`,
+   `client/src/components/site.tsx`, `client/src/App.tsx`,
+   `client/src/components/unified-search.tsx`, `agent.tsx`,
+   `home.tsx`, `events.tsx`, `news.tsx`). Design authority: the
+   standalone preview `~/workspace/mobile-nav-preview.html` (37,051
+   bytes, md5 5884a3c3d2a9219ee7a4f1fb8e6cd450; render-checked 21/21).
+   Mobile/small screens only, below the `lg` 1024px breakpoint;
+   desktop keeps the existing top nav. What ships:
+   - Shrinking header on scroll: `.header-in` 60px expanded ->
+   46px collapsed (exactly the preview; the `<header>` element runs
+   +3px in both states from the pre-existing `::after` tricolour
+   strip, kept), wordmark 16.32px -> 15.2px, tagline opacity -> 0,
+   gold mini-title (current page title from seoFor(loc).h1) opacity
+   0 -> 1. Driven by a `scrolled` class on body (scrollY > 24).
+   - Collapsing page title: large title shrinks on scroll (Match
+   Centre h1 36.8px -> 21.6px; preview 32 -> 20). Applied on 4 pages
+   only — Match Centre, home, events, news; other pages' h1s use
+   per-page sizing and a one-line class would not reliably shrink
+   them.
+   - Floating pill bottom nav REPLACING the old MobileTabBar: Home /
+   Events / News / Match Centre / Fun + Search, glass dark pill,
+   67px tall (preview exactly), bottom 14px, active item gold with
+   the pop animation only (no other animation added). Pill items
+   navigate to the real routes (/, /events, /news, /match-centre,
+   /fan-zone); Search opens the search sheet. Testids:
+   tab-home, tab-events, tab-news, tab-match-centre, tab-fun,
+   tab-search. The old tab-live/tab-more testids are gone; tests
+   pinning them were updated deliberately (see §196.2).
+   - Search at the bottom: the pill Search button opens the real
+   UnifiedSearch as a bottom sheet on mobile (grab handle, rounded
+   top 18px, max-height 74vh, 625px at 844px viewport height —
+   identical geometry to the preview's sheet); tapping a result
+   navigates and closes. Desktop keeps its current presentation.
+   Search logic untouched.
+   - Push-over drawer: the header menu button (new hamburger,
+   data-testid="header-menu-button") slides the whole page (header
+   + main + footer + pill) 280px right to reveal the menu; tap the
+   pushed page, the ✕, or a menu item to close; Esc closes; closes
+   on route change and on resize >= 1024px. Drawer state lives in
+   App Shell so Header and the nav share it.
+   - Gold + FAB above the pill: expands the quick menu (This week
+   -> /events, Live now -> /match-centre, Medal tally -> /medals,
+   Search -> opens the search sheet); rotates 45° when open.
+   - Hold for shortcuts: 500ms long-press on the Events pill item
+   (This week / Near me / Calendar) and on News (Latest / Desk /
+   Archive); normal taps unaffected; right-click on desktop for
+   testing; `navigator.vibrate(10)` on fire. Keyboard users reach
+   the same destinations another way: Events This week / Near me
+   via pill, drawer and quick menu; Calendar via drawer quick chips
+   / Top 8 Schedule tile; News Latest / Desk / Archive via pill and
+   drawer (no separate archive route exists — the archive lives on
+   the news page). All popover items are plain `<button>`s reachable
+   by Tab when the popover is open.
+   - Swipe between board tabs on Match Centre (All / For you /
+   Fixtures / Results / Saved): horizontal swipe as well as tap
+   (pointer events, >50px horizontal, dominant-axis check). A mouse
+   drag right fired `pointercancel` (Chromium starts a text
+   selection on mouse drag) — fixed with `user-select: none` on
+   `#mc-board-tabs.mc-tabs-row`; swipe logic unchanged, taps
+   unaffected. Swipe logic is duplicated inline in agent.tsx rather
+   than importing the lib, to avoid import churn in a file three
+   workers edited; the lib's `swipeNextTabIndex` mirrors it and is
+   unit-tested.
+   - Bottom clearance: the pill never covers content text. Measured
+   at 390 light, scrolled to the footer bottom: last text bottom
+   y=750, pill top y=763 — 13px gap. `.pb-safe-bottom` (84px)
+   unchanged and sufficient; no change needed.
+   - Dark pages: /next-major and /legacy keep their page-scoped
+   body backgrounds (#04091a / #070b17); bottom-gap check in light
+   mode at 1440 and 390 passes (gap 0) on both.
+   - Token mapping preview -> site: preview's fixed dark colours
+   map to the site's `var(--surface)` / `var(--surface-2)` /
+   `var(--text)` / `var(--text-muted)`; gold #e8b923 ->
+   `hsl(var(--gold))` = #E8AD17. Consequence, by design: in light
+   theme the pill/drawer/sheet/pop-cards render light (white
+   surfaces) while the preview is dark-only; in dark theme they
+   match the preview's dark navy almost exactly.
+   - ONE deliberate deviation from the literal preview (recorded
+   prominently): the preview is a demo with placeholder links, so
+   the drawer carries the existing More-sheet content BELOW the
+   preview's menu list (search box, Top 8 destinations, Archives
+   tile, Directories & Guides accordions, ThemeToggle, LiteToggle)
+   so no mobile destination is lost. Everything above that line is
+   the preview exactly: "Close menu", MENU heading, Legacy, Events,
+   News + Match Centre sub, Vision2030, Next Major, Fun, footer
+   "Momentum India — the Pulse of Indian Sport. Cheer · Compete ·
+   Climb". (Drawer label "Vision2030" keeps the site menu-title
+   spelling, not the preview's "Vision 2030".)
+   - "Live now" quick-menu label is carried from the preview
+   verbatim. Flag: it sits against the 27 Nov "Ongoing" wording
+   decision — kept, because it is a navigation label to
+   /match-centre (consistent with the pre-existing "Live" tab that
+   also landed there), not a claim that any specific match is live.
+   The Ongoing rule still governs match labels on the board.
+   - First-visit CMP banner covers the pill until accepted —
+   pre-existing site behaviour, not introduced here.
+4. **Trend-web Gukesh/Baroda label collision fixed in the SVG**
+   (`client/src/lib/mc-sport-slider.ts`, `agent.tsx`). Computed
+   geometry from real data: Gukesh (rank 2, node −82.3/47.5, label
+   y 51.5, x [−207.9, −99.1]) and Baroda (rank 6, node −160.1/57.1,
+   label y 61.1, x [−217.7, −176.9]) — both left-side, 9.6px apart
+   vertically, overlapping x. Fix is generic, not hardcoded:
+   `resolveTrendLabelOffsets` places rank<7 labels in rank order
+   and shifts a label down 16px per step only while it overlaps an
+   earlier label. Result: Baroda +16, Gukesh unmoved, no node moved,
+   no other label pair collides. Verified by measured `getBBox`
+   (y-gap 25.6px) and visually. The orbital layout itself survives
+   (the slider retires only the sport-field orbs' grid, not the
+   trend web).
+5. **News backfill — Desk stories 173–192 into the shipped list,
+   plus the story-181 correction**
+   (`client/src/data/content.json`, pure 237-line insertion at the
+   front of ARTICLES). Bodies/titles/deks copied verbatim from
+   `~/workspace/goals/momentum-india-own-news-wire/hidden_files/fresh-news-pending.md`
+   (Run 100 = 173–180, Run 101 = 181–183, Run 98 Pant = 184,
+   Rewrites = 185–186, Run 102 = 187–192). All 20 dated 2026-12-09
+   under the 191 first-push rule: 173–183 first pushed 9 Dec
+   (push-100-101-results.json, all 201s, mtime 03:29 UTC = 11:29
+   SGT, published ~11:30 SGT); 184–186 first pushed 9 Dec
+   (push-102-results.json, mtime 04:16 UTC = 12:16 SGT, still to
+   publish); 187–192 first pushed 9 Dec (push-run102-results.json,
+   mtime 07:01 UTC = 15:01 SGT, still to publish). Date caveat
+   recorded: the events happened 7–8 Dec (Esha's ceremony 7 Dec,
+   J&K final 6 Dec, Gymnasiade closing 8 Dec), but under the 191
+   rule the shipped date is the first panel-push date, 9 Dec, for
+   all 20 — none re-dated to its event day. Images: imageless drafts
+   omit the image key entirely (never "image": null); PVL day 9
+   volleyball.webp, Patel and IFL football.webp; all referenced
+   images exist in `client/public/img`. Story 181 is backfilled with
+   the Rewrite 2 wording: Sharvaanica "finished the nine-round
+   event on four points, 121st in the 187-player field, after losing
+   the final round to Spain's grandmaster Viktor Moskalenko, rated
+   2368. Her final performance rating was 2281, with a rating gain
+   of 54.8 Elo points. Her defeats came against Italy's FIDE Master
+   Nicholas Paltrinieri in round two, Spain's FIDE Master Israel
+   Campos Olaya in round four, and Moskalenko in the final round."
+   The wrong sentence ("losing her last game to Spain's Israel
+   Campos Olaya") appears nowhere in content.json. Story 186 carries
+   the same correct defeat list and figures. ID cleanup NOT done
+   ("panel record id 173" in the lens, "(v-532)" in the schedule) —
+   unapproved, stays open.
+6. **BOARD_TODAY moves 8 Dec -> 9 Dec with the backfill**
+   (coordinator decision, `client/src/lib/match-centre-board.ts`,
+   `agent.tsx` comment). BOARD_TODAY is defined in the 195 code as
+   "the latest Desk article date"; the backfill moved that date to
+   9 Dec, so the constant follows its definition. Before/after:
+   topStories 5× 8 Dec stories (lead: Game 11) -> 20× 9 Dec stories
+   (lead: Game 12, slug
+   gukesh-loses-sindarov-world-chess-championship-game-12-2026);
+   deskSignals today 5 -> 20, week 51 unchanged (the 2–8 Dec trend
+   window is fixed). Trend counts do NOT move (2–8 Dec window).
+   BOARD_ITEMS stays 12 (10+2). Snapshot stays 9 Dec: the latest
+   Desk article date in the shipped list is 2026-12-09, which equals
+   BOARD_SNAPSHOT_DATE. The snapshot comment is updated to note the
+   195 understatement rationale no longer applies (the tree now has
+   9 Dec stories) but the hardcode stays for this patch; a future
+   patch may derive it. The stale board-module comments are updated
+   with it (192 stories; PVL Day 9 / Dempo / Gokulam now have tree
+   sources in stories 174/180 but no board item was added in 196 —
+   out of scope). Not changed by this: the 186 dek "with a round
+   still to play" — left verbatim from the approved Rewrite 2 draft
+   (it describes when the norm was secured, and the panel carries
+   the identical dek); Esha's shooting.webp image is generic, not
+   the Rome ceremony photo — the run-100 flag to Aman stands.
+
+## §196.1 What changed (files)
+
+New files:
+- `client/src/lib/mc-sport-slider.ts` — slider paging/order
+  helpers (page size 5), `trendWebNodes` (orbital geometry moved
+  verbatim from agent.tsx), `resolveTrendLabelOffsets`.
+- `client/src/pages/mc-sport-slider.css` — all slider CSS
+  (`--mc-*` tokens, light + dark). `match-centre.css` untouched.
+- `client/src/lib/match-centre-time.ts` — `McZone`, `mc-tz`
+  persistence, snapshot/fixture/time formatters.
+- `client/src/pages/mc-timezone.css` — selector CSS (`--mc-*`
+  tokens only).
+- `client/src/lib/mobile-nav-196.ts` — pill items, drawer width
+  280, long-press 500ms, swipe 50px, quick-menu actions,
+  long-press shortcuts, `miniTitleForLocation`.
+- `client/src/components/mobile-nav-196.css` — all new nav CSS
+  (imported from mobile-nav.tsx; `match-centre.css` and `index.css`
+  untouched — a test asserts neither contains `mi-196`).
+- `tests/unit/v1-4-196-slider.test.ts` — 17 tests.
+- `tests/unit/v1-4-196-timezone.test.ts` — 20 tests.
+- `tests/unit/v1-4-196-mobile-nav.test.ts` — 17 tests.
+- `tests/unit/v1-4-196-news.test.ts` — 21 tests.
+- `tests/unit/v1-4-196.test.ts` — cumulative-notes test (§196
+  header startsWith; §195/§194 headers present below).
+
+Changed files:
+- `client/src/pages/agent.tsx` — sport-field slider (orb grid ->
+  slider, `sportPage` state, auto-jump effect, trend-label offsets);
+  timezone selector UI + all time render sites; `mc-asof` line now
+  renders `formatSnapshotLabel(BOARD_SNAPSHOT_INSTANT, tz)`;
+  Match Centre h1 collapsing-title class; board-tabs swipe
+  handlers; hero "Next up" copy via `WCC_GAME13_STARTS_AT`.
+- `client/src/lib/match-centre-board.ts` — `BOARD_SNAPSHOT_INSTANT`,
+  `WCC_GAME13_STARTS_AT` / `WCC_GAME14_STARTS_AT`,
+  `wccGameLabel(13|14, zone)`, `startsAt` on the two WCC schedule
+  items, `answerBoardQuestion(q, zone)` and
+  `summariseBoard(items, zone)` (IST defaults byte-identical);
+  BOARD_TODAY 8 Dec -> 9 Dec + comment updates (§196.0 item 6).
+- `client/src/components/mobile-nav.tsx` — rewritten: old
+  MobileTabBar + "More" sheet removed; new MobileNav196 (pill +
+  FAB + quick menu + long-press popovers + scrim) and
+  MobileDrawer196. All old constants kept verbatim
+  (TOP_8_DESTINATIONS, NEXT_MAJOR_SUBS, LIVE_SUBS, NEWS_SUBS,
+  ARCHIVES_SUBS, ACCORDION_GROUPS, ExpandableTile, quick chips).
+- `client/src/components/site.tsx` — Header: hamburger
+  (data-testid="header-menu-button") + gold mini-title
+  `mi-196-mini-title`; logo/wordmark/tagline/nav untouched.
+- `client/src/App.tsx` — Shell: `drawerOpen` state, `body.scrolled`
+  at scrollY > 24, drawer closes on route change / Esc / resize
+  >= 1024px, `mi-196-page` push wrapper around Header/main/Footer/
+  ScrollButtons/pill; UnifiedSearch/SubscribeDialog/CmpBanner stay
+  outside the wrapper.
+- `client/src/components/unified-search.tsx` — root gains
+  `mi-196-search-sheet` (bottom-sheet presentation on mobile);
+  search logic untouched.
+- `home.tsx`, `events.tsx`, `news.tsx` — h1 collapsing-title class
+  only.
+- `client/src/data/content.json` — ARTICLES 172 -> 192 (stories
+  173–192, §196.0 item 5).
+- `tests/unit/v1-4-194.test.ts` — top-stories + desk-signals pins
+  updated for BOARD_TODAY 9 Dec (20 stories, today 20).
+- `tests/unit/v1-4-196-news.test.ts` — desk-signals + top-stories
+  pins updated for BOARD_TODAY 9 Dec (same reason).
+- `tests/unit/v1-4-195.test.ts` — notes header assertion
+  startsWith -> contains (§196 prepends above); as-of source-text
+  pin updated to the zone-aware rendering (the 195 value-level pins
+  — snapshotLabel output, BOARD_SNAPSHOT_LABEL equality, snapshot
+  dates — all still hold).
+- `tests/unit/v1-4-127.test.ts` — EXPECTED_DATES map +20 (9 Dec),
+  length 172 -> 192, the 2026-12-09 blanket guard re-scoped to
+  "9 Dec appears on exactly those twenty stories, nowhere else",
+  top-10 test (length 174 -> 194; 2nd Test preview 60th -> 80th;
+  previews 64th/65th -> 84th/85th).
+- `tests/unit/v1-4-41.test.ts`, `v1-4-75-chrome.test.ts`,
+  `v1-4-184.test.ts`, `v1-4-194-nav.test.ts`,
+  `v1-4-75-qa-fixes.test.ts` — old tab-bar testids updated to the
+  pill (tab-live/tab-more gone; /fan-zone home count 1 -> 2).
+
+Deliberately unchanged: logo, wordmark, tagline, menu titles;
+`client/src/pages/match-centre.css`; `client/src/index.css`;
+totals 1,507 (41 / 864 / 602); BOARD_ITEMS (12); trend window
+2–8 Dec; the 195 mobile trend strip; `orb()` rendering; board
+filtering/empty state; the ID cleanup strings; data.db and
+live_news_archive.json (base md5s).
+
+## §196.2 Tests
+
+New (each run alone by its worker; full-suite count in §196.4):
+- `v1-4-196-slider.test.ts` — 17/17: paging (3 pages, ALL pinned,
+  0-count dimmed and present, arrow disabled states), ordering
+  (followed -> starting soon -> fresh -> count, then 0-count in
+  BOARD_SPORTS order), label de-collision (Baroda +16, Gukesh
+  unmoved, no other pair collides).
+- `v1-4-196-timezone.test.ts` — 20/20: formatters for both ISO
+  instants in IST/SGT/Local, IST default, `mc-tz` persistence
+  round-trip, snapshotLabel/BOARD_SNAPSHOT_LABEL value pins.
+- `v1-4-196-mobile-nav.test.ts` — 17/17: route -> active pill
+  mapping, drawer open/close transitions, quick-menu actions,
+  long-press timing constants, swipe direction -> tab index.
+  Six files together (196 + updated 41, 75-chrome, 184, 194-nav,
+  75-qa-fixes): 69/69.
+- `v1-4-196-news.test.ts` — 21/21: ids 173–192 present with
+  2026-12-09 dates, story 181 corrected (Moskalenko final-round
+  defeat, 2281/+54.8; wrong Campos Olaya last-game sentence
+  absent), imageless entries have no image key, specified images
+  present, trend counts / deskSignals week / topStories shape.
+- `v1-4-196.test.ts` — cumulative-notes test (startsWith on the
+  §196 header; §195/§194 headers present below).
+
+Pin updates (all direct consequences of authorised changes, each
+recorded with before -> after):
+- BOARD_TODAY 8 Dec -> 9 Dec: v1-4-194 top stories (5 -> 20,
+  lead Game 11 -> Game 12) and desk signals (today 5 -> 20, week
+  51 unchanged); v1-4-196-news desk signals + top stories (same).
+- Backfill 172 -> 192: v1-4-127 date map (+20 entries), length
+  172 -> 192, top-10 length 174 -> 194 and positions (+20);
+  count pins (pin-fix pass, all computed from content.json / the
+  code, no value guessed): v1-4-29/34/40/48/52/57/59/61/70/71/103/
+  107/108/109/110/114/120 (CONTENT.ARTICLES 172 -> 192, ARTICLES
+  174 -> 194 where asserted), v1-4-190 (172 -> 192 x2), v1-4-191
+  (172 -> 192); position pins +20 in v1-4-103/107/108/109/110/114/
+  120 (content.json 162–163 -> 182–183, 164 -> 184, 165 -> 185,
+  166–168 -> 186–188, 169 -> 189, 170 -> 190, 171 -> 191;
+  date-sorted ranks sixty-second -> eighty-second, sixty-eighth ->
+  eighty-eighth, sixty-ninth -> eighty-ninth, sixty-third ->
+  eighty-third, sixtieth -> eightieth, sixty-fourth -> eighty-fourth,
+  sixty-fifth -> eighty-fifth, sixty-first -> eighty-first,
+  sixty-sixth -> eighty-sixth, sixty-seventh -> eighty-seventh);
+  Desk page-1 assignment in v1-4-48/52/57/59/61/70/71 + v1-4-18 +
+  v1-4-42 (the 12-story window is now the first twelve 9 Dec
+  stories; distinct 5 -> 6; crowd 6 -> 5, hockey 2 -> 0, chess 2 ->
+  1, lakshya-sen 1 -> 0, cricket 1 -> 2, shooting 0 -> 2,
+  youth-training 0 -> 1, stadium 0 -> 1; v1-4-18 test renamed "6
+  distinct images, no Lakshya story on the page"); keyword classes
+  (v1-4-34 afc 3 -> 5; v1-4-48/61 blind 3 -> 4); v1-4-49 duplication
+  class 122 -> 142; v1-4-25 fallback newest 10 (now the ten 9 Dec
+  stories alphabetically); news-window 15 Nov split Desk 153 -> 173
+  (archive 11, dropped 10 unchanged); sitemaps v1-4-72 354 -> 374,
+  v1-4-124-batch3-seo 354 -> 374 (roster total 3846 -> 3866),
+  v1-4-174 /news/ entries 174 -> 194; v1-4-169 growth 129 -> 192
+  ("the 16 behind the 63 newer Desk stories"), 16 seeded now at RAW
+  positions 63–78 / ARTICLES 63–79, dup Set sizes 172 -> 192 /
+  174 -> 194 (no slug actually duplicates — 192 unique), 2 Dec Desk
+  window 61 -> 81; v1-4-190/191 windows 5–9 Dec (4/16/18/5/20).
+  Two pin-fix deviations: (a) v1-4-169 "the 113 originals" — the
+  slice moved RAW.slice(59) -> RAW.slice(79) keeping length 113 and
+  every assertion intact (a bare 113 -> 133 would have broken the
+  rest[0] biten-singh assertions); (b) v1-4-189-dataset failed once
+  mid-fix as a whole suite with "database disk image is malformed"
+  (server/storage.ts) — a parallel-run artifact of the suite
+  mutating data.db, not a pin; the final runs are green including
+  that file (38/38 alone, green in the full runs).
+- 195 notes header startsWith -> contains; 195 as-of source-text
+  pin -> zone-aware rendering.
+- 127 guard `not.toContain("2026-12-09")` re-scoped to the exact
+  twenty 9 Dec slugs (the guard was written when 9 Dec was only the
+  wrong preview date).
+- Old tab-bar testids (tab-live, tab-more) replaced by pill testids
+  in v1-4-41, v1-4-75-chrome, v1-4-184, v1-4-194-nav,
+  v1-4-75-qa-fixes.
+
+Not changed: any pin on a medal total (1,507 / 41 / 864 / 602);
+any pin on BOARD_ITEMS (12); any pin on trend counts (2–8 Dec
+window); any pin on the 195 palette (54 rows) or board paging.
+
+## §196.3 Verification (workers A–D; final integrated record in §196.4)
+
+- Slider (Worker A): disposable smoke copy ~/workspace/v196-smoke,
+  Playwright, /match-centre at 1440 + 390 x light + dark — 78/78.
+  Drove ‹ › through all 3 pages, drag swipe both ways, tap Chess
+  (board filters, trigger "Chess ▾", 2 cards), tap Boxing (honest
+  empty state), tap ALL (galaxy opens). No horizontal overflow, no
+  page errors. 24 screenshots + slider-results.json in
+  ~/workspace/v196-verify-shots/ (`slider-` prefix). Port note:
+  the first smoke server died mid-check (EADDRINUSE on 5140 — a
+  server owned by another worker was on it); the full check was
+  re-run on port 5141, 78/78 including the previously unrun
+  390-dark. First-run swipe "failure" was the check script (drag
+  used viewport coordinates while the track was below the fold);
+  after scrolling the track into view first, swipe passes in all 4
+  viewports.
+- Timezone (Worker B): disposable smoke copy, port 5140, browser
+  zone America/New_York — all checks passed at 390 light and 1440
+  dark, IST -> SGT -> Local, for snapshot line, hero Next-up, lens
+  badge + next-game lines, Game 13 card, both schedule lines,
+  Ask-the-board answer, summary (including re-render after a
+  switch), strip absolute time, news-card time/date. Values
+  confirmed: snapshot 5:30 pm IST / 8:00 pm SGT / 7:00 am GMT-5;
+  Game 13 7:30 pm IST / 10:00 pm SGT / 9:00 am GMT-5. Reload
+  persistence confirmed (`mc-tz` = SGT, SGT still pressed after
+  reload). Zero horizontal overflow. The stale panel itself did not
+  trigger in the smoke run (feed stays fresh, <15 min), but it
+  renders the same verified `lastCheckedAbs` variable as the strip.
+  12 screenshots (`tz-` prefix) in ~/workspace/v196-verify-shots/.
+  A cookie banner overlaps the bottom of the hero shots —
+  pre-existing site behaviour, not from this change.
+- Mobile nav (Worker C): headless Chromium, smoke copy
+  /tmp/smoke-196, port 5140 — 31/31. Header 60 -> 46px (preview
+  exactly), wordmark 16.32 -> 15.2px, tagline opacity -> 0,
+  mini-title appears, h1 36.8 -> 21.6px; pill 67px, all five items
+  navigate + set active; search sheet geometry identical to the
+  preview (625px = 0.74x844, radius 18px); "Gukesh" -> 3 results,
+  result navigates to
+  /news/gukesh-beats-sindarov-world-chess-championship-game-11-2026
+  and closes; drawer push tx=280px, closes on menu item / Esc /
+  page-tap; FAB quick menu 4 items, Medal tally -> /medals;
+  long-press popovers (Events -> Calendar -> /schedule; normal tap
+  still works after a long-press); board swipe with real touch
+  drags both directions; desktop 1440 pill/burger hidden, top nav
+  flex, no overflow; bottom clearance 13px; bottom gap 0 on
+  /next-major and /legacy in light mode at 1440 and 390. 21
+  screenshots (`nav-` prefix, incl. `nav-preview-*.png`
+  side-by-side set) in ~/workspace/v196-verify-shots/. Side-by-side
+  differences vs the preview, all intended: light-theme surfaces
+  white vs preview dark navy (token mapping); site header keeps
+  search icon + theme toggle + logo; drawer adds More-sheet content
+  below the menu; "Vision2030" spelling; real grouped search
+  results vs demo flat list; real page content. `npx tsc --noEmit`:
+  no errors in the new files (pre-existing errors elsewhere:
+  athlete-compare.ts, games-2026-defining-days.tsx,
+  server/routes-dynamic.ts, server/seo.ts). Server note: production
+  needs MANAGE_SECRET at load; smoke servers used a throwaway dummy
+  (never recorded); the server caches the asset manifest at startup
+  — restart after every rebuild and verify the served CSS hash
+  matches disk.
+- News backfill (Worker D): no browser check by design (final
+  verification covers it); unit tests 21/21; content.json diff is a
+  single 237-line insertion; data md5s at base values. Knock-on
+  computed values recorded in §196.0 item 5/6 and §196.2 (count pins
+  updated after the suite run).
+
+## §196.4 Final verification record
+
+Final integrated verification ran 9 Dec 2026 (worker, port 5142) on
+the first-cut zips plus a fresh-copy + rendered re-check, then the
+coordinator fixed the one defect it found and re-verified. Nothing
+is deployed; deploy gate unchanged (panel stories 184–192 to
+publish first).
+
+Full suite (coordinator's own run, after the final edit): 2,775 /
+2,775, 204 files, exit 0 (104.43s). Build green (npm run build;
+dist/index.cjs 3.0 MB; only pre-existing esbuild warnings). Data
+restored from base-182 before the run: data.db
+87ce7b9d638227016eca52e2eb93a0a1, live_news_archive.json
+34f5fc2dff8c2c5d8e5f3b0c28b5c99b.
+
+Fresh-copy verification (first-cut zips, md5s in §196.5):
+(a) Full-zip extract vs work-196 differs by exactly 1 file:
+match-centre-final-design.html (68,229 B) — Aman's uploaded
+"Final" design HTML, kept as a read-only reference in the work
+tree (referenced only by a comment in agent.tsx:44) and excluded
+from shipped zips by the same convention as 195. No code
+difference; not a defect. (b) Fresh dir: npm ci exit 0 (474
+packages); npm run build exit 0; full suite 204 files / 2,775
+tests, all passed, exit 0 (109.27s). (c) Patch-apply diff vs a
+fresh work-195 copy: exit 0, zero differences — after a retry:
+the first unzip -o silently failed to overwrite (write throttle;
+files kept 195 content despite exit 0), caught by an md5 check,
+retried delete-first + unzip, then clean. The zips themselves
+are fine (patch-zip contents md5-match work-196). (d) Full-zip
+data.db / live_news_archive.json are at the base md5s above.
+The patch zip contains no data.db / live_news_archive.json
+(changed-files-only convention, same as 195); the data check
+holds for the full zip.
+
+Integrated rendered check (smoke copy, port 5142, 390px + 1440px,
+light + dark): slider 3 pages of 5, ALL pinned, 15 distinct
+sports, 9 with items, 6 zero-count dimmed; arrows + swipe both
+directions; tap Chess filters the board, tap Boxing gives the
+honest empty state, tap ALL restores. Timezone default IST;
+snapshot "Wed 9 Dec 2026, 5:30 pm IST" -> "8:00 pm SGT"; Game 13
+"7:30 pm IST" -> "10:00 pm SGT" (hero, card, schedule rail);
+Ask converts; last-checked converts; persisted via mc-tz across
+reload; Local shows "12:00 pm UTC" (VM TZ is UTC). Mobile nav
+390px: header-in 60->46px exactly (the <header> element runs
++3px from its pre-existing ::after tricolour strip); mini-title
+opacity 0->1; pill all five items navigate; search sheet opens,
+"Gukesh" -> 4 grouped news results, click navigates; drawer
+280px wide, closes via X / Esc / page-tap / menu-item; FAB quick
+menu; long-press Events popover, normal tap still navigates;
+board-tab swipe All -> For you -> All. Desktop 1440: pill / FAB /
+drawer invisible (lg:hidden), top nav present. Trend web 1440:
+"Gukesh Dommaraju" vs "Baroda" 12px vertical gap, no Y overlap,
+0 circles over the Gukesh text. News: ARTICLES 192, 20 dated
+2026-12-09; /news p1 first 12, p2 other 8; story 181 article page
+carries "losing the final round to Spain's grandmaster Viktor
+Moskalenko", 2281, +54.8, wrong Campos-Olaya last-game sentence
+absent; BOARD_TODAY 2026-12-09, topStories twenty 9-Dec stories,
+lead Game 12. No horizontal overflow at 390/1440 light or dark.
+Bottom gap 0 on /next-major and /legacy, light, 1440 and 390.
+Bottom clearance: last footer text "Full photo credits" at y749
+vs pill top y763 on /match-centre and /news. 0 app JS errors.
+Failed requests were environmental only (GA4, ArcGIS tiles, and
+/api/agent/news + /api/desk-wire aborts from rapid navigations;
+direct fetches of both endpoints return 200).
+
+Side-by-side built /match-centre vs the mobile-nav preview
+(390px): known intended differences confirmed (light surfaces
+vs preview dark navy; built header keeps logo + search icon +
+theme toggle; built drawer adds search field + More-sheet Top
+Destinations below the menu; "Vision2030" spelling; real grouped
+search vs demo flat list). Additional differences found: built
+drawer highlights the current page in gold with a gold left bar
+(preview plain); built hamburger toggles to X when open
+(preview keeps the hamburger); built search is a bottom sheet
+with drag handle / Cancel / trending chips / Popular destinations
+(preview is a right-side slide-over with a gold-outlined input
+and flat list, leaving the drawer open behind it — built closes
+other overlays); preview is a home-page demo hero, built is the
+real /match-centre page. Pill items/order and FAB quick-menu
+items match.
+
+Defect found and fixed in this final pass: the fixed gold FAB
+occluded the timezone SGT button at scroll-0 on 390px (hero tz
+row sat at the FAB's height, "Times in [IST] S[+] Local"). Fix:
+the .mc-tz selector moved from after the snapshot line to
+directly under the h1 in agent.tsx (comment updated in code and
+in the timezone test header). Re-check (smoke copy, port 5142,
+390px, light): SGT button at y272, FAB at y716, no overlap;
+clicking SGT converts the snapshot to "Wed 9 Dec 2026, 8:00 pm
+SGT"; 0 page errors. Full suite re-run after the fix: 2,775 /
+2,775, 204 files (above). Screenshots: 28 in
+~/workspace/v196-verify-shots/ (final-* prefix) plus
+final-tz-fab-fix-390-light.png for the fix re-check; results
+JSONs final-results.json and final-results-2/3/4/5.json.
+
+## §196.5 Zips (final cut, after the §196.4 fill)
+
+Patch zip: ~/workspace/patch-186-on-182/momentum-india-v1.4.196-patch.zip
+Full zip: ~/workspace/patch-186-on-182/momentum-india-v1.4.196-full.zip
+(Sizes, md5s, file counts and testzip results recorded in
+~/workspace/patch-186-on-182/PROGRESS.md; the §196.4 fill changed
+PATCH_NOTES.md, so these are a re-cut of the first-cut zips.)
+
+# PATCH_NOTES — v1.4.195 (on v1.4.182)
+
+Base: the v1.4.194 tree (delivered + verified 9 Dec 2026: suite
+2,651/2,651, 198 files, build green). Instructions from Aman,
+9 Dec 2026: (~13:35 SGT) "Make All sports a palette like the file";
+(~14:00 SGT) "Include these 52 for live scoreboard reporting and
+sports filters in match centre page" (the 52 Games sports);
+(~14:01 SGT) "Show only top 10 games then click more button to
+show 5 more then paginate" (board list paging). All three are
+folded into this one patch: on the Match Centre board, the native
+"All sports" dropdown becomes a palette overlay like the uploaded
+Final HTML, listing the 52 Games sports + Chess, and the board
+list pages 10 -> 15 -> pages of 15.
+Design source (read-only target, unchanged): the uploaded
+`Momentum-India-Match-Centre-Final_0_c8d1.html` (68,229 bytes),
+copied read-only into the work tree as
+`match-centre-final-design.html` (reference only — never edited,
+excluded from both zips). No data change: data.db stays
+byte-identical (md5 87ce7b9d638227016eca52e2eb93a0a1) and
+live_news_archive.json identical
+(34f5fc2dff8c2c5d8e5f3b0c28b5c99b). Totals pinned at 1,507
+(41 / 864 / 602); no cascade.
+
+## §195.0 What changed (summary)
+
+1. **Board sport filter is a palette, not a native select**
+   (`client/src/pages/agent.tsx`,
+   `client/src/pages/match-centre.css`). In the same `.mc-tools`
+   position, the `<select aria-label="Sport">` is replaced by a
+   trigger button showing the current selection ("All sports" when
+   `boardSport` is "all", else that sport's label via the shared
+   `sportLabel` helper, which now resolves all 53 palette sports).
+   Clicking it opens the sports palette: title "All sports",
+   ✕ Close button, "Find a sport" filter input, "Show everything"
+   (= All sports, all 12 board items) first, then all 53 entries
+   of the FILTER_SPORTS list (52 Games sports + Chess, Chess
+   first — see item 7), each with its board-item count from
+   `boardCountsBySport` (the 9 sports with items show real
+   counts, the other 44 read 0 — never invented), zero-item
+   sports dimmed like the empty orbs, current selection outlined
+   with a ✓, footer hint "↑ ↓ to move, Enter to open, Esc to
+   close" verbatim from the file. Keyboard: ↑↓ to move, Enter to
+   select, Esc to close; click-outside and ✕ also close; focus
+   returns to the trigger button on close.
+2. **The palette reuses the existing command-palette pattern.**
+   It renders on the shared `.mc-palette` overlay classes with
+   the same keyboard contract — a second use of the same overlay
+   pattern, not a parallel implementation, and no new fixed
+   overlay class is introduced. Its state
+   (`sportPaletteOpen` / `sportPaletteQuery` / `sportPaletteIdx`)
+   lives beside the command palette's state in the same file.
+   Both palettes are portalled to `document.body` (see item 6):
+   the command palette gets the same wrapper, so the two stay
+   one pattern and the portal also fixes the command palette's
+   identical click-outside defect.
+3. **Selecting a sport filters identically to the old select.**
+   The board filter predicate is untouched
+   (`boardSport !== "all" && item.sport !== boardSport`), and the
+   palette's select handler does exactly what the select's
+   `onChange` did — `setBoardSport(key)` — and nothing else: no
+   trend reset, no tab reset, no scroll (the command palette's
+   sport runs do reset those, which is why the palette has its
+   own select handler instead of reusing `runPalette`).
+4. **Deliberate deviation from the file.** The file's #gx overlay
+   also has category filter pills (All / Team / Racket /
+   Individual / Combat) and renders sports as sized orbs. This
+   palette is a list on the `mc-palette` pattern, so it has no
+   category pills and no orbs: the category filter already exists
+   in the Sport field galaxy overlay (the file's #gx as orbs,
+   ported in §194), and the list is what the command palette's
+   keyboard contract (↑↓/Enter) is built for. The file's
+   subtitle line is kept in list form, labelled honestly for
+   the 53 ("52 Games sports + Chess. 9 have items on the board.
+   Dimmed sports have nothing yet.").
+5. **Not in this patch, by instruction.** The "Most important"
+   sort question (no verified importance source exists), the
+   visible-IDs cleanup ("panel record id 173" / "(v-532)" leak —
+   a separate open offer), the site header, the lens, and
+   everything else on the board are untouched. The News tab keeps
+   its own separate Sport `<select>` (`newsSport`); only the
+   board's control changed. The Sport field galaxy stays at its
+   15 board sports (item 7).
+6. **Portal fix (found by the rendered smoke, §195.3).** The
+   first smoke run showed click-outside failing on the top
+   ~63 px: `elementFromPoint` there returns the sticky site
+   header, not the palette — the header paints above any fixed
+   overlay nested inside MAIN, at any z-index (verified live:
+   header z=1 still beat palette z=9999; the palette wins only
+   when the header is un-stuck or the palette is reparented to
+   `<body>`). So both palettes render via `createPortal` to
+   `document.body`. This is a pre-existing 194 defect in the
+   command palette too, fixed here as the same one-line wrapper
+   so the two palettes stay identical; the site header itself
+   is untouched. A portalled palette sits outside `.mc`, so
+   `.mc-palette` now carries its own `--mc-*` variables (dark +
+   light) and the `font` / `color` / `focus-visible` / `h2`
+   rules — the `.mc` page layout is unchanged. The galaxy
+   overlay has no click-outside contract and is untouched.
+7. **The palette lists the 52 Games sports + Chess (53).**
+   Aman, 9 Dec 2026 ~14:00 SGT: "Include these 52 for live
+   scoreboard reporting and sports filters in match centre page."
+   The 52 are the distinct sports across the Olympics,
+   Commonwealth Games, Asian Games and Paralympics, verified in
+   chat (latest editions: Paris 2024 Olympics 32, Glasgow 2026
+   CWG 10, Aichi-Nagoya 2026 Asian Games 43, Paris 2024
+   Paralympics 22; union 50 counting para/format variants under
+   the parent sport, 52 counting wheelchair rugby and para
+   powerlifting as sports in their own right), in the verified
+   order: Olympic 32, Glasgow-only 2 (Netball, Bowls),
+   Paralympic-only 4 (Boccia, Goalball, Wheelchair rugby,
+   Powerlifting), Asian-only 14. Chess is not one of the 52 (in
+   none of the four Games) but stays in the palette — 53 entries
+   total, Chess first — because the board's lead items are chess
+   and the page's hero is the World Chess Championship; the
+   palette count is labelled honestly ("52 Games sports +
+   Chess"). The list lives in `FILTER_SPORTS`
+   (`client/src/lib/match-centre-board.ts`); `BOARD_SPORTS` (15)
+   stays the board's data model — no board item is rewired, and
+   every existing mapping (cards, Sport field, palette commands)
+   keeps the 15 keys/codes/categories. New entries follow the
+   existing two-letter code convention (unique across both
+   lists: wheelchair rugby is WC — WR is wrestling; para
+   powerlifting is PL, distinct from weightlifting WL); the
+   `family` field is the Games family (Olympic / Commonwealth /
+   Paralympic / Asian; cricket and kabaddi are Asian — neither
+   was in Paris 2024), and Chess is "Board" — the board's own
+   sport, in none of the Games. LIVE SCOREBOARD HONEST LIMIT:
+   the board still shows only the 12 verified Desk items (10
+   results + 2 fixtures, 9 sports). No result, fixture or count
+   is invented for the 43 empty sports; selecting one shows the
+   honest empty state ("No verified results for [sport] on the
+   board this week — the Desk covers it when it happens."). The
+   Sport field galaxy is NOT expanded — it stays at its 15 board
+   sports ("All sports · 15") as the follow system over sports
+   with board presence.
+8. **Board list paging (10 -> Show more -> pages of 15).**
+   Aman, 9 Dec 2026 ~14:01 SGT: "Show only top 10 games then
+   click more button to show 5 more then paginate." The board
+   list initially renders only the first 10 items in the existing
+   order (results newest-first, then fixtures by date — the
+   ordering already in `lib/match-centre-board.ts`; nothing about
+   ordering changes). A "Show more" button sits below the list
+   whenever the current filter has more than 10 items; one click
+   reveals the next 5 (15 shown) — exactly one More step. If
+   items still remain after 15, "Show more" is replaced by
+   pagination controls (Previous / page numbers / Next) paging
+   through the full filtered list in pages of 15 — page 1 is the
+   15 already shown, page 2 is items 16–30, and so on. With the
+   current 12 board items, More reveals the last 2 and no
+   pagination appears (nothing left to page); pagination is
+   exercised in tests and in the rendered smoke with seeded extra
+   board items. The visible count resets to 10 whenever the
+   filter changes (board tab, sport, trend, search query,
+   saved/for-you). The tab counts (All 12, Fixtures 2, Results
+   10) and the filtering itself are unchanged — display paging
+   only. Scope is the BOARD list only; the News tab keeps its
+   existing 189 pagination untouched.
+
+## §195.1 What changed (files)
+
+Changed vs the v1.4.194 tree (5 files + this note):
+
+1. `client/src/lib/match-centre-board.ts` — new `FILTER_SPORTS`
+   (53 entries: Chess first, then the 52 Games sports in the
+   verified order) with `GamesFamily` / `FilterSport` types;
+   `sportLabel` now also resolves the 53 palette sports (it
+   fell back to the raw key for non-board sports). `BOARD_SPORTS`
+   (15), `BOARD_ITEMS` (12), the build order and every count
+   helper are untouched.
+2. `client/src/pages/agent.tsx` — `sportLabel` + `FILTER_SPORTS`
+   imported; `createPortal` imported from `react-dom`; sports
+   palette state + refs beside the command palette's;
+   `sportPaletteItems` memo ("Show everything" + all 53
+   FILTER_SPORTS entries with `boardCountsBySport` counts,
+   filtered by the Find-a-sport query); palette subtitle is the
+   honest "52 Games sports + Chess" label; `openSportPalette` /
+   `closeSportPalette` (returns focus to the trigger) /
+   `selectSportPalette` (only `setBoardSport` + close);
+   document-level Escape closes the sports palette too; the
+   native select in `.mc-tools` replaced by the trigger button;
+   the sports palette overlay rendered after the command
+   palette. Both palettes render via `createPortal` to
+   `document.body` (§195.0 item 6). Board paging (§195.0 item
+   8): `boardShown` / `boardPage` / `boardPaged` state,
+   `BOARD_PAGE_SIZE = 15`, reset effect on every filter change,
+   `displayedBoard` slice, `showMoreBoard` (+5, then pagination
+   past 15), Show more button + Previous / numbers / Next
+   controls with a "Showing a–b of N" line below the list; the
+   empty state names the sport honestly when a 0-count sport is
+   selected. The board filter predicate is untouched.
+3. `client/src/pages/match-centre.css` — `.mc-tools select`
+   rules become `.mc-tools .mc-sport-trigger` (same look, same
+   focus ring); new `.mc-sport-head` / `.mc-sport-sub` /
+   `.mc-sport-dim` / `.mc-sport-current` rules on the shared
+   `.mc-palette` overlay, plus `.mc-board-more` / `.mc-pages`
+   (active page number, muted count line). No new overlay
+   system. The `--mc-*` variables are shared onto `.mc-palette`
+   (dark + light) and the `font` / `color` / `focus-visible` /
+   `h2` rules extend to it, because a portalled palette sits
+   outside `.mc` (§195.0 item 6); the `.mc` page layout is
+   unchanged.
+4. `tests/unit/v1-4-195.test.ts` — new, 29 tests (select
+   removal, trigger, palette reuse + portal + file fidelity,
+   53-sport list + counts, keyboard, close/focus, filter
+   equivalence, honest empty state, board paging, cumulative
+   notes).
+5. `tests/unit/v1-4-194.test.ts` — 1 line: the cumulative-notes
+   test's `startsWith` on the §194 header becomes `contains`
+   (the §195 test asserts `startsWith` on the §195 header).
+6. `PATCH_NOTES.md` — this §195 prepend; all earlier history
+   kept.
+
+## §195.2 Tests
+
+- New: `tests/unit/v1-4-195.test.ts` (29 tests).
+- Recomputed at the same strength, never weakened:
+  `v1-4-194` cumulative-notes test (startsWith → contains, per
+  the cumulative-notes rule).
+- Two tests were corrected during the build, not weakened:
+  the "removes the native select" test first asserted no
+  `<select>` anywhere in agent.tsx, but the News tab has its own
+  separate Sport `<select>` (`newsSport`, untouched by this
+  patch); the assertion is now scoped to the board's `.mc-tools`
+  row plus a direct assertion that the board's select is gone.
+  The "News tab keeps its 189 pagination" test first sliced
+  from `paginatedAgentNews` to end-of-file, which also contains
+  the board's render (and its paging state); the slice is now
+  scoped to the news page memo itself.
+- One test was corrected during verification, not weakened:
+  the "matches the file's #gx header" test read the read-only
+  design file `match-centre-final-design.html` to assert four
+  strings in it — but that file is excluded from both zips, so
+  the fresh-copy suite failed with ENOENT (2,679/2,680, the
+  only failure). The design-file assertions are removed; every
+  `agent.tsx` assertion in the test is unchanged, and file
+  fidelity against the design HTML is covered by the rendered
+  check (§195.3), which quotes the palette verbatim.
+- FINAL SUITE RUN: **2,680/2,680, 199 files, green** (2,651 at
+  the 194 finish + 29 new in `tests/unit/v1-4-195.test.ts`).
+  Correction to the builder's arithmetic in the line above as
+  first written: "2,667 at the 194 finish" was wrong — 2,667
+  was the intermediate total when the new file held 16 tests
+  (2,651 + 16); the 194 finish was 2,651/2,651, 198 files
+  (PROGRESS.md §194), and 2,651 + 29 = 2,680. The run was
+  after the final notes edit. One false start on the way: the first
+  full-suite attempt after the additions died at ~32 s with
+  `/tmp` 100% full (103 stale `*-test-*` dirs, ~4.8 MB each —
+  the known suite leak); the stale dirs were cleared and the
+  run went green.
+
+## §195.3 Verification
+
+- Build: green in work-195 (dist/index.cjs 2.9 MB, 3
+  pre-existing warnings only, same as 194).
+- Rendered smoke: disposable copy (never the work tree), headless
+  browser (Playwright, port 5151, server started with
+  `MANAGE_SECRET=smoke-only-195`, killed by PID afterwards):
+  **42/43 checks passed**, run twice with the same result. The
+  smoke copy's board is SEEDED for paging: the 12 real items +
+  25 items labelled "Smoke seed N" (smoke copy only, never the
+  work tree) = 37 items. Palette, quoted verbatim at 1440 and
+  390 (identical at both widths): "Show everything ✓37 items",
+  "Chess2 items", "Aquatics0 items", "Archery0 items",
+  "Athletics0 items", "Badminton6 items", "Basketball0 items",
+  "Boxing0 items", "Breaking0 items", "Canoeing0 items",
+  "Cycling0 items", "Equestrian0 items", "Fencing0 items",
+  "Football5 items", "Golf0 items", "Gymnastics0 items",
+  "Handball0 items", "Hockey0 items", "Judo0 items",
+  "Modern pentathlon0 items", "Rowing5 items",
+  "Rugby sevens0 items", "Sailing0 items", "Shooting5 items",
+  "Skateboarding0 items", "Sport climbing0 items",
+  "Surfing0 items", "Table tennis1 item", "Taekwondo0 items",
+  "Tennis0 items", "Triathlon0 items", "Volleyball7 items",
+  "Weightlifting0 items", "Wrestling1 item", "Netball0 items",
+  "Bowls0 items", "Boccia0 items", "Goalball0 items",
+  "Wheelchair rugby0 items", "Powerlifting0 items",
+  "Baseball0 items", "Softball0 items", "Cricket5 items",
+  "Esports0 items", "Ju-jitsu0 items", "Kabaddi0 items",
+  "Karate0 items", "Kurash0 items",
+  "Mixed martial arts0 items", "Padel0 items",
+  "Sepak takraw0 items", "Squash0 items", "Teqball0 items",
+  "Wushu0 items" — 54 rows, Chess first, the 52 in the verified
+  order, 44 dimmed at 0. (The seeded counts are the smoke
+  copy's: real board counts are Chess 2, Volleyball 2, Badminton
+  2, Shooting / Football / Rowing / Cricket / Table tennis /
+  Wrestling 1 each.) Subtitle "52 Games sports + Chess. 9 have
+  items on the board."; footer hint verbatim. Empty state:
+  selecting Boccia shows 0 cards and "No verified results for
+  Boccia on the board this week — the Desk covers it when it
+  happens." Paging (seeded 37): 10 cards first with Show more
+  and no pagination; Show more reveals 15 and pagination
+  appears (pages 1, 2, 3; Previous disabled; "Showing 1\u201315 of
+  37"); page 2 shows items 16\u201330 ("Smoke seed 4" first,
+  "Smoke seed 18" last; "Showing 16\u201330 of 37"); Next to page 3
+  shows 7 cards ("Smoke seed 19"\u2013"Smoke seed 25", Next
+  disabled); Previous returns to page 2; selecting Chess resets
+  to the 2 chess items with no Show more and no pagination.
+  Keyboard/close regression from the first smoke: ArrowDown
+  moves the active row (Aquatics after two presses); Esc closes
+  and focus returns to the trigger; click-outside closes,
+  including a click on the top strip at (720, 60) — the portal
+  regression check (§195.0 item 6). No horizontal overflow at
+  1440 or 390; palette opens at 390 with the identical 54 rows;
+  390 paging (Show more -> 15, page 2 -> 15) works. The 1
+  failure is not an app defect: 2
+  `net::ERR_TUNNEL_CONNECTION_FAILED` console entries, both the
+  pre-existing GA4 tag
+  (`googletagmanager.com/gtag/js?id=G-SZCX58T0Z4`) failing
+  through the sandbox proxy — one per page load, 0 failed app
+  requests, 0 JS errors. Light-theme render was not separately
+  re-checked: the palette carries its own `--mc-*` variables
+  for both themes (§195.0 item 6) and the shared `.mc-palette`
+  rules already render in both themes; the dedicated
+  rendered-check worker runs after handover.
+- Data hazard found during this build (recorded so it is not
+  repeated): restoring `data.db` from the base while a stale
+  `data.db-wal` from the suite remains makes SQLite report
+  "database disk image is malformed" on open — the main file
+  still matches the base md5, but the WAL is corrupt for it.
+  Always remove `data.db-wal` / `data.db-shm` alongside any
+  `data.db` restore, then re-check `PRAGMA integrity_check`.
+- Data: `data.db` md5
+  `87ce7b9d638227016eca52e2eb93a0a1`,
+  `live_news_archive.json` md5
+  `34f5fc2dff8c2c5d8e5f3b0c28b5c99b` — byte-identical to the
+  base. The suite mutates the work-tree DB; both files were
+  restored from the base (with the stale -wal/-shm removed, see
+  above) before the final suite run and again at handover, and
+  the md5s re-verified with `PRAGMA integrity_check` returning
+  ok.
+- Rendered check (verifier, 9 Dec 2026 — supersedes the
+  builder's 42/43 smoke above, and closes its open light-theme
+  item): disposable smoke copy (never the work tree), headless
+  browser (Playwright, port 5152, server started with
+  `MANAGE_SECRET=smoke-195-secret`, killed by PID afterwards):
+  **98/98 checks passed** — Part A unseeded (real 12-item
+  board) 63/63, Part B seeded (12 + 25 "Smoke seed N" = 37)
+  35/35. Evidence `~/workspace/v195-verify-shots/`
+  (`results.json` + 10 screenshots). Light AND dark at 1440
+  and 390. Palette quoted verbatim on the real board (54
+  rows): "Show everything ✓ 12 items", "Chess 2 items",
+  "Aquatics 0 items", "Archery 0 items", "Athletics 0 items",
+  "Badminton 2 items", "Basketball 0 items", "Boxing 0 items",
+  "Breaking 0 items", "Canoeing 0 items", "Cycling 0 items",
+  "Equestrian 0 items", "Fencing 0 items", "Football 1 item",
+  "Golf 0 items", "Gymnastics 0 items", "Handball 0 items",
+  "Hockey 0 items", "Judo 0 items", "Modern pentathlon 0
+  items", "Rowing 1 item", "Rugby sevens 0 items", "Sailing 0
+  items", "Shooting 1 item", "Skateboarding 0 items", "Sport
+  climbing 0 items", "Surfing 0 items", "Table tennis 1 item",
+  "Taekwondo 0 items", "Tennis 0 items", "Triathlon 0 items",
+  "Volleyball 2 items", "Weightlifting 0 items", "Wrestling 1
+  item", "Netball 0 items", "Bowls 0 items", "Boccia 0 items",
+  "Goalball 0 items", "Wheelchair rugby 0 items",
+  "Powerlifting 0 items", "Baseball 0 items", "Softball 0
+  items", "Cricket 1 item", "Esports 0 items", "Ju-jitsu 0
+  items", "Kabaddi 0 items", "Karate 0 items", "Kurash 0
+  items", "Mixed martial arts 0 items", "Padel 0 items",
+  "Sepak takraw 0 items", "Squash 0 items", "Teqball 0 items",
+  "Wushu 0 items" — Chess first, the 52 in the verified
+  order, 44 dimmed at 0, identical in light and dark at 1440
+  and 390. Subtitle "52 Games sports + Chess. 9 have items on
+  the board. Dimmed sports have nothing yet."; footer hint "↑
+  ↓ to move, Enter to open, Esc to close". Keyboard: ArrowDown
+  x2 moves the active row to Aquatics, Enter selects it (0
+  cards, honest empty state), Esc closes and focus returns to
+  the trigger; click-outside closes, including a click on the
+  top strip at (720, 60); ✕ Close closes. Boccia: 0 cards and
+  "No verified results for Boccia on the board this week — the
+  Desk covers it when it happens." Chess: exactly the 2 chess
+  items ("Gukesh 1–0 Sindarov", "Gukesh vs Sindarov — Game
+  13"). Real board: 10 shown with Show more, More reveals the
+  last 2 (12 shown, "BWF World Tour Finals" and "Gukesh vs
+  Sindarov — Game 13"), no pagination. Seeded paging: 10
+  first, More reveals 15 and pagination appears (pages 1, 2,
+  3; Previous disabled; "Showing 1–15 of 37"); page 2 shows
+  items 16–30 ("Smoke seed 4" first, "Smoke seed 18" last;
+  "Showing 16–30 of 37"); page 3 shows 7 cards ("Smoke seed
+  19"–"Smoke seed 25", Next disabled; "Showing 31–37 of 37");
+  Previous returns to page 2; selecting Chess resets to the 2
+  chess items with no Show more and no pagination; Show
+  everything resets to 10 shown with Show more present. Portal
+  fix verified: with the palette open, `elementFromPoint` at
+  the top strip (720, 60) at 1440 and (195, 50) at 390 returns
+  the `.mc-palette` overlay, not the site header, including
+  while scrolled — the palette box stays fully inside the
+  viewport and clickable; the palette's parent is
+  `document.body`. 0 JS errors, 0 failed app requests in both
+  parts. The GA4 tunnel failures are environmental, not
+  defects: `googletagmanager.com/gtag/js?id=G-SZCX58T0Z4`
+  `net::ERR_TUNNEL_CONNECTION_FAILED`, 2–3 per page load
+  through the sandbox proxy — the same noise as the builder's
+  run, so the builder's 42/43 is 43/43 on app checks. No
+  horizontal overflow at 1440 or 390, light or dark;
+  white-stripe gap 0 at 1440 and 390 light (body
+  rgb(5, 7, 17)). The first Part A run showed 59/63: all four
+  failures were check-script expectation errors (the ✓ sits on
+  "Show everything" while All sports is current, not on
+  Chess), fixed in the script and re-run to 63/63 — the code
+  was never at fault.
+- Fresh-copy verification (on the final zips, disposable
+  workspace dirs `v195-fresh` / `v195-patchtest`, not /tmp per
+  the 192 ENOSPC lesson): full-zip extract diff vs work-195 =
+  0; `npm ci` exit 0; build exit 0 (dist/index.cjs 2.9 MB);
+  full suite green in the fresh copy, 2,680/2,680, 199 files;
+  patch-apply onto a fresh work-194 copy diff = 0. One real
+  failure on the way, fixed before delivery: the first
+  fresh-copy suite run showed 2,679/2,680 — the "matches the
+  file's #gx header" test read `match-centre-final-design.html`,
+  which is excluded from both zips, and failed with ENOENT
+  (see §195.2). The zips were re-cut after this fill so the
+  shipped notes carry the fresh-copy record; the re-cut patch
+  zip's PATCH_NOTES.md was verified identical to work-195's,
+  and the re-cut zips were re-verified with the same results
+  (extract diff 0, `npm ci` 0, build 0, suite 2,680/2,680,
+  patch-apply diff 0).
+
+## §195.4 Follow-ups and held
+
+- The visible-IDs cleanup ("panel record id 173" / "(v-532)"
+  leak) stays a separate open offer, not folded in here.
+- The "Most important" sort question stays out: no verified
+  importance source exists.
+- DEPLOY GATE (main chat, 9 Dec 2026 12:17 SGT): panel stories
+  184–186 must be published before ANY deploy. This build does
+  not deploy and pushes nothing to the live panel.
+
+## §195.5 10-point Match Centre fix list — triage and second build (9 Dec 2026)
+
+The 10-point list reviews the UPLOADED HTML file
+(match-centre-final-design.html), not the built page — each item was
+triaged against work-194/work-195 before building. This is a second
+build under the same §195 (no new version header): the palette +
+53-sports + paging build above is untouched, and the §195 header
+stays the top header. Built in this second build: items 1, 5, 7 and 9;
+item 6 verdict below (fallback built); item 8 carried to v1.4.196;
+items 2, 3, 4 and 10 not built, with reasons.
+Not added: notification system, live score polling, user accounts
+(the list's own "would not add").
+
+1. STALE SNAPSHOT — built as the task's fallback, not the derivation.
+   BOARD_SNAPSHOT_DATE is now "2026-12-09" and the label is rendered
+   from the date (`snapshotLabel`: "Wed 9 Dec 2026, 8:00 pm SGT"), so
+   the label cannot drift from the date. Deriving from article dates
+   was NOT cleanly possible: the latest Desk story in the tree is
+   dated 8 Dec 2026 (max article date overall, and max among board
+   items — verified by recount), but the board's newest verified
+   content is 9 Dec (the Game 12 result, panel record id 173
+   published 9 Dec, carried in WCC_LENS; and the 9 Dec BWF fixture)
+   — an article-date derivation would understate the snapshot at
+   8 Dec and leave the staleness in place. The date is therefore
+   hardcoded and MUST move with the data on the next Desk publish
+   (to the newest board content's date, never to a future fixture
+   date — Game 13 is 10 Dec). The 8:00 pm SGT as-of time is carried
+   over (no published as-of time exists for 9 Dec) and must move
+   with the date. The "Starting soon" / "New result" markers now
+   compute from BOARD_SNAPSHOT_DATE (sportInfo's reference is the
+   snapshot); BOARD_TODAY stays 8 Dec for the top-stories /
+   Desk-signals counts, which are article-date counts. Consequence,
+   verified in the smoke: "Starting soon" still marks badminton
+   (BWF, 9 Dec) and chess (Game 13, 10 Dec) — 2 markers; "New
+   result" clears everywhere (no result is dated 9 Dec). Files:
+   `client/src/lib/match-centre-board.ts` (snapshot block,
+   `snapshotLabel`, WEEKDAYS/MONTHS moved above the label so the
+   module-load computation is not in their temporal dead zone),
+   `client/src/pages/agent.tsx` (sportInfo reference).
+5. SHAREABLE BOARD URLs — built on the existing query-param
+   mechanism (replaceState, not hash). New params `btab` /
+   `bsport` / `btrend` cannot collide with the page's `sport` /
+   `tab`. Pure helpers in the board module (`parseBoardShare`,
+   `boardShareQuery`, `parseBoardTab`, `parseBoardSport`,
+   `parseBoardTrendId`; `BoardTab` moved there from agent.tsx);
+   the page reads them in the board-state initialisers and writes
+   them in the same sync effect that writes sport/tab (deps now
+   include boardTab/boardSport/trendFilter). Unknown values fall
+   back to the defaults, never to a broken view. Verified by
+   loading constructed URLs (see §195.5 verification).
+7. SCORED AI MATCHER — the if-chain is replaced by scored matching.
+   Fifteen candidates in the previous if-chain order, each with
+   weighted terms (6 exact game reference, 4 distinctive
+   sport/athlete/event/phrase, 3 topical word that used to answer
+   alone, 2 a chess name alone, 1 generic word); the highest score
+   wins, ties fall back to table order, below 3 answers nothing.
+   A term counts once, longest first, its span blanked out, so
+   "medals" cannot also count as "medal" — that double-count is
+   what let the generic medals branch beat the shooting branch on
+   "which shooting medals did India win" (shooting now scores 4,
+   medals 3). Every answer string is verbatim: the replacement was
+   done by a script that regex-extracted the 15 return strings in
+   order and asserted each against a distinctive substring before
+   writing. Two known consequences of scoring over first-match:
+   a sport-specific branch now beats the generic medals branch
+   ("rowing medals" answers rowing, not the medals round-up), and a
+   bare two-name chess query ("gukesh sindarov") now answers Game 12
+   instead of nothing. Files: `client/src/lib/match-centre-board.ts`
+   (`BOARD_ANSWERS`, `scoreBoardAnswer`, `BOARD_ANSWER_MIN_SCORE`).
+9. ARIA-LIVE — `aria-live="polite"` on the board count line
+   (`.mc-asof`) and on the "Starting soon" / "New result" markers
+   (`.mc-soon`, `.mc-fresh`). No other behaviour change. Files:
+   `client/src/pages/agent.tsx` (3 attributes).
+6. MOBILE TREND WEB — CHECKED FIRST, FALLBACK BUILT (item 6 verdict).
+   Disposable smoke copy, headless browser: the orbital SVG's labels
+   DO overlap and are unreadable at mobile widths. Measured
+   (bounding boxes, not eyeballed): at 390 the 7 labels render
+   ~7px tall and "Gukesh Dommaraju" overlaps "Baroda"; at 600 the
+   same overlap, and "Shooting" sits on a node circle; at 1440 the
+   same Gukesh/Baroda overlap — it is a geometry defect in the SVG
+   layout at every width, not a mobile-only one. Evidence
+   `~/workspace/v195-trend-check/` (`trend-390.png`,
+   `trend-600.png`, `trend-1440.png`). The review's fallback is
+   therefore built: below 600px the orbital SVG is hidden and a
+   horizontal scroller of the top 10 topics as glossy pills takes
+   its place (`.mc-trend-strip` / `.mc-trend-pill`, the page's pill
+   styling with the orbs' top-sheen gloss, theme-aware; the SVG
+   stays above 600px). Tapping a pill selects the topic exactly
+   like tapping a web node (`setPickedTrend`); the detail card +
+   "Filter the board" button below still do the filtering, so the
+   topic→board-filter tap behaviour is unchanged. Follow-up
+   (NOT fixed here — the review's fallback is mobile-only, and the
+   ranked list beside the web already shows all 7 labels readably
+   at desktop): the same Gukesh/Baroda label collision at 600px
+   and above needs a label-layout fix in the SVG itself.
+8. TIMEZONE SELECTOR — item 8 carried to v1.4.196, NOT half-built in
+   195. Only ONE structured datetime exists on the page (the Game 13
+   fixture's `startsAt`); every other time is a hardcoded string in
+   at least 10 places (lens labels, fixture time, schedule times,
+   answer strings, hero copy, the News tab's IST rendering). A
+   selector that formats "every time on the page" needs those
+   restructured into datetimes first, with every verbatim answer
+   string re-verified — a refactor, not a small addition — and a
+   selector over the single `startsAt` would be a half-build.
+   Default would have been IST, persisted like mc-saved/mc-follow.
+
+Not built: items 2, 3, 4 and 10, each with its reason.
+2. Star-toggle rebuild: the built page is React with keyed cards
+   (`<article key={item.id}>`); toggling a saved star patches only
+   that card — there is no renderBoard() and no whole-list DOM
+   replacement. Nothing to fix (the verifier runs the keyboard-focus
+   check: focus the star, toggle, confirm focus stays on the star
+   and the list is not remounted).
+3. Trend-web redraw: no animation loop exists — the built web is a
+   static SVG; there is no layoutWeb(), no innerHTML rewrite, no
+   requestAnimationFrame. Nothing to fix.
+4. board.json: the board's data already comes from Desk ARTICLES
+   (content.json, 172 stories) via match-centre-board.ts — the Desk
+   publishes without touching page HTML. A separate board.json
+   would be a parallel data source; not created.
+10. Light contrast: the built light --mc-muted is #5f6b87 (not the
+    review's #67728d). Measured by the main agent: 5.33:1 on white,
+    ~4.9:1 on the pale panel — both above 4.5:1 for small text. No
+    change.
+
+Tests (§195.2's 29, plus 19 new in `tests/unit/v1-4-195.test.ts`,
+48 in the file): snapshot date/label and the never-a-future-fixture
+guard; URL parse/serialise round-trip, unknown-value defaults, the
+Simranpreet restore at data level, and the page's read/write
+wiring; matcher collisions (shooting medals, badminton finals) plus
+the existing questions, the tie fallback, the sub-threshold nulls,
+and the scorer's longest-first dedupe; aria-live on the count line
+and both markers; the strip's top-10 render, tap-to-select, and
+the 600px media-query swap; the §195.5 triage record itself. The
+195-file run is green at 48/48. No expectation was weakened: the
+one test corrected during this build was the Simranpreet restore,
+whose filter first compared the tab key "r" with the item kind
+"result" — the predicate now filters kind "result" under the
+Results tab, which is what the page does.
+
+Verification (second build): build green in work-195
+(dist/index.cjs 2.9 MB, 3 pre-existing warnings only, same as 194).
+Rendered smoke: disposable copy (never the work tree), headless
+browser (Playwright, port 5153, server started with
+`MANAGE_SECRET=smoke-195-trend2`, killed by PID afterwards).
+Item 5, quoted verbatim — `?btab=r&bsport=shooting&btrend=simran`
+restores tab "Results", sport trigger "Shooting ▾", trend chip
+"Filtered by trend: Simranpreet Kaur Brar", exactly 1 card
+("Simranpreet Kaur Brar: silver, 35 hits"), URL unchanged;
+`?btab=f&bsport=chess` restores tab "Fixtures", "Chess ▾", 1 card
+("Gukesh vs Sindarov — Game 13"). Item 1 — hero as-of line:
+"Board snapshot: Wed 9 Dec 2026, 8:00 pm SGT. 10 results, 2
+fixtures, 9 sports."; markers: 2 "Starting soon", 0 "New result";
+aria-live "polite" on the as-of line and both markers. Item 7,
+live — "which shooting medals did India win" answers the Rome
+pistol silver verbatim. Item 6 — at 390 the SVG is hidden, the
+strip shows 10 pills ("Prime Volleyball League 5 stories",
+"Shooting 4 stories", "Gukesh Dommaraju 2 stories", "Chess title
+race 2 stories", "Javokhir Sindarov 2 stories", "30 wrestling
+golds 2 stories", "Baroda 2 stories", "Simranpreet Kaur Brar 2
+stories", "India's 15 rowing medals 2 stories", "Isharani Baruah
+2 stories"), no horizontal overflow (scrollWidth 390 = innerWidth
+390); tapping the Gukesh pill shows the detail card ("Gukesh
+Dommaraju", "Filter the board"), and filtering shows the chip
+"Filtered by trend: Gukesh Dommaraju" with the 2 chess cards
+("Gukesh 1–0 Sindarov", "Gukesh vs Sindarov — Game 13") and the
+URL `?btrend=gukesh`. Evidence `~/workspace/v195-trend-check/`
+(`restore-simran-board.png`, `trend-strip-390.png`,
+`trend-390.png`, `trend-600.png`, `trend-1440.png`). Light theme
+only in this smoke; the dedicated rendered-check worker runs
+after handover. Data: `data.db` md5
+`87ce7b9d638227016eca52e2eb93a0a1`,
+`live_news_archive.json` md5
+`34f5fc2dff8c2c5d8e5f3b0c28b5c99b` — byte-identical to the base
+(restored from the base with the stale -wal/-shm removed before
+the final suite run and again at handover, md5s re-verified with
+`PRAGMA integrity_check` returning ok).
+FINAL SUITE RUN: **2,699/2,699, 199 files, green** (2,680 at the
+first 195 finish + 19 new in `tests/unit/v1-4-195.test.ts`). The
+run was after the final notes edit. This supersedes the §195.2
+final-run line above.
+
+## §195.6 Final verification (verifier, 9 Dec 2026)
+
+- Final-tree rendered check: disposable smoke copy (never the
+  work tree), headless browser (Playwright, port 5154, server
+  started with `MANAGE_SECRET=smoke-195-final`, killed by PID
+  afterwards): **58/58 checks passed**. Evidence
+  `~/workspace/v195-verify-shots/` (`results-final.json` + 7
+  screenshots; the earlier 98/98 palette/paging evidence is
+  kept beside it). Regression spot-check on the final tree:
+  palette lists the same 54 rows verbatim (real counts),
+  subtitle unchanged, portalled to `document.body`; ArrowDown
+  x2 → Aquatics, Enter selects it (0 cards, honest empty
+  state); Boccia 0 cards with the empty state verbatim; Chess
+  exactly the 2 chess items; real board 10 shown, More reveals
+  the last 2 (12 shown), no pagination. Fix-list deltas, all
+  quoted verbatim: snapshot label "Board snapshot: Wed 9 Dec
+  2026, 8:00 pm SGT. 10 results, 2 fixtures, 9 sports."; 2
+  "Starting soon" markers, 0 "New result"; `aria-live="polite"`
+  on `.mc-asof` and both `.mc-soon` markers; trend SVG visible
+  at 1440, hidden at 390 and 600 (max-width: 600px), where the
+  pill strip shows 10 pills ("Prime Volleyball League 5
+  stories", "Shooting 4 stories", "Gukesh Dommaraju 2 stories",
+  "Chess title race 2 stories", "Javokhir Sindarov 2 stories",
+  "30 wrestling golds 2 stories", "Baroda 2 stories",
+  "Simranpreet Kaur Brar 2 stories", "India's 15 rowing medals
+  2 stories", "Isharani Baruah 2 stories"); tapping the Gukesh
+  pill shows the detail card, "Filter the board" gives the chip
+  "Filtered by trend: Gukesh Dommaraju Clear" with the 2 chess
+  cards and the URL `?btrend=gukesh`; star toggle — focus stays
+  on the same star, the first article node is not remounted (10
+  cards shown), saved state flips ☆ → ★; URL restore
+  `?btab=r&bsport=shooting&btrend=simran` gives tab "Results",
+  trigger "Shooting ▾", chip "Filtered by trend: Simranpreet
+  Kaur Brar Clear", exactly 1 card ("Simranpreet Kaur Brar:
+  silver, 35 hits"), URL unchanged, and
+  `?btab=f&bsport=chess` gives tab "Fixtures", "Chess ▾", the
+  Game 13 fixture; the AI matcher answers "which shooting
+  medals did India win" with the Rome pistol silver verbatim
+  ("ISSF World Cup Final, women's 25m pistol, Rome:
+  Simranpreet Kaur Brar took silver with 35 hits, behind Xiao
+  Jiaruixuan's 41; Doreen Vennekamp took bronze with 32. Esha
+  Singh finished sixth on 20 after three shoot-offs against
+  Simranpreet."). Light AND dark at 1440 and 390 (600 light
+  for the strip). 0 JS errors, 0 failed app requests; the GA4
+  tunnel failures are environmental, not defects
+  (`googletagmanager.com/gtag/js?id=G-SZCX58T0Z4`
+  `net::ERR_TUNNEL_CONNECTION_FAILED` through the sandbox
+  proxy). No horizontal overflow at 1440, 600 or 390, light or
+  dark; white-stripe gap 0 at 1440 and 390 light (body
+  rgb(5, 7, 17)). The first run showed 54/58: all four
+  failures were check-script expectation errors (the board
+  shows 10 cards before More, not 12; the trend chip's text
+  includes its "Clear" button; the detail card is `.mc-topic`,
+  not a `.mc-panel`), fixed in the script and re-run to 58/58
+  — the code was never at fault.
+- Fresh-copy verification (on the final zips, disposable
+  workspace dirs `v195-fresh` / `v195-patchtest`, not /tmp):
+  full-zip extract diff vs work-195 = 0; `npm ci` exit 0;
+  build exit 0 (dist/index.cjs 2.9 MB); full suite green in
+  the fresh copy, 2,699/2,699, 199 files; patch-apply onto a
+  fresh work-194 copy diff = 0. The pre-hold cut-3 zips (patch
+  md5 `fd91622b…`, full md5 `91ed04e5…`) were stale
+  (pre-fix-list) and were discarded before the final cut; they
+  were never verified and are superseded. The zips were re-cut
+  after this fill so the shipped notes carry the fresh-copy
+  record; the re-cut patch zip's PATCH_NOTES.md was verified
+  identical to work-195's, and the re-cut zips were re-verified
+  with the same results (extract diff 0, `npm ci` 0, build 0,
+  suite 2,699/2,699, patch-apply diff 0).
+- Timezone selector (item 8) is carried to v1.4.196, not
+  half-built here (§195.5).
+
+# PATCH_NOTES — v1.4.194 (on v1.4.182)
+
+Base: the v1.4.193 tree (delivered + verified 8 Dec 2026: suite
+2,614/2,614, 196 files, build green). Two instructions from Aman,
+9 Dec 2026: (1) ~12:18 SGT, "Redesign the Match Centre page as per
+the attached html page and add it as a sub menu item under News";
+(2) ~12:22 SGT, "Remove the ticker from the Newsroom page since we
+already have live score ticker page". Design source: the uploaded
+`Momentum-India-Match-Centre-Final_0_c8d1.html` (68,229 bytes, md5
+3e7a15232d8d47fcb203f9531b2e2392), copied read-only into the work
+tree as `match-centre-final-design.html` (reference only — never
+edited, excluded from both zips). The Final HTML supersedes the
+three Match Centre previews from 8 Dec 2026 (dark-navy-and-gold,
+broadcast neon, F1 carbon); they were preview-only, never built
+into code, and are not merged here. No data change: data.db stays
+byte-identical (md5 87ce7b9d638227016eca52e2eb93a0a1) and
+live_news_archive.json identical
+(34f5fc2dff8c2c5d8e5f3b0c28b5c99b). Totals pinned at 1,507
+(41 / 864 / 602); no cascade, no editions-table change. No new
+event rows (BWF v-567 is a separate call, still open).
+
+## §194.0 What changed (summary)
+
+1. **Match Centre redesigned per the Final HTML**
+   (`client/src/pages/agent.tsx` rewritten, new
+   `client/src/pages/match-centre.css`, new
+   `client/src/lib/match-centre-board.ts`). Hero "What happened.
+   What is next."; World Chess Championship lens; radial Trend web;
+   filterable Board (12 items: 10 verified results + 2 verified
+   fixtures); Standings and medals; Final placings; Record book;
+   Next six days; Top stories; Desk signals; Sport field (orbs);
+   board search palette; deterministic board-only AI widgets. Every
+   section is wired to real verified data from the site's own
+   sources — nothing invented. See §194.0a for the per-section
+   data source and every drop or change from the HTML.
+2. **Match Centre added as a submenu item under News.**
+   Desktop: the plain News link becomes a native `<details>`
+   dropdown (the Next Major / Archives pattern) with "Latest news"
+   (`/news`) and "Match Centre" (`/match-centre`). The top-level
+   title stays "News" and `data-testid="nav-news"` stays on the
+   News entry. Mobile: the News tile in Top 8 expands in place to
+   Latest news + Match Centre; Top 8 stays 8. Footer untouched.
+3. **Newsroom ticker removed** (`client/src/pages/news.tsx`).
+   The dark "Result ticker" bar is gone — fetch, memo and render
+   block removed together, plus the dead ticker CSS. Everything
+   else on `/news` is exactly as it was. Reason: the live score
+   ticker already exists elsewhere (homepage / Match Centre strip).
+
+### §194.0a Per-section data sources, drops and changes from the Final HTML
+
+- **Board (12 items, 9 sports).** Built from the Desk articles in
+  `content.json` (172 stories), not `/api/agent/results`: the SQL
+  `results` (195 rows), `agent_news` (543 rows) and `fixtures`
+  (21 rows, ISL only) tables are October-only (16–30 Oct 2026)
+  and contain none of the design's December items. Verified
+  board count is **10 results + 2 fixtures = 12, not the 11
+  results the brief assumed** — the Guwahati Masters men's final
+  has no result story in the tree (only "reaches final"), so it
+  cannot be a board result. The two fixtures are Game 13 and the
+  BWF tournament window. Design errors corrected: the Guwahati
+  women's/men's and ITTF items were labelled "Mon 7 Dec" in the
+  HTML but their stories are dated **Sun 6 Dec 2026**.
+- **Lens (post-Game 12, no what-if).** The HTML's "What if Game
+  12 ends…" widget is stale: Game 12 already ended — Sindarov
+  beat Gukesh, leads 7–5 (panel id 173, published 9 Dec 2026).
+  The lens now shows the Game 12 recap (Sindarov beat Gukesh in
+  33 moves with Black, on his 21st birthday; Gukesh must win both
+  remaining games) and the Game 13 line: **Thu 10 Dec, 3:00 pm
+  Geneva = 7:30 pm IST / 10:00 pm SGT**, rest day 9 Dec, Game 14
+  Fri 11 Dec same time, tiebreaks Sat 12 Dec (time TBD). Dates
+  and times verified via the FIDE Regulations (doc.fide.com) and
+  three outlets (Firstpost, Deccan Herald, The Tribune); the
+  10:00 pm SGT time is **not** published anywhere as a Game 12
+  time and no countdown is rendered. Source recorded in the
+  module's LENS SOURCE comment. No invented Game 13 outcome.
+- **Trend web (counts, not estimates).** The HTML's scores
+  (98..64) and deltas (+41%..+17%) cannot be computed from any
+  verified source and are dropped, with the "Desk estimates"
+  label. Rebuilt from Desk-article counts, 2–8 Dec 2026: PVL 5,
+  Shooting 4, nine topics at 2, three at 1 (14 topics; counts
+  pinned by tests). Labelled "Stories this week · 2–8 Dec 2026".
+  All 14 topics map to real stories; the HTML's numbers and rank
+  order do not.
+- **Standings and medals (India rows only).** Rowing 5th
+  2/7/6/15; wrestling 1st 30/27/2/59 (freestyle 20/18/2,
+  Greco-Roman 10/9); ITTF 13th. The full tables are not in the
+  tree, so each table shows India's row only, labelled "the full
+  table is not published on this board". India's ITTF "2W/0L"
+  in the HTML is misleading and is dropped: the overall record
+  is **5W/6L from 11 ties**; 2–0 is only the placement
+  mini-stage.
+- **Final placings.** All 4 verify as written.
+- **Record book.** 4 of 6 fully verify. Neeru Dhanda: the tree
+  says **Asian record** of 28, the HTML said "Asian Games
+  record" — corrected; "first Indian woman shotgun gold" is
+  unsourced and dropped. Simranpreet Kaur: "defending champion"
+  verified, "Doha" venue unsourced and dropped. Pant keeps
+  "first Indian wicketkeeper"; Gukesh keeps "first win of the
+  match" with the "classical match" framing.
+- **Next six days.** Only the BWF tournament window (9–13 Dec)
+  and group composition verify; the opening pairings (Sindhu v
+  Chen Yufei, Lakshya v Vitidsarn as first matches) are **not**
+  confirmed openers and are not presented as such. Absent from
+  the tree: ISF Gymnasiade closing, India women v SA Test
+  (Gqeberha), both ISL 9 Dec fixtures, tiebreak dates, BWF
+  semi/final dates. Rendered from 25 real directory events
+  overlapping 8–13 Dec (ids cited in the module) plus the
+  verified WCC/BWF items; only the two chess games carry times.
+- **Top stories.** All 5 slugs exist, dated 8 Dec, titles
+  verbatim, chess first.
+- **Desk signals.** "Signal" is defined on the page as a count
+  computed live from a stated source. Verified results today 5,
+  this week 51, held for review 0, saved by you 0 (localStorage),
+  sports followed 0 (localStorage). "Fixtures awaiting result"
+  and "Times unpublished" are **not shown as 0s**: the December
+  fixture feed is empty, so a 0 would mean "nothing awaits"
+  when the truth is "nothing is in the feed" — the rail says so
+  plainly. "Held for review" is genuinely 0 (`feed_quarantine`
+  exists only at runtime).
+- **Sport field.** Verified board items cover 9 of 15 sports;
+  tennis, hockey, basketball, kabaddi, athletics, boxing have 0
+  and show as empty orbs, not invented items.
+- **"Live" audit (standing rule: nothing labelled LIVE unless a
+  match is actually ongoing).** The HTML's footer definition
+  ("Live means being played right now") is compliant and kept
+  verbatim. Two non-compliant uses corrected: the sport-field
+  ordering criterion and the orb red dot, both driven by a ±3h
+  `live` predicate that flagged a fixture as "Live" up to 3h
+  *before* it started. The predicate is removed; the orb red
+  "Live" dot is removed entirely; markers are now amber
+  "Starting soon" (fixture within 3 days of snapshot) and cyan
+  "New result". `fixtureState()` returns only upcoming /
+  starting-soon / awaiting-result. `renderOrbsOld()` is dead code
+  and is not used.
+- **AI widgets + search palette.** AI answers ONLY from the
+  board's data, via deterministic local functions
+  (`match-centre-board.ts`); there is no `claude.use` call and
+  no model — a prediction question returns null, and anything
+  not on the board gets the honest "isn't published on this
+  board" fallback. The ⌘K palette wires into the live search
+  path: the global ⌘K stays with `UnifiedSearch`; the page
+  palette is button-opened only ("Search the board", no ⌘K kbd
+  hint). `SearchPalette` in `site.tsx` is DEAD code and was not
+  revived.
+- **Fonts.** Space Grotesk is not in the tree (zero hits in
+  `client/src`), so the site's actual stack is used
+  (`--font-serif` Clash Display / `--font-sans` Satoshi /
+  `--font-mono` JetBrains Mono). No Google Fonts link is added.
+- **Theme.** The site has one light/dark switch (dark mode is
+  the night mode); the port respects the site's theme switch
+  (`class="dark"` + `data-theme`, via the existing
+  `<ThemeToggle />`). The HTML's `prefers-color-scheme`
+  fallback is dropped (it never applies after load) and its
+  `.thm` button is not added. Dark-page body: new `mc-page`
+  class, `#050711`, forced in both themes — the design's own
+  dark tone, distinct from `nm-page` #04091a and `legacy-page`
+  #070b17. White-stripe gap 0 at 1440 and 390 in light mode
+  (verified, §194.3).
+- **189 behaviours — kept:** the five board tabs Live /
+  Starting soon / Final / Reported / News (exact literals, URL
+  state); `match-centre-strip` + refresh buttons + admin-only
+  notice; stale panel + quarantine panel; ReportButton +
+  provenance (`Source: Momentum India Desk · date · Verified`)
+  on every board card; News tab with pagination +
+  `loading="lazy"` images; Wire Desk chat on deterministic
+  `POST /api/agent/query` with the B40/B41 guards and the exact
+  v1.4.188 copy strings; `leagueFor` linking; the roundup
+  mechanism (top stories from ARTICLES, chess first).
+  **Changed:** board source is Desk ARTICLES (not
+  `/api/agent/results`); sport/date chips replaced by the
+  design's sport select + orbs; News-tab date filter is now a
+  select (still uses `istDateOf`); sort is Newest-first only
+  (importance stars dropped — no tree source for them).
+  **Dropped (no design equivalent):** the wire-results list and
+  the hub controls (Men/Women toggle, results pagination, "Load
+  older results") — the October RSS feed is not the board; it
+  stays reachable via the News tab and Wire Desk chat. "Watch
+  guide" and "Leagues" do not exist as sections in `agent.tsx`
+  — nothing to carry over (only `leagueFor()` linking and the
+  Schedule-page empty-state pointer).
+- **CSS** (`match-centre.css`): scoped `.mc` classes with
+  box-shadow edges, because the site-wide `index.css` rule
+  forces borders transparent; div-based tables; no `section` /
+  `table` / `.card` names, so the new styles cannot leak onto
+  other pages.
+
+### §194.0b Nav — desktop, mobile, footer
+
+- **Desktop** (`components/site.tsx`): the plain News `<Link>`
+  becomes a native `<details className="nav-drop"
+  data-nav-drop>` dropdown, the exact Next Major / Archives
+  pattern. The summary keeps the news icon, the word "News" and
+  `data-testid="nav-news"` (deviation from the `-drop` suffix
+  convention: there is no `nav-news-drop` testid; the inner
+  `/news` link is `nav-news-latest`). Panel drop-cat "News &
+  results": `/news` first ("Latest news",
+  `nav-news-latest`), then `/match-centre` ("Match Centre",
+  `nav-news-match-centre`, drop-sub "Results, fixtures & the
+  Desk board"). Added `newsActive = isActive("/news") ||
+  isActive("/match-centre")`. No JS change needed: the shared
+  dropdown JS queries generic `[data-nav-drop]` (one open at a
+  time, tap-outside and Escape close, hover opens on
+  fine-pointer devices). Note on that shared pattern, true of
+  Next Major and Archives as well: hovering opens the panel, so
+  a click on the summary itself then toggles it closed — the
+  panel is used by hovering and clicking a link, or by
+  tap-to-toggle on touch. Footer untouched.
+- **Mobile** (`components/mobile-nav.tsx`, rendered by
+  `App.tsx:254`): new `NEWS_SUBS` const (Latest news `/news`,
+  `top8-news-latest`; Match Centre `/match-centre`,
+  `top8-news-match-centre`). The News tile in Top 8 expands in
+  place via the shared `ExpandableTile`, with its own `newsOpen`
+  state and `top8-news` testid; Top 8 stays 8, same hrefs and
+  order. The existing Match Centre entries are kept
+  deliberately: the Live tile (`LIVE_SUBS`, v1.4.184-pinned),
+  the pinned quick chips and the bottom tab bar are shortcuts
+  on separate surfaces, not duplicates of the menu hierarchy.
+- **Footer:** left as-is; the footer News link needs no change
+  for the dropdown pattern.
+
+### §194.0c Newsroom ticker removal
+
+- Removed from `client/src/pages/news.tsx`: the `useQuery`
+  fetch on `/api/agent/results` (queryKey
+  `["/api/agent/results", "news-ticker"]`, ~lines 125–150),
+  the `tickerItems` memo filtering rows with `score_text`, and
+  the render block (~lines 329–337, `role="region"
+  aria-label="Result ticker" data-testid="news-ticker"` with
+  the saffron "Results" label). Also removed the now-unused
+  `extractScoreTeams` import, the dead bare `.ticker-track` CSS
+  in `index.css` (the Match Centre strip's `.mi-ticker` CSS is
+  untouched), and the stale header comment. No dead fetch and
+  no empty bar are left. Masthead, pill filters, date-grouped
+  list, stats strip and article scorebox are exactly as they
+  were. Reason (Aman, 9 Dec 2026): the live score ticker
+  already exists elsewhere (homepage / Match Centre strip).
+
+### §194.0d SEO entry
+
+- `client/src/lib/seo.ts`, `/match-centre` entry: h1 "All 55
+  Sports Daily Results" → "What happened. What is next.";
+  description → "Results and fixtures verified by the Momentum
+  India Desk — what happened, and what is next, across Indian
+  sport." Title kept ("Match Centre & Results: 55 Sports Daily
+  Ledger"); image kept (`/img/stadium.webp`). The old copy
+  ("from sports news RSS feeds") described the October feed the
+  board no longer uses.
+
+## §194.1 What changed (files)
+
+Changed vs the v1.4.193 tree (19 files + this note):
+
+1. `client/src/pages/agent.tsx` — rewritten to the Final design
+   (hero + lens + trend web + sport field + board + rail).
+2. `client/src/pages/match-centre.css` — new, scoped `.mc`
+   styles for the redesigned page.
+3. `client/src/lib/match-centre-board.ts` — new: board items
+   from Desk ARTICLES, WCC lens state, trend counts, India-only
+   standings, placings, record book, next-six-days, top stories,
+   desk signals, deterministic board-only answer/summarise.
+4. `client/src/components/site.tsx` — News becomes a dropdown
+   (details + summary + panel); `newsActive`; nothing else.
+5. `client/src/components/mobile-nav.tsx` — `NEWS_SUBS`;
+   News tile expands in place (`top8-news`).
+6. `client/src/pages/news.tsx` — ticker fetch + memo + render
+   block + unused import + stale comment removed.
+7. `client/src/index.css` — dead `.ticker-track` CSS removed;
+   `mc-page` body background `#050711` (forced, both themes).
+8. `client/src/lib/seo.ts` — `/match-centre` h1 + description
+   updated (§194.0d).
+9. `tests/unit/v1-4-194.test.ts` — new, 27 tests (26 board/lens/
+   trend/standings/record-book/next-six-days/signals/LIVE-audit/
+   theme tests + the cumulative-notes test).
+10. `tests/unit/v1-4-194-nav.test.ts` — new, 10 tests (desktop
+    dropdown + mobile tile).
+11. `tests/unit/v1-4-111.test.ts` — 1 expectation recomputed at
+    the same strength: the 189 Reported heading → the new board
+    heading.
+12. `tests/unit/v1-4-188-copy.test.ts` — 2 expectations
+    recomputed at the same strength to the new `/match-centre`
+    h1/description (§194.0d).
+13. `tests/unit/v1-4-188.test.ts` — 1 expectation recomputed at
+    the same strength: "keeps W1's /match-centre description
+    rewrite" pinned the 188 RSS-feed description; it now pins
+    the 194 Desk-verified description and the continued absence
+    of "news agency RSS feeds". Found by the final full-suite
+    run: the seo.ts change broke this third test, which no
+    targeted re-run had covered.
+14. `tests/unit/v1-4-41.test.ts`, `tests/unit/v1-4-95.test.ts`,
+    `tests/unit/v1-4-166.test.ts`, `tests/unit/v1-4-184.test.ts`
+    — nav assertions recomputed at the same strength for the
+    News dropdown.
+15. `tests/unit/v1-4-193.test.ts:142` — cumulative-notes
+    assertion startsWith → contains (the 193 header is no
+    longer first; the 194 test now owns startsWith).
+16. `tests/integration/v1-4-53.test.ts` — now asserts the
+    ticker removal: the news page calls no `/api/agent/results`,
+    has no `news-ticker` element and no "Result ticker" text
+    (7/7 passed). Deliberate removal, not a weakening.
+17. `PATCH_NOTES.md` — this section prepended; all earlier
+    history kept.
+
+Not in either zip: `work-194/match-centre-final-design.html`
+(the uploaded design, read-only reference) and `PROGRESS.md`
+(build log, not site code). No deletions. `data.db` and
+`live_news_archive.json` byte-identical to the base (md5s in
+the header).
+
+## §194.2 Tests
+
+- New: `tests/unit/v1-4-194.test.ts` (27 tests) and
+  `tests/unit/v1-4-194-nav.test.ts` (10 tests).
+- Recomputed at the same strength, never weakened:
+  `v1-4-111` (1), `v1-4-188-copy` (2), `v1-4-188.test.ts` (1),
+  `v1-4-41`, `v1-4-95`, `v1-4-166`, `v1-4-184` (nav
+  assertions), `v1-4-193:142` (startsWith → contains),
+  `v1-4-53` (ticker removal).
+- Pre-notes full-suite run (work-194): 2,648 passed, 3 failed
+  across 2 files — the notes test (expected: §194 not yet
+  written) plus 2 failures in `v1-4-188-copy.test.ts` pinning
+  the 188 C4 Match Centre copy. The copy failures were the
+  seo.ts change (§194.0d); the tests were recomputed at the same
+  strength (§194.1 item 12). Targeted re-run of the two files
+  after the fix: only the notes test still failed, as expected.
+- FINAL SUITE RUN: **2,651/2,651, 198 files, green** (2,614 at
+  193 + 37 new: 27 in `v1-4-194.test.ts` including the notes
+  test + 10 in `v1-4-194-nav.test.ts`), run after the final
+  notes edit. One failure on the way: the run before it showed
+  2,650 passed / 1 failed — `v1-4-188.test.ts` pinning the 188
+  RSS-feed seo description, broken by the seo.ts change and
+  missed by the targeted re-runs; recomputed at the same
+  strength (§194.1 item 13) and re-run green (targeted 60/60
+  across the four affected files, then the full suite green).
+- Build: green in work-194 and in the smoke copy
+  (dist/index.cjs 2.9 MB, 3 pre-existing warnings only).
+  `tsc --noEmit`: pre-existing errors only (same set as the 193
+  baseline; one pre-existing delta carried from 189,
+  `games-2026-defining-days.tsx:175` Timeout-vs-number).
+
+## §194.3 Verification
+
+- Rendered check, disposable smoke copy (Playwright, port
+  5140, server started with `MANAGE_SECRET=smoke-test-194`,
+  killed by PID afterwards): **49/49 checks passed**
+  (script + results.json + 6 screenshots in
+  `~/workspace/v194-verify-shots/`). Verbatim rendered lines:
+  hero h1 "What happened. What is next."; lens "Sindarov beat
+  Gukesh in 33 moves" and "Game 13 · Thu 10 Dec · 7:30 pm IST";
+  trend badge "STORIES THIS WEEK · 2–8 DEC 2026"; board "Results
+  and fixtures verified by the Momentum India Desk."; signals "5
+  VERIFIED RESULTS TODAY" / "51 VERIFIED RESULTS THIS WEEK";
+  footer "“Live” means being played right now." Board counts
+  verified by interaction: All 12 cards, Fixtures tab exactly
+  2, Results tab exactly 10. Nav: News dropdown opens on hover
+  with the Match Centre link visible; the link lands on
+  `/match-centre`; mobile More sheet → News tile expands to
+  Match Centre at 390. Palette opens; save star toggles with no
+  error. `/news` at 1440/390 light: no ticker element, no
+  "Result ticker" text, masthead + lead story render, and the
+  page makes no `/api/agent/results` fetch. Visible h1/h2
+  headings match the design's sections exactly (the design's
+  "All sports" h2 lives inside its hidden dialog, as does the
+  port's — both excluded from the visible-heading comparison).
+  0 JS console errors, 0 failed app requests, 0 horizontal
+  overflow at 1440/390 light and dark, white-stripe gap 0 at
+  1440 and 390 in light mode (`mc-page` body rgb(5, 7, 17)).
+  The first rendered run surfaced 5 apparent failures that
+  were all check-script errors, not build defects
+  (case-sensitive badge text — the badge renders uppercase via
+  CSS; "the full table is not published" wording; the mobile
+  Top 8 lives in the More sheet; the hidden-dialog heading;
+  aborted-on-navigation request noise); the script was fixed
+  and re-run to 49/49. Two probe findings recorded: clicking a
+  dropdown summary after hover-open toggles it closed — that is
+  the shared Next Major / Archives pattern, not a 194 defect;
+  and on a first visit at phone width the pre-existing consent
+  banner sits fixed over the bottom tab bar until accepted
+  (pre-existing, not touched).
+- Fresh-copy verification (on the final zips, disposable
+  workspace dirs `fresh-194` / `patchtest-194`, not /tmp per
+  the 192 ENOSPC lesson): full-zip extract diff vs work-194 =
+  0; `npm ci` exit 0; build exit 0 (dist/index.cjs 2.9 MB);
+  full suite green in the fresh copy, 2,651/2,651, 198 files;
+  patch-apply onto a fresh work-193 copy diff = 0. One false
+  start: the first patch-apply attempt broke because `cp -a`
+  returns non-zero on its EPERM ownership warnings, which
+  short-circuited the `&&` chain so unzip ran from the wrong
+  directory — re-ran with absolute paths; the copied content
+  was complete, only the chain was wrong. The zips were re-cut
+  after this fill so the shipped notes carry the fresh-copy
+  record; the re-cut patch zip's PATCH_NOTES.md was verified
+  identical to work-194's.
+- Data: `data.db` md5
+  `87ce7b9d638227016eca52e2eb93a0a1`,
+  `live_news_archive.json` md5
+  `34f5fc2dff8c2c5d8e5f3b0c28b5c99b` — byte-identical to the
+  base in work-194 and inside both zips. The work tree's
+  `data.db` was found already drifted once during the build
+  (extra tables `admin_tokens`, `feed_quarantine`, `poll_votes`;
+  results 194 vs 195, agent_news 544 vs 543, articles 11 vs 7)
+  and was restored from work-193 and re-verified at the base
+  md5s; the standing guard stands — never run a suite or a
+  server against the work-tree DB.
+
+## §194.4 Follow-ups and held
+
+- **DEPLOY GATE (main chat, 9 Dec 2026 12:17 SGT): panel
+  stories 184–186 must be published before ANY deploy.** This
+  build does not deploy and pushes nothing to the live panel.
+- Totals pinned at 1,507 (41 / 864 / 602); no cascade. The
+  `/medals` 1,506 hero is untouched. Nothing from the 18
+  research items. Id 143 publish question stays open. Privacy
+  date stays 21 November 2026 (unconfirmed). No outbound links
+  in news. Logo / wordmark / tagline untouched.
+- **Lens follow-up:** a Desk push of panel id 173 as a real
+  story in `content.json` would let the Game 12 result live on
+  the board as a result instead of the hardcoded lens state.
+  The live panel copy of the F4 story (id 155) still carries
+  the wrong version until a deploy re-seeds from content.json;
+  do not re-push id 155.
+- **Standings follow-up:** full medal tables need fresh
+  research before they can replace the India-row-only tables.
+- **Signals follow-up:** a December fixture feed would make
+  "Fixtures awaiting result" / "Times unpublished" real signals
+  instead of the current honest omission.
+- **Marquee follow-up:** the lens follows the newest verified
+  marquee state, not the 192 ongoing-major rule — a sourced
+  marquee-fixtures mechanism (WCC now, BWF Finals once v-567
+  lands) is still open for Aman's call, as recorded in §192.4.
+- BWF World Tour Finals directory entry (v-567) still awaits
+  Aman's yes/no; no event rows were added here.
+- The three 8 Dec Match Centre previews are superseded by the
+  Final HTML and are not to be merged or re-raised.
+- The `/guide` duplicate "Medal history" labels (one to
+  `/medals`, one to `/legacy`) still await Aman's call.
+
+
+# PATCH_NOTES — v1.4.193 (on v1.4.182)
+
+Base: the v1.4.192 tree (delivered + verified 8 Dec 2026: suite
+2,607/2,607, 195 files, build green). One correction only, exactly
+as Aman asked 8 Dec ~18:40 SGT: "Fix the F4 story now". The Indian
+F4 finale story (panel id 155, slug
+mabunda-indian-f4-champion-narola-double-win-navi-mumbai-2026,
+dated 2026-12-07) carried the early pre-penalty PTI filing verbatim
+from the 190 backfill: Mabunda 208 points, Chheda won the finale,
+Sambudla runner-up. The settled version is now verified (sources
+in §193.0): Mabunda 211 points, Narola won all three races and
+finished second overall on 187, Chheda fifth after a 10-second
+penalty, Mabunda third in race 3, Sambudla third on 180. Slug,
+date and image unchanged. No data change: data.db stays
+byte-identical (md5 87ce7b9d638227016eca52e2eb93a0a1) and
+live_news_archive.json identical
+(34f5fc2dff8c2c5d8e5f3b0c28b5c99b). Totals pinned at 1,507
+(41 / 864 / 602); no cascade, no editions-table change.
+
+## §193.0 What changed (summary)
+
+1. **The correction (client/src/data/content.json, ARTICLES
+   index 23, lines 510–515).** Title, dek, body and paras of the
+   one F4 story rewritten; body and paras stay identical
+   single-paragraph duplicates, as before. Old → new:
+   - Title: "Mabunda crowned Indian F4 champion as Chheda wins
+     Navi Mumbai finale" → "Mabunda crowned Indian F4 champion
+     as Narola sweeps Navi Mumbai finale".
+   - Title total: 208 → 211 points (body and dek).
+   - Race 3: Chheda won, Narola second, Mabunda fourth →
+     Chheda crossed the line first but a 10-second penalty for
+     overtaking under double yellow flags dropped him to fifth;
+     Narola won ahead of Enzo Rujugiro, Mabunda third. Race 3
+     fastest lap added: Chheda 1 minute 31.024 seconds.
+   - Narola's day: first two races only → all three races;
+     overall second on 187 points (not a top-three finish).
+   - Overall: Sambudla runner-up → Narola second (187),
+     Sambudla third on 180.
+   - Standings before race 3: 188 / 178 / 152 → 196 / 180 / 162
+     (the old numbers are the after-Race-1 figures, mislabelled
+     "before the final race" by the Free Press Journal box the
+     early filing relied on).
+   - "Swarnay Das" → "Swarnav Das" (spelling).
+   - Dropped as unverified from the superseded filing: "passing
+     him with four laps remaining", "holding on despite a
+     safety-car spell".
+2. **Sources.** Official championship results graphic
+   (Instagram @indianf4championship, 7 Dec 2026: race 3 podium
+   Narola / Rujugiro +0.576 / Mabunda +3.015, then Gutte 4th,
+   Chheda 5th, Sambudla DNF; race 3 fastest lap Chheda
+   1:31.024); Autocar Professional (Mabunda 211; Narola "won
+   all three Indian F4 races on Sunday to climb to second …
+   with 187 points"; Sambudla "entered the weekend two points
+   ahead"); IANS (race 1 Narola 31:29.199 ahead of Chheda and
+   Das; race 2 Narola 26:54.094 ahead of Mabunda and Chheda;
+   Chheda "handed a 10-second time penalty as he dropped to P5
+   and Narola got promoted to P1 for a sweep"); ANI/Tribune
+   India (Sambudla "drove into the wall in the third and final
+   race"); Feeder Series (Sambudla "finished third after
+   retiring from races one and three and finishing seventh in
+   race two"; Narola "finished 24 points behind" Mabunda).
+   Cross-check: the championship's per-race finishes sum
+   exactly to the final totals under the published points
+   scales (R1/R3 25-18-15-12-10-8-6-4-2-1; R2
+   10-8-6-5-4-3-2-1): Mabunda 211, Narola 187, Sambudla 180;
+   pre-weekend 176 / 178 / 127; before race 3, 196 / 180 / 162.
+3. **Sourcing caveats.** The penalty REASON (double yellow
+   flags) rests on the championship race record (Wikipedia
+   note [b] on the 2026 F4 Indian Championship page) alone;
+   Autocar, IANS and ANI confirm the 10-second penalty and the
+   drop to fifth but give no reason. Sambudla's final 180 is
+   the Wikipedia standings figure, independently confirmed by
+   the arithmetic chain (178 pre-weekend + 0 + 2 + 0). The early
+   PTI filing (Free Press Journal: "Arjun Chheda Stuns Aryan
+   Narola…") is superseded and was NOT used. Two other press
+   lines were NOT repeated: "three podium finishes" for
+   Mabunda (he was 4th in race 1 — two podiums, 2nd and 3rd)
+   and the Free Press Journal "before the final race" box
+   (after-Race-1 figures). No official Indian Racing Festival
+   / FMSCI results page was found in search; the
+   championship's own results graphic is the primary source
+   used.
+4. **Kept because verified, not contradicted.** Pre-weekend
+   176 / 178; Mabunda 4th in race 1, 2nd in race 2; race 2 was
+   Narola's fifth win of the season, level with Sambudla's
+   tally (verified by the points arithmetic above); race 2
+   gaps (13.740 / 14.365) and fastest lap (1:31.054); the
+   Sambudla crash with the steering cause explicitly
+   unconfirmed; the IRL honours lines.
+5. **Slug unchanged (URL identifier).** The slug still reads
+   "…-narola-double-win-…" even though Narola now won all
+   three — same precedent as the Hangzhou-107 slug kept in
+   §158.2. Four tests pin the slug + date 2026-12-07 and needed
+   no change.
+
+## §193.1 What changed (files)
+
+- client/src/data/content.json — the F4 story only (lines
+  510–515: title, body, paras, dek). 172 articles still; no
+  other story touched (verified: no other ARTICLE mentions
+  Mabunda, Narola, Sambudla or Indian F4).
+- tests/unit/v1-4-193.test.ts — NEW (7 tests: corrected
+  figures, old figures absent, kept lines present, no other
+  story mentions F4, notes cumulative).
+- tests/unit/v1-4-192.test.ts — one line: the notes-header
+  assertion changed startsWith → contains (cumulative-notes
+  rule; expectations unchanged).
+- PATCH_NOTES.md — §193 prepended (this section); all earlier
+  history kept (21,669 lines at 192).
+
+Deliberately unchanged: slug, date (2026-12-07), image
+(/img/motorsport.webp), every other story, quizzes / fan games /
+Q&A / on-this-day (sweep found no F4 figures there), data.db,
+live_news_archive.json. No corrections-log DB row written (see
+§193.4).
+
+## §193.2 Tests
+
+- tests/unit/v1-4-193.test.ts (7 tests, new): story exists
+  with slug/date/image untouched; title + dek corrected;
+  body carries 211, 196/180/162, the penalty, Rujugiro
+  second, third victory of the day, Mabunda third in race 3,
+  Narola second on 187 / Sambudla third on 180, fastest lap
+  1:31.024, "Swarnav Das"; no wrong figure survives in any
+  field (208, "Chheda wins", 188, "ten clear", 152,
+  "settled for second", "fourth in the final race",
+  "Sambudla finished runner-up", "Swarnay Das", "four laps
+  remaining", "safety-car spell"); kept verified lines still
+  present; no other story mentions F4; notes header startsWith
+  §193 and contains §192/§191.
+- Full suite: 2,607 at 192 + 7 new = 2,614 expected, 196 files
+  (one new test file). One known flake pattern from 190/191:
+  the suite mutates the work-tree data.db and a torn copy can
+  fail v1-4-189-dataset #17; restore data.db and re-run.
+
+## §193.3 Verification
+
+- Full suite: first run 2,613 passed / 1 failed of 2,614, 196
+  files — the single failure was this patch's own notes test
+  asserting the "## §193.3 Verification" header, which did not
+  exist yet at that point (this section is inserted to close it);
+  every other test passed, including all 7 new v1.4.193 tests.
+  Re-run after this insertion: 2,614/2,614, 196 files, green —
+  final run after the last notes edit.
+- Build: green in work-193 (dist/index.cjs 2.9 MB, 3 pre-existing
+  warnings only) and green again in the disposable smoke copy.
+  `tsc` errors pre-existing only (athlete-compare.ts,
+  games-2026-defining-days.tsx:175, routes-dynamic.ts, seo.ts),
+  none in any changed file/line.
+- Rendered check: 16/16 PASS (disposable smoke copy
+  ~/workspace/patch-186-on-182/v193-smoke, Playwright, server
+  port 5140, PID 4925, killed by PID, port free; script
+  v193-check.mjs). Article page
+  /news/mabunda-indian-f4-champion-narola-double-win-navi-mumbai-2026
+  at 1440 carries all 12 corrected lines and none of the 11
+  wrong figures, keeps all 6 verified lines, dated 7 Dec 2026;
+  /news list shows the corrected title (found on page 2) and no
+  wrong F4 title; 390 article page carries the corrected title
+  with 211 points and no 208; 0 overflow at 1440/390; 0 JS
+  console errors (external resource loads excluded), 0 page
+  errors, 0 failed same-origin/app requests, 0 non-aborted
+  failures (no Esri/GTM failures at all in this run). Evidence:
+  ~/workspace/v193-verify-shots/ (results.json + 4 screenshots).
+  One harness note: port 5061 is Chromium-blocked
+  (ERR_UNSAFE_PORT, SIP port) — the check ran on 5140 instead.
+- Fresh-copy verification, all green: full-zip extract diff vs
+  work-193 = 0; npm ci exit 0; build exit 0 (dist/index.cjs
+  2.9 MB); full suite 2,614/2,614, 196 files, in the fresh copy
+  (run twice — first run exit 0, second run after a data restore
+  for the exact count); patch-apply onto a fresh work-192 copy
+  diff = 0 (SQLite -shm/-wal journal files excluded, as they
+  are never shipped).
+- Data: data.db / live_news_archive.json restored from the base
+  before the suite (md5s 87ce7b9d638227016eca52e2eb93a0a1 /
+  34f5fc2dff8c2c5d8e5f3b0c28b5c99b); restored again before
+  zipping.
+
+## §193.4 Follow-ups and held
+
+- The LIVE panel copy of id 155 still carries the wrong
+  version (208 / Chheda won). It is corrected only in the
+  shipped seed (content.json). A deploy wipes the panel DB
+  and re-seeds from content.json, which carries the correction
+  — so the fix goes live with the next deploy of 193. Do NOT
+  re-push id 155 to the panel (no token, no deploy authorised
+  here).
+- No corrections-log entry was written for this fix: logging
+  is a live-DB write (INSERT into `corrections`, then resolve
+  via the admin endpoint, plus an `audit_log` row), and on the
+  Render free tier a pre-deploy entry would not survive a
+  deploy wipe unless re-entered. The `corrections` table
+  exists and is empty; `articles.correction_state` can be set
+  to `corrected` alongside the text fix at deploy time. If
+  Aman wants the public log entry, it is a follow-up after
+  deploy, not part of this patch.
+- Holds carried: totals pinned at 1,507; no hero-rule change;
+  no redesign, nav, outbound-link, logo or privacy-date
+  change; nothing from the 18 research items; id 143 publish
+  question stays open; the F4 dispute in PATCH_NOTES §190/§191
+  is now settled by this correction.
+
+# PATCH_NOTES — v1.4.192 (on v1.4.182)
+
+Base: the v1.4.191 tree (delivered + verified 8 Dec 2026: suite
+2,585/2,585, 194 files, build green). One rule change only,
+exactly as Aman chose 8 Dec ~18:08 SGT: "Rule: always an ongoing
+major". Standing rule from now on: the homepage hero ALWAYS
+features an ongoing major event, by an automatic date-driven rule.
+No UI change beyond the hero's selected lead (look unchanged),
+no data change: data.db stays byte-identical (md5
+87ce7b9d638227016eca52e2eb93a0a1) and live_news_archive.json
+identical (34f5fc2dff8c2c5d8e5f3b0c28b5c99b). Totals pinned at
+1,507 (41 / 864 / 602); no cascade, no editions-table change.
+
+## §192.0 What changed (summary)
+
+1. **The rule (shared/hero-lead.ts, one implementation, two
+   consumers).** The client heroLead (home-f1.tsx) and the server
+   first-paint seed (window.__MI_HERO__, server/seo.ts) both call
+   the same pickers, so the seed and the client can never disagree
+   about which event leads. Priority, after the two expired Test
+   windows (kept exactly as-is — they simply never fire now):
+   (1) ONGOING MAJOR — tier-ranked pick among eligible rows with
+   start_date <= today <= end_date, new kind "ongoing-major",
+   reusing the existing "major" render layout, actions ("View the
+   event" / "Full calendar") and dek — ONLY the kicker pill and
+   the scorecard head change from "Next Major" to "Ongoing".
+   Never "Live". No invented score, result or live claim.
+   (2) NEXT UPCOMING MAJOR — current "major" behaviour in
+   ordering (earliest start_date among end_date >= today, then
+   event_name) BUT restricted to eligible rows. Kind "major",
+   pill "Next Major", unchanged. (3) NEWEST DESK STORY —
+   unchanged fallback.
+2. **Eligibility (steps 1 and 2):** verification_status
+   CONFIRMED or CROSS-VERIFIED (defensive; the directory
+   already serves verified rows), start_date AND end_date
+   non-null, date_precision === 'EXACT'. The precision filter
+   is what excludes the Khelo India Para Games twin row
+   (khelo-india-para-games-2026, date_precision TBA,
+   placeholder 1 Dec 2026–31 Jan 2027) — it is NEVER named as
+   a special case in code. It also excludes the year-window
+   rows v-386 (FIFA U-17 Women's World Cup 2027) and v-389
+   (Archery Asia Cup 2027 Leg 2), both TBA 1 Jan–31 Dec 2027,
+   and Hero Hockey India League 2027 v-338 (APPROXIMATE), and
+   the NULL-dated canonical v-322. Honest scope note: the twin
+   row is a legacy slug row, NOT in listVerified(), so it
+   cannot reach today's seed or directory feed at all — the
+   guard's live effect is excluding v-389, which would
+   otherwise win step 2 on 25 Jan 2027 (earliest start in the
+   verified set); the twin exclusion is defence-in-depth for
+   any future feed that includes slug rows, and the fixture
+   test proves the twin would win step 2 if it were in the
+   feed. The step-2 EXACT guard is therefore load-bearing
+   either way.
+3. **Junior exclusion (step 1 only):** a row is junior-only
+   when its age_category contains junior/youth/sub-junior/
+   cadet/under-/U<number>/kids (case-insensitive) AND does not
+   contain "senior". Runtime string check, not a type-narrowed
+   comparison — the DB carries values outside the
+   DirectoryPageEvent literals ("Adult", "Mixed", "Senior
+   (open)", "Senior, Junior and Sub-Junior", …). Excludes the
+   2nd Junior Roll Ball World Cup v-504 (age Junior); does NOT
+   exclude multi-category rows that include Senior (e.g.
+   shooting nationals "Senior, Junior and Sub-Junior").
+4. **Tier ranking (step 1):** Tier 1 — event_type === 'League';
+   Tier 2 — competition_level === 'International' AND
+   event_type in ('World Cup', 'World Championship', 'World
+   Cup Final', 'Multi-sport Games', 'Continental
+   Championship'); Tier 3 — competition_level === 'National'
+   AND event_type in ('National Championship', 'Championship').
+   Within a tier: earliest start_date, then event_name.
+5. **Tonight's and tomorrow's picks + the sweep.** 8 Dec 2026
+   → Indian Women's League 2026-27 (v-257, tier 1, started
+   13 Nov); 9 Dec → IWL v-257 (PVL v-290 is tier 1 too but
+   started later, 30 Nov). Sweep Dec 2026–Mar 2027, run
+   against the shipped data.db and reproduced as a fixture in
+   tests/unit/v1-4-192.test.ts: 1 Dec → IWL v-257; 24 Jan 2027
+   → 61st National Cross-Country Championships 2027 v-533
+   (tier 3; the ICC U19 Women's T20 World Cup v-344 is
+   junior-excluded from step 1); 25 Jan–18 Feb → NO ongoing
+   major (falls to step 2/3); 19 Feb → 6th Senior Federation
+   Cup 2027 v-530 (tier 3); 23 Feb → 20th National Circle
+   Style Kabaddi Championship 2027 v-531 (tier 3); 25 Feb–
+   28 Mar → none; 29 Mar → ITTF World Cup 2027 v-350 (tier
+   2). The sweep was run on BOTH the 566-row verified set and
+   the full 634-row table with identical transitions, and the
+   directory endpoint serves listVerified() only — so the seed
+   and the client agree by construction and the 68 legacy slug
+   rows change no pick.
+6. **Server seed.** seo.ts applies the identical rule
+   (ongoing-major first, else next-major EXACT-only) and the
+   seed JSON now carries the rule fields (event_type,
+   competition_level, age_category, date_precision,
+   verification_status) alongside the display fields, so
+   heroLead([seed]) classifies the seed exactly as the server
+   did — without them the seed would fail the eligibility
+   filter and the hero would flip on first paint. The shell
+   body "under way today" count is untouched (out of scope).
+   The seo.ts comment describing the rule is updated.
+7. **Gukesh resolution** — see §192.4 (directory-only,
+   option b): the World Chess Championship is NOT a directory
+   event; no row added, no story-to-event mapping invented.
+
+## §192.1 What changed (files)
+
+- `shared/hero-lead.ts` (new) — the rule: isHeroEligible,
+  isJuniorOnlyAge, heroTier, pickOngoingMajor, pickNextMajor.
+  Pure, dependency-free; the full rule definition, tier table
+  and sweep live in its header comment.
+- `client/src/components/home-f1.tsx` — heroLead: Test
+  windows unchanged, then pickOngoingMajor → kind
+  "ongoing-major", else pickNextMajor → kind "major", else the
+  newest Desk story. F1Hero: the ongoing-major lead shares
+  the "major" render branch; only the kicker pill and the
+  scorecard head read "Ongoing" instead of "Next Major"
+  (`const label = lead.kind === "ongoing-major" ? "Ongoing" :
+  "Next Major"`). No layout or styling change; the hero
+  comment block updated to the new priority.
+- `server/seo.ts` — the "/" seed uses pickOngoingMajor ??
+  pickNextMajor; the seed object gains the five rule fields;
+  the rule comment updated. The "under way today" count
+  untouched.
+- `client/src/pages/home.tsx` — comment only: the seed
+  description now says "ongoing major first, else next
+  major". No behaviour change.
+- `tests/unit/v1-4-192.test.ts` (new, 22 tests) — see §192.2.
+- `tests/unit/v1-4-151.test.ts` — the majorEvent helper now
+  supplies the eligibility fields heroLead reads since 192
+  (verification_status CONFIRMED, date_precision EXACT,
+  event_type Championship, competition_level National,
+  age_category Senior) with an updated comment; every
+  expectation is unchanged at the same strength.
+- `tests/unit/v1-4-191.test.ts` — the cumulative test's
+  startsWith on the 191 header becomes contains (192
+  prepends its own header); no other change.
+- `PATCH_NOTES.md` — this §192 prepended; all earlier
+  history kept.
+
+## §192.2 Tests
+
+- New (22 tests, tests/unit/v1-4-192.test.ts): the sweep
+  transitions on a fixture carrying the shipped-DB field
+  values (IWL 8/9 Dec and 23 Jan; v-533 24 Jan; fall-through
+  25 Jan → major v-344 and 25 Feb → major v-346; v-530
+  19 Feb; v-531 23 Feb; v-350 29 Mar); the twin guard (the
+  twin alone falls to the story on 8 Dec and 25 Jan; without
+  the EXACT guard step 2 on 25 Jan would pick the twin in the
+  full fixture and v-389 among v- rows only; with it, v-344);
+  TBA v-386/v-389, APPROXIMATE v-338 and NULL-dated v-322
+  excluded from both steps; junior-only v-504 excluded in
+  step 1 while a senior-inclusive multi-category row is kept
+  (isJuniorOnlyAge matrix: Junior/U19/U17 true; "Senior,
+  Junior and Sub-Junior" / "Senior (open)" / Senior / null
+  false); step 2 has no junior exclusion and no tier filter
+  by design; story fallback with no events; both Test windows
+  unchanged; the render branch (ongoing-major kind, "Ongoing"
+  label, no "Live" rendered text, same actions); the server
+  seed in a temp DB (ongoing tier-1 league seeded over the
+  tier-3 national and the TBA row, seed carries the rule
+  fields, heroLead([seed]) agrees as ongoing-major; with no
+  ongoing major the seed is the next EXACT major, never the
+  TBA row).
+- Recomputed at the same strength, never weakened: the 151
+  majorEvent helper (see §192.1) and the 191 cumulative test
+  (startsWith → contains). No other test file changed.
+- Two failures seen on the way, both in the new 192 file and
+  both test-side, not code-side: the TBA test's unfiltered
+  expectation said v-389, but the fixture (unlike the
+  verified-set sweep) also holds the twin row, whose start
+  (1 Dec 2026) is earlier than v-389's — the test now asserts
+  both (full fixture → twin; v- rows only → v-389), which is
+  the stronger twin-guard proof; the "never Live" render test
+  sliced source text and tripped on the word "Live" inside a
+  code comment — it now asserts the rendered forms only
+  (">Live<" and "Live ·").
+
+## §192.3 Verification
+
+- Full suite: 2,607/2,607, 195 files, 0 failures, exit 0
+  (final confirming run 8 Dec 2026, log /tmp/v192-suite.log;
+  count reconciles: 2,585 at 191 + 22 new v1.4.192 tests =
+  2,607). data.db + live_news_archive.json restored from
+  work-191 before the run and re-verified after at the base
+  md5s (87ce7b9d… / 34f5fc2d…). First full run: 2,569 passed
+  + 38 skipped — the single failed file was v1-4-189-dataset
+  (beforeAll, the known torn-copy flake: the suite had
+  dirtied the work-tree data.db to e4f20595…); after restoring
+  from work-191 it passed 38/38 in isolation, and the two
+  subsequent full runs were green — no test was edited and
+  nothing was weakened.
+- Build: `npm run build` exit 0 in work-192, dist/index.cjs
+  2.9 MB (3,083,133 bytes), 3 pre-existing import.meta/cjs
+  warnings only. `tsc --noEmit` reports pre-existing errors
+  only — seo.ts:465-468 (rosterProfileSummary / sportContext
+  / sameSportRows, identical text in work-191),
+  games-2026-defining-days.tsx:175 (the known Timeout-vs-
+  number error), athlete-compare.ts:42, routes-dynamic.ts:340
+  — none in any file or line this patch touches
+  (shared/hero-lead.ts, home-f1.tsx, home.tsx, seo.ts rule
+  lines, the new test file are all clean); esbuild is the
+  gate and is green, as in 191.
+- Rendered check in a disposable smoke copy
+  (~/workspace/v192-smoke, rsync of work-192 excl.
+  node_modules/dist/.git/.vitest, node_modules symlinked;
+  build green there, dist/index.cjs 3,083,133 bytes; server
+  port 5059, PID 8819, `NODE_ENV=production node
+  dist/index.cjs`, killed by PID afterwards, port free):
+  22/22 checks passed (script v192-check.mjs, evidence
+  ~/workspace/v192-verify-shots/results.json + 4
+  screenshots). Served HTML seed verbatim: v-257 "Indian
+  Women's League 2026-27", Football, Kalyani, Kalyani
+  Stadium, 2026-11-13–2027-01-23, League / National /
+  Senior / EXACT / CONFIRMED. Homepage hero 1440 verbatim
+  (CSS uppercases the display; source text is title case):
+  "ONGOING / FOOTBALL · KALYANI / CURATED BY AI / INDIAN
+  WOMEN'S LEAGUE 2026-27 / Football · 13 Nov 2026 — 23 Jan
+  2027 · Kalyani Stadium, Kalyani. / VIEW THE EVENT / FULL
+  CALENDAR / ONGOING Football / DATES 13 Nov 2026 — 23 Jan
+  2027 / VENUE Kalyani Stadium / Kalyani, West Bengal." —
+  h1 identical at first appearance and after the directory
+  query resolves (no flip); link /events/v-257; no "Live"
+  anywhere in the hero. Rewired date 25 Jan 2027 (smoke
+  date rewired by intercepting /api/events/directory's
+  `today` field only, the 191 approach): hero falls to the
+  next major, verbatim "NEXT MAJOR / CRICKET · MULTIPLE /
+  ICC U19 WOMEN'S T20 WORLD CUP 2027 / Cricket · 21 Jan –
+  6 Feb 2027 · Bir Shrestha Shahid Flight Lieutenant Matiur
+  Rahman Cricket Stadium, Chattogram; …", link /events/v-344
+  — at 1440 and 390. 0 JS console errors, 0 page errors, 0
+  horizontal overflow at 1440/390 (external resource loads
+  excluded: 34 non-localhost failed requests, Esri tiles +
+  analytics via the VM proxy, ERR_TUNNEL_CONNECTION_FAILED
+  — pre-existing). Two honest notes: (a) the story-to-major
+  switch on query resolve could not be observed as a switch,
+  because the seed already shows the same event — first
+  paint and post-query are both IWL, which is the no-flip
+  property, not a missed check; the unit test
+  heroLead([seed]) == ongoing-major v-257 pins the same
+  agreement in code. (b) On the rewired page the first
+  observed hero state was already v-344 (the directory query
+  resolves before/with the hero's first paint in that run),
+  so no story flash was observed there either — the rewire
+  artefact (seed computed for 8 Dec) never surfaced
+  visibly. The smoke copy's own data.db mutated under its
+  telemetry (md5 3e6834eb… after the run) — the work-tree
+  data files stayed at the base md5s throughout. The check
+  script itself failed 12 checks on its first run, all
+  script-side: the hero CSS uppercases kicker/h1/actions, so
+  innerText returns caps while the script compared title
+  case, and the rewired scorecard-head check used a
+  case-sensitive regex — fixed in the script (case-insensitive
+  comparisons; the head check counts the two "Next Major"
+  occurrences, kicker + head), product unchanged, final run
+  22/22.
+
+## §192.4 Gukesh resolution, follow-ups and held
+
+- **Gukesh resolution — directory-only (option b).** The World
+  Chess Championship (Gukesh–Sindarov, Game 12 tonight 10pm,
+  6–5) is NOT a directory event — verified against the shipped
+  data.db: 0 rows for Gukesh/Sindarov, and the only "World"
+  chess rows are the national championships (v-288/v-289).
+  So: NO event row added, NO story-to-event mapping invented
+  (it would falsely match the National Chess Championships
+  v-288/v-289), NO claim that the hero shows Gukesh. Hero
+  tonight (8 Dec) under the rule is the Indian Women's League
+  2026-27 (v-257, tier 1, started 13 Nov). Gukesh is covered
+  by the news lead / Desk stories, not the hero.
+- **Follow-up (Aman's call):** a sourced marquee-fixtures
+  mechanism for events the directory does not carry — the
+  World Chess Championship now, and the BWF World Tour Finals
+  once v-567 lands — so a major like that CAN lead the hero
+  without inventing a directory row or a false mapping.
+- **Follow-up:** the year-window rows v-386 (FIFA U-17
+  Women's World Cup 2027) and v-389 (Archery Asia Cup 2027
+  Leg 2) are still TBA-dated (1 Jan–31 Dec 2027 windows);
+  they stay excluded by the EXACT guard until real dates are
+  published.
+- **By design:** step 2 is unfiltered by tier and has no
+  junior exclusion — so on 25 Jan–18 Feb 2027 the hero's
+  next-major lead is the ICC U19 Women's T20 World Cup v-344,
+  and on 25 Feb–28 Mar it is the FIH Hockey Pro League India
+  leg v-346 (an International Tournament, no tier). If Aman
+  wants step 2 tiered or junior-filtered too, that is a
+  separate call.
+- **Held (carried):** totals pinned at 1,507 (41 / 864 / 602);
+  no homepage redesign beyond this rule change (look
+  unchanged); no nav/menu-title changes; no outbound links in
+  news; logo/wordmark/tagline untouched; privacy date stays
+  21 November 2026 (unconfirmed); nothing from the 18 research
+  items (incl. KIPG twin deletion, BWF v-567) — this patch
+  changes the hero rule only. Id 143 publish question and F4
+  id 155 disputed figure stay open. NOT deployed, live site
+  untouched, nothing pushed to the panel, no zips (packaging
+  is a separate worker).
+
+# PATCH_NOTES — v1.4.191 (on v1.4.182)
+
+Base: the v1.4.190 tree (delivered + verified 8 Dec 2026: suite
+2,579/2,579, 193 files, build green). One data correction only,
+exactly as Aman asked 8 Dec ~16:41 SGT: "Put the original dates
+of the news". No UI change, no story removed, no new story, no
+code change. data.db carried byte-identical (md5
+87ce7b9d638227016eca52e2eb93a0a1) and live_news_archive.json
+identical (34f5fc2dff8c2c5d8e5f3b0c28b5c99b). Totals pinned at
+1,507 (41 / 864 / 602); no cascade, no editions-table change.
+
+## §191.0 What changed (summary)
+
+1. **The 43 backfilled stories get their original publication
+   dates.** v1.4.190 dated each story by the panel's
+   published_at, which for ids 143–162 is the 6 Dec RE-publish
+   after the 6 Dec database wipe, not the day the story first
+   went out. Original date = the day the story first went out
+   on the panel (first 201 push). Eleven of the 43 move; the
+   other 32 keep their 190 dates. New distribution: 5 Dec: 4,
+   6 Dec: 16, 7 Dec: 18, 8 Dec: 5 (was 13 / 25 / 5 across
+   6 / 7 / 8 Dec). ARTICLES stays 172; the news desk count
+   stays 153 and no story falls into the archive, because no
+   corrected date falls before 1 Dec.
+2. **Definition caveat — push date, not wire-publish date.**
+   For two groups the push date and the wire-publish date
+   differ: the four 5 Dec stories were panel-pending on 5 Dec
+   and first went live on the wire 6 Dec 09:41 SGT (batch
+   2026-12-06T01:41:07Z), and the seven 6 Dec stories were
+   pushed 6 Dec but published by Aman on 7 Dec (~14:54 SGT).
+   Under a wire-publish-date rule this patch would be a
+   no-op; the push-date rule is the one Aman asked for, and
+   it is the rule applied here. The live API corroborates the
+   split: the four carry published_at 2026-12-06T01:41:07Z
+   (the re-publish batch) and the seven carry
+   2026-12-07T06:38:01Z — confirming the 190 dates were the
+   wire-publish timestamps.
+3. **Correction to the 190 brief's "known context".** Ids
+   143–162 were NOT re-published on 6 Dec. The 6 Dec
+   re-publish after the wipe was ids 130–142 (13 stories: 4
+   re-pushes of stories first pushed 5 Dec, plus 9 new
+   ones). Panel ids were re-used after each wipe, so the four
+   5 Dec stories carry two id sets (original 153–156, then
+   130–133).
+4. **The 11 corrections, with panel id and evidence source.**
+   No corrected date was guessed: each rests on a push record
+   and/or body weekday evidence (5 Dec 2026 is a Saturday,
+   6 Dec a Sunday). Unresolved: none — all 43 resolved.
+
+   | slug | panel id | 190 date → original date | evidence |
+   |---|---|---|---|
+   | calicut-heroes-beat-chennai-blitz-five-set-thriller-pvl-2026 | 153 → 130 | 2026-12-06 → 2026-12-05 | main-chat 5 Dec 15:44 SGT push confirmation + push_86.py (5 Dec mtime) |
+   | rp-singh-elected-hockey-india-president-2026 | 154 → 131 | 2026-12-06 → 2026-12-05 | main-chat 5 Dec push confirmation + push_86.py (5 Dec mtime); body: election announced "on Saturday" |
+   | tanvi-isharani-all-indian-final-guwahati-masters-2026 | 155 → 132 | 2026-12-06 → 2026-12-05 | main-chat 5 Dec push confirmation + push_87.py (5 Dec mtime); body: semi-finals "on Saturday" |
+   | india-beat-poland-8-7-ittf-mixed-team-world-cup-2026 | 156 → 133 | 2026-12-06 → 2026-12-05 | main-chat 5 Dec 20:53 SGT push confirmation + push_87.py (5 Dec mtime); body: match "on Saturday" |
+   | andhra-baroda-smat-final-jitesh-fifty-2026 | 143 | 2026-12-07 → 2026-12-06 | push-90 results 6 Dec 09:36 UTC (201); body: semis "on Friday", final "on Sunday" |
+   | india-beat-sweden-8-7-finish-13th-mixed-team-world-cup-2026 | 144 | 2026-12-07 → 2026-12-06 | push-90 results 6 Dec 09:36 UTC (201); body: match "on Saturday" |
+   | gulveer-singh-vithya-ramraj-toisa-2026-athletics-honours | 145 | 2026-12-07 → 2026-12-06 | push-90 results 6 Dec 09:36 UTC (201); body: TOISA ceremony "on Sunday" |
+   | isharani-baruah-beats-tanvi-sharma-guwahati-masters-2026 | 146 | 2026-12-07 → 2026-12-06 | push-91 results 6 Dec 13:35 UTC (201); body: final "on Sunday" |
+   | india-u19-women-complete-5-0-sweep-england-2026 | 147 | 2026-12-07 → 2026-12-06 | push-91 results 6 Dec 13:35 UTC (201); body: sweep completed "on Sunday" |
+   | india-women-hockey-toisa-team-of-the-year-2026 | 148 | 2026-12-07 → 2026-12-06 | push-91 results 6 Dec 13:35 UTC (201); body: TOISA award "on Sunday" |
+   | shlok-ghorpade-wins-mrf-k1000-rally-gubbi-2026 | 149 | 2026-12-07 → 2026-12-06 | push-91 results 6 Dec 13:35 UTC (201); body: rally won "on Sunday" |
+
+   The other 32 keep their 190 dates: the five 8 Dec stories
+   (ids 168–172, first-publication timestamps, already
+   correct), 18 of the 7 Dec stories (ids 150–162 + 163–167)
+   and 9 of the 6 Dec stories (ids 134–142).
+5. **Field shape.** The correction is `date`-only. No
+   `published_at` is added anywhere: content.json ARTICLES
+   carry `date` only (0 of 172 entries has a published_at
+   key), and no time of day is fabricated where only the day
+   is known. The recap modal reads `date`, so after the
+   correction it lists the genuine 7 Dec stories for a
+   7 Dec yesterday — verified in the rendered check (§191.3).
+
+## §191.1 What changed (files)
+
+- `client/src/data/content.json` — exactly 11 `date` lines
+  changed, nothing else (verified by diff against work-190).
+  No story added, removed, or reworded; no img key touched.
+- `tests/unit/v1-4-191.test.ts` (new, 6 tests) — the 11
+  corrections with their evidence, the 32 unchanged dates,
+  the 4 / 16 / 18 / 5 window, the no-published_at rule, the
+  no-date-before-1-Dec guard, and the PATCH_NOTES
+  cumulative test.
+- `tests/unit/v1-4-190.test.ts` — BACKFILLED map: the 11
+  entries move to their original dates; the window test is
+  now 5–8 Dec (5 / 18 / 16 / 4); the cumulative test's
+  startsWith on the 190 header becomes contains (191
+  prepends its own header); header comment updated.
+- `tests/unit/v1-4-127.test.ts` — EXPECTED_DATES map: the
+  11 entries move; header, map, length and "7 Dec is
+  present" comments carry the corrected distribution and id
+  sets; the top-10 test name says 5–8 Dec (its first 10 are
+  unchanged — the 5× 8 Dec + first 5× 7 Dec stories).
+- `tests/unit/v1-4-18.test.ts`, `v1-4-48`, `v1-4-52`,
+  `v1-4-57`, `v1-4-59`, `v1-4-61`, `v1-4-70`, `v1-4-71` —
+  Desk page-1 on every historical window is now the 5×
+  8 Dec stories + the first 7× 7 Dec stories in seed order,
+  with the Sweden and SMAT-semi stories (now 6 Dec) off the
+  page and the Gukesh Game 10 draw and the Baroda final on
+  it. Image assignments recomputed from assignListImages
+  (not guessed): crowd 7 → 6, chess-olympiad-2026 1 → 2,
+  hockey stays 2, lakshya-sen 1, cricket 1; distinct count
+  stays 5 of 12; repeats are now chess + crowd + hockey.
+- `tests/unit/v1-4-25.test.ts` — the fallback newest-10:
+  the SMAT semi (now 6 Dec) leaves it and the
+  esha-simranpreet story (7 Dec) joins as the 10th;
+  first date stays 2026-12-08, tenth stays 2026-12-07.
+- `tests/unit/v1-4-49.test.ts` — the 11 date comments on
+  the corrected single-paragraph drafts.
+- `tests/unit/v1-4-169.test.ts` — three distribution
+  comments (the counts themselves are unchanged: RAW 172).
+- `tests/unit/news-window.test.ts` — the two distribution
+  comments; the 153 / 11 / 10 split is unchanged.
+- `tests/unit/v1-4-48.test.ts` (line 160) — the SMAT-semi
+  keyword-class comment now says 6 Dec.
+- `PATCH_NOTES.md` — this §191 prepended; all earlier
+  history kept.
+
+## §191.2 Tests
+
+- New (6 tests, tests/unit/v1-4-191.test.ts): the 11
+  corrections land with their original dates (each with its
+  evidence string); the other 32 keep their 190 dates;
+  the window is 4 / 16 / 18 / 5 across 5 / 6 / 7 / 8 Dec;
+  no published_at anywhere in the 172 entries; no corrected
+  date before 1 Dec; PATCH_NOTES starts with the 191 header
+  and holds the 190/189/188 headers and all §191 sections.
+- Recomputed (13 failures across 12 files on the first
+  post-correction full run, all tests pinning the moved
+  dates/counts — fixed by recomputation from the corrected
+  data at the same strength, never weakened):
+  v1-4-190 (BACKFILLED map + window counts), v1-4-127 (full
+  172-article date map), v1-4-25 (fallback newest-10),
+  v1-4-18 / 48 / 52 / 57 / 59 / 61 / 70 / 71 (Desk page-1
+  list + image assignments + counts), and v1-4-189-dataset
+  #17 (see §191.3a — a dirty-DB artefact, not a date
+  consequence). The page-1 image assignments were
+  recomputed by running the production articleImage +
+  assignListImages against the corrected data, and the
+  received slug lists from the failing runs were used as a
+  cross-check (both agree: Gukesh Game 10 on
+  chess-olympiad-2026, Baroda final on cricket).
+- Comment-only updates (no assertion changed): v1-4-49
+  (11 date comments), v1-4-169 (3 distribution comments),
+  news-window.test.ts (2 distribution comments),
+  v1-4-48 line 160, the 190 header comment, the 127
+  comments, and the page-1 lead comments in the eight
+  files.
+
+## §191.3 Verification
+
+- Full suite: 2,585/2,585, 194 files, 0 failures, exit 0
+  (final run 8 Dec 2026, after the header fix in §191.3a;
+  data.db + live_news_archive.json restored from work-190
+  before the run, md5s 87ce7b9d… / 34f5fc2d… — count
+  reconciles: 2,579 at 190 + 6 new v1.4.191 tests = 2,585).
+- Build: `npm run build` exit 0 in work-191, dist/index.cjs
+  2.9 MB, 3 pre-existing import.meta/cjs warnings only.
+  `tsc --noEmit` not re-run for 191 (no production code
+  changed; content.json + tests + notes only).
+- Rendered check in a disposable smoke copy
+  (~/workspace/v191-smoke, rsync of work-191 excl.
+  node_modules/dist/.git, node_modules symlinked; data.db +
+  live_news_archive.json at the base md5s; server port 5057,
+  PID 14398, `NODE_ENV=production node dist/index.cjs`,
+  killed by PID afterwards, port free; work-191 data files
+  re-verified byte-identical after the check): 20/20 checks
+  passed (script v191-check.mjs, evidence
+  ~/workspace/v191-verify-shots/results.json + 8
+  screenshots). Article pages show the corrected dates
+  verbatim — "Table Tennis · ITTF Mixed Team World Cup ·
+  5 Dec 2026" and "5 Dec 2026 · 1 min read" (Poland, moved
+  off 6 Dec); "Momentum India Desk · 5 Dec 2026" and
+  "5 Dec 2026 · 2 min read" (Calicut, moved off 6 Dec);
+  "Table Tennis · ITTF Mixed Team World Cup · 6 Dec 2026"
+  and "6 Dec 2026 · 2 min read" (Sweden, moved off 7 Dec);
+  "Cricket · 6 Dec 2026" and "6 Dec 2026 · 1 min read"
+  (SMAT semi, moved off 7 Dec) — plus the unchanged
+  controls (Gukesh Game 11, 8 Dec 2026; hockey-bid story,
+  7 Dec 2026). /news pill verbatim: "Last updated
+  8 Dec 2026 · 59 stories in the last 7 days". Recap modal
+  verbatim at 1440 and 390: "YESTERDAY'S HIGHLIGHTS ·
+  7 DEC / 18 stories from the Desk / India complete a
+  30-gold clean sweep at the Commonwealth Wrestling
+  Championships / Aman Sehrawat and Sujeet Kalkal led the
+  freestyle charge in Polokwane as India won every senior
+  title on offer — 20 on Sunday to add to Saturday's 10
+  Greco-Roman golds. / … / India to bid for four Hockey
+  World Cups — the 2027 juniors and the 2030 seniors /
+  ALL THE LATEST NEWS →" — all 18 genuine 7 Dec stories
+  present, none of the 7 moved-off stories present. 0
+  horizontal overflow at 1440/390, 0 page errors, 0 JS
+  console errors (external resource loads excluded: 23
+  Esri tile + GTM failures, ERR_TUNNEL_CONNECTION_FAILED
+  via the VM proxy — pre-existing, same as 189/190). Two
+  artefacts diagnosed, not defects: the first run's
+  localhost /api failures were navigation aborts from rapid
+  page.goto (re-probe: one clean homepage load, in-page
+  /api/desk-wire 200 with 1 row and /api/events/directory
+  200, zero localhost failures); the first run's /news
+  networkidle timeout was Esri retries + vitals beacons
+  never letting the network settle (server itself answers
+  in ms; the check now uses domcontentloaded + targeted
+  waits). The desk-wire's 1 row is the smoke DB's old wire
+  row — so the modal's 18 stories are the static backfill,
+  as in 190's run (b); the merge path was exercised (wire
+  fetched 200, 0 yday matches, static filled in).
+- Fresh-copy verification (on the final zips): full zip extracted
+  to ~/workspace/m191-fresh, diff vs work-191 = 0; `npm ci`
+  exit 0; `npm run build` exit 0 (dist/index.cjs 2.9 MB, same
+  3 warnings); full suite green 2,585/2,585 (194 files) in
+  the fresh copy. Patch-apply test: patch zip applied onto a
+  fresh copy of work-190 (~/workspace/m191-patchapply), diff
+  vs work-191 = 0 (no deletions in this patch). Both zips
+  re-verified by md5/size/file-count/testzip after the final
+  §191.3 fill (the zips were re-cut after it; the fresh-copy
+  suite above ran on the re-cut full zip). One interruption
+  on the way: the first fresh-copy suite run was cut off by
+  a runtime restart with no confirmed result and a
+  partially-dirtied fresh-copy data.db (md5 3d017d8c…); the
+  data files were restored from work-191 and the suite was
+  re-run to the green result above — the work-191 tree and
+  both zips were unaffected.
+
+## §191.3a Verification notes (failures seen on the way)
+
+- The first post-correction full run showed 12 failed /
+  2,567 passed (2,579 total), 11 failed files; the second
+  showed 13 failed / 2,566 passed, 12 failed files. The
+  extra failure in the second run was v1-4-189-dataset #17
+  (`SELECT COUNT(*) FROM articles` expected 7, got 11).
+  It also failed in isolation — so it is NOT the
+  run-order flake §190.3a describes. Cause found: the
+  suite mutates the work-tree data.db (after the two full
+  runs its md5 was 87665585dceba6c4fce5f33775cff602, 11
+  articles rows, not the base 87ce7b9d… with 7), and #17
+  copies the shipped DB — so it counted the dirt. After
+  restoring data.db from work-190, #17 passed in isolation
+  immediately. Lesson, restated: restore data.db AND
+  live_news_archive.json from the base before EVERY full-suite
+  run and again before zipping; a suite run against the
+  work-tree DB leaves it dirty even though the dataset test
+  claims the work tree's DB is never touched.
+- The 190 recap test (Part B) and the 127 top-10 test
+  passed untouched by the correction: the recap reads the
+  live wire first and the top 10 are the unchanged 5× 8 Dec
+  + first 5× 7 Dec stories.
+- The third full run (2,584 passed + 1 failed) failed only
+  on the new v1.4.191 cumulative test: the prepended §191
+  header was written as "# PATCH NOTES — v1.4.191" (space)
+  while the file's convention since v1.4.164 is
+  "# PATCH_NOTES — …" (underscore) — a typo in the prepend,
+  not a data problem. Fixed to the underscore form; the
+  final run is green. (The older space-form headers at
+  v1.4.163 and below are untouched history.)
+
+## §191.4 Held
+
+- Totals pinned at 1,507 (41 / 864 / 602 = 1,507); no
+  cascade, no editions-table change, no /medals 1,506 hero
+  change.
+- No homepage redesign; no nav or menu-title change; no
+  outbound links in news; logo, wordmark, tagline
+  untouched; privacy date stays 21 November 2026
+  (unconfirmed).
+- Nothing from the 18 research items (totals cascade, Model
+  A/B, tiers, outbound-links ruling, two-person approval,
+  etc.) — those await Aman's decisions.
+- Id 143: published live despite the standing "do not publish
+  143" instruction — date-corrected here like the others,
+  NOT removed. Aman's call if it should come out of the
+  bundle stands as recorded in §190.4.
+- F4 figure (id 155, 208 vs 211 points; Chheda vs Narola):
+  needs Aman's source call; the story is date-corrected
+  here, its figure untouched.
+- Six lost run-85 stories: need Aman's re-push call (open
+  since 6 Dec); not backfilled because they are not
+  published anywhere.
+- Deploy gate: the panel is clear (168–172 published 8 Dec),
+  so no panel publish blocks a deploy; a deploy wipes the DB
+  and re-seeds from content.json, which now carries the
+  corrected dates.
+
+# PATCH_NOTES — v1.4.190 (on v1.4.182)
+
+Base: the v1.4.189 tree (delivered + verified 8 Dec 2026: suite
+2,563/2,563, 192 files, build green). Two parts, exactly as Aman
+asked 8 Dec ~14:52 SGT: "Incorporate all the news articles from
+last 1 week and fix the recap". No other scope. data.db carried
+byte-identical (md5 87ce7b9d638227016eca52e2eb93a0a1) and
+live_news_archive.json identical
+(34f5fc2dff8c2c5d8e5f3b0c28b5c99b). Totals pinned at 1,507
+(41 / 864 / 602); no cascade, no editions-table change.
+
+## §190.0 What changed (summary)
+
+1. **Part A — the last week's Desk stories are in the shipped
+   bundle.** content.json ARTICLES grows 129 → 172: 43 published
+   Desk stories added at the front, newest first — 5 dated
+   2026-12-08 (panel ids 168–172), 25 dated 2026-12-07 (ids
+   143–167), 13 dated 2026-12-06 (ids 130–142). No existing
+   entry touched. Every story carries its full verified body
+   (single para, 663–2,706 chars), dek, title, slug, g and
+   IST date, taken from the live /api/articles/:slug endpoint
+   (a 200 there is proof of publication — the route 404s for
+   pending drafts) and the live desk wire for dek/title/image.
+   Nothing invented, nothing padded. Eight stories are
+   imageless by design (no verified image on the wire) and
+   ship with the img key omitted, never a placeholder:
+   gulveer-lovlina-toisa-2026-sportsperson-of-the-year,
+   india-15-medals-asian-rowing-championships-pune-2026,
+   india-30-gold-clean-sweep-commonwealth-wrestling-2026,
+   india-eight-medals-asian-rowing-finals-day-1-pune-2026,
+   india-sweep-10-greco-roman-golds-commonwealth-wrestling-2026,
+   jeevan-nedunchezhiyan-wins-soma-bay-challenger-doubles-title-2026,
+   sachdeva-beats-vijender-singh-ioa-vice-president-2026,
+   vizag-dolphins-double-crown-indian-golf-premier-league-2026.
+2. **Ids 168–172 ARE included — the brief's exclusion is stale.**
+   The brief excluded them as "not yet published", but two
+   independent checks prove otherwise: the live desk wire
+   serves all five with published_at 2026-12-08T02:47:21Z and
+   /api/articles/:slug returns 200 with full bodies for all
+   five, and the main-chat record at ~12:05 SGT 8 Dec says
+   "all five stories (168–172) are published, so the panel is
+   clear for a deploy". They were pushed ~09:00 SGT as pending
+   and published later that morning (10:47 SGT). Aman's
+   instruction was "all the news articles from last 1 week",
+   so all five are in. The 190 brief's exclusion rested on the
+   push-time status, which was true then and false by noon.
+3. **Part B — the recap reads the live Desk wire.**
+   client/src/components/stories-row.tsx: the YDAY
+   ("Yesterday's highlights") modal now fetches /api/desk-wire
+   (useQuery, own cache key, fetch starts only when the modal
+   opens, 15-min staleTime) and lists yesterday's Desk stories
+   from it, newest first, via the new pure helpers in
+   client/src/lib/yday-stories.ts (wireYdayStories:
+   published_at converts to the IST date == yday, never a UTC
+   slice; mergeYdayStories: wire first, then static entries
+   not already present, deduped by slug). The static ARTICLES
+   list stays as fallback, so the modal still works when the
+   wire is unreachable or the server is serving a cold DB.
+   The empty state ("No Desk stories yesterday — the Desk
+   covers it when it happens.") shows ONLY when both sources
+   genuinely have nothing dated yesterday, and only once the
+   wire has settled — while loading, the static list still
+   shows (no flash to empty). Modal UI, count line
+   ("N stories from the Desk"), "All the latest news →" link,
+   IST yesterday computation and all other bubbles untouched.
+   No redesign, no new copy, no other homepage change.
+4. **Deploy-wipe dependency (by design).** After a deploy the
+   DB re-seeds from content.json, so Part A is what the wire
+   serves then. The recap fix survives a wipe because the
+   backfill is in the seed data, not only in the live DB.
+5. **Flags recorded, not decided (see §190.4).** Id 143 (the
+   SMAT semi-final set, andhra-baroda-smat-final-jitesh-fifty-2026)
+   is published live despite the standing "do not publish 143"
+   instruction — it was pushed as pending with instructions to
+   publish 144–162 only, but it is on the wire with the same
+   7 Dec 06:38 batch timestamp; it is included here because the
+   brief lists 143–167 as published and the bundle now reflects
+   live reality. The F4 story (id 155,
+   mabunda-indian-f4-champion-narola-double-win-navi-mumbai-2026)
+   says Mabunda clinched with 208 points and Chheda won the
+   finale; a conflicting account (211 points; Narola won all
+   three races after a Chheda penalty) was flagged in run 98 —
+   backfilled verbatim from the live row, NOT silently
+   corrected. The six lost run-85 published stories (Gukesh
+   Game 9, Suruchi bronze, Guwahati QFs, ISL Friday, PVL
+   Kochi, BCCI squads) are NOT backfilled: they were published
+   ~5 Dec, then wiped from the panel DB; their pages 404 and
+   they are on no wire. Held unapproved drafts (Trident Open,
+   PVL catch-up, 12-medal boxing wrap, run-98 Pant draft) are
+   NOT included — unpublished.
+
+## §190.1 What changed (files)
+
+- `client/src/data/content.json` — ARTICLES 129 → 172: 43
+  entries inserted at the front (5 × 2026-12-08, 25 ×
+  2026-12-07, 13 × 2026-12-06), newest first, same field
+  shape ({slug, g, date, title, body, paras, dek} + img
+  where the wire carries one). No existing entry touched;
+  the diff is a pure 509-line insertion.
+- `client/src/lib/yday-stories.ts` (new) — pure helpers
+  wireYdayStories / mergeYdayStories (+ YdayStory type).
+- `client/src/components/stories-row.tsx` — YDAY modal
+  fetches /api/desk-wire and merges; empty state gated on
+  wireSettled; loading shows the static list.
+- `tests/unit/v1-4-190.test.ts` (new in Part B; extended
+  here) — 12 Part B tests + 3 Part A backfill tests + 1
+  PATCH_NOTES cumulative test = 16 tests.
+- `tests/unit/v1-4-127.test.ts` — EXPECTED_DATES map
+  extended with the 43 new slug→date pairs (172 entries,
+  exact match to content.json); the "full 129-article date
+  map" test is now the 172-article map; the
+  not.toContain("2026-12-07") guard is dropped because 7 Dec
+  is now a real Desk date (25 stories) — the 2026-12-09 guard
+  stays; the date-sorted top 10 is now the 6–8 Dec stories
+  (2nd Test preview 60th, the two previews 64th/65th).
+- `tests/unit/v1-4-29.test.ts`, `v1-4-34`, `v1-4-40`,
+  `v1-4-48`, `v1-4-52`, `v1-4-57`, `v1-4-59`, `v1-4-61`,
+  `v1-4-70`, `v1-4-71`, `v1-4-103`, `v1-4-107`, `v1-4-108`,
+  `v1-4-109`, `v1-4-110`, `v1-4-114`, `v1-4-120` — the
+  CONTENT.ARTICLES length pin moves 129 → 172 and the
+  ARTICLES pin 131 → 174, each with the v1.4.190 reason in
+  its comment, same strength (the count change IS the
+  authorised Part A change).
+- `tests/unit/news-window.test.ts` — the 15 Nov 2026 split
+  moves 110 Desk / 11 archive / 10 dropped → 153 / 11 / 10
+  (the 43 new stories are all future-dated to 15 Nov, and
+  future-dated stories are always "desk").
+- `tests/unit/v1-4-189.test.ts` — the startsWith assertion
+  on the 189 header becomes contains (190 prepends its own
+  header; the 189 header stays in history).
+- `tests/unit/v1-4-18.test.ts`, `v1-4-25`, `v1-4-42`,
+  `v1-4-49`, `v1-4-72`, `v1-4-124-batch3-seo`, `v1-4-169`,
+  `v1-4-174` — expectations recomputed from the implementation
+  against the backfilled data (test-fix pass, §190.2): v1-4-18
+  16 Nov Desk page-1 is now the 5× 8 Dec + first 7× 7 Dec
+  stories, distinct images 6 → 5, Lakshya list [] →
+  ["/img/lakshya-sen.webp"] (the new WTF-draw story takes his
+  own photo as a first use — a real de-dup consequence, not a
+  bug); v1-4-25 fallback newest-10 is now the 5× 8 Dec + first
+  5× 7 Dec stories, first date 2026-12-02 → 2026-12-08, tenth
+  2026-12-01 → 2026-12-07; v1-4-42 page-1 distinct 6 → 5;
+  v1-4-49 duplication class 79 → 122 (all 43 new stories are
+  single-paragraph drafts with a dek); v1-4-72 and
+  v1-4-124-batch3-seo sitemap 311 → 354 (batch3 total with
+  roster 3803 → 3846); v1-4-169 RAW 129 → 172, exported
+  131 → 174, originals still 113 at RAW.slice(59), 2 Dec Desk
+  window 18 → 61; v1-4-174 news sitemap entries 131 → 174.
+
+## §190.2 Tests
+
+- Part B (12 tests, tests/unit/v1-4-190.test.ts): merge
+  dedupes by slug with wire first; wire newest-first by
+  published_at; IST-date matching incl. the 18:30Z day
+  boundary (06:38Z = 7 Dec IST, 20:00Z = 8 Dec IST) and a
+  UTC-slice trap test; null/unparseable published_at never
+  matches; wire-null/empty falls back to static; component
+  fetches the wire and keeps the static fallback; empty
+  state gated on wireSettled; modal keeps its count line,
+  news link, IST computation and all six bubbles.
+- Part A (3 tests): content.json ARTICLES is 172 with all
+  43 backfilled slugs at their IST dates and no duplicates;
+  the window is exactly 5 / 25 / 13 across 8 / 7 / 6 Dec
+  with the five 8 Dec stories leading; every backfilled body
+  is a full verified body (>600 chars, paras == [body], dek
+  >50 chars) and the imageless eight are exactly the eight
+  listed in §190.0.
+- PATCH_NOTES (1 test): the file starts with the v1.4.190
+  header and holds the 189/188 headers and all §190
+  sections.
+- Updated pins (same strength, reason documented): the
+  129→172 / 131→174 pins in 17 files, the news-window
+  110→153 split, and the 127 date map (172 entries, exact
+  match) plus top 10.
+
+## §190.3 Verification
+
+- Part B pre-backfill run (builder): full suite 2,575/2,575,
+  193 files, green, on a clean restore; build green (only
+  pre-existing esbuild warnings); tsc --noEmit shows
+  pre-existing errors in 4 files not touched here
+  (athlete-compare, games-2026-defining-days, routes-dynamic,
+  seo — byte-identical to 189), none in the new/changed
+  files. Rendered check in a disposable smoke copy (smoke
+  date 8 Dec 2026 IST → yesterday 7 Dec): Scenario A
+  (seeded wire story 7 Dec 06:38:01 UTC + an 8-Dec-IST decoy
+  at 20:00:00 UTC), 22/22 checks passed — modal text verbatim
+  at 1440 and 390: "YESTERDAY'S HIGHLIGHTS · 7 DEC / 1 story
+  from the Desk / Gukesh beats Sindarov in Game 11 /
+  Smoke-seeded Desk story for the v1.4.190 recap check. /
+  ALL THE LATEST NEWS →", decoy correctly absent.
+  Scenario B (clean DB, nothing dated yesterday), 20/20
+  checks passed — modal text verbatim at both widths:
+  "YESTERDAY'S HIGHLIGHTS · 7 DEC / No Desk stories
+  yesterday — the Desk covers it when it happens. / ALL THE
+  LATEST NEWS →". Both scenarios: 0 horizontal overflow at
+  1440/390, 0 JS exceptions, 0 failed same-origin/app
+  requests. /news renders. Games gutters (187 fix) confirmed
+  on the Aichi page: 1240px @1440, 18px gutters @1024/768/390.
+  Evidence: ~/workspace/v190-verify-shots/results.json and
+  screenshots. Caveat: the VM cannot reach Esri map tiles
+  (ERR_TUNNEL_CONNECTION_FAILED via the proxy); those show as
+  failed-resource console messages on the homepage in both
+  scenarios — environmental, pre-existing, unrelated to this
+  patch.
+- Final post-backfill run (coordinator): full suite 2,579/2,579
+  (193 files), build green — see §190.3a below for the full
+  verification record.
+
+## §190.3a Final verification (post-backfill, coordinator)
+
+Final run 8 Dec 2026, on the complete tree (backfill + recap
+fix + all test updates). Full suite: 2,579/2,579, 193 files,
+0 failures. Count reconciles: 2,575 (builder's pre-backfill
+run) + 4 (Part A tests added to v1-4-190.test.ts: 3 backfill
+assertions + 1 cumulative-notes test) = 2,579. The first
+post-backfill run had 31 failures, all tests pinning derived
+data the authorised backfill intentionally moved (positions
++43, sitemap 311 → 354, Desk page-1 lists, duplication class
+79 → 122); 30 were fixed by recomputing expectations from
+the implementation, the last (v1-4-29 Calicut) by narrowing
+the guard to the unapproved FC catch-up itself — see §190.2.
+No production code, content.json or PATCH_NOTES.md was
+touched by the test fixes. data.db and live_news_archive.json
+were restored from work-189 before each suite run and again
+before zipping; md5s verified
+87ce7b9d638227016eca52e2eb93a0a1 /
+34f5fc2dff8c2c5d8e5f3b0c28b5c99b at the end. One flake on the
+way: the first post-notes run showed 2,578 passed + 1 failed
+— v1-4-189-dataset #17, `SELECT COUNT(*) FROM articles`
+expected 7, got 11 — because that test counts live DB rows
+while other test files insert desk articles into the same DB
+during the run, so the count depends on run ordering. Same
+tree, restored data, re-run immediately after: clean
+2,579/2,579. Pre-existing test-isolation flake (same pattern
+as 189's run-2 flake), not a 190 defect; 190 changes no DB
+seeding and no article-insertion code.
+
+Build: `npm run build` exit 0 in work-190, dist/index.cjs
+2.9 MB, 3 pre-existing import.meta/cjs warnings only.
+`tsc --noEmit` shows pre-existing errors in 4 untouched
+files only (athlete-compare, games-2026-defining-days,
+routes-dynamic, seo — byte-identical to 189); none in the
+new/changed files.
+
+Rendered checks — two runs, both in disposable smoke copies
+(Playwright/Chromium, 1440/390, light mode):
+(a) Builder's pre-backfill seeded-wire check: with a seeded
+wire story dated yesterday (7 Dec 2026 06:38 UTC) the modal
+lists it verbatim — "YESTERDAY'S HIGHLIGHTS · 7 DEC /
+1 story from the Desk / Gukesh beats Sindarov in Game 11 /
+Smoke-seeded Desk story for the v1.4.190 recap check. /
+ALL THE LATEST NEWS →" — and with nothing dated yesterday
+the honest empty state shows verbatim. 22/22 + 20/20 checks.
+(b) Final-tree check 8 Dec 2026 (smoke copy, port 5055,
+MANAGE_SECRET=smoke-v190-final, real date 8 Dec IST so
+yesterday = 7 Dec): 48/48 pass. /news renders the backfill
+verbatim — 8 Dec "Gukesh strikes back: beats Sindarov in
+Game 11 to cut World Championship gap to 6–5", 7 Dec "India
+to bid for four Hockey World Cups — the 2027 juniors and the
+2030 seniors". Merged modal verbatim (1440 + 390):
+"YESTERDAY'S HIGHLIGHTS · 7 DEC / 25 stories from the Desk /
+India complete a 30-gold clean sweep at the Commonwealth
+Wrestling Championships / Aman Sehrawat and Sujeet Kalkal
+led the freestyle charge in Polokwane as India won every
+senior title on offer — 20 on Sunday to add to Saturday's 10
+Greco-Roman golds. / … / India to bid for four Hockey World
+Cups — the 2027 juniors and the 2030 seniors /
+ALL THE LATEST NEWS →" (25 items, no 8 Dec story, no empty
+state). Fallback, wire route-aborted: same 25 static stories,
+count line "25 stories from the Desk". Honest empty state
+(smoke date rewired to 4 Dec by intercepting
+/api/events/directory's `today` field only; wire untouched —
+0 wire rows dated 3 Dec IST — and static list untouched — 0
+ARTICLES dated 2026-12-03): "YESTERDAY'S HIGHLIGHTS · 3 DEC /
+No Desk stories yesterday — the Desk covers it when it
+happens. / ALL THE LATEST NEWS →". 0 JS exceptions, 0
+horizontal overflow, 0 failed same-origin/app requests; 16
+environmental Esri tile failures @1440 excluded
+(ERR_TUNNEL_CONNECTION_FAILED via the VM proxy, pre-existing).
+Games gutters (187 fix) hold on the Aichi page: content wrap
+1240px @1440, 18px gutters @1024/768/390. Evidence:
+~/workspace/v190-verify-shots/results-final.json and
+results.json (final_tree_v1_4_190 section) + screenshots.
+CAVEAT, stated honestly: the final-tree smoke DB's
+/api/desk-wire returned only 7 old rows (Jun–Oct 2026 + one
+2023 row), zero dated 7 Dec IST — so the 25 merged-modal
+stories in run (b) are all static backfill; the merge path was
+exercised (wire fetched 200, 0 yday matches, static filled in),
+but wire-first ordering with a live 7 Dec wire row was proven
+only by the seeded check (a), not by (b). The merge code
+(yday-stories.ts, stories-row.tsx) is unchanged since (a).
+
+Fresh-copy verification (packaging): full zip extracted to
+~/workspace/m190-fresh-final, diff vs work-190 = 0; `npm ci`
+exit 0; `npm run build` exit 0 (dist/index.cjs 2.9 MB, same 3
+warnings); full suite green 2,579/2,579 (193 files).
+Patch-apply test: patch zip applied onto a fresh copy of
+work-189, diff vs work-190 = 0 (no deletions in this patch).
+Both zips: ~/workspace/patch-186-on-182/momentum-india-v1.4.190-
+patch.zip (changed-files-only vs work-189, 33 files) and
+momentum-india-v1.4.190-full.zip (full tree, 2,035 files);
+each verified by md5/size/file-count/testzip, data files
+inside the zips at the base md5s. (Honesty note: this
+paragraph was added to the notes after the packaging run and
+the zips were re-cut; the re-cut zips were then re-verified by
+extract-diff 0 against work-190, so the fresh-copy suite/build
+numbers above were established on zips identical to the
+delivered ones except for this paragraph's text.)
+
+## §190.4 Held
+
+- Totals pinned at 1,507 (41 / 864 / 602 = 1,507); no
+  cascade, no editions-table change, no /medals 1,506 hero
+  change.
+- No homepage redesign beyond this recap fix; no nav or
+  menu-title change; no outbound links in news; logo,
+  wordmark, tagline untouched; privacy date stays
+  21 November 2026 (unconfirmed).
+- Nothing from the 18 research items (totals cascade, Model
+  A/B, tiers, outbound-links ruling, two-person approval,
+  etc.) — those await Aman's decisions.
+- Id 143: published live despite the standing "do not publish
+  143" instruction; included here because the brief lists
+  143–167 as published. Aman's call if it should come out of
+  the bundle (it would still be live on the wire until
+  unpublished in the panel).
+- F4 figure (id 155, 208 vs 211 points; Chheda vs Narola):
+  needs Aman's source call; backfilled verbatim meanwhile.
+- Six lost run-85 stories: need Aman's re-push call (open
+  since 6 Dec); not backfilled because they are not published
+  anywhere.
+- Deploy gate: the panel is clear (168–172 published 8 Dec),
+  so no panel publish blocks a deploy; a deploy wipes the DB
+  and re-seeds from content.json, which now carries the 43
+  stories — the recap and the news list survive the wipe.
+
+# PATCH_NOTES — v1.4.189 (on v1.4.182)
+
+Base: the v1.4.188 tree (verified complete 7-8 Dec 2026: suite
+2,380/2,380, build green). Five workstreams merged (E design
+system, A server systems, B News/Match Centre/Watch/Leagues/
+Schedule, C Events/Athletes/Medals/Games/Next Major/Ahmedabad,
+D Pathway/Facilities/Women/Para/Fan Zone/FAQ/Guide/Sports/
+States/Vision/Adopt-a-ground/Contact/About/Standards/Sources/
+Privacy) plus coordinator merge fixes (none needed — see
+§189.3). News + Match Centre were held preview-first by Aman
+8 Dec ~01:09 SGT and released by his approval "Lets build
+these 2" ~01:11 SGT; both pages were built against the approved
+previews (preview-189-news.html, preview-189-live.html) and
+side-by-side checked. No content, data, logo, wordmark, tagline
+or menu-title changes; no totals changes (41 / 864 / 602 =
+1,507 stays pinned; Aichi 85 = 21/27/37, Glasgow 39 = 13/17/9,
+untouched; /medals 1,506 hero untouched). data.db carried
+byte-identical (md5 87ce7b9d638227016eca52e2eb93a0a1) and
+live_news_archive.json identical
+(34f5fc2dff8c2c5d8e5f3b0c28b5c99b).
+
+## §189.0 What changed (summary)
+
+1. **Design system (E)** — Brand tokens as CSS custom
+   properties in `client/src/index.css` (`--mi-brand-bg`,
+   `--mi-brand-primary`, `--mi-brand-accent`,
+   `--mi-brand-text`, display/body/mono fonts; all alias the
+   already-correct canonical values). Ten shared components in
+   `client/src/components/` (StatusTag, SourceBadge, StatCard,
+   SectionHeader, DirectoryCard, FixtureCard, MedalBar,
+   MethodologyDrawer, CorrectionCTA, EmptyState) plus a barrel
+   `design-system.ts`. No existing page reads the new tokens
+   yet unless a page worker wired one in — homepage stays dark
+   navy, Games pages stay dark navy. Token conflict recorded,
+   not silently resolved: the review's text `#070A14` is NOT
+   the canonical `--mi-ink` (`#0F172A` light); `--mi-ink` was
+   NOT re-pointed (that would restyle every page);
+   `--mi-brand-text` carries `#070A14` for new light editorial
+   surfaces only.
+2. **Follow India local system (E)** — `client/src/lib/
+   follow-india.ts` + `FollowIndiaPanel`: pick sports, follow
+   athletes, save events, export (downloads
+   `momentum-india-follow-india.json`) and clear-all, all
+   localStorage on the device, "Saved on this device" label.
+   Reuses `mi_followed_athletes` verbatim; new keys
+   `mi_followed_sports`, `mi_saved_events`. No accounts, no
+   server calls, no mailer. Mounted in Fan Zone (D). Saved
+   events are private device bookmarks, distinct from the
+   server-side event-follow counter.
+3. **Provenance layer (A)** — `shared/provenance.ts`
+   extended (185 module, not replaced): added `"disputed"`
+   confidence (label "Disputed", display "Disputed — under
+   review"), `Provenance` interface (source, sourceUrl?,
+   ingestedAt?, verifiedAt?, confidence, note?) and
+   `buildProvenance()` (omits empty fields). Wired into
+   `/api/events/directory`, `/api/agent/news`,
+   `/api/agent/results`, `/api/medals/overview` (per-row +
+   top-level) and `/api/desk-wire`. Never invents a source or
+   date; missing fields are omitted. Client import path:
+   `@shared/provenance`.
+4. **Health endpoint (A)** — new `server/health-content.ts`,
+   `GET /api/health/content` (wired in `server/routes.ts`):
+   medalTotal 1507 (canonical), athleteCount 3630,
+   eventCount 566, latestNewsDate, facilitiesCount 313
+   (computed: 99 open SAI centres + 214 academies),
+   matchCentreResults24h, standardsPhotoPolicy (compares the
+   actual Standards/About strings; fails closed when
+   unreadable), newsAgeDays, newsFresh. `ok` flips false if
+   any of medalTotal/athleteCount/eventCount/facilitiesCount/
+   latestNewsDate/standardsPhotoPolicy hits zero/null; a
+   0-result quiet day does not flip it. Live smoke values:
+   ok true, latestNewsDate 2026-12-02, newsAgeDays 5,
+   matchCentreResults24h 10 (0 in the shipped DB — the
+   running server's own agent fetch ingests fresh results).
+5. **Feature flags (A)** — `shared/feature-flags.ts`
+   (coordinator scaffold): eventsDirectory, athleteDirectory,
+   followIndia, emailBriefing:false, whatsappAlerts:false,
+   fanFantasy:true, cspNonce:false. Exposed in the existing
+   `/api/site-status` response as `featureFlags` (no new
+   surface); cspNonce reflects runtime `CSP_NONCE=on` (185
+   behaviour). Client import path: `@shared/feature-flags`.
+6. **Technical SEO (A)** — `server/seo.ts` only: shell order
+   changed so `<main>` precedes `<nav aria-label="Primary">`
+   (brand line stays on top), verified live on /medals, /para,
+   /about/sources, /contact, /faq, /facilities, /privacy.
+   Structured data: FAQPage on /faq carries exactly the 8
+   standing FAQs (weekly Desk set removed from JSON-LD; page
+   unchanged); SportsEvent gated to CONFIRMED/CROSS-VERIFIED
+   and not POSTPONED/CANCELLED; /facilities appends one
+   ItemList of 313 SportsActivityLocation (open centres +
+   academies only); BreadcrumbList appended on any 200 page
+   lacking one (skips `/`); WebPage + `dateModified` for
+   About/standards/sources (`/privacy` uses "2026-11-21");
+   Person JSON-LD stripped only for roster rows with neither
+   sport nor games (0 shipped rows — guard only). Index/noindex
+   verified already matching the review (robots disallows
+   /admin, /api/; empty hubs 404; sitemap holds no noindex
+   pages) — nothing to implement. Performance (server side):
+   no image-compression plugin exists in the build; what
+   exists is 139 pre-generated -400/-800/-1200.webp variants
+   mapped in `image-fit.ts` and served via `responsiveSrcSet`
+   + LCP preloads — report only, no new pipeline invented.
+   One fix found while wiring: the `ingested_at` migration
+   block in `server/storage.ts` ran before the CREATE TABLEs,
+   so on a fresh DB the ALTERs failed silently — moved after
+   table creation (all seven tables verified created first).
+7. **News newsroom (B, approved preview)** — `client/src/
+   pages/news.tsx`: newsroom index (lead card, top-4 grid,
+   result ticker, sport filters, date-grouped list, 2-line
+   summaries, Desk provenance badge, Last updated, desk
+   promise "Results and stories after every big day of
+   competition.") + premium article template (tag, headline,
+   standfirst, byline+date+read time, hero image+caption,
+   score/key-facts box, sources and corrections, "Spot an
+   error? Send a correction.", related stories). Sources
+   section carries ZERO outbound links (H5). Article key-facts
+   extractors in new `client/src/lib/article-key-facts.ts`.
+   Live counts only: the preview's "134 results · 55 sports"
+   figures were NOT reproduced; archive strip reads the real
+   1,507 / 566 / 3,630 / 16 Desk stories. Ticker fetch raised
+   to limit=100 (was 20, showed 1 item); `extractScoreTeams`
+   fixed so wire prefixes and the 48–2 Hockey India
+   presidential vote are not rendered as match scorelines.
+   Archive-strip athlete count is a 3630 constant with the
+   derivation comment (the `/api/athletes` DB total is 6; the
+   directory is the 3,630 merged profiles).
+8. **Match Centre live board (B, approved preview)** —
+   `client/src/pages/agent.tsx`: header, last-checked, five
+   tabs Live/Starting soon/Final/Reported/News (Reported
+   default), result cards with source + ingested + confidence
+   + Report result, quarantine panel, stale-state panel
+   (verified in the browser: "No fresh ingest in the last 15
+   minutes"), shareable `?sport=&date=&tab=` state. Live
+   strip reads live counts ("200 results / 25 sports / Live
+   0"), not the preview's figures. Report dialog submitted
+   end-to-end (reference MC-00001). "Live" only where a match
+   is actually ongoing; tournaments in progress read
+   "Ongoing". ReportButton label is "Report an error" (shared
+   component, not B's to edit) rather than the preview's
+   "Report result →".
+9. **Watch / Leagues / Schedule (B, approved preview)** —
+   `client/src/pages/live.tsx` (Watch guide cards +
+   Leagues) and `client/src/pages/explore.tsx` (Schedule
+   Option A): Watch guide-card format with per-card last
+   checked, confidence (Confirmed / previous-season /
+   rights-not-awarded), recheck flags on all 6 cards,
+   filters, Confirmed-only toggle; ISL card reads
+   "Confirmed" (helper-derived for an underway competition
+   with published broadcasters), not the preview's hybrid
+   "Previous-season / confirmed". Leagues: Data-gap state
+   (19 past fixtures without a published result, expandable),
+   latest result (Mohun Bagan SG 3–2 Kerala Blasters, Sun 18
+   Oct), next fixture "Not published — We are not carrying
+   live ISL fixtures right now.", health box (next fixture ✕,
+   latest result ✓, standings ✓ 6 teams), last synced 25 Oct
+   2026. Schedule: Today/Tomorrow/This week/All, sport/
+   status/league selects, "0 fixtures in this view · Last
+   updated 25 Oct 2026", honest empty state, All → 21
+   fixtures + calendar export, countdowns ("Next 5 Major
+   Games") below. No upcoming fixture exists in the feed, so
+   the "Next fixture" green tag is logic-verified only
+   (synthetic future fixture picks it), not browser-rendered.
+   `client/src/lib/watch-guide.ts` is new (Watch helpers +
+   `isRecheckDue`).
+10. **Events / Athletes directory UX (C)** — Events:
+    search aria-label "AI event search" → "Event search"
+    (designer rule 6 — "AI" only inside Ask the Desk);
+    "Major events:" → "Featured major events:"; new Sources &
+    methodology section with MethodologyDrawer "How this
+    directory is counted" (4 rules, 3 caveats). 188 hero
+    loading gates and 187 layout kept. Athletes: medal-type
+    filter, `gamesMedalSplit()` (Olympics vs
+    Asian/Commonwealth), `isStillBeingVerified()` + "Data
+    still being verified" pills; SSR first 24 athletes
+    alphabetically as readable text in the `server/seo.ts`
+    shell (explicit scope authorisation, despite the general
+    server/** rule for C); athlete-count regression test;
+    search index independent of photos. No state filter —
+    the roster has no state field.
+11. **Medals hub (C)** — tagline "India's medal history,
+    counted event by event."; source line "Counts checked 7
+    December 2026"; order hero → Games cards → methodology
+    drawer → cumulative progression chart (185, reused) →
+    defining moments → near misses → sport contribution →
+    athlete explorer → downloads/sources. Progression moved
+    before GamesJourney/Milestones. No cascade, no
+    editions-table change, no /legacy merge, no "Legacy"
+    rename. One fix: the reorder dropped the
+    `PaginationControl` import — restored; the /medals page
+    had crashed at runtime until then.
+12. **Games pages (C)** — ChapterRail (sticky desktop links
+    + scroll-spy, mobile dropdown), LazyViz (constellation,
+    trend, GenderDonut with static fallbacks), Glasgow
+    "Completed archive" link to /medals/commonwealth,
+    `id="overview"`. The two "re-check before publishing"
+    strings rewritten into public wording with a last-checked
+    date (H18 — the review's quoted string did not exist; the
+    real strings were the slider warn and sources text in
+    `games-2026-defining-days.ts`): Shaili Singh slider warn
+    now reads "Disputed: the Indian camp says officials
+    measured the wrong mark. The Athletics Federation of
+    India appealed to the Court of Arbitration for Sport; the
+    appeal was pending on 9 Oct 2026. Tan Mengyi took bronze
+    at 6.46 m and Huang Yingying gold at 6.55 m. Status last
+    checked 9 Oct 2026."; sources text now reads "The Shaili
+    Singh result is disputed: the Indian camp challenged the
+    measurement and the Athletics Federation of India appealed
+    to the Court of Arbitration for Sport. The appeal was
+    pending on 9 Oct 2026 and no outcome had been found by
+    then. Status last checked 9 Oct 2026." The 9 Oct 2026
+    date comes from the existing strings; no date invented.
+    `go()` landing fix: smooth scroll + instant re-asserts at
+    700 ms and 1200 ms with a 130 px offset, scroll-spy
+    guard, cancellation on manual scroll. 187 measure/gutters
+    untouched (`.sec` 1240px @1440, 18px gutters @1024/768/
+    390, both pages).
+13. **Next Major campaign hub (C)** — six sections in
+    review order (01 What is confirmed, 02 India
+    qualification tracker, 03 Athletes and teams to watch, 04
+    Competition centre, 05 Programme changes, 06 Medal
+    tracker, + Sources pagefoot); per-section StatusTag +
+    "Last verified: 16 Nov 2026" meta rows;
+    Federation-published tags on tracker cards, Watchlist tags
+    on watch cards, "LOCKED UNTIL THE GAMES START" on the
+    medal tracker. No "TBA Countries", no invented LA28
+    countries count. One fix: C's restructure script dropped
+    the `</section>` closing the Competition centre section
+    (parser reported the mismatch at the Sources pagefoot);
+    restored — sections balance 6/6, builds green since.
+    SportsEvent schema for /next-major is pending (server/
+    seo.ts was read-only for C; see §189.4).
+14. **Ahmedabad 2030 civic hub (C)** — reordered to hero →
+    What is confirmed (new, facts already on the page) →
+    centenary → Timeline → Sports programme status →
+    Organisation and funding → Venues and city → Tickets and
+    volunteering → India at the Commonwealth Games → FAQ.
+    SourceBadge labels on every source line (Official:
+    Commonwealth Sport / Government: Gujarat / Reported: media
+    / Background: Wikipedia-Britannica, all "Nov 2026");
+    alert-preference storage disclosure beside the
+    NewsletterForm; `<time dateTime>` on all 12 timeline
+    rows. No new facts.
+15. **Pathway / Facilities (D)** — `client/src/pages/rise.
+    tsx`: Pathway six-stage timeline, finder tool with
+    "saved locally" statement, guardian note, under-18
+    safeguards, scheme cards with source dates, find-a-centre
+    CTA, safety checklist, sources. Facilities: URL-state
+    filters, computed totals, "Before you go" / "Confirm
+    before you travel", data-quality report. Computed from
+    `facilities.json`: 313 verified listings = 99 open SAI +
+    214 academies; SAI total 117 (open 99: 25 NCOE + 74
+    training/extension; inactive 18); Khelo India Centres
+    1,066 (36 states) — the only verified KIC figure, nothing
+    else hardcoded. Gaps: 1 open SAI centre without
+    coordinates (Cooch Behar, West Bengal); all 214 academies
+    without coordinates; 1 academy without sports; no
+    `last_verified` field exists anywhere in the data —
+    per-listing dates omitted, never invented.
+16. **Women / Para (D)** — `client/src/pages/plus.tsx`:
+    Women per-cluster last-checked dates, "Emergency: call
+    112" box, report-safety resources with disclaimer, SHe-Box
+    `rel="noopener noreferrer"`, Pathway link. Para static SSR
+    summary, "NOT part of the 1,507 three-Games archive
+    total", athlete-explorer fallback; 114 = 30/35/49, 60 =
+    16/21/23, no "187" anywhere (H15).
+17. **Fan Zone / FAQ / Guide / Sports / States (D)** — Fan
+    Zone: "No money, no prizes, no betting" label, trust
+    strip, session indicator, FollowIndiaPanel mounted
+    ("Follow India your way"). FAQ: 7 topic filters, search,
+    collapsible sections, pagination, stale warning ("This set
+    is overdue — it was due for refresh on Sunday 6 December
+    2026, 6am IST. The next update is Sunday 13 December
+    2026, 6am IST."), category anchors; FAQPage schema now 8
+    standing FAQs only (client `lib/seo.ts`). Guide kept as
+    "Start here" (kicker/dek); the `/legacy` link text → "Medal
+    history" — see the §189.4 flag (two "Medal history"
+    labels now point at different destinations). Sports:
+    discovery grid, cards link to new `/sports/:slug` hub
+    pages (route added in `App.tsx` before `/sports`),
+    "Recent podium" date rule stated on the page, static
+    fallback for all 22 sports, unknown slug renders "No sport
+    by that name" with HTTP 404. States: official tally
+    primary / Wikipedia convenience mirror, nomination
+    workflow (pending / verified / rejected), no minors'
+    personal data without guardian consent, events-in-state
+    link.
+18. **Vision / Adopt-a-ground / Contact / About / Standards
+    / Sources / Privacy (D)** — Vision microsite: TOC (12
+    links), chapter progress, short-version cards, chart alt
+    summaries, sources appendix, version + research cut-off
+    metadata ("Research cut-off 13 November 2026"); NO report
+    PDF link (that call is still open). Adopt-a-ground:
+    verification status, owner-consent gate, fraud warning,
+    reporting mechanism, honest "No grounds listed yet" empty
+    state, "We introduce; you pay the ground directly."
+    Contact: hierarchy ("Report a correction" / "Submit an
+    event" / "Privacy request" / "General feedback"), 6
+    categories, page/source URL folded into the message body,
+    honeypot kept, no public email (H11). About: five
+    canonical sections. Standards: link to the full
+    `/about/corrections` log (photo-policy wording untouched —
+    188). Sources: trust dashboard (hierarchy cards,
+    last-checked badges, methodology accordions, CorrectionCTA
+    + MethodologyDrawer; completeness table linked to the 185
+    data-quality report, not rebuilt). Privacy: short-version
+    summary box, prominent `/privacy.txt` link, deletion
+    workflow ("How deletion works"), flags-driven "not
+    switched on yet" copy for newsletter/WhatsApp; date stays
+    21 November 2026 (H8, unconfirmed).
+
+## §189.1 What changed (files)
+
+New: `client/src/components/status-tag.tsx`,
+`source-badge.tsx`, `stat-card.tsx`, `section-header.tsx`,
+`directory-card.tsx`, `fixture-card.tsx`, `medal-bar.tsx`,
+`methodology-drawer.tsx`, `correction-cta.tsx`,
+`empty-state.tsx`, `design-system.ts`, `follow-india-panel.
+tsx`, `client/src/lib/follow-india.ts`,
+`client/src/lib/article-key-facts.ts`,
+`client/src/lib/watch-guide.ts`,
+`client/src/pages/sport.tsx`, `server/health-content.ts`,
+`shared/feature-flags.ts`, `tests/unit/v1-4-189-design-
+system.test.ts`, `tests/unit/v1-4-189-systems.test.ts`,
+`tests/unit/v1-4-189-pages-a.test.ts`, `tests/unit/v1-4-189-
+pages-b.test.ts`, `tests/unit/v1-4-189-pages-c.test.ts`,
+`tests/unit/v1-4-189.test.ts`.
+Modified: `client/src/index.css`,
+`client/src/lib/lucide-icons.ts` (shim additions: CircleHelp,
+CircleAlert, CloudOff, Wrench),
+`client/src/lib/seo.ts` (`/sports/:slug` matcher; FAQPage 8
+standing FAQs), `client/src/App.tsx` (route addition only:
+`/sports/:slug` before `/sports`), `client/src/components/
+action-buttons.tsx`, `client/src/data/games-2026-defining-
+days.ts`, `client/src/pages/agent.tsx`, `athletes.tsx`,
+`community.tsx`, `events.tsx`, `explore.tsx`, `fan.tsx`,
+`games-2026-defining-days.css`, `games-2026-defining-days.
+tsx`, `games.tsx`, `guide.tsx`, `legal.tsx`, `live.tsx`,
+`medals.tsx`, `nation.tsx`, `news.tsx`, `next-major.css`,
+`next-major.tsx`, `plus.tsx`, `qa-weekly.css`, `rise.tsx`,
+`sources.tsx`, `vision2030.css`, `vision2030.tsx`,
+`shared/provenance.ts`, `server/health-content.ts` (new),
+`server/routes.ts`, `server/routes-agent.ts`,
+`server/routes-desk.ts`, `server/routes-dynamic.ts`,
+`server/routes-events.ts`, `server/routes-live.ts`,
+`server/routes-misc.ts`, `server/schedule-data.ts`,
+`server/seo.ts`, `server/storage.ts`, `tests/unit/v1-4-188.
+test.ts` (cumulative-notes test: 188 header now asserted
+with `contains`, not `startsWith`).
+No deletions. `data.db` and `live_news_archive.json`
+byte-identical to the 188 base. `client/src/pages/home.tsx`,
+`home-f1.tsx`, `home-f1-ai.tsx`, `medal-tally-widget.tsx`
+byte-identical to 188 (homepage held). `client/src/pages/
+legacy-hub.tsx` byte-identical to 188 (legacy held).
+
+## §189.2 Tests
+
+New tests: design-system 21, systems 28, pages-a 20,
+pages-b 19, pages-c 26, cumulative-notes 189 (4) — 118 new
+tests. Total suite: 2,380 (188) + 118 = 2,498 expected; see
+§189.3 for the verified run. (Count corrected from 115/2,495:
+cumulative-notes 189 has 4 tests, not 1 — 21+28+20+19+26+4
+= 118.) Coverage includes: tokens and
+all ten components render; StatCard/FixtureCard/MedalBar
+source-or-verified requirement; 3-fact cap; EmptyState
+loading branch contains no number; Follow India store
+round-trip/export/clear; health endpoint values (1507 /
+3630 / 566 / 313); provenance wiring (events, agent news/
+results, medals overview, desk-wire); FAQPage 8 standing
+FAQs; SportsEvent gating; facilities ItemList 313; roster
+3,619 / merged 3,630 regression; athlete medal filter;
+pinned totals 41/864/602 = 1,507; Games wording replacements
++ "re-check before publishing" absent; chapter rail +
+Glasgow archive link; next-major sections/badges; Ahmedabad
+order/badges/disclosure/time; facilities computed counts
+(313 = 99 + 214; KIC 1,066); Para 114/60 and no "187";
+news ticker/scoreline extraction regressions; Match Centre
+15-minute stale threshold; score templates.
+
+## §189.3 Verification
+
+FINAL verification run 8 Dec 2026, on the complete tree
+including the 20 dataset-validation fixes (§189.5). The
+first verification run (7–8 Dec, pre-20-items tree) is kept
+below for history; it is NOT the basis for the zips. The
+zips below were built from this final run only.
+
+First run (pre-20 tree, kept for history): merge sanity
+diff work-188 → work-189 = 66 paths, every one named in
+§189.1; hold files byte-identical to 188; no "187 para" /
+"187 medals" / "Verified 5 Dec 2026" in site source;
+cross-worker files live.tsx / server/seo.ts coherent; full
+suite 2,498/2,498 (190 files) after 20 tests were updated to
+values 189 intentionally changed (see §189.0); build green
+in smoke copy ~/workspace/m189-smoke-verify; 79 page loads
+rendered-checked at 1440/390 light + 1440 dark, 0 horizontal
+overflow, 0 page errors; News/Match Centre side-by-side
+against the preview with differences listed in §189.0
+items 7–9. Fresh-copy verification, patch-apply test and
+both zips were NOT done on that tree.
+
+Final run — merge sanity: diff work-188 → work-189
+(excluding node_modules/dist) = 98 paths, and every one is
+named in §189.1 + §189.5 (checked mechanically against the
+notes text). Hold files byte-identical to 188:
+`client/src/pages/home.tsx`, `client/src/components/
+home-f1.tsx`, `home-f1-ai.tsx`, `medal-tally-widget.tsx`,
+`client/src/pages/legacy-hub.tsx` (cmp clean). No "187 para"
+/ "187 medals" / "Verified 5 Dec 2026" in site source — the
+only occurrences are `not.toContain` assertions in tests
+and the H15/H16 prose in §189.4. Cross-worker files
+coherent: `client/src/pages/live.tsx` has exactly the three
+exports (WhereToWatch, Leagues, StateLeaderboards), no
+conflict markers; `server/seo.ts` has one
+`sourcesMethodologyParagraphs` definition, no conflict
+markers, no duplicated definitions. One notes correction
+made in this run: `client/src/lib/article-standfirst.ts`
+pre-existed in 188 (1,342 bytes) — it is EDITED by G, not
+added; §189.5 was corrected to say so. The §189.5
+numbering mismatch flagged in the first run was resolved
+after it (Worker H, 8 Dec 2026): the six numbers map to
+built F/G items (#25 = F/G #13, #28 = #15, #31 = #17,
+#38 = #18, #40 = #20, #42 = F #14) and #30 was verified
+as already present in the 188 tree — §189.5 now carries
+the corrected mapping and all 20 items are accounted for.
+
+Final run — full suite: 2,561/2,561, 192 files, 0
+failures. Count reconciles exactly: 2,498 (pre-20 verified)
++ 38 (F dataset tests) + 25 (G client tests) = 2,561; the
+§189.5 assertion added no new test (it extends the existing
+cumulative-notes test). Three runs were needed: run 1 had
+2,560 passed + 1 failed — `v1-4-189-systems.test.ts:218`,
+the pre-20 systems test pinning the no-millis form
+"2026-10-01T00:00:00Z" for a provenance ingestedAt; F's
+#10 routes provenance through `toIso8601Utc`, whose
+canonical form is `Date.toISOString()` with milliseconds
+(".000Z", pinned by F's own #10 test) — a value 189
+intentionally changed per §189.5, so the expectation was
+updated to "2026-10-01T00:00:00.000Z" at the same strength
+(exact-string equality, same instant), and §189.5 #10
+records it. Run 2 flaked: 1 file failed with its 38 tests
+skipped (the F dataset file's count; the output was not
+retained and the failure did not reproduce) — run 3, same
+tree, was clean 2,561/2,561. data.db and
+live_news_archive.json were restored from work-188 before
+each suite run and after; md5s verified
+87ce7b9d638227016eca52e2eb93a0a1 /
+34f5fc2dff8c2c5d8e5f3b0c28b5c99b at the end of the run,
+logical state 7 articles / 634 events / 2 polls / 300
+zero-coordinate events / 0 test-desk rows.
+
+Final run — build: green in disposable smoke copy
+~/workspace/m189-smoke-final (rsync of work-189 excluding
+node_modules/dist, node_modules symlinked from work-187),
+`npm run build` exit 0, dist/index.cjs 2.8 MB; 3 pre-existing
+import.meta/cjs warnings only. Build lock used
+(/tmp/m189-build.lock, released after).
+
+Final run — rendered checks (same smoke copy,
+Playwright/Chromium, server on 5056): 15 routes at 1440/390
+light (polls, facilities, women, schedule, events, two
+article pages, news, match-centre, athletes, medals, both
+Games pages, next-major, about/sources) — all HTTP 200, 0
+horizontal overflow, 0 page errors. Verbatim renders for
+the 20: Polls "2 / Active polls", "1,039 / Real votes on
+the two site polls", "8 / Sports covered", "Sports covered:
+Shooting · Athletics · Wrestling · Boxing · Badminton ·
+Archery · Hockey · Cricket.", "Showing 4 of 4 polls · Every
+live poll — the two real site polls and the demo event
+polls.", "DEMO", "158 demo votes", "REAL VOTES";
+Facilities "313 verified listings — 99 open SAI centres (25
+National Centres of Excellence, 64 Training Centres, 10
+extension centres) + 214 Khelo India academies. The 1,066
+Khelo India Centres are a programme count, not listings on
+this page. · Official lists checked 8 October 2026";
+Women "43% / Share of SAI centre places for girls — 3,315
+of 7,691 sanctioned places"; Schedule "Asian Para Games /
+Completed · ended 2026-10-24", "Los Angeles 2028" upcoming
+(live API: GET /api/schedule/countdowns returns the Asian
+Para Games lifecycle "completed", days_since_end 45, LA
+2028 upcoming 584 days); Events Map view "39 of 131
+filtered events have no published location and are not
+shown on the map" at 1440 and 390, no crash on null coords;
+Article page (smoke-only test article with all seven
+columns filled): standfirst, "Photo: Smoke Photographer /
+Test Agency", "Sources and corrections / Sport Cricket /
+Reporting On the ground / Sources Press Trust of India ·
+Hockey India / Correction No corrections" — and the seeded
+Hangzhou article (all seven columns NULL) shows only the
+generic "Sources and corrections" copy, no metadata fields.
+GET /api/events/export/manifest live: version 1.4.189,
+generated_at, dataset, CSV export described. Interactions
+driven live: Polls vote (option aria-pressed=true, Submit
+vote, Badminton & Archery 110 → 111 votes); Facilities SAI
+chip (313 → 99 results); Schedule Tomorrow tab; Events Map
+view toggle; article "Report an error" (opens the
+correction form). Women is a static page (0 buttons in
+main) — no interaction to drive. Regression spot-check:
+dark 1440 on /news, /match-centre, /events, /athletes,
+/medals, both Games pages, /next-major, /about/sources —
+0 overflow, 0 page errors, dark body backgrounds; Games
+gutters .sec 1240px @1440, 18px padding @1024/768/390 on
+both pages; Next Major six sections all present; Athletes
+"DATA STILL BEING VERIFIED" ×20; Medals "How 1,507 is
+counted"; Games heroes "85 medals. One campaign. COMPLETED"
+/ "39 medals. One campaign. COMPLETED". White-stripe /
+bottom-gap check in light mode at 1440+390 on both Games
+pages and /next-major (step-scrolled to settle lazy
+content): footer flush at the viewport bottom
+(footerBottom = innerHeight), gap below footer 0px, dark
+body backgrounds (Games rgb(7,11,18), Next Major
+rgb(4,9,26)) — no white stripe. Preview side-by-side at
+1440 light (News + Match Centre vs
+preview-189-news.html / preview-189-live.html):
+structure, typography, order and copy match; visible
+differences are the documented ones — live counts/dates
+("Last updated 7 Dec 2026 · 17 stories in the last 7
+days"; Match Centre "200 results", "23 sports", "Live0"
+tab — 0 live now, honest), a real lead photo instead of
+the preview placeholder, site chrome + first-visit privacy
+banner, borderless cards (the §189.4 OPEN index.css item),
+and on Match Centre the date/sport filter rows + admin
+refresh buttons above the board (the preview's "Shareable
+state" bar is an annotation — the ?sport=&date=&tab=
+URL-sync behaviour is implemented). Console errors seen:
+only /api/vitals 429s under rapid-fire check load (the
+vitals beacon rate-limiting, not a page defect) and, in the
+Map view only, Esri/OSM tile
+ERR_TUNNEL_CONNECTION_FAILED — the sandbox proxy blocks
+those external tile hosts; the map still renders and the
+unplotted note shows. 0 pageerrors on every page.
+Screenshots: ~/workspace/m189-shots-final/ (probe dumps +
+interaction/re-probe logs + preview shots); check scripts
+~/workspace/m189-smoke-final/m189-render-final.cjs,
+m189-interact-final.cjs, m189-reprobe-final.cjs,
+m189-poll-vote.cjs, m189-preview-final.cjs.
+
+Final run — fresh-copy verification: full zip extracted to
+~/workspace/m189-fresh-final, diff vs work-189 = 0;
+`npm ci` exit 0 (474 packages); `npm run build` exit 0
+(dist/index.cjs 2.8 MB, same 3 warnings); full suite green
+2,561/2,561 (192 files). Patch-apply test: patch zip
+applied onto a fresh copy of work-188, diff vs work-189 =
+0 (no deletions in this patch). Both zips:
+~/workspace/patch-186-on-182/momentum-india-v1.4.189-
+patch.zip (changed-files-only vs work-188, 98 files) and
+momentum-india-v1.4.189-full.zip (full tree, 2,034 files);
+each verified by md5/size/file-count/testzip, data files
+inside the zips at the base md5s. (Note on the patch-apply
+run: the first attempt's `cp -a` ownership warnings made
+cp exit non-zero and broke the && chain, so the unzip
+never ran — re-ran the unzip separately; diff 0.)
+
+## §189.4 Held
+
+- H1 Homepage rebuild: NOT built. Needs Aman's section
+  list; preview-first. Homepage files byte-identical to 188.
+- H2 Nav simplification: NOT built. The 6-item nav drops/
+  renames menu titles (Legacy, Vision2030, Next Major, Fun)
+  — conflicts with the 31 Oct untouched-titles rule and the
+  22 Nov menu order. No visible nav change of any kind.
+- H3 Legacy merge: NOT built. /legacy stays a live page;
+  no "Legacy" label renamed. `legacy-hub.tsx`
+  byte-identical to 188. FLAG (needs Aman's call): /guide
+  now has two "Medal history" labels with different
+  destinations (`/medals` was already labelled that;
+  `/legacy` now is too) — the rename was per the review;
+  the clash needs a ruling.
+- H4 /my-momentum revival: NOT built. Conflicts with the
+  v1.4.66–69 removal/redirect to /fan-zone. Event submission
+  also held for lack of a moderation workflow.
+- H5 Outbound source links: NOT built. Provenance drawer /
+  Watch source fields show NAMED sources only, never
+  outbound links. Note: Leagues dispatches still link out to
+  publisher URLs (pre-existing 185 behaviour, out of scope).
+- H6 "Live" wording: NOT adopted as the review wrote it.
+  "Ongoing" kept for multi-day tournaments (27 Nov
+  decision); "Live" only where a match is actually ongoing.
+  StatusTag carries a `label` prop so callers pass
+  "Ongoing".
+- H7 A2 crashing articles: NOT fixed. Still no console error
+  or Render log supplied; cannot trace blind.
+- H8 A7 privacy date: kept 21 November 2026, flagged
+  unconfirmed.
+- H9 A8 mailer: NOT built. Email briefing / WhatsApp alerts /
+  notifications need a mailer that does not exist; local-only
+  only. Privacy copy says "not switched on yet".
+- H10 A9 off-disk backup: NOT built. Needs Aman's choice
+  (Render snapshots vs object store).
+- H11 C4 contact email: NOT built. Form-only; no mailbox
+  invented.
+- H12 C8 prototype features beyond the local Follow system:
+  NOT built (unspecified).
+- H13 C9 two-person approval + audit log: NOT built. Needs a
+  second approver identity from Aman.
+- H14 Totals / data gap: NO cascade and NO editions-table
+  change. Pin stays 41/864/602 = 1,507; the /medals 1,506
+  hero untouched. Aman's three-way totals call still open.
+  (Provenance flags the mismatch honestly: shipped editions
+  sum Asian 864 / CWG 563; after a running server's boot-time
+  telemetry sync they become Asian 863 / CWG 602 — the sync
+  overwriting editions at boot is pre-existing server
+  behaviour.)
+- H15 Para "187 medals": NEVER published (refuted: 114 + 60
+  = 174; no all-time para total exists).
+- H16 "Verified 5 Dec 2026": NEVER used. No 5 Dec verified
+  date exists in the tree; real verified dates used or the
+  date omitted.
+- H17 Hindi/Gujarati editions: already consistent; nothing
+  built.
+- H18 Shaili Singh: the review's quoted string did not
+  exist; the two real strings were rewritten (see §189.0
+  item 12).
+- H19 Facilities counts: only 1,066 Khelo India centres is
+  verified; the 25/74/214 figures are computed from
+  facilities.json (25 NCOE + 74 training/extension open of
+  117 SAI; 214 academies), never hardcoded from the review.
+- H20 News full-text index: visually refuted in the 187
+  tree; the newsroom layout/filters/grouping were built
+  without claiming full bodies existed.
+- H21 "Result not published": deliberate honest copy, not a
+  bug; fixed via the Leagues Data-gap handling, never by
+  inventing scores.
+- H22 Duplicates of 185/188: NOT rebuilt. shared/time-ist,
+  routes split, request-id/logs, ingested_at/source_url,
+  data-quality, quarantine, medal progression, corrections
+  flow, photo policy, hero loading gates, schedule/league
+  APIs, score templates, SSR listings, legal split — all kept
+  under their existing names.
+- OPEN (found during the build, not in the review): the
+  preview's dark strip/pill/card outlines do NOT render on
+  the News/Match Centre pages — a site-wide rule in
+  `index.css` forces `border-color: transparent !important`
+  on `.border` / `[class*="border-"]` / rounded divs, so the
+  built pages use the site's standard borderless-card
+  treatment (bg + shadow). If Aman wants the preview's
+  outlines, that is an `index.css` decision, not a page
+  patch. SportsEvent schema for /next-major is pending.
+  Fan-pick limiter extension to all vote/pick endpoints is
+  pending (only `/api/fan/pick` is rate-limited today). Para
+  server crawler-shell extension is pending (client static
+  summary done). The "Next fixture" green tag on Schedule
+  and the BoardFixtureCard live/soon rendering are
+  logic-verified only (no upcoming/live fixture exists in
+  the feed to render in a browser).
+
+## §189.5 Dataset-validation fixes (the 20)
+
+Added 8 Dec 2026, after the §189.3 verification run: 20
+dataset-validation fixes from the Infinall review (8 Dec
+2026, black-box validation of the live site), built by two
+workers — F (server/data side, 38 tests in
+`tests/unit/v1-4-189-dataset.test.ts`) and G (client side,
+25 tests in `tests/unit/v1-4-189-dataset-client.test.ts`).
+Per-item outcomes below; evidence is the F/G test files and
+the tree itself. The Asian total = 864 is deliberately NOT
+asserted anywhere in the new tests: the figure is unresolved
+(DB Hangzhou 107 vs settled code 106), so the tests assert
+consistency between surfaces and that the disagreement is
+reported — never the 864 figure.
+
+- #3 Edition splits (F): `server/medal-scopes.ts` splits
+  edition counts four ways (held / concluded / participated
+  / with_medals); the 2030 upcoming placeholder counts in
+  the dataset only. Test: dataset file §#3.
+- #4 Qualified medal labels (F): medal totals carry a
+  scope (`national_event_medal_total` + `total_medals`
+  alias in `server/storage.ts`); a total is only shown with
+  the scope it was counted under. Test: dataset file §#9 /
+  scoped totals.
+- #5 Cross-surface consistency (F): HTTP tests over the
+  shipped data — medals overview grand = sum of Games
+  totals, per-game totals = history sums (never 864);
+  athletes list/profile agree on scoped totals, credits and
+  ISO updatedAt; events directory/manifest/CSV agree with
+  no event carrying 0,0; polls 2 real, demo never counted;
+  countdowns put the Asian Para Games in completed;
+  updatedAt stable across requests. A genuine CWG
+  disagreement is reported, never papered over with 864.
+- #7 Blocked-publication markers gate (F):
+  `server/blocked-markers.ts` (find/scan, case-insensitive,
+  whole-word where applicable, identifying fields only —
+  "venue TBD" is an honest published state, not a marker)
+  + quarantine rule 7 (`server/quarantine.ts`): a marked
+  feed row is held, a clean one passes. No blocked marker
+  in the shipped articles or feed tables.
+- #9 Scoped athlete totals (F): `scopedAthleteMedals` in
+  `server/medal-scopes.ts` splits a career record by scope
+  (Paralympics classified first — it contains "Olympic");
+  the table-vs-career gap is reported as unscoped, never
+  invented; entries without a medal code are ignored.
+- #10 ISO timestamps (F): `toIso8601Utc` in
+  `shared/time-ist.ts` — naive SQLite datetimes (UTC)
+  become ISO with Z; already-ISO values keep their
+  instant; date-only and unparseable values are null,
+  never invented. Canonical form is `Date.toISOString()`
+  (milliseconds, e.g. `.000Z`): the pre-20 systems test
+  pinned the no-millis form and was updated to the new
+  documented form at the same strength (exact-string
+  equality, same instant).
+- #11 Photo-rights (F): `server/athlete-photo-credits.ts`
+  over `client/src/data/athlete-photo-credits.json` (1,100
+  entries — the JSON pre-existed; the server wrapper is
+  new): returns the stored credit, licence and source; a
+  slug with no credit stays credit-less (null), never
+  invented.
+- #16 0,0 → null coordinates (F + G): boot migration
+  `migrateCoordinatesNullable` in
+  `server/events-storage.ts` — latitude/longitude are
+  nullable, the 300 (0,0) rows are NULL, every row and all
+  five indexes kept, re-running is a no-op, upsert stores a
+  (0,0) pair as NULL. Client guard in
+  `client/src/components/events/events-hub-model.ts`:
+  `mapToHubEvent` normalises 0/null to a null pair, a
+  half-missing pair is null too, `isIndiaVenueCoord`
+  rejects 0,0 outright — never a Gulf of Guinea pin; a
+  coordinate-less event with a known city plots at the city
+  lookup, one with no location at all is unplotted.
+- #19 Export manifests (F): `server/export-manifest.ts`,
+  GET /api/events/export/manifest — describes fields,
+  counts, generated-at and version, so exports are
+  machine-validated publicly.
+- #21 Fixtures metadata (F): `server/fixtures-meta.ts`
+  (wired in `server/routes-live.ts`): healthy feed with
+  rows = ok, not stale when the last success is fresh;
+  healthy feed with no rows = empty, not an error (the
+  valid-empty shape); latest run failed = error, stale,
+  error surfaced; no ingest ever = stale with no last
+  success, rows still served as ok.
+- #22 Schedule lifecycle (F + G): `server/schedule-data.ts`
+  classifies from dates (past end = completed, in window =
+  ongoing, future start = upcoming, no dates = tba);
+  GET /api/schedule/countdowns puts the Asian Para Games
+  (18–24 Oct 2026, end 2026-10-24) in completed, never
+  upcoming at zero days; LA 2028 stays upcoming. Client
+  (`client/src/pages/explore.tsx`) fetches the endpoint
+  and renders completed as Completed.
+- #24 Poll counters (F + G): `active_real_polls` is the DB
+  active-poll count (2 — the featured poll and the LA 2028
+  poll); demo polls are DEMO-labelled and never counted.
+  Client hero (`client/src/pages/polls.tsx`) reads
+  `active_real_polls` from the API.
+- #25 Polls "8 sports" (G; F/G reported as #13):
+  `client/src/pages/polls.tsx` hero stat is 8 ("Sports
+  covered"), not "08" (line 314). Test: dataset-client
+  file §#13.
+- #26 Poll updatedAt (F): `fan_polls.updated_at` exists,
+  backfilled from created_at; a vote moves updated_at to
+  the vote time (last vote, not request time).
+- #28 Facilities labelling (G; F/G reported as #15): 99 SAI
+  = 25 NCOE + 64 STC + 10 extension, + 214 academies =
+  313 listings; KIC 1,066 is a programme count, never mixed
+  into listings (`client/src/pages/rise.tsx`, computed from
+  `client/src/data/rise.ts` / `facilities.json`). Test:
+  dataset-client file §#15.
+- #30 Coordinate precision (already present in the 188
+  tree, verified — NOT newly built by F/G): the live map
+  legend visibly renders "Pins are city-level approximate
+  unless a verified venue is published."
+  (`client/src/components/events/events-hub-map.tsx:326`,
+  inside `.ehm-legend` as `.ehm-legend-note`; the file is
+  byte-identical to the 188 tree). No directions / maps
+  link exists in the live events map or events page — the
+  only external map URLs are the Esri / OpenStreetMap
+  tile-layer and attribution URLs; the sole "directions"
+  hit anywhere in the events UI is a code comment in the
+  dead `events-map.tsx` about 8-direction pin offsets.
+  The tier system in
+  `client/src/components/events/events-hub-model.ts`
+  (`HubMapTier`: venue / city / state-hub / state-capital,
+  city and below approximate) is the underlying
+  mechanism. Test: dataset-client file §#30 (added by
+  Worker H, 8 Dec 2026).
+- #31 Article schema columns (F + G; F/G reported as
+  #17): seven nullable article columns (standfirst / sport
+  / reporting_mode / sources / image_type / image_credit /
+  correction_state) — existing rows stay NULL; the
+  article page (`client/src/pages/news.tsx`, via
+  `client/src/lib/article-standfirst.ts`) shows each field
+  only when present, and sources are plain names, never
+  links (URLs stripped). Test: dataset file §#17 (server
+  migration) + dataset-client file §#17 (display).
+- #38 Women denominator (G; F/G reported as #18):
+  "3,315 girls' places out of 7,691 sanctioned places" =
+  43% (`client/src/pages/plus.tsx:326`), denominator shown
+  beside the share, computed from the data. Test:
+  dataset-client file §#18.
+- #40 Sources SSR methodology (F + G; F/G reported as
+  #20): `sourcesMethodologyParagraphs` in `server/seo.ts`,
+  six paragraphs (hierarchy, counting rules, event
+  verification rules, completeness, known discrepancies
+  computed from stored sums, last-ingest timestamp); G
+  verified the client dashboard already covers
+  hierarchy/counting/completeness/corrections and the SSR
+  shell carries only the sections the dashboard does not
+  duplicate — no duplication, no section missing from
+  both. Test: dataset file §#20 (server) +
+  dataset-client file §#20 (comparison, no build).
+- #42 Stored-time updatedAt (F): updatedAt is the row's
+  stored time, ISO 8601 (`server/routes-dynamic.ts`) — the
+  request-time-as-update-time defect (D-006) is gone;
+  "updatedAt is stable across requests" is asserted over
+  HTTP. (This is the F/G item #14, "request-time updatedAt
+  → stored time", renumbered #42 in the coordinator's
+  20-list.)
+
+Numbering correction (8 Dec 2026, Worker H — supersedes
+the flag paragraph below in the first verification run):
+the F/G test files and code comments number the
+dataset-validation work #3–#26, while the coordinator's
+20-list numbers the same work #3, #4, #5, #7, #9, #10,
+#11, #16, #19, #21, #22, #24, #25, #26, #28, #30, #31,
+#38, #40, #42. Every item is now accounted for under the
+coordinator's numbers above: #25 = F/G #13, #28 = F/G
+#15, #31 = F/G #17, #38 = F/G #18, #40 = F/G #20, #42 =
+F #14 — all six built and tested by F/G, only the numbers
+differed. #30 is the one exception: it was not built by
+F/G because it was already satisfied by pre-existing code
+in the 188 tree (map legend note + no directions links,
+verified above). All 20 items are therefore covered: 19
+built by F/G, 1 already present and verified. The F/G
+test files keep their own #13/#15/#17/#18/#20 numbering
+(the per-item entries above state the mapping); the suite
+total counts what was actually built (38 F + 25 G tests,
+plus the 2 Worker H #30 tests in the client dataset file).
+The full-suite count recorded in §189.3 (2,561) predates
+those 2 tests; the packaging run re-counts the suite on
+the final tree.
+
+Files added (the 20): `server/medal-scopes.ts`,
+`server/blocked-markers.ts`, `server/athlete-photo-
+credits.ts`, `server/export-manifest.ts`,
+`server/fixtures-meta.ts`,
+`tests/unit/v1-4-189-dataset.test.ts`,
+`tests/unit/v1-4-189-dataset-client.test.ts`. Files edited:
+`server/storage.ts`, `server/events-storage.ts`,
+`server/events-admin.ts`, `server/quarantine.ts`,
+`server/schedule-data.ts`, `server/routes-dynamic.ts`,
+`server/routes-live.ts`, `server/routes-schedule.ts`,
+`server/routes-events.ts`, `server/routes-desk.ts`,
+`server/seo.ts`, `shared/time-ist.ts`,
+`shared/provenance.ts`, `shared/events-directory.ts`
+(type widening); `client/src/pages/polls.tsx`,
+`rise.tsx`, `plus.tsx`, `news.tsx`, `explore.tsx`,
+`client/src/lib/article-standfirst.ts` (edited — it
+pre-existed in 188, G extended it for the article
+metadata display),
+`client/src/components/events/events-hub-model.ts`.
+Client fix folded in by G: React #310 hook-order fix on
+DB-only article pages (`client/src/pages/news.tsx` — the
+directory query and site-links memo now sit above the
+early returns; a Desk article not in the seeded list used
+to crash because the loading render returned the skeleton
+before the hooks ran).
+
+Data-integrity incidents during the F/G merge (both
+cleaned before this verification run): (1) the work-tree
+`data.db` was found dirty on F's arrival, with -shm/-wal
+present — restored from work-188; (2) WAL reappeared
+18:16–18:17 UTC with 4 test article rows (test-desk-*
+slugs) from a desk test suite run against the work-tree
+DB — cleaned, logical state re-verified 7 articles / 634
+events / 2 polls. Guard going forward: never run a suite
+or a server against the work-tree DB; suites and servers
+run only in disposable smoke copies or against throwaway
+DB copies (the dataset tests point DATA_DIR at a fresh
+temp dir before importing any server module).
+
+Pre-existing, NOT from F/G: `client/src/pages/
+games-2026-defining-days.tsx:175` carries a
+Timeout-vs-number type error already present in the 189
+tree (navTimers `window.setTimeout` return type). It does
+not fail the vite build (esbuild strips types without
+type-checking); left untouched in this patch.
+
+# PATCH_NOTES — v1.4.188 (on v1.4.182)
+
+Base: the v1.4.187 tree (verified complete 7 Dec 2026: suite
+2,311/2,311, build green). Four workstreams merged (A+C copy
+fixes, B hero loading gates, D+E+H server APIs, F+G SSR +
+legal) plus one merge-time fix (athletes "0 results" gate).
+No content, data, logo, wordmark, tagline or menu-title
+changes; no totals changes (41 / 864 / 602 = 1,507 stays
+pinned; Aichi 85 = 21/27/37, Glasgow 39 = 13/17/9,
+untouched). data.db carried byte-identical (md5
+87ce7b9d638227016eca52e2eb93a0a1) and live_news_archive.json
+identical (34f5fc2dff8c2c5d8e5f3b0c28b5c99b) — both restored
+from work-187 after the suite and re-verified (see §188.3).
+
+## §188.0 What changed (summary)
+
+1. **Copy fixes (A+C)** — Standards tab photo line rewritten
+   to the real-photo rule (Wikimedia/PIB, never AI
+   illustration; no illustration stands in for a named
+   athlete), resolving the contradiction with About. Watch
+   page: stale 'Broadcast guide checked 8 October 2026'
+   removed — no verified later check date exists; the guide
+   itself is unchanged. FAQ 'Next update' is now computed from
+   the visitor's date (next Sunday 6am IST once the stored date
+   has passed); the 29 Nov set's 6 Dec date is kept as set
+   metadata only. /next-major 'TBA Countries' stat removed —
+   no verified LA28 countries count exists in the tree. Match
+   Centre 'news wires / news agency RSS feeds' rewritten to
+   'sports news feeds / sports news RSS feeds' (verified data
+   flow: Google News RSS + publisher RSS feeds, cron-refreshed);
+   no Desk authorship claimed.
+2. **Hero loading gates (B)** — /events and /athletes no longer
+   flash '0' hero counts while their data loads. /events gates
+   the hero sub-line and meta line on the directory query's
+   isLoading (three .mi-skeleton spans, aria-busy, sr-only
+   'Loading event counts…'); /athletes gates the intro count
+   and all four Stat-strip values on the existing
+   directory.status === 'loading' signal (shared skeleton
+   element; Career-medals sub hidden while loading). Loaded
+   numbers unchanged (566 / 86 / 36; 3,630 / 85 / 467 /
+   150·147·170 / 14). No shared-component change (Stat already
+   takes a ReactNode). Merge fix (same class): the athletes
+   list-area count line also flashed "0 results" while loading
+   (the aria-live="polite" results span sat above the skeleton
+   grid, outside the athletesLoading ternary) — it now reads
+   "Loading athletes…" while loading, on the same existing
+   `athletesLoading` signal.
+3. **Schedule / leagues APIs (D, spec 189 item 2)** — new,
+   fixtures-backed. GET /api/schedule (IST date groups; filters
+   today/tomorrow/week/all, sport, league, status), GET
+   /api/leagues (only leagues with real fixtures), GET
+   /api/leagues/:slug (known league with no fixtures: 200 +
+   honest empty note; unknown slug: 404) — new
+   server/routes-schedule.ts + pure server/schedule-data.ts,
+   registered in the 185 routes split. Behaviour check: no
+   leagues table exists; the 21 fixtures are all ISL, all Oct
+   2026 (17 seeded 'isl' + 4 ingested 'Indian Super League' —
+   normalised to 'isl' at read time only). No upcoming fixtures
+   right now; the endpoints say so instead of inventing one.
+   Freshness is real ingested_at, never request time.
+   Confidence is NOT included: no fixture confidence value
+   exists in the tree.
+4. **Score templates (E, spec 189 item 7)** — new. score_json
+   column on fixtures, accepted at ingest, stored by
+   live.ingest, exposed in fixture responses; pure
+   parse/validate/render in shared/score-templates.ts; invalid
+   score_json quarantined at ingest (quarantine rule 6) and
+   falls back to generic at read time, never crashes; final
+   with no score reads 'Result reported'. No backfill —
+   existing fixtures keep score_json NULL.
+5. **Corrections-log admin shape (H, spec 188 item 10)** —
+   built on 185. Kept 185's corrections table, public POST/GET
+   /api/corrections and /about/corrections page; the spec's
+   corrections_log table name was not adopted. New nullable
+   columns target_type (spec enum, default 'page'), resolution,
+   resolved_at, resolved_by; new admin GET /api/admin/corrections
+   and POST /api/admin/corrections/:id/resolve (requireAdmin,
+   audited, 404/409 on unknown/already-resolved). No confidence
+   field: the corrections table has no confidence/provenance
+   shape and a correction report carries no verifiable
+   confidence value.
+6. **Crawlable SSR listings (F)** — The crawler shell now lists
+   every verified event on /events (566 real
+   <a href='/events/v-…'> links, label with name, sport,
+   city/state, date and status — 'Ongoing' per the 27 Nov
+   decision — plus an ItemList JSON-LD in the hub shape) and
+   every facility on /facilities (99 open SAI centres + 214
+   Khelo India academies, each linked with the same Google Maps
+   directions/map-search link the page renders, official lists
+   as of 8 October 2026). /athletes already linked every
+   profile (v1.4.182) and was verified, not rebuilt.
+   /facilities was NOT redirected — it is a live route with real
+   SAI data; the spec's redirect premise is wrong.
+7. **Legal split (G)** — New /about/privacy route serving the
+   same PrivacyPolicy component as /privacy (which keeps working
+   exactly as-is, same canonical); new /about/terms route
+   carrying only an honest 'terms are being prepared' shell —
+   no terms copy invented, needs Aman's sign-off. Both routes
+   sit before /about/:tab in App.tsx and enter the sitemap via
+   the existing page-map pattern. Privacy date stays 21
+   November 2026, unconfirmed until Aman confirms the real
+   policy date.
+8. **185 reconciliation (merge)** — Kept 185's
+   implementations/names wherever the spec named different
+   files/routes: time-ist.ts, routes split, request-id/logs,
+   ingested_at/source_url, data-quality, quarantine, medal
+   progression — none rebuilt.
+
+## §188.1 What changed (files)
+
+- W1 (copy fixes A+C):
+  - `client/src/components/action-buttons.tsx` — Standards tab
+    photo line rewritten to the real-photo rule.
+  - `client/src/pages/live.tsx` — Watch page stale broadcast
+    guide check date removed.
+  - `client/src/data/qa-weekly.ts` — FAQ 'Next update'
+    computed from the visitor's date.
+  - `client/src/pages/explore.tsx`, `client/src/pages/next-major.tsx`,
+    `client/src/pages/agent.tsx`, `server/sports-agent.ts` —
+    'TBA Countries' stat removed; 'news wires / news agency
+    RSS feeds' → 'sports news feeds / sports news RSS feeds'.
+  - `client/src/lib/seo.ts` — /match-centre meta description
+    rewritten (see merge note below; shared with W4).
+  - `tests/unit/v1-4-188-copy.test.ts` — new, 20 tests.
+- W2 (loading gates B):
+  - `client/src/pages/events.tsx` — hero sub-line + meta line
+    gated on directoryLoading.
+  - `client/src/pages/athletes.tsx` — intro count + four
+    Stat-strip values gated on athletesLoading; merge fix: the
+    aria-live results line gated on the same signal (was
+    flashing "0 results").
+  - `tests/unit/v1-4-188-loading.test.ts` — new, 11 tests
+    (10 worker + 1 merge assertion for the "0 results" gate).
+- W3 (server D+E+H):
+  - `server/routes-schedule.ts` (new), `server/schedule-data.ts`
+    (new) — /api/schedule + /api/leagues endpoints.
+  - `shared/score-templates.ts` (new) — pure score parse /
+    validate / render; score_json on fixtures.
+  - `server/storage.ts`, `server/quarantine.ts` (rule 6),
+    `server/routes-live.ts`, `server/routes-public.ts`,
+    `server/routes-admin.ts`, `server/routes.ts` — ingest,
+    storage, quarantine and route registration for schedule,
+    scores and the corrections admin shape.
+  - `tests/unit/v1-4-188-server.test.ts` — new, 18 tests.
+- W4 (SSR F + legal G):
+  - `server/seo.ts` — crawler shell lists verified events
+    (566) and facilities (99 + 214) with ItemList JSON-LD.
+  - `client/src/lib/seo.ts` — P entries for /about/privacy +
+    /about/terms (see merge note below; shared with W1).
+  - `client/src/pages/legal.tsx` — /about/terms shell
+    ('terms are being prepared').
+  - `client/src/App.tsx` — /about/privacy + /about/terms
+    routes before /about/:tab.
+  - `tests/unit/v1-4-188-legal-ssr.test.ts` — new, 16 tests.
+- Merge:
+  - `tests/unit/v1-4-188.test.ts` — new, PATCH_NOTES
+    cumulative test (§188 startsWith) + merge assertions.
+  - `tests/unit/v1-4-187.test.ts` — cumulative-notes test 187
+    `startsWith` → `contains` (documented change, same
+    strength — not a weakening).
+- **lib/seo.ts collision — resolved by hand at merge.** W1 and
+  W4 both touched `client/src/lib/seo.ts`, at disjoint lines:
+  W1 changed only the /match-centre description string (line
+  49: 'updated automatically via news agency RSS feeds' →
+  'gathered automatically from sports news RSS feeds'); W4
+  only inserted the /about/privacy + /about/terms P entries
+  after line 102. Both edits are in the merged file, verified
+  by diff: merged vs W1 differs only by W4's insertion, merged
+  vs W4 differs only by W1's line. No line-level conflict.
+- No deletions. data.db and live_news_archive.json untouched
+  (md5s in §188.3).
+
+## §188.2 Tests
+
+New: 65 tests across 4 worker files + 1 merge file:
+- `tests/unit/v1-4-188-copy.test.ts` — 20/20 (worker).
+- `tests/unit/v1-4-188-loading.test.ts` — 11/11 (10 worker +
+  1 merge: the athletes "0 results" gate).
+- `tests/unit/v1-4-188-server.test.ts` — 18/18 (worker).
+- `tests/unit/v1-4-188-legal-ssr.test.ts` — 16/16 (worker).
+- `tests/unit/v1-4-188.test.ts` — merge file (PATCH_NOTES
+  cumulative + lib/seo.ts both-edits-present assertions).
+
+Updated (documented change, same strength — not a weakening):
+- `tests/unit/v1-4-187.test.ts` — cumulative-notes test 187
+  `startsWith` → `contains` (the 188 prepend moves it down).
+
+Targeted runs (before the full suite): the six 188/187 files —
+82/82 (copy 20, loading 11, server 18, legal-ssr 16, merge 3,
+187 notes 14). First full-suite run: 6 failures in 5 older files,
+all pinning values the 188 work intentionally changed (see
+§188.3); each pin was updated to the new documented form at the
+same strength — none weakened, none deleted:
+- v1-4-124-batch3-counts + batch3-index: athletes hero line now
+  carries the athletesLoading gate; the count is still computed.
+- batch3-seo + v1-4-72 sitemap pin: 309 → 311 (+2 for
+  /about/privacy + /about/terms, G); roster total 3,801 → 3,803.
+- v1-4-72 removed-routes list: /api/schedule removed — it is
+  live again since 188 (D); a new assertion pins it 200.
+- v1-4-98 FAQ: 'Next update' now goes through
+  resolveQaNextRefresh (A). Re-run of the 5 files: 118/118.
+
+## §188.3 Verification
+
+- Full suite: **2,380/2,380 passed, 184 files, green**
+  (138 s; stale `/tmp/*-test-*` dirs cleared first). 187 was
+  2,311/2,311 in 179 files; +69 tests / +5 files = the 4 worker
+  test files (20 + 11 + 18 + 16) + the merge file (3) + 1 new
+  /api/schedule-live assertion in v1-4-72. First full run had 6
+  failures in 5 older files (listed in §188.2); all pinned
+  values the 188 work intentionally changed, each updated to
+  the new documented form at the same strength — no test
+  weakened, none deleted. The full run after the fix: green,
+  2,380/2,380.
+- Build: **green** (`npm run build`, exit 0; the 3 esbuild
+  warnings are the pre-existing import.meta ones, same as 187).
+- `npx tsc --noEmit`: 9 errors, identical to the work-187 base
+  (same errors, same files — athlete-compare.ts 2,
+  routes-dynamic.ts 1, server/seo.ts 6; only line numbers
+  shifted +5 in seo.ts from W4's insertion). Pre-existing, not
+  a failure; the bar is suite + build.
+- data.db md5 after restore from work-187:
+  `87ce7b9d638227016eca52e2eb93a0a1` (matches base).
+- live_news_archive.json md5 after restore from work-187:
+  `34f5fc2dff8c2c5d8e5f3b0c28b5c99b` (matches base).
+- Rendered check (disposable smoke copy, Playwright, 44 checks,
+  all PASS; evidence ~/workspace/v188-verify-shots/, script
+  check.mjs + screenshots): /events loading (directory API
+  delayed 1.8 s) — hero meta shows three skeletons + sr-only
+  'Loading event counts…' with no <b> numbers, no standalone
+  '0 events / 0 sports / 0 states' anywhere (the only '0 events'
+  text is the static Insights copy '0 events began before 2026
+  and ran into the directory'); loaded 566 / 86 / 36.
+  /athletes loading (roster JSON delayed 2.5 s, 30 polls over
+  3 s) — results line reads 'Loading athletes…' with the
+  skeleton grid, no standalone '0 results / 0 athletes / 0 gold'
+  anywhere; loaded intro '3630 athletes and teams' (raw length,
+  no comma) and '150 gold · 147 silver · 170 bronze' sub.
+  Standards tab (/about/standards) photo line verbatim:
+  'News photographs are real photography, sourced from Wikimedia
+  Commons and the Press Information Bureau — never AI-generated
+  illustration. Illustrative artwork elsewhere is labelled as
+  such, and no illustration stands in for a named athlete.'
+  /about/privacy + /about/terms + /privacy all render; /about/terms
+  is the honest 'being prepared' shell with no invented terms
+  copy. Games regression: panel 988px at 1024 / 732px at 768
+  (18px gutters, hero same measure) on both pages. Bottom gap:
+  footer.site reaches document bottom on /events, /athletes and
+  both Games pages at 1440 light (body bg rgb(10,15,30) on
+  /events, rgb(7,11,18) on Games) and at 390 light — no white
+  stripe. 0 JS errors (the /api/vitals 429 beacons seen under
+  rapid navigation are the server's own rate limiter, not page
+  errors), 0 horizontal overflow at every width. Note: the
+  smoke server process was found stopped mid-check (its /tmp log
+  was also gone) and was restarted from the smoke copy; the
+  cause was not established, and no work-tree file was affected.
+
+## §188.4 Held / not built (with reasons)
+
+- **/events hero on directory *error* still shows 0s** — W2's
+  adjacent finding: the loading gates cover the loading state
+  only; on a fetch error the hero still renders the 0 counts.
+  Recorded, NOT fixed in this patch (out of scope for item B).
+- **Admin resolve endpoint coverage is storage-level + source
+  assertion, not over HTTP** — the new POST
+  /api/admin/corrections/:id/resolve is covered at the storage
+  layer and by a source assertion; no HTTP-level test exists
+  because it needs a live admin token.
+- **No confidence field anywhere** — neither fixtures nor the
+  corrections table carry a confidence/provenance value, so
+  none was invented (schedule freshness uses real
+  ingested_at; corrections carry no confidence).
+- **No backfill of score_json** — existing fixtures keep
+  score_json NULL; only newly ingested fixtures carry scores.
+- **/about/terms is a shell** — no terms copy invented; needs
+  Aman's sign-off before real terms are written.
+- **Privacy date unconfirmed** — 21 November 2026 stays until
+  Aman confirms the real policy date.
+- **/facilities NOT redirected** — the spec's redirect premise
+  was wrong; it is a live route with real SAI data.
+- **Totals pinned** — 41 / 864 / 602 = 1,507; Aichi 85,
+  Glasgow 39; the 1,506 vs 1,507 call stays open with Aman.
+- **185 implementations kept, not rebuilt** — time-ist.ts,
+  routes split, request-id/logs, ingested_at/source_url,
+  data-quality, quarantine, medal progression; the spec's
+  corrections_log table name was not adopted (185's
+  corrections table kept).
+- **Rendered check outstanding at notes time** — the separate
+  rendered check verifies: /events + /athletes loading state
+  (no "0" flash anywhere, including the "0 results" line),
+  Standards tab wording verbatim, /about/privacy +
+  /about/terms render (and /privacy still works), both Games
+  pages regression at 1024/768 (187 fix intact), white stripe
+  in light mode at 1440+390, 0 JS errors, 0 overflow.
+# PATCH_NOTES — v1.4.187 (on v1.4.182)
+
+Base: the v1.4.186 tree (verified complete 7 Dec 2026: suite
+2,297/2,297, build green). One CSS file only — invisible layout
+fix, no content, data, logo, wordmark, tagline or menu-title
+changes; no totals changes (41 / 864 / 602 = 1,507 stays pinned;
+Aichi 85 = 21/27/37, Glasgow 39 = 13/17/9, untouched). data.db
+carried byte-identical (md5 87ce7b9d638227016eca52e2eb93a0a1) and
+live_news_archive.json identical (34f5fc2dff8c2c5d8e5f3b0c28b5c99b)
+— both restored from base-182 after the suite and re-verified
+(see §187.3). No rendered check and no zips in this stage (a
+rendered-check worker and a packaging worker follow).
+
+## §187.0 What changed (summary)
+
+1. **Tablet width (§187.1)** — both 2026 Games pages
+   (/games/asian-games/aichi-nagoya-2026 and
+   /games/commonwealth-games/glasgow-2026) share one component,
+   so the fix is made once in
+   `client/src/pages/games-2026-defining-days.css`. The four
+   `max-width: 760px` caps are raised to the hero's existing
+   measure, so every component sits at 1240px with 18px gutters
+   at tablet widths (1024 and 768) and at 1440 — the same width
+   the LA28-style hero already used. The Winning Moments
+   slideshow is wrapped to the same measure, and the day-story
+   card keeps its 724px reading width, centred.
+
+## §187.1 What changed (files)
+
+- `client/src/pages/games-2026-defining-days.css` — the only
+  production file changed (5 rule edits + 1 comment):
+  - `.dd .wrap` (line 47→52): `max-width: 760px` →
+    `max-width: 1240px`. `.wrap` only ever renders inside
+    `.pagefoot` (games-2026-defining-days.tsx:1618), which
+    already carries the hero measure — so it takes the 1240 cap,
+    not the `width: min(...)` treatment (that would subtract the
+    36px gutters a second time).
+  - `.dd .panel` (line 48→53): `max-width: 760px` →
+    `width: min(1240px, calc(100% - 36px))`. The Defining Days
+    ring panel (#ring) — the measured cause of the narrow
+    tablet layout.
+  - `.dd .sec` (line 88→93): `max-width: 760px` →
+    `width: min(1240px, calc(100% - 36px))`. Every content
+    section (daily, constellation, trend, gender, records,
+    table, stars, near, para, who).
+  - `.dd .pagefoot` (line 267→272): `max-width: 760px` →
+    `width: min(1240px, calc(100% - 36px))`.
+  - `.dd .dd-moments` (line 408→413): was full-bleed (no width
+    rule) → `width: min(1240px, calc(100% - 36px)); margin: 0
+    auto;` — wrapped to the same measure (see decision below).
+  - `.dd #dc` (line 70→75): added `max-width: 724px` — the
+    day-story card keeps its current effective width
+    (760px panel − 36px panel padding) and stays centred via
+    its existing `margin: 10px auto 0`. Without the cap its
+    19px paragraph would run ~1150px-wide lines at the new
+    measure.
+  - Unchanged by design: `#ringw` stays `min(100%, 430px)`
+    (the ring itself must not grow); all inner paddings kept
+    (18px panel/sec); inner grids NOT redesigned — `.stc`
+    2-col, `.gt` 3-col, `.dec` 3-col, `.ag` 2-col simply fill
+    the wider section; elements that already self-cap are
+    untouched (`.cons svg` 600px centred, `.sec > p` 460px,
+    `.pt p` 300px, `.dd-moments-dek` 560px, `.dd-cd-note`
+    560px). Dark navy #070b12 unchanged.
+- Measured cause (diagnosis, reproduced in the 186 tree):
+  the four 760px rules with `margin: auto`; at 1024 the ring
+  panel measured 132/760 with 132px gutters each side; at 1440
+  340/760 with 340px gutters; at 768 only 4px; at 390 zero.
+  The ring `#ringw` and story card `#dc` were narrow only
+  because they sit inside the 760px panel — effects, not
+  causes. The 186 layout pass did not touch these pages (no
+  mi-* classes in either the 182 or 186 tree); the 760px rules
+  are identical in base-182. Evidence:
+  ~/workspace/v187-diagnosis/ (measurements.json, screenshots
+  both pages × 1024/768/1440/390/834 light + 768 dark).
+- **`.dd-moments` decision — WRAPPED to the same measure.**
+  It was full-bleed while everything else sat at 760px; after
+  this patch it would have been full-bleed while everything
+  else sat at 1240px. Wrapping aligns its heading, dek and
+  stage with the hero and every section, and removes the
+  defect of its 18px border-radius being clipped at the
+  viewport edges. Consequence to confirm in the rendered
+  check: the 16/9 stage grows with the measure — ~556px tall
+  at a 1024 viewport, ~698px at 1440 — a large but normal
+  editorial slideshow size, the same order as the hero. If the
+  rendered check finds the stage dominates the tablet viewport
+  unpleasantly, the fallback is to revert `.dd-moments` to
+  full-bleed and record it, not to shrink the other sections.
+- **Inner-grid decision — no caps added except `#dc`.** The
+  `.stc`/`.gt`/`.dec`/`.ag` grids are fluid card grids; wider
+  cards are the intended effect of the fix, not a defect.
+  The constellation svg already caps itself at 600px and
+  centres, so no new cap was needed there.
+
+## §187.2 Tests
+
+New: `tests/unit/v1-4-187.test.ts` — 14 tests:
+- PATCH_NOTES prepend (startsWith 187, contains 186/185,
+  §187.1/§187.2/§187.3/§187.4 present).
+- §1 the four 760px caps gone (no `max-width: 760px` anywhere
+  in the Games CSS; none of the four rules contains 760px);
+  panel/sec/pagefoot share the hero measure with auto margins;
+  `.wrap` takes the 1240 cap with its 18px padding; inner
+  paddings kept; `#ringw` still caps at 430px.
+- §2 `.dd-moments` on the hero measure, centred, top padding
+  kept; stage keeps 16/9 and its 18px radius.
+- §3 `#dc` capped at 724px, centred; self-capping inners
+  untouched (constellation svg 600px centred, `.sec > p`
+  460px); inner grids not redesigned (`.stc` 1fr 1fr, `.gt`
+  and `.dec` repeat(3, 1fr)).
+- §4 nothing else moved: dark navy #070b12 unchanged; Games
+  totals untouched in the unedited data file (85 / 39,
+  gold 21 / 13); canonical tally 41 / 864 / 602 = 1,507
+  unchanged; no TSX touched (shell still re-exports both
+  pages; panel/sec/pagefoot still render).
+
+Updated (documented change, same strength — not a weakening):
+- `tests/unit/v1-4-186.test.ts` — cumulative-notes test 186
+  `startsWith` → `contains` (the 187 prepend moves it down).
+
+Targeted runs (before the full suite): `v1-4-187` +
+`v1-4-186` — 47 tests, 46 passed on the first run; the one
+failure was the §187 header assertion, expected before the
+notes were written; re-run after the notes prepend: 47/47
+passed (2 files).
+
+## §187.3 Verification
+
+- Full suite: **2,311/2,311 passed, 179 files, green** (92 s;
+  stale `/tmp/*-test-*` dirs cleared first). 186 was
+  2,297/2,297 in 178 files; +14 tests / +1 file is the new
+  v1-4-187 test file. No failures on the first full run.
+- Build: **green** (`npm run build`, exit 0; the 3 esbuild
+  warnings are the pre-existing import.meta ones, same as 186).
+- data.db md5 after restore from base-182:
+  `87ce7b9d638227016eca52e2eb93a0a1` (matches base).
+- live_news_archive.json md5 after restore from base-182:
+  `34f5fc2dff8c2c5d8e5f3b0c28b5c99b` (matches base).
+- No rendered check and no zips in this stage (a rendered-check
+  worker and a packaging worker follow).
+
+## §187.4 Held / not built (with reasons)
+
+- **No TSX change** — the structure was already full-width
+  under `.dd`; the fix is CSS-only by design.
+- **Ring behaviours untouched** — auto-advance, hover-pause,
+  pagination and all 181 behaviours unchanged; consent banner
+  untouched.
+- **Totals pinned** — 41 / 864 / 602 = 1,507; Aichi 85,
+  Glasgow 39; the 1,506 vs 1,507 call stays open with Aman.
+- **Homepage / /medals / everything outside the two Games
+  pages untouched**; logo / wordmark / tagline / menu titles
+  untouched.
+- **Rendered check outstanding** — the separate worker
+  verifies the widened layout at 1024/768/1440/390, in
+  particular: the `.dd-moments` stage height at tablet width,
+  the capped `#dc` reading as a deliberate centred column
+  inside the widened panel (not a mistake), the ring staying
+  430px centred, and no white stripe at the bottom of either
+  Games page in light mode.
+
+# PATCH_NOTES — v1.4.186 (on v1.4.182)
+
+Base: the v1.4.185 tree (verified complete 7 Dec 2026: suite
+2,264/2,264, build green, patch-apply diff 0, fresh-copy npm ci +
+build + suite green). No content, data, logo, wordmark, tagline or
+menu-title changes; no totals changes (41 / 864 / 602 = 1,507 stays
+pinned — the 1,506 vs 1,507 call stays open with Aman); no LIVE
+labels. data.db carried byte-identical (md5
+87ce7b9d638227016eca52e2eb93a0a1) and live_news_archive.json
+identical (34f5fc2dff8c2c5d8e5f3b0c28b5c99b) — both restored from
+base-182 after the suite and re-verified (see §186.3).
+v1.4.186 is layout and motion (§1–§12): the layout system, the
+merged motion layer, the useChanged first-render guard, the route
+fade and skeleton, and the Live / Medals / Events / Athletes / News
+/ Home passes. No rendered check and no zips in this stage (a
+rendered-check worker and a packaging worker follow).
+
+## §186.0 What changed (summary)
+
+1. **Layout system (§186.1 §1)** — `.mi-wrap` 1280, `--read` 720,
+   `--table` 1180, 12/8/4 grid, 8px rhythm tokens, all in
+   `mi-premium.css` (token-only, no raw hex). Applied to the §5–§10
+   pages' containers and to crumbs/skeleton in App.tsx. The events
+   hub already sits at the table width (`.eh-wrap` 1180px), so it
+   keeps its own wrap; the homepage keeps its preview-approved
+   1320/1300 wraps (see §186.4).
+2. **Motion layer (§186.1 §2)** — merges and extends 185 §4.1 in
+   `mi-premium.css`: page-in (140 ms), reveal, score bump, fresh
+   sweep, countdown tick, tally bars (`.mi-bar`), hero entrance,
+   fixture scoreboard, story card. Reduced motion and the Lite
+   switch switch every animation off (Lite also forces `.mi-reveal`
+   visible). A `useRevealScope` hook in `lib/motion.ts` drives the
+   reveals, with a 1500 ms safety net so content can never stay
+   hidden.
+3. **useChanged guard (§186.1 §3)** — the 185 hook reported changed
+   on mount; the 186 version returns false on the first render
+   (first-render guard). `hasChanged` keeps its contract; the 185
+   test's guard-absence assertion flips with the documented change
+   (§186.2).
+4. **App shell (§186.1 §4)** — PageSkeleton uses the shared shimmer
+   (`.mi-skeleton`) on `.mi-wrap`; the 140 ms route fade is keyed on
+   the pathname; crumbs sit on `.mi-wrap`.
+5. **Live (§186.1 §5–§6)** — fixture rows: score is `aria-live`
+   and bumps on change, fresh-data sweep on the fixture list,
+   status tag and scheduled calendar button unchanged; countdown
+   digits roll per tick; Where-to-watch cards sit on the premium
+   card.
+6. **Medals (§186.1 §7)** — shimmer loading, tally bars are the
+   shared `.mi-bar`, the fake "Real-time Telemetry Active" pill and
+   "Live telemetry updating…" copy are removed (with the pulsing
+   dot beside the source line), milestones read at 720px.
+7. **Events (§186.1 §8)** — reveal on the hero and the grid,
+   shimmer loading; the hub card design is untouched.
+8. **Athletes (§186.1 §9)** — the at-a-glance strip is the shared
+   `Stat` component (same figures, same labels), shimmer loading
+   as before, reveal on the featured cards, Verified label on the
+   profile as before (184 §28).
+9. **News (§186.1 §10)** — story cards on `.mi-card--story`
+   (Desk cards and the shared `StoryCard`), empty states are the
+   shared `EmptyState`, articles read at 720px.
+10. **Home (§186.1 §11, wrapper-only)** — the 1,507 tally is bound
+    to the same API source the /medals page uses
+    (`/api/medals/overview`, new `lib/tally-api.ts`); the stale
+    Glasgow "Next update" line is removed; the fake pulses are
+    removed (map pin halo, legend ping, Leaflet pin rings, the
+    "Running" dot, the featured-chip dots, and the "pins pulse"
+    copy). No sections added or removed; no redesign.
+11. **Tests (§186.1 §12)** — new `tests/unit/v1-4-186.test.ts`
+    (33 tests): use-changed, layout tokens, and one describe per
+    section above.
+
+Two real defects were caught by the new tests and fixed in-patch:
+- **The tally fallback summed to 1,506, not 1,507.** The first
+  `inCodeTallySplits` used `sumEditions(ASIAN)`, whose edition rows
+  total 863 — the known 863-vs-864 wrinkle. It now uses the
+  TALLYALL all-time table row (204 / 266 / 394 = 864), the same
+  fallback the /medals page uses, so the fallback is 41 / 864 /
+  602 = 1,507.
+- **The live API total is 1,468, not 1,507.** Verified 7 Dec 2026
+  from data.db: the DB's Commonwealth editions sum to 563 (Glasgow
+  2026's 39 medals are not in the DB), grand 1,468. `resolveTallySplits`
+  therefore refuses any API row that disagrees with the pinned
+  canonical splits and falls back to the in-code datasets — the
+  displayed total stays 1,507. The /medals page itself is API-first
+  without this guard (its hero can show the API's 1,468); that is
+  pre-existing behaviour, out of scope here, not changed.
+- **The homepage tally displayed 1,506 before this patch, and now
+  displays 1,507.** The old widget computed its big number from the
+  edition rows (41 + 863 + 602 = 1,506 — pinned in v1-4-92) while
+  its own What-If note said "The verified tally stays 1,507". The
+  186 §11 binding displays the pinned 1,507, as the task requires
+  ("the home API binding must display the same 1,507"). The
+  v1-4-92 test is updated to pin the new behaviour (same strength:
+  the edition-row sums are still asserted as data facts, the widget
+  assertions now pin the API binding + canonical fallback).
+
+## §186.1 What changed (files)
+
+New files (2):
+- `client/src/lib/tally-api.ts` — `CANONICAL_TALLY`,
+  `inCodeTallySplits()`, `resolveTallySplits()` (§11; see the
+  1,506/1,468 notes in §186.0).
+- `tests/unit/v1-4-186.test.ts` — 33 tests (§12).
+
+Modified files (12):
+- `client/src/mi-premium.css` — §1 layout system (§186.0 item 1)
+  and §2 motion layer (§186.0 item 2), token-only.
+- `client/src/lib/use-changed.ts` — §3 first-render guard.
+- `client/src/lib/motion.ts` — `useRevealScope` (§2/§8/§9).
+- `client/src/App.tsx` — §4 PageSkeleton shimmer, route fade
+  keyed on pathname, crumbs on `.mi-wrap`.
+- `client/src/pages/live.tsx` — §5/§6 fixture score bump +
+  aria-live + fresh sweep, countdown tick roll, Where-to-watch on
+  `PremiumCard`, `.mi-wrap` on the three containers.
+- `client/src/pages/medals.tsx` — §7 shimmer loading, `.mi-bar`
+  tally bars, telemetry pill/copy removed, milestones on
+  `.mi-read`, `.mi-wrap` on the containers.
+- `client/src/pages/events.tsx` — §8 reveal on hero + grid,
+  shimmer loading (`.eh-events` children).
+- `client/src/pages/athletes.tsx` — §9 at-a-glance strip on
+  shared `Stat`, reveal on the featured grid, `.mi-wrap`.
+- `client/src/pages/news.tsx` — §10 `.mi-card--story` on Desk
+  cards, shared `EmptyState`, articles on `.mi-read`, `.mi-wrap`.
+- `client/src/pages/home.tsx` — §11 wrapper-only: `StoryCard` on
+  `.mi-card--story`, fake pulses removed (static halo, static
+  legend dot, Leaflet pin rings removed, map copy reworded).
+- `client/src/components/medal-tally-widget.tsx` — §11 tally bound
+  to `/api/medals/overview` via `resolveTallySplits` (displayed
+  total stays 1,507), stale Glasgow "Next update" line removed.
+- `client/src/mi-home-v18.css` — §11 fake pulses made static:
+  pin halo, legend ping, Leaflet pin rings, "Running" dot,
+  featured-chip dots, and their now-dead keyframes removed.
+- `tests/unit/v1-4-185.test.ts` — cumulative-notes test 185 →
+  `contains`; useChanged test flipped to assert the §3 guard
+  (documented behaviour change, same strength).
+- `tests/unit/v1-4-184.test.ts` — cumulative-notes test 185 →
+  `contains`.
+
+Deliberately unchanged: `data.db` and `live_news_archive.json`
+(byte-identical, restored from base-182 after the suite);
+`client/src/data/*` (no dataset edits — the 863-vs-864 wrinkle is
+handled by the fallback choice, not by editing data);
+`client/src/pages/events.tsx` hub cards (`HubEventCard`,
+`.eh-event` — design untouched per §8);
+`client/src/components/home-f1.tsx` date-gated Test "Live" pills
+(they render only 19–23 Nov / 27 Nov–1 Dec, when a Test match is
+in progress — not fake pulses);
+`client/src/index.css` `.pv-pin-onnow` / `.pv-pin-next3` ring rules
+(the /events page map's pins — the hub is untouched);
+the /medals page's own API-first hero (pre-existing 1,468, see
+§186.0).
+
+## §186.2 Tests
+
+New: `tests/unit/v1-4-186.test.ts` — 33 tests:
+- PATCH_NOTES prepend (startsWith 186, contains 185/184, §186.1/
+  §186.2/§186.4 present).
+- §1 layout tokens (wrap 1280, --read 720, --table 1180, 12/8/4
+  grid, 8px rhythm, no raw hex, wrap applied to §5–§10 pages).
+- §2 motion layer (every class, 140 ms page-in, reduced-motion
+  and Lite switch coverage, `useRevealScope`).
+- §3 useChanged guard (`hasChanged` contract kept, hook starts
+  un-changed).
+- §4 PageSkeleton shimmer, route fade keyed on pathname, crumbs
+  on `.mi-wrap`.
+- §5/§6 Live (score bump + aria-live + sweep + tag + calendar,
+  countdown tick, premium Where-to-watch cards).
+- §7 Medals (telemetry copy gone, shimmer + `.mi-bar`,
+  milestones on `.mi-read`).
+- §8 Events (hero/grid reveal, shimmer, hub cards untouched).
+- §9 Athletes (strip on `Stat`, featured reveal, shimmer,
+  profile Verified label).
+- §10 News (`.mi-card--story`, shared `EmptyState`, `.mi-read`).
+- §11 Home (tally resolver: no API → 1,507; stale API CWG 563 →
+  1,507; matching API → 1,507; missing row → 1,507; widget queries
+  `/api/medals/overview`; Glasgow line gone; fake pulses gone;
+  all 17 top-level components still render).
+
+Updated (documented changes, same strength — not weakenings):
+- `tests/unit/v1-4-185.test.ts` — the §4.2 useChanged describe
+  now asserts the first-render guard exists (186 §3, which
+  explicitly refines the 185 version that had no guard);
+  `hasChanged` assertions unchanged. Cumulative-notes test 185 →
+  `contains`.
+- `tests/unit/v1-4-184.test.ts` — cumulative-notes test 185 →
+  `contains`.
+
+Targeted runs (before the full suite): `v1-4-186` + `v1-4-185` +
+`v1-4-184` — 117 tests, 113 passed, 4 failed on the first run, all
+four fixed in-patch (the 1,506 fallback, a comment tripping the
+"Loading the directory…" assertion, the PATCH_NOTES header not
+yet written, a comment tripping the skeleton assertion); re-run
+115/115 in the three files before the full suite (the header test
+passes only once §186 is prepended, which it now is).
+
+Full suite, first run: 2,291/2,297 (6 failures, 6 files) — every
+one traces to a documented 186 §11 change, and each test is
+updated to pin the NEW behaviour at the same strength, not
+weakened (the 184/185 precedent: v1-4-95/v1-4-166 for the Live
+tile, sitemap/route pins for the B3 split):
+- `v1-4-118` pinned the "pins pulse while the event is on" copy —
+  now pins the static-marker copy.
+- `v1-4-119` pinned the Leaflet pin rings — now pins core + label
+  with no rings.
+- `v1-4-124-batch3-counts` tripped on "140" in the new App.tsx
+  route-fade comment — the number is dropped from the comment
+  (the value lives in the CSS `140ms` declaration, which the
+  scanner's word-boundary regex does not match).
+- `v1-4-175` pinned the pin ripple + saffron chip pulse — now
+  pins drop-in with no ripple and a static chip dot.
+- `v1-4-18` pinned `r:2.4` in the removed halo keyframes — now
+  pins the static halo radius in the SVG markup (`r="2.2"`, still
+  below the 2.6 label gap) and no halo keyframes.
+- `v1-4-92` pinned the widget computing 863 / 1,506 — now pins
+  the API binding + canonical fallback displaying 1,507 (see
+  §186.0; the edition-row sums stay asserted as data facts).
+
+## §186.3 Verification
+
+- Full suite: **2,297/2,297 passed, 178 files, green** (87 s;
+  stale `/tmp/*-test-*` dirs cleared first; `/tmp` 1% after). The
+  first full run was 2,291/2,297 — the six failures were all
+  documented 186 §11 consequences, fixed by updating the six
+  tests to pin the new behaviour at the same strength (§186.2);
+  the re-run is 2,297/2,297. (The "database password hunter2
+  leaked" line in suite stderr is the expected fixture string
+  from the §1.6 error-leak test, not a real leak.)
+- Build: **green** (`npm run build`, exit 0; the 3 esbuild warnings
+  are the pre-existing import.meta ones).
+- data.db md5 after restore from base-182:
+  `87ce7b9d638227016eca52e2eb93a0a1` (matches base).
+- live_news_archive.json md5 after restore from base-182:
+  `34f5fc2dff8c2c5d8e5f3b0c28b5c99b` (matches base).
+- No rendered check and no zips in this stage (a rendered-check
+  worker and a packaging worker follow).
+
+## §186.4 Held / not built (with reasons)
+
+- **A1 homepage rebuild** — held: no new or removed sections; the
+  §11 pass is wrapper-only by design.
+- **A2 crashing routes** — held: no log line, cannot trace blind.
+- **A3 history purge / A5 rotation** — commands/steps only, never
+  run.
+- **A7 privacy date** — held: keep the existing date.
+- **A8 mailer / B12 digest** — held: depends on the mailer
+  decision.
+- **A9 off-disk backup** — held: needs a destination.
+- **B1 test reorg** — held: a manual day of work, out of scope.
+- **B11 Events near me** — held: blocked on the geolocation
+  policy.
+- **C4 contact email; C8 prototypes; C9 two-person approval** —
+  held: need decisions/inputs.
+- **C1 SSR** — held beyond the 182 crawler-shell pattern.
+- **C2/C3/C5/C6/C7** — held: no proven cause or complete spec in
+  the tree.
+- **Medal totals pinned at 41 / 864 / 602 = 1,507** — no cascade,
+  no total changes; the home API binding displays the same 1,507
+  (see §186.0 for the 1,506 fallback and 1,468 API findings).
+- **/my-momentum NOT revived**; **logo / wordmark / tagline / menu
+  titles untouched**.
+- **Pre-existing events custom date-range bug (v1.4.135, flagged in
+  §184.3)** — NOT in scope, not fixed here.
+- **Homepage widths** — the home keeps its preview-approved
+  1320px (`.wrap`) / 1300px (`.f1-wrap`) wraps; narrowing them to
+  the 1280px `.mi-wrap` would change the approved homepage layout,
+  so §1's 1280 wrap applies to the standard Container pages only.
+- **The /medals page's API-first hero showing 1,468** — pre-existing
+  (the DB lacks Glasgow 2026's 39 Commonwealth medals); the home
+  binding guards against it, but the medals page itself is
+  untouched here.
+
+# PATCH_NOTES — v1.4.185 (on v1.4.182)
+
+Base: the v1.4.184 tree (verified complete 7 Dec 2026: suite
+2,202/2,202, build green, patch-apply diff 0, fresh-copy npm ci +
+build + suite green). No content, data, logo, wordmark, tagline or
+menu-title changes; no totals changes (41 / 864 / 602 = 1,507 stays
+pinned — the 1,506 vs 1,507 call stays open with Aman); no LIVE
+labels. data.db carried byte-identical (md5
+87ce7b9d638227016eca52e2eb93a0a1) and live_news_archive.json
+identical (34f5fc2dff8c2c5d8e5f3b0c28b5c99b) — both restored from
+base-182 after the suite and re-verified (see §185.3).
+v1.4.185 is security (§1), cleanup (§2), features (§3.1, B9, B10),
+motion (§4.2) and data reliability (§5). No rendered check and no
+zips in this stage (a rendered-check worker and a packaging worker
+follow).
+
+## §185.0 What changed (summary)
+
+1. **Security (§185.1)** — hashed, expiring, per-user admin tokens
+   (new `server/admin-tokens.ts` + `scripts/migrate-admin-tokens.ts`;
+   `server/auth.ts` now checks the hashed table first, the
+   ADMIN_TOKEN env second, and the legacy plaintext `admin_users`
+   rows last as a deprecated fallback); CSP nonce behind
+   `CSP_NONCE=on` (`server/csp.ts`, `withNonce()` in
+   `server/static.ts`, report sink `POST /api/csp-report`, code
+   built, staging rollout needs Aman — A6); SSE capped (500 total,
+   3 per IP, §1.4); poll voting one-per-IP with validated option
+   index and closed-poll rejection (§1.5); public 500s carry a
+   reference, never `err.message` (`server/errors.ts`, global
+   handler fixed, §1.6); export throttle 10 per 10 min per IP
+   (§1.7); the events CSV export now renders through
+   `sanitizeCsvCell` (§1.8); passport, passport-local,
+   express-session, memorystore and @supabase/supabase-js removed
+   as deps (stripe / multer / nodemailer were never deps, only
+   esbuild-allowlist entries — pruned there) (§1.9); Dockerfile
+   Node 20 → 22, native toolchain dropped (§1.10).
+2. **Cleanup (§185.1)** — `__PORT_5000__` sentinel removed from
+   `queryClient.ts`; tiered query defaults (ARCHIVAL / LIVE
+   presets); `getQueryFn` serialises a params object to a query
+   string; Permissions-Policy extended (payment, usb,
+   interest-cohort) with `geolocation=()` preserved; one shared
+   `shared/time-ist.ts` replacing the four local IST copies (plus a
+   fifth found during the work, in `events-watcher.ts`); `routes.ts`
+   split from 748 lines into a thin orchestrator over ten route
+   modules; dead i18n path removed (lang schema `en` only, only the
+   English string table is exported); structured logger with levels
+   + request-id middleware tied to the public-failure references.
+3. **Features (§185.1)** — athlete comparison page
+   `/athletes/compare` (picker, verdict, stat columns, deep links,
+   sitemap entry); medal progression chart + best-ever finish by
+   sport on `/medals` (computed from the edition histories and
+   per-sport tables; the series sums edition rows to 1,506 and says
+   so — no total rewritten); public corrections log
+   `/about/corrections` (resolved reports only, never the
+   reporter's email).
+4. **Motion (§185.1)** — `useChanged` hook, 185 version (no
+   first-render guard — the 186 refinement adds it; do not mistake
+   this for the 186 hook). Wired into the compare verdict banner.
+5. **Data reliability (§185.1)** — `shared/provenance.ts`
+   (confidence, stale thresholds, `displayConfidence`); `ingested_at`
+   columns per ingest table + `lastIngestAt()`, replacing the
+   request-time stamp on `/api/site-status`; `server/data-quality.ts`
+   completeness report for events, medals, broadcast and athletes +
+   public summary on `/about/sources`; feed quarantine table with
+   five ingest rules + admin review queue; `server/reconcile.ts`
+   boot + nightly assertion against 41 / 864 / 602 (warn-only — the
+   known Asian 863 vs 864 wrinkle is reported, never fatal); nightly
+   `VACUUM INTO` backup, 7-day retention, on-disk only (off-disk
+   copy needs Aman — A9, held).
+
+## §185.1 What changed (files)
+
+### §1 Security
+
+- **1.1 History purge / rotation — PREPARED ONLY, never run.**
+  No history was purged, nothing was rotated, no file was removed
+  from the git index. `.gitignore` now lists `data.db`,
+  `data.db-shm`, `data.db-wal`, `live_news_archive.json`, `.env`,
+  `.env.*` (future commits only — already-tracked files stay
+  tracked until the sequence below runs). The exact commands and
+  steps are recorded here so Aman (or the coordinator) can run
+  them; they were NOT run in this stage:
+  1. Confirm the blast radius first (A3/A4 — still open): run the
+     three `SELECT COUNT(*)` checks on the committed `data.db` to
+     decide whether it holds real subscriber/contact data, and
+     `git log --all --full-history -- .env` to learn whether a
+     `.env` was ever committed.
+  2. Purge (from a clean clone, after a full backup of the repo):
+     `git filter-repo --path data.db --path live_news_archive.json --path .env --invert-paths`
+     (or `git filter-branch` if filter-repo is unavailable), then
+     `git rm --cached data.db live_news_archive.json` for the
+     working tree.
+  3. Force-push the rewritten history to every remote and tell
+     every collaborator to re-clone (rewritten SHAs invalidate old
+     clones).
+  4. Rotate, in order (A5): `ADMIN_TOKEN`, `MANAGE_SECRET`, then
+     re-issue per-user admin tokens via the new hashed-token flow
+     (see 1.2) and invalidate any token that was ever committed.
+  5. Only after the purge: the `.gitignore` entries added here
+     take effect for new commits.
+  Until that sequence runs, the committed history still contains
+  the database — the risk is unchanged by this patch, and this
+  patch does not claim otherwise.
+- **1.2 Hashed admin tokens** — NEW `server/admin-tokens.ts`:
+  `admin_tokens` table (username, role, SHA-256 `token_hash`,
+  `expires_at` 90 days, `last_used_at`, `revoked`); tokens are
+  issued once as `miat_…` and never stored or logged in the clear.
+  NEW `scripts/migrate-admin-tokens.ts` (run by hand:
+  `npx tsx scripts/migrate-admin-tokens.ts`): hashes each active
+  `admin_users` token in place, so existing tokens keep working
+  while the DB stops holding bearer values in plaintext; re-runnable
+  (`INSERT OR IGNORE`); never updates or deletes `admin_users`
+  rows. `server/auth.ts` order is now: ADMIN_TOKEN env → hashed
+  `admin_tokens` → legacy plaintext `admin_users` (deprecated
+  fallback, to be deleted after Aman confirms the migration).
+  **IP-keying fix:** tokens are bearer tokens and are NOT bound to
+  an IP — no IP binding existed in the tree, and binding would
+  break admins on dynamic IPs / behind NAT. The IP-keyed
+  brute-force lockout in `auth.ts` is the anti-guessing mechanism
+  and is unchanged. **Token out of localStorage:** verified, not
+  rebuilt — the admin token is already held in memory only
+  (`client/src/pages/admin.tsx` `memToken`, closing the tab signs
+  you out). The `mi_manage_token` in localStorage is the
+  subscriber manage token (per-email HMAC, low privilege), not an
+  admin credential, and is unchanged.
+- **1.3 CSP nonce** — NEW `server/csp.ts`: `cspMiddleware` sets
+  the legacy CSP header byte-identically when `CSP_NONCE` is not
+  `on`; when `CSP_NONCE=on`, a fresh nonce per request and
+  `script-src 'self' 'nonce-…' 'strict-dynamic'` plus
+  `report-uri /api/csp-report`. `withNonce()` in `server/static.ts`
+  stamps the nonce onto the executable scripts in the shell — the
+  two inline scripts (`__MI_PATH__`, `__MI_HERO__`) AND the Vite
+  module entry script (under `strict-dynamic` a static script
+  without a nonce is blocked, so the entry needs one too);
+  JSON-LD blocks are data, not executable script, and are left
+  alone. Report sink `POST /api/csp-report` logs structured
+  warnings only, always 204. **Staging rollout needs Aman (A6):**
+  set `CSP_NONCE=on` in staging, watch reports for a day, then
+  promote. Off by default, so dev and current production behaviour
+  are unchanged.
+- **1.4 SSE cap** — `server/routes-misc.ts`: 500 concurrent
+  streams total, 3 per IP (`SSE_MAX_TOTAL` / `SSE_MAX_PER_IP`);
+  refused connections get 503/429 JSON, never a hung stream;
+  counts decrement on close (double-close guarded); listener
+  cleanup unchanged.
+- **1.5 Poll voting** — NEW `server/poll-votes.ts` (`castVote`,
+  salted SHA-256 `hashVoterIp`, `poll_votes` table with
+  `UNIQUE(poll_id, ip_hash)`): one vote per IP per poll; option
+  index validated against the poll's own options; closed polls
+  (status ≠ active, or `closes_at` passed) rejected 409; the
+  increment and the voter row commit in one transaction, so a
+  duplicate can never inflate the total. `server/routes-dynamic.ts`
+  vote handler rewritten on it; the old unguarded `votePoll` store
+  method is kept for compatibility but no longer used by the route.
+- **1.6 Public errors** — NEW `server/errors.ts`: `publicFail`
+  (`{ message, ref }`), `newRequestId` (`mi-` + 16 hex),
+  `requestIdMiddleware` (echoes `X-Request-Id`), `errorHandler`
+  (500s logged in full server-side with the request id, answered
+  generically with the reference — never `err.message`; 4xx keep
+  their own validation message). `server/index.ts` mounts the
+  request-id middleware first and uses `errorHandler` as the global
+  handler. The two export 500s in `routes-events.ts` and the poll
+  vote 500 in `routes-dynamic.ts` now use `publicFail` too. NOTE:
+  other explicit `res.status(500).json({ …, message: err?.message })`
+  sites in the older route modules were NOT swept in this stage —
+  they are the follow-up sweep, not a claim that every 500 is
+  fixed.
+- **1.7 Export throttle** — NEW `server/throttle.ts`
+  (`createThrottle`, shared `exportThrottle` 10 per 10 min per IP,
+  pruned on a 60-second interval): applied to `/api/export/:name`
+  (`routes-misc.ts`) and the events CSV + ICS exports
+  (`routes-events.ts`); 429 with `Retry-After: 600`.
+- **1.8 CSV guard** — NEW `server/csv.ts`: `sanitizeCsvCell` /
+  `csv` moved verbatim out of `routes.ts` (which re-exports them,
+  so existing import sites keep working) so the events export can
+  use them without a circular import. `routes-events.ts` now builds
+  its rows as values and renders them through `csv()` — every cell
+  gets the formula-injection prefix.
+- **1.9 Dead deps removed** — `package.json` (+ lock): `passport`,
+  `passport-local`, `express-session`, `memorystore`,
+  `@supabase/supabase-js` removed from dependencies;
+  `@types/passport`, `@types/passport-local`,
+  `@types/express-session` removed from devDependencies
+  (`npm uninstall`, 27 packages removed). Verified before removal:
+  none of them is imported anywhere in `server/`, `client/src/`,
+  `script/` or `shared/` — they were dead weight. `stripe`,
+  `multer`, `nodemailer` were never dependencies (only entries in
+  the esbuild allowlist in `script/build.ts`) — pruned from the
+  allowlist only. Build + suite green after removal (see §185.2).
+- **1.10 Dockerfile** — `node:20-bookworm-slim` → `node:22-bookworm-slim`
+  in both stages; the `apt-get install python3 make g++` line is
+  dropped (better-sqlite3 ships prebuilds; no compiler is needed at
+  build time). If a future native dependency needs a toolchain,
+  this is the line to restore — noted, not assumed.
+
+### §2 Cleanup
+
+- **2.2** — `client/src/lib/queryClient.ts`: the `__PORT_5000__`
+  sentinel is gone; `API_BASE = ""` (same origin in every
+  environment — dev proxy, production, Codespaces forward).
+- **2.3** — Tiered query defaults in the same file:
+  `QUERY_PRESETS.ARCHIVAL` (the pre-185 behaviour: never stale,
+  no refetch on focus) is the client default; `QUERY_PRESETS.LIVE`
+  (60 s stale time, 60 s refetch interval, refetch on focus) is
+  exported for live pages to opt into per query.
+- **2.4** — `buildQueryUrl()`: a trailing plain-object segment in a
+  query key is serialised to a query string
+  (`["/api/events", { sport: "Hockey" }]` →
+  `"/api/events?sport=Hockey"`); string/number segments still join
+  as path segments; null/undefined values are skipped, arrays
+  repeat the key.
+- **2.5** — `server/index.ts`: `Permissions-Policy` is now
+  `camera=(), microphone=(), geolocation=(), payment=(), usb=(),
+  interest-cohort=()`. `geolocation=()` is PRESERVED from v1.4.184
+  (Events-near-me stays held behind it — B11 / §3.4).
+- **2.6 / B2** — NEW `shared/time-ist.ts` (`todayIst`,
+  `istDateOf`, `formatIstDate`, `formatIstDateTime`, `nowIst`,
+  `istWeekday`; pure, no imports). The four local copies are
+  deleted and now delegate to it: `client/src/data/polls.ts`
+  (`istToday`), `client/src/components/fan-zone/fan-api.ts`
+  (`todayIst`), `server/registration-overrides.ts` (`todayIst`,
+  re-exported so `server/events-storage.ts` keeps importing it
+  from there), `client/src/pages/agent.tsx` (`istDateOf`). A fifth
+  copy was found during the work — `server/events-watcher.ts`
+  `istToday` (UTC+5:30 arithmetic) — and replaced the same way
+  (IST has no daylight saving, so the two agree on every date).
+  Remaining inline `timeZone: "Asia/Kolkata"` calls elsewhere are
+  display formatting (e.g. `freshnessLabel`, weekday rendering),
+  not "today" helpers, and were left alone.
+- **2.7 / B3** — `server/routes.ts` (748 lines) is now a thin
+  orchestrator (~60 lines) over ten route modules. NEW:
+  `routes-public.ts` (subscribe / contact / follow / claims /
+  corrections incl. the new public `GET /api/corrections` /
+  nation), `routes-desk.ts` (articles / Desk wire / draft inbox /
+  publish guard / bulk publish / Q&A), `routes-admin.ts` (panel
+  API / backup download / IndexNow / quarantine review queue),
+  `routes-misc.ts` (site-status / SSE / `/api/v1` alias / dataset
+  exports / vitals / data-quality). The six pre-existing modules
+  (agent, dynamic, events, fanzone, live, providers) are untouched
+  except where a 185 item required it. `sanitizeCsvCell` / `csv`
+  are re-exported from `routes.ts` for existing import sites.
+- **2.8 / B4** — Dead i18n path: `shared/schema.ts` lang is now
+  `z.enum(["en"])` (the subscribe form hardcodes `lang = "en"`,
+  the document lang is hardcoded `"en"`, no switcher exists — the
+  hi/gu values were unreachable). `client/src/data/index.ts` now
+  exports only `I18N_EN` (the English table);
+  `client/src/lib/prefs.tsx` `t()` reads it. The hi/gu tables
+  still sit inert in `content.json` (shared dataset, not a code
+  path — removing them is a content edit for a later patch, not a
+  behaviour change). **Orphan route check:** a test in
+  `v1-4-185.test.ts` asserts every static `App.tsx` route has an
+  SEO entry in `client/src/lib/seo.ts` (parameterised routes check
+  their base path; `/admin` is allow-listed as intentionally
+  unindexed). It passes: no orphan routes found.
+- **2.9 / B5** — NEW `server/log.ts` (structured JSON logger with
+  levels debug/info/warn/error, `LOG_LEVEL` env, `requestId`
+  field) and the request-id middleware in `server/errors.ts`.
+  `server/index.ts` logs API requests through the structured
+  logger with the request id, so a public `ref` resolves to the
+  full server-side error in the logs.
+
+### §3 Features
+
+- **3.1 Athlete comparison** — NEW `client/src/pages/compare.tsx`
+  (`AthleteCompare`) + pure verdict module
+  `client/src/data/athlete-compare.ts` (`compareVerdict`,
+  `medalTotal`): `/athletes/compare` with two pickers (type-ahead
+  over the merged 3,630-athlete directory), stat columns (sport,
+  Games, gold / silver / bronze / total), and a one-line verdict
+  (golds decide first, then totals, then a tie). Verified-only:
+  an athlete with no verified count shows "Count being verified"
+  and the verdict says so — a 0 is never rendered as a verified
+  count. Deep-linkable (`?a=<slug>&b=<slug>`). Route sits BEFORE
+  `/athletes/:slug` in `App.tsx`; SEO + sitemap entry in
+  `client/src/lib/seo.ts` (sitemap entries derive from the `P`
+  map, so the page is indexed automatically).
+- **3.3 / B9 Medal progression** — NEW
+  `client/src/data/medal-progression.ts` (`progressionSeries`,
+  `bestEditionByGames`, `bestSportByGames`), computed from the
+  edition histories and per-sport tables, and two new sections on
+  `/medals` (MedalsOverview): best single-Games haul per family
+  (Olympics Tokyo 2020 — 7; Asian Games Hangzhou 2022 — 106;
+  Commonwealth Delhi 2010 — 101) and top sport per family
+  (Olympics Hockey 13 all-time; Asian Games Athletics 24 at
+  Aichi-Nagoya 2026; Commonwealth top sport from the all-time
+  table), plus the full progression bar list. The series sums
+  EDITION rows (1,506) and the page states the one-bronze gap to
+  the pinned 1,507 plainly — no total was rewritten. LIMIT: no
+  per-sport-per-edition dataset exists in the tree, so a "best
+  edition for each sport" cannot be computed without inventing
+  data; best-ever finish by sport is therefore the top sport per
+  Games family, labelled with its scope.
+- **3.5 / B10 Corrections log** — NEW `client/src/pages/corrections.tsx`
+  (`/about/corrections`, route + SEO/sitemap entry) and public
+  `GET /api/corrections` (`routes-public.ts`) backed by
+  `corrections.listPublic` (`server/storage.ts`): resolved reports
+  only, never the reporter's email. The page links to the
+  standards page for reporting new errors. (The pre-existing
+  `/corrections` → `/about/standards` legacy redirect is untouched.)
+
+### §4 Motion
+
+- **4.2 `useChanged`** — NEW `client/src/lib/use-changed.ts`
+  (185 version): reports whether a value changed since the
+  previous render, with NO first-render guard — on the first
+  render there is no previous value, so it reports changed. The
+  186 refinement (§186.2) adds the guard; it was NOT built here.
+  The comparison is the pure `hasChanged()`. Wired into the
+  compare verdict banner (it gains a ring when the verdict
+  changes).
+
+### §5 Data reliability
+
+- **5.1 Provenance** — NEW `shared/provenance.ts`: `Confidence`
+  (`verified` / `reported` / `provisional` / `unverified`),
+  `STALE_THRESHOLDS_MS` (live 15 min, news 7 days, archival
+  never), `isStaleFor`, `displayConfidence` ("Verified · 8 Oct
+  2026", "Provisional — awaiting confirmation", …).
+- **5.1b / B6 `ingested_at`** — `server/storage.ts` migrates an
+  `ingested_at` column onto all seven ingest tables (`agent_news`,
+  `results`, `live_medals`, `fixtures`, `articles`, `feed_log`,
+  `agent_logs`) at boot — idempotent, backfilled from each table's
+  own timestamp column (nullable column, so the backfill is real:
+  a `NOT NULL DEFAULT` column would have filled existing rows
+  with the boot time). `live.ingest` now stamps `ingested_at` on
+  insert/upsert. NEW `ingestMeta.lastIngestAt()` (newest
+  `ingested_at` across the tables, `COALESCE` fallback per table)
+  replaces the request-time stamp on `GET /api/site-status`.
+  NOTE: the boot migration changes `data.db` once (new columns);
+  the shipped file is restored from base-182 after the suite (see
+  §185.3), so the delivered `data.db` is byte-identical.
+- **5.2 / B7 Data quality** — NEW `server/data-quality.ts`:
+  `eventQuality`, `medalQuality`, `broadcastQuality`,
+  `athleteQuality` (athlete completeness already existed as the
+  roster's verified/needs-check split; this module adds the three
+  missing sections plus the athlete section in the same shape) and
+  `summariseQuality`. Public `GET /api/data-quality`
+  (`routes-misc.ts`, cached) computes the report live from the
+  tables; `/about/sources` renders it as a "How complete is our
+  data?" section. Coverage, not verification — a complete row can
+  still be wrong.
+- **5.2b** — covered by the `/about/sources` section above.
+- **5.4 / B8 Feed quarantine** — NEW `server/quarantine.ts`: five
+  ingest rules (1 medal-shape, 2 score-numeric — headline text
+  never reaches a score field, 3 future-final, 4 duplicate-ext-id,
+  5 future-result) as pure functions, plus the `feed_quarantine`
+  table and store functions. `server/routes-live.ts` screens every
+  feed row through `screenFeed`/`ingestFeed` before `live.ingest`
+  (feed poller and `/api/admin-ingest`); a failing row is
+  quarantined with its rule + reason and never reaches a public
+  table. Admin review queue: `GET /api/admin/quarantine` and
+  `POST /api/admin/quarantine/:id/review` (`routes-admin.ts`) —
+  approve re-ingests that one row, reject drops it; a row is
+  reviewed at most once.
+- **5.3 Reconcile** — NEW `server/reconcile.ts`: `reconcileMedals`
+  sums `medal_editions` by family against the pinned canonical
+  41 / 864 / 602 = 1,507 (imports `medals-canonical.ts`, which has
+  no runtime imports). Runs at boot in `server/index.ts` and
+  nightly at 03:00 IST in `server/cron.ts`. WARN-ONLY: it never
+  throws and never exits — the known Asian 863 vs 864 wrinkle
+  reports as a mismatch with its note, and the totals stay pinned.
+- **5.5 Nightly backup** — NEW `server/backup.ts`: `backupDb`
+  runs `VACUUM INTO <backupDir>/momentum-YYYY-MM-DD.db` nightly
+  at 02:00 IST (`server/cron.ts`, `cron_backup` lock), then prunes
+  copies older than 7 days (`BACKUP_RETENTION_DAYS`). ON-DISK
+  ONLY: the backup directory is `<DATA_DIR>/backups` (or
+  `./backups` in dev). Off-disk copy needs Aman — A9 is held, see
+  below. A failed nightly backup is logged, never fatal.
+
+## §185.2 Tests
+
+- NEW `tests/unit/v1-4-185.test.ts` (62 tests after the rendered-check fix below): PATCH_NOTES
+  prepend; CSV guard; export throttle (window + shared instance +
+  route wiring); public errors / request ids (mock responses,
+  500 generic + ref, 4xx passthrough, index.ts wiring); CSP nonce
+  (legacy header byte-identical, nonce header shape, `withNonce`
+  stamping incl. the module entry script, JSON-LD untouched);
+  provenance labels + thresholds; IST helpers + the four local
+  copies delegating; hashed admin tokens (hash/prefix, issue /
+  verify / expire / revoke on an in-memory DB, auth.ts order,
+  migration script shape, admin token memory-only); poll voting
+  (hash, first vote / repeat / bad index / closed / past close);
+  quarantine (all five rules, store round-trip, poller + ingest
+  wiring); reconcile (pass case, Asian 863 wrinkle surfaced,
+  warn-only wiring); data quality (four sections, route + page
+  wiring); backup (`VACUUM INTO` copy readable, 7-day prune, cron
+  wiring); query client (no sentinel, presets, `buildQueryUrl`,
+  `getQueryFn` with a mocked fetch); `useChanged` (`hasChanged`
+  incl. first-render-true, compare wiring); compare verdict (gold
+  / total / tie / unverified) + route/sitemap wiring; medal
+  progression (series tops at 1,506, best editions 7 / 106 / 101,
+  best sports, page sections); corrections log wiring;
+  Permissions-Policy + route split (routes.ts under 120 lines,
+  ten modules); i18n/lang + orphan-route check (every static App
+  route has an SEO entry — passes, no orphans); dead deps +
+  Dockerfile + `.gitignore`; `ingested_at` migration +
+  `lastIngestAt` wiring.
+- UPDATED `tests/unit/v1-4-184.test.ts`: the PATCH_NOTES test now
+  asserts the file starts with the 185 header and still contains
+  the 184 header (previous cumulative-notes test → `contains`,
+  new test → `startsWith`), per the patch-delivery rule.
+- UPDATED eight older test files for documented 185 changes only
+  (no assertion weakened, intent preserved — the 12 failures on
+  the first full run, see below): `v1-4-112` (athlete-lastmod
+  build-date count 118 → 119: the new `/athletes/compare` page
+  matches the `/athletes/` prefix), `v1-4-124-batch3-seo` and
+  `v1-4-72` (static sitemap 307 → 309 and roster total 3,799 →
+  3,801: the two new P entries), `v1-4-90` (athlete sitemap entries
+  `PEOPLE.length` → `PEOPLE.length + 1`, plus an explicit
+  `/athletes/compare` presence check), `v1-4-142` (Q&A routes now
+  read from `routes-desk.ts`), `v1-4-53` (`maybeSendManageEmail`
+  now imported from `routes-public.ts`), `v1-4-66` (follow /
+  subscribe now read from `routes-public.ts`), `v1-4-67`
+  (medal-table route now read from `routes-misc.ts`), `v1-4-72`
+  (neighbour routes now checked in the module each moved to).
+  Before each update, the moved route was verified to still exist
+  in its new module (all 12 did — nothing was lost in the split).
+- Full suite: **2,263 / 2,263 passed, 177 files, green** (7 Dec
+  2026, second run). First full run: 2,251 / 2,263 — the 12
+  failures were exactly the eight files above, all traced to the
+  two documented changes (the two new pages, the B3 split); each
+  was verified as a documented change before its pin was updated,
+  per the §182.8 precedent. No test was weakened to pass. No total
+  or figure was changed to satisfy a test. The one pre-existing
+  wrinkle the suite surfaces (Asian edition rows sum to 863 vs
+  canonical 864) is reported by the reconcile module and in the
+  medals page copy, not papered over.
+- Build: **green** (`npm run build`, exit 0, 7 Dec 2026; the 3
+  esbuild warnings are pre-existing, unrelated to this stage).
+
+## §185.3 Verification
+
+- Full suite: 2,263 / 2,263 passed, 177 test files, green
+  (7 Dec 2026 ~09:04 SGT, second run; first run 2,251 / 2,263 —
+  see §185.2 for the 12 documented-change failures and their
+  resolution).
+- Build: green, `npm run build` exit 0 (7 Dec 2026 ~09:05 SGT).
+- data.db restored from base-182 after the suite and re-verified:
+  md5 `87ce7b9d638227016eca52e2eb93a0a1` (8,654,848 bytes),
+  byte-identical to the 184 tree.
+- live_news_archive.json restored from base-182 and re-verified:
+  md5 `34f5fc2dff8c2c5d8e5f3b0c28b5c99b` (96,132 bytes), identical.
+- No rendered check and no zips in this stage (a rendered-check
+  worker and a packaging worker follow). No smoke server was run.
+- Two real bugs caught by the new tests during the build and fixed
+  in-patch: (1) `server/reconcile.ts` read
+  `MEDAL_COUNTS.olympics.total` / `.asian.total` /
+  `.commonwealth.total` — the canonical module's real shape is
+  `.olympics.split.total` / `.asianGames.split.total` /
+  `.commonwealthGames.split.total` (import-time TypeError, suite
+  would have failed at collection); (2) the §185 prepend had
+  replaced the only occurrence of the v1.4.184 PATCH_NOTES header
+  line — the header was re-inserted above the 184 body so the
+  cumulative history is intact.
+- Rendered-check fix (7 Dec 2026, after the §185.3 run above):
+  GET /api/data-quality returned HTTP 500 on every call, so
+  /about/sources sat on "Loading the completeness report…" forever.
+  Cause: `server/routes-misc.ts` passed `eventsStorage.list()` —
+  which returns `{ items, total }` — straight into
+  `summariseQuality`, whose `eventQuality()` calls `rows.filter(...)`
+  on the plain object (TypeError, swallowed by the route's catch).
+  The other three inputs were already correct (medals and broadcast
+  are `.all()` arrays; athletes is unwrapped to an array). Fix: one
+  line — `events: events.items as any`. Regression test added in
+  `tests/unit/v1-4-185.test.ts` (62 tests in the file): it feeds
+  `summariseQuality` the real `{ items, total }` list() shape
+  (proving it throws TypeError) and the unwrapped `.items` array
+  (proving it scores), and asserts the route passes `events.items`.
+  Re-verified after the fix: full suite **2,264 / 2,264, 177 files,
+  green**; build green (exit 0); data.db and
+  live_news_archive.json restored from base-182 and re-verified
+  (md5s `87ce7b9d…` / `34f5fc2d…`).
+
+## §185.4 Held / not built (with reasons)
+
+- **B1 test-suite reorganisation by subject (§2.1)** — held: a
+  manual day of work, out of scope for this stage; the suite
+  stays in its version-named files.
+- **3.2 `/my-momentum` digest** — held: needs the mailer decision
+  (A8, SMTP or none). `/my-momentum` is NOT revived.
+- **3.4 Events near me** — held: blocked on the geolocation
+  policy (`geolocation=()` preserved, §2.5). Re-opening it is B11,
+  same commit, after Aman's call.
+- **A1 homepage rebuild** — held: needs Aman's call on which of
+  the current sections survive.
+- **A2 crashing routes** — held: no browser console error or
+  Render log line to trace from; cannot trace blind.
+- **A3 / A5 purge + rotation** — commands and steps only, in
+  §185.1 item 1.1 above; never run. Needs Aman (backup, clean
+  clone, force-push, collaborator re-clone, credential rotation).
+- **A7 privacy date** — held: the `privacy.txt` date ("21 November
+  2026") is still unconfirmed; unchanged here.
+- **A9 off-disk backup** — held: the nightly backup is on-disk
+  only; the destination (Render snapshots or object store) needs
+  Aman.
+- **B11 Events near me** — held with 3.4 above.
+- **C4 public contact email** — held: the contact form only
+  (184 §16a) stays; no public email address is published.
+- **C8 prototypes** — held: Follow India picker, Pathway finder,
+  event submission with verification, under-18 profile safeguards,
+  data export/delete in preferences — none started.
+- **C9 two-person approval** — held: the append-only correction
+  audit log was NOT cleanly separable from the admin audit log
+  already in the tree, so it was held rather than half-built;
+  headline-total changes still go through the existing admin audit
+  trail only.
+- **C1 SSR beyond the 182 crawler-shell pattern** — held: no
+  listing SSR added; the existing crawler shells are unchanged.
+- **C2 / C3 / C5 / C6 / C7** — held: no proven cause or complete
+  spec exists in the tree for the Leagues/Schedule date bugs, the
+  About-vs-Standards wording, footer/secondary nav, mobile-header
+  notifications, or sport-specific score templates.
+- **4.1 motion layer** — superseded by 186 §1; not built here.
+  Only the 185 `useChanged` (§4.2) is in this stage.
+- **Medal totals pinned at 41 / 864 / 602 = 1,507** — no cascade,
+  no total changes anywhere, including in the new progression
+  chart (which sums edition rows to 1,506 and says so).
+- **Logo / wordmark / tagline / menu titles** — untouched.
+- **Remaining explicit 500 bodies** in the older route modules
+  still return `err.message` (see §185.1 item 1.6) — the global
+  handler and the routes touched here are fixed; the sweep of the
+  rest is a follow-up, not claimed done.
+- **CSP staging rollout (A6)** — code built behind `CSP_NONCE=on`;
+  the rollout itself needs Aman (set in staging, watch reports a
+  day, then promote).
+
+
+
+# PATCH_NOTES — v1.4.184 (on v1.4.182)
+
+Base: `v1.4.182` tree (git HEAD 9238ea5, 1,929 files; suite green on
+the base before any change). v1.4.183 needs no separate code: it is
+fully superseded by 184, so there are no 183 zips and no 183 section
+below — every 183 item is delivered here under its 184 number.
+No content, data, logo, wordmark, tagline or menu-title changes; no
+totals changes (41 / 864 / 602 = 1,507 stays pinned — the 1,506 vs
+1,507 call stays open with Aman); no LIVE labels. data.db untouched
+(634 rows, md5 87ce7b9d638227016eca52e2eb93a0a1).
+
+## §184.0 What changed (summary)
+
+1. **Nine-state live model (§184.1)** — `client/src/lib/live-state.ts`
+   is new: the nine live states are the union of the API enum
+   (scheduled / live / final / postponed) and the six display labels
+   (live / soon / underway / upcoming / tbc / done). The Live Centre
+   (`pages/live.tsx`) now derives every fixture's display state from
+   it, and the broadcast guide derives its state from it too; the
+   B57 reconciliation is preserved verbatim (both 2026 Games done,
+   ISL under way, everything else tbc). Nothing is ever labelled
+   LIVE — the live state displays as "On now". The 15-minute stale
+   threshold and `freshnessLabel` live in the same file and are
+   shared by the client and the server (`/api/watch/schedule` now
+   returns the exact freshness string the Live Centre shows).
+2. **Premium component layer (§184.1)** — `premium.tsx` (StatusTag,
+   Verified, PremiumCard, Stat, PremiumSection, EmptyState,
+   PremiumTabs) and `mi-premium.css`, a token-only layer (CSS
+   variables only, no raw hex anywhere) loaded after `index.css` in
+   `main.tsx`. The Live Centre's status filter is now PremiumTabs;
+   its empty state is the shared EmptyState.
+3. **Medal provenance (§184.1)** — `client/src/data/medals-canonical.ts`
+   is new and pins the published figure: Olympics 41 (10/10/21),
+   Asian Games 864 (204/266/394), Commonwealth 602 (215/207/180),
+   total 1,507. The "How 1,507 is counted" drawer on `/medals`
+   shows those named counts, the reconciliation notes (the Asian
+   edition rows sum to 863, one bronze short of the all-time
+   table's 864 — the open 1,506 vs 1,507 wrinkle, not resolved
+   here) and para separately. Para: per-edition figures only
+   (Asian Para Games 2026: 114; Hangzhou 2022: 111). The
+   checklist's "para 187" was searched for across the whole tree
+   and found NOWHERE — no all-time para total is published here,
+   and none is invented.
+4. **Privacy (§184.1)** — `client/public/privacy.txt` is new,
+   plain text, mirroring the site's privacy page verbatim. Its
+   date is the page's own "Last updated: 21 November 2026" —
+   NOT confirmed as the real policy date (hold A7 still awaits
+   Aman's real date; the file says so in its header). The server
+   serves it at `/privacy.txt`, and `/privacy` and `/contact`
+   already had server-rendered crawler shells (verified, no new
+   handling needed). `LegalBoundary` (new) wraps the privacy,
+   legal and contact routes in `App.tsx`; it does not change
+   their visual design.
+5. **Events hub defaults (§184.1)** — the hub now opens on
+   Upcoming + Live (`defaultHubFilters()`), but only when no
+   saved state exists: URL params, then the `eh-hub-filters`
+   localStorage key, still win, and clear-all still resets to
+   empty. The empty state now names the active filters and
+   offers a reset.
+6. **Where-to-watch (§184.1)** — a guide row with no broadcaster
+   info now reads "Awaiting broadcaster confirmation" instead of
+   the bare "To be confirmed"; the checked date is kept, and the
+   feed line now carries the shared freshness label.
+7. **News (§184.1)** — the article byline carries a Verified
+   label, and every article now has a Sources and corrections
+   module under it: the Desk attribution line only (articles
+   carry no stored source fields — nothing invented) plus the
+   existing corrections ReportButton flow.
+8. **Fan zone (§184.1)** — the fan data model carries a
+   `demo_data` flag (real rows are `false`; a future illustrative
+   row would be labelled Demo, never silently mixed in) and the
+   leaderboards render a Demo pill when it is true. POST
+   `/api/fan/pick` is rate-limited to 12/min/IP with the bucket
+   map pruned on a 60-second interval (the generic pattern in
+   `server/index.ts` — never once at boot, the v1.4.183 defect).
+   The limiter factory is in `server/fan-pick-limiter.ts`, pure
+   and unit-tested without the DB.
+9. **Mobile nav (§184.1)** — the bottom tab is renamed Results →
+   Live (same `/match-centre` landing, no pulsing dot, no live
+   implication), and the Match Centre tile in the More sheet
+   becomes a Live tile with Match Centre, Schedule, Watch and
+   Leagues as subs. The top 8 hrefs stay the same 8 in the same
+   order, and the desktop header/menu titles do not change.
+10. **Athlete search (§184.1)** — `UnifiedSearch` gains an
+    optional `scope="athletes"` prop (athletes only, 8 rows, no
+    news/sports/FAQ sections, no Popular Destinations links) and
+    an optional `onSelect` override. The athletes page keeps its
+    local input (it live-filters the whole 3,630-row directory
+    and syncs `?q=`, which the scoped search does not cover) and
+    adds a "Search athletes" button that opens the scoped search;
+    picking an athlete filters the directory to that name.
+11. **Headers and fixtures (§184.1)** — Permissions-Policy is
+    now `camera=(), microphone=(), geolocation=()` (the
+    `geolocation=(self)` is gone). `/api/fixtures` annotates
+    `reported_only: true` so headlines never reach score fields;
+    no score value changed.
+12. **Verified label on profile medal counts (§184.1)** —
+    add-to-calendar on scheduled fixtures (CalButton), polls
+    real/demo labelling and the fan empty board with no prize
+    wording were already in place (verified in the rendered
+    check, no code change) — but the Verified label on profile
+    medal counts was NOT: the first rendered check found the
+    Personal Best row pill was the profile's only Verified label
+    and the medal counts carried none, so one shared `<Verified />`
+    was added in the hero medal block next to the MedalTriplet
+    (`athlete-profile.tsx`), with a test pinning it (§184.2).
+    The roster profile already carries its "Verified medal
+    record" heading, so it is unchanged. The ID card and stats
+    strip are not re-labelled (no repeat). Item 8 (redirects for
+    /polls, /stories, /guide, /facilities) is SKIPPED: all four
+    are live routes, and redirecting a live page would break it.
+    Item 23 (CSP nonce) is skipped — superseded by 185 §1.3.
+    Item 25 (CSV guard) is skipped — it already exists in
+    `server/routes.ts`.
+
+## §184.1 What changed (files)
+
+- `client/src/lib/live-state.ts` — NEW: `LIVE_STATES` (9),
+  `LIVE_STATE_META` (label + tone + description per state),
+  `liveStateLabel`, `guideStateFromString`,
+  `deriveBroadcastState` (B57 verbatim), `deriveFixtureState`
+  (live / final / postponed / scored → final / past-unplayed →
+  final / today → soon / future → scheduled), `STALE_THRESHOLD_MS`
+  (15 min), `parseUpdatedAt`, `isStale`, `freshnessLabel`
+  ("Updated just now" / "Updated N min ago" / "Updated N hr ago" /
+  "Updated 8 Oct 2026" en-IN; missing/invalid → "Freshness
+  unknown"). Pure TS, no browser APIs.
+- `client/src/components/premium.tsx` — NEW: StatusTag (from
+  `LIVE_STATE_META`, optional label override), Verified (default
+  date 2026-10-08, the site's verification date), PremiumCard,
+  Stat, PremiumSection, EmptyState, PremiumTabs (role="tablist",
+  aria-selected).
+- `client/src/mi-premium.css` — NEW: token-only layer
+  (`--mi-premium-*` aliasing existing `var(--mi-*)` vars in both
+  `:root` and `.dark`); `.mi-card`, `.mi-tag` (+ `--live` /
+  `--soon` / `--neutral` / `--warn` / `--muted`), `.mi-verified`,
+  `.mi-stat*`, `.mi-section*`, `.mi-empty-state*`, `.mi-grid`,
+  `.mi-tabs` / `.mi-tab` (+ `--active`); reduced-motion media
+  query. No raw hex anywhere.
+- `client/src/main.tsx` — `import "./mi-premium.css"` after
+  `index.css` (fonts first, premium last so its classes win).
+- `client/src/data/medals-canonical.ts` — NEW: `MEDAL_COUNTS`
+  (41 / 864 / 602 with splits), `ALL_TIME_TOTAL` (429/483/595),
+  `ALL_TIME_TOTAL_NUMBER` (1507), `RECONCILIATION_NOTES`
+  (Asian edition rows sum to 863), `PARA_COUNTS` (114 + 111,
+  per-edition only), `CANONICAL_MEDAL_SUMMARY`.
+- `client/public/privacy.txt` — NEW: plain-text privacy policy,
+  mirroring `legal.tsx` verbatim; header states the 21 November
+  2026 date is taken from the site's privacy page and is NOT
+  confirmed as the real policy date.
+- `client/src/components/legal-boundary.tsx` — NEW: `LegalBoundary`
+  error boundary for legal pages; renders children untouched when
+  no error; on crash shows a fallback (theme-var inline styles)
+  with links to Privacy / Contact / Home + Reload,
+  `data-testid="legal-boundary-fallback"`.
+- `client/src/pages/medals.tsx` — `HowCountedDrawer` (Dialog,
+  `data-testid="how-counted-drawer"`, title "How 1,507 is
+  counted", Verified label, three PremiumCards with Stat per
+  Games, all-time total card 1,507, reconciliation notes,
+  para-separate section) and a "How 1,507 is counted" button
+  (`data-testid="button-how-counted"`) in the source row.
+- `client/src/components/events/events-hub-model.ts` —
+  `defaultHubFilters()` next to `emptyHubFilters()`: empty
+  filters with `status = ["Upcoming", "Live"]`, documented as
+  applied only when no saved state exists.
+- `client/src/pages/events.tsx` — initial state from
+  `defaultHubFilters()`; `HubEmptyState` gains an optional
+  `activeFilters: string[]` prop rendering the
+  `hub-empty-summary` line; all three call sites pass the chips.
+- `client/src/pages/live.tsx` — derived on the model: `STATUS_LABEL`
+  from `LIVE_STATE_META`; `WatchCard` / `DynamicWatchCard` use
+  `StatusTag` with the "Awaiting broadcaster confirmation"
+  override for tbc; the dead `apiStatus` function and unused
+  `isSoon` are gone; `WhereToWatch` gains `feedFreshness` (the
+  server's `freshness` if present, else the client-side
+  `freshnessLabel`) and its status filter chips are now
+  `PremiumTabs` (`testid="watch-status-tabs"`); the empty state
+  is the shared `EmptyState`. `FixtureRow` is rewritten on
+  `deriveFixtureState`: StatusTag live / "Full time" / "Result
+  not published" (final without scores) / StatusTag postponed /
+  CalButton "Remind me" (soon/scheduled). Edge: a fixture marked
+  `final` with a future date and no scores now reads "Result not
+  published" instead of showing the calendar button (previously
+  CalButton) — an honest label for a data oddity.
+- `client/src/pages/news.tsx` — Verified label on the byline;
+  Sources and corrections module after the body
+  (`data-testid="article-sources"`): Desk attribution line only
+  plus the existing ReportButton corrections flow.
+- `server/storage.ts` — `fan.leaderboard()` and
+  `fanZone.leaderboard()` now return `demo_data: false` on every
+  real row.
+- `client/src/components/fan-zone/fan-api.ts` — `LeaderboardRow`
+  gains optional `demo_data?: boolean`.
+- `client/src/components/fan-zone/fan-leaderboard.tsx` — renders
+  a "Demo" pill when `r.demo_data` is true.
+- `client/src/pages/fan.tsx` — `Board` gains `demo_data?: boolean`;
+  the Predictions leaderboard renders a "Demo" pill when true.
+- `server/fan-pick-limiter.ts` — NEW: pure factory
+  `createFanPickRateLimiter` + constants (12, 60 s), `allow` /
+  `prune` / `size`.
+- `server/routes-live.ts` — module-level limiter instance +
+  `setInterval(prune, 60 s)`; POST `/api/fan/pick` checks it
+  first (429 "Too many picks…"); `/api/fixtures` returns
+  `{fixtures, reported_only: true}`.
+- `server/routes-dynamic.ts` — `/api/watch/schedule` computes
+  `updatedAt` once and returns it with
+  `freshness: freshnessLabel(updatedAt)`.
+- `server/index.ts` — Permissions-Policy
+  `geolocation=(self)` → `geolocation=()`.
+- `server/seo.ts` — `/privacy.txt` route (dist/public →
+  client/public → cwd candidates, `text/plain`,
+  `Cache-Control: public, max-age=3600`). `/privacy` and
+  `/contact` already served crawler shells via `renderPage` /
+  `seoFor()` — verified, no dedicated handling added.
+- `client/src/App.tsx` — `/about/:tab`, `/privacy`, `/contact`
+  now render through `<LegalBoundary>`.
+- `client/src/components/unified-search.tsx` — optional
+  `scope?: "all" | "athletes"` (default `"all"`) + optional
+  `onSelect`; scoped: athletes slice 8, no news/sports/FAQ
+  results, no Popular Destinations links, placeholder and
+  aria-label "Search athletes"; `handleSelect` calls `onSelect`
+  instead of navigating when provided.
+- `client/src/pages/athletes.tsx` — "Search athletes" button
+  (`data-testid="button-athlete-unified-search"`) next to the
+  local input, opening `<UnifiedSearch scope="athletes">`;
+  selecting an athlete sets `q` to the name and resets page 1.
+  The local input is unchanged.
+- `client/src/components/athlete-profile.tsx` — one shared
+  `<Verified />` in the `AthleteRedesign` hero medal block, next
+  to the `MedalTriplet` (§28 fix after the first rendered check
+  found the Personal Best row pill was the profile's only
+  Verified label). Import from `@/components/premium`. The ID
+  card, stats strip and roster profile are untouched.
+- `client/src/components/mobile-nav.tsx` — `LIVE_SUBS` declared
+  outside the TOP_8 literal (Match Centre / Schedule / Watch /
+  Leagues, with testids); the Match Centre tile becomes the Live
+  tile (href stays `/match-centre`, subs `LIVE_SUBS`); its own
+  open state (`liveOpen`) and `buttonTestid="top8-live"`; the
+  bottom tab is renamed Results → Live (`tab-live`, href stays
+  `/match-centre`, no pulsing dot).
+- `tests/unit/v1-4-41.test.ts` — the tab-bar test now pins
+  `tab-live` (rename, not a weakening: same assertions, same
+  strength) and the test name says so.
+- `tests/unit/v1-4-75-chrome.test.ts` — "the Results tab never
+  implies a live match" → "the Live tab…", tab list
+  `tab-results` → `tab-live`.
+- `tests/unit/v1-4-181.test.ts` — header assertion
+  startsWith → contains (184 is now the top header).
+- `tests/unit/v1-4-184-live-state.test.ts` — NEW (see §184.2).
+- `tests/unit/v1-4-184-medals-canonical.test.ts` — NEW.
+- `tests/unit/v1-4-184-hub-defaults.test.ts` — NEW.
+- `tests/unit/v1-4-184-toggle-rate-limit.test.ts` — NEW.
+- `tests/unit/v1-4-184.test.ts` — NEW (cross-cutting pins).
+- `PATCH_NOTES.md` — this section prepended (§184.0–§184.4).
+
+Deliberately unchanged: `data.db` (byte-identical),
+`live_news_archive.json`, the logo/wordmark/tagline/menu titles,
+the 1,507 totals, every 185/186 item, `/my-momentum`, the
+`SearchPalette` dead code, the homepage. No files deleted.
+
+## §184.2 Tests
+
+- New `tests/unit/v1-4-184-live-state.test.ts` (11 tests): nine
+  states exactly (the API enum plus the six display labels);
+  live displays as "On now", never "LIVE"; `deriveFixtureState`
+  cases (live / final / postponed / scored → final /
+  past-unplayed → final / today → soon / future → scheduled);
+  `deriveBroadcastState` B57 cases (Asian Games → done, ISL →
+  under way, else tbc, live passthrough);
+  `guideStateFromString` defaults unknown to tbc; freshnessLabel
+  cases (just now / N min / N hr / dated / unknown);
+  `isStale` flips at the 15-minute threshold.
+- New `tests/unit/v1-4-184-medals-canonical.test.ts` (5 tests):
+  41 / 864 / 602 splits and sum 1,507 (gold 429 / silver 483 /
+  bronze 595); reconciliation note names 863 vs 864 and the
+  1,506 vs 1,507 wrinkle; para separate per-edition (114 + 111),
+  no 187 figure anywhere as a total; the pinned totals stay
+  1,507 / 864.
+- New `tests/unit/v1-4-184-hub-defaults.test.ts` (5 tests):
+  `defaultHubFilters()` returns status `["Upcoming", "Live"]`
+  and everything else empty; `emptyHubFilters()` stays empty;
+  the default chips display "Status: Ongoing" + "Status:
+  Upcoming"; the page initialises from `defaultHubFilters()` and
+  still restores saved state (URL, then localStorage) over it;
+  the empty state names the active filters and offers reset.
+- New `tests/unit/v1-4-184-toggle-rate-limit.test.ts` (4 tests):
+  12 allowed, 13th refused; per-IP isolation; re-allowed after
+  the window; `prune` drops expired buckets.
+- New `tests/unit/v1-4-184.test.ts` (22 tests): PATCH_NOTES
+  startsWith the 184 header and keeps 182/181 history; the
+  premium CSS has no hex; `main.tsx` import order; all seven
+  premium components exported; `LIVE_SUBS` outside TOP_8 with
+  the four subs; TOP_8 hrefs still the same 8 in order; the Live
+  tab (`tab-live`, no ping, no emerald); desktop menu titles
+  unchanged; `privacy.txt` with the 21 November 2026 date
+  flagged unconfirmed; `/privacy.txt` route + `/privacy` /
+  `/contact` shells; LegalBoundary on the three routes;
+  Permissions-Policy `geolocation=()`; item 8 skip (no LEGACY
+  source for the four live routes, all four still live);
+  limiter wiring + 429 + 60 s prune; `reported_only`;
+  `freshnessLabel` shared with the server; the Live Centre on
+  the model; the medals drawer + news sources module; the
+  `demo_data` flag through storage, API type, leaderboard and
+  fan page; UnifiedSearch `scope="athletes"` wired in
+  `athletes.tsx` with the local input kept; the §28 Verified
+  label in the profile hero medal block (added after the first
+  rendered check — see §184.3). New 184 tests total 47 across
+  the five new files (11 + 5 + 5 + 4 + 22).
+- Full suite: the 1 failure above was RESOLVED 7 Dec 2026 by an
+  approved stale-snapshot update (main agent verified the blocker
+  independently and approved it; Aman had already authorised the
+  build). The pins in `tests/unit/v1-4-124-batch2.test.ts:45,47`
+  were updated to the verified current file — length 2,284,209,
+  md5 `c10ea3b22869afbbd227f9fec5dcbc1b` — in BOTH roster copies,
+  with the inline comment citing §182.8 (149 years across 148
+  rows; rows with any year 1,555 -> 1,769; re-counted: 3,619 rows,
+  1,769 with years — exact match). The data files were NOT
+  touched. This is a stale-snapshot update, not a weakening: the
+  test's real assertions (public copy byte-identical to the source
+  of truth, 3,619 rows) pass unchanged. Full-suite re-run after
+  the update: 2,201/2,201 green (176 files, 87 s). After the §28
+  Verified-label fix below (one new test): full suite 2,202/2,202
+  green (176 files, 83 s); targeted 4-file re-run 61/61
+  (v1-4-184, v1-4-124-batch2, v1-4-104, v1-4-86). All 47
+  new 184 tests pass. Build is green (exit 0, run after the
+  final edit).
+
+## §184.3 Verification (rendered, smoke server, disposable copy)
+
+RESOLVED (see §184.2) — the stale pin was updated with approval
+7 Dec 2026; the full suite was re-run green and the rendered check
+below follows. The original blocker, for the record:
+
+- `tests/unit/v1-4-124-batch2.test.ts` — "the public roster copy
+  is byte-identical to the source of truth" — pins
+  `publicFile.length` 2,277,502 and md5
+  `4f4851e6e1fb9e7c8282ea0d2b5ec742` (v1.4.164 fix-up). The file
+  in the v1.4.182 base is 2,284,209 bytes, md5
+  `c10ea3b22869afbbd227f9fec5dcbc1b`, still 3,619 rows. The test
+  file and both roster copies (`client/src/data/athletes-all.json`
+  and `client/public/athletes-all.json`) are byte-identical
+  between base-182 and work-186 — the pin is stale in the base
+  itself, not broken by this patch. The two copies agree with each
+  other (the md5(public) === md5(data) assertion passes); only the
+  pinned length/md5 fail. Cause proven from §182.8 (see §184.2):
+  v1.4.182 merged researched Games years into the roster and the
+  164 pins were never updated by 182's author. Resolved by the
+  approved pin update above; the data was NOT changed.
+
+Rendered check round 1 (smoke copy ~/workspace/v184-smoke, port
+5130, Playwright Chromium, 185 checks): CONDITIONAL PASS. All
+pages 0 pageerrors, 0 horizontal overflow, 0 white stripe
+(1440 + 390 light, dark where applicable). PASS: /watch (the
+Live Centre — /live 301s to /match-centre; the 184 components
+live at /watch and /leagues, file pages/live.tsx), /leagues,
+/match-centre, /medals (drawer verbatim: "How 1,507 is counted",
+41/864/602 = 1,507, 863-vs-864 reconciliation note, para 114 /
+111, no all-time para total), /events (defaults Status: Ongoing
++ Status: Upcoming; explained empty state verbatim, "Remove
+November 2027 to see 131 events"), /news + article (byline
+"Verified 7 Oct 2026" in the UTC smoke run — see date note
+below; Sources and corrections module), /polls (DEMO / REAL
+VOTES), /fan (0 Demo pills, no prize wording, members-only
+board gate), /athletes scoped search ("Sindhu" → 1 result,
+/athletes?q=PV+Sindhu), /privacy + /contact + /privacy.txt
+(21 November 2026, A7 flag intact), mobile nav (Live tab,
+Live tile → Match Centre / Schedule / Watch / Leagues, "Where
+to Watch" lands on /watch), API (Permissions-Policy
+geolocation=(), /api/fixtures reported_only:true, fan-pick 429
+on the 13th). One real FAIL: §28 — the athlete profile
+/athletes/pv-sindhu had NO Verified label on the medal counts
+(the Personal Best row pill was the only one), although §184.0
+item 12 had claimed it was already present. Fixed in this
+patch: one shared `<Verified />` next to the MedalTriplet in
+the AthleteRedesign hero (athlete-profile.tsx), pinned by a new
+test in v1-4-184.test.ts; the ID card, stats strip and roster
+profile are untouched.
+
+Rendered check round 2 (§28 re-check, fresh smoke copy
+~/workspace/v184-smoke2, port 5131): PASS. /athletes/pv-sindhu
+at 1440 light, 390 light, 390 dark and /athletes/neeraj-chopra
+at 390 light — 0 pageerrors, 0 overflow, bottom gap 0. The
+Verified label renders in the hero medal block in the same flex
+row as the MedalTriplet: "✓ Verified 7 Oct 2026" in the UTC
+smoke run (Sindhu 3/6/5, Neeraj 5/3/0), the Personal Best pill
+still present below it. Date note: the shared `<Verified />`
+defaults to 2026-10-08, parsed as IST midnight and formatted
+in the browser's local timezone — it reads 7 Oct 2026 in UTC
+and 8 Oct 2026 in SGT (verified TZ=UTC vs TZ=Asia/Singapore).
+News byline, medals drawer and profile label all use the same
+shared component, so they agree in any one browser; in Aman's
+SGT browser all three read 8 Oct 2026.
+
+Console noise only (environmental, not defects): GA
+gtag.js ERR_TUNNEL_CONNECTION_FAILED (sandbox proxy blocks
+Google Analytics) and /api/vitals 429 under rapid automated
+browsing; Esri map tiles do not load in this sandbox (proxy).
+Pre-existing bug found, NOT fixed here (not a 184
+regression): the events custom date-range inputs (v1.4.135)
+cannot be set — filling the start date snaps back to "".
+Candidate for a later patch.
+
+What was verified before the block: build green (exit 0, run
+twice before the pin update, again after the §28 fix); the two
+mobile-nav test updates (v1-4-95, v1-4-166) pass; data.db and
+live_news_archive.json md5-verified against the base before the
+suite run (87ce7b9d638227016eca52e2eb93a0a1 /
+34f5fc2dff8c2c5d8e5f3b0c28b5c99b).
+
+## §184.4 Left open
+
+- Hold A7: the privacy policy date (21 November 2026) is the
+  site's own "Last updated" line, NOT confirmed as the real
+  policy date. Aman's real date is still awaited.
+- Item 6: no all-time para total exists in the tree ("para 187"
+  not found anywhere); the canonical file lists per-edition
+  para figures only. If Aman has a verified all-time para
+  figure, it can be added then.
+- Item 8: /polls, /stories, /guide, /facilities are live routes;
+  no redirect was added. If any of them is meant to move, that
+  is a product call, not a code fix.
+- The 1,506 vs 1,507 wrinkle stays open (v1.4.158 three-way
+  call); 184 pins 1,507 and does not resolve it.
+- The FixtureRow edge: a fixture marked `final` with a future
+  date and no scores now reads "Result not published" (was the
+  calendar button). Honest, but a data oddity worth a feed
+  check.
+- Holds NOT built: A1, A2, A3, A5, A8/B12, A9, B11, C4, C8, C9,
+  B1, B2–B10, B13, B14, any 185/186 item, /my-momentum revival,
+  medal-totals cascade, logo/wordmark/tagline/menu-title changes.
+
 # PATCH_NOTES — v1.4.182 (on v1.4.181)
 
 Aman, 5 Dec 2026, from his phone: Search Console "Invalid date" ×314 on
@@ -18192,3 +27920,16 @@ lists 389 events, `/legacy` shows the What-If toggle, and `/polls`
 has no white stripe above the footer. Nothing in this patch is live
 until deploy. Do NOT deploy from the smoke copy — deploy from the
 full zip.
+
+## v1.4.203 — premium quality and data-honesty pass (11 Dec 2026)
+
+- Removed two homepage registration-deadline annotations that hard-coded a 22 Nov 2026 cutoff. Those instructions were date-bound and could become misleading when the calendar rolled forward; the deadline list now uses current directory fields and only displays the generic registration-page availability note.
+- Removed fabricated-looking fallback counts from the homepage Grassroots participation panel. Event totals, participation-open counts and follow counts now render only after the current events directory has loaded; while loading, the UI explicitly says it is loading instead of presenting stale values.
+- Preserved the existing verified event directory, athlete records, medal datasets, route structure, server integrations, and current visual system. No sample records were introduced.
+
+## V3.0.1 — Editorial clarity and typography refinement
+- Added a final, additive CSS layer (`client/src/mi-v3-editorial.css`) to reduce visual density and improve reading comfort across the site.
+- Standardised page headings and body copy around the existing self-hosted Satoshi font; retained bespoke brand/display treatments where appropriate.
+- Reduced oversized page-intro typography, softened card shadows/borders, moderated uppercase tracking, and improved mobile spacing.
+- No content, datasets, APIs, routes, or interaction logic were changed.
+- This is a visual refinement package. Run the project checks and review rendered desktop/mobile pages before deployment.

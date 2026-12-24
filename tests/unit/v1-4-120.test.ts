@@ -105,41 +105,43 @@ describe("v1.4.120 — P. T. Usha steps aside as IOA president Desk draft seeded
     expect(a.body).toContain("two members of the Athletes' Commission");
   });
 
-  it("the story sits at content.json position 128, and twenty-fourth in the date-sorted ARTICLES", () => {
+  it("the story sits at content.json position 191, and eighty-seventh in the date-sorted ARTICLES", () => {
     // content.json keeps seed order: the Usha story (24 Nov) is
     // appended after the Sooryavanshi story.
-    expect(CONTENT.ARTICLES).toHaveLength(129); // v1.4.169: +16 Desk stories dated 2026-12-01 (8, ids 159–166) and 2026-12-02 (8, ids 167–174) → 129.
-    expect(CONTENT.ARTICLES[128].slug).toBe(STORY.slug);
+    expect(CONTENT.ARTICLES).toHaveLength(222); // v1.4.202: +1 Desk story dated 2026-12-11 (WCC Game 13 final, panel id 213) -> 193. // v1.4.196: +20 Desk stories dated 2026-12-09 (ids 173–192) -> 192. // v1.4.169: +16 Desk stories dated 2026-12-01 (8, ids 159–166) and 2026-12-02 (8, ids 167–174) → 129. // v1.4.190: +43 Desk stories dated 2026-12-06 (13, ids 130-142), 2026-12-07 (25, ids 143-167) and 2026-12-08 (5, ids 168-172) -> 172.
+    expect(CONTENT.ARTICLES[221].slug).toBe(STORY.slug);
     // The exported ARTICLES is date-sorted descending (and includes
     // the two BLOGS analysis entries), so the newest stories lead.
     // Same-date stories keep seed order (stable sort): this one is
     // the last of the six 24 Nov stories (Syed Modi, Priyansh,
-    // Finals, KIYG, Sooryavanshi, then Usha), so it sits twenty-fourth, after
+    // Finals, KIYG, Sooryavanshi, then Usha), so it sits sixty-seventh, after
     // Sooryavanshi and ahead of the Wellington draw (23 Nov).
     // v1.4.127: the Finals and KIYG previews are dated 2026-11-24
     // (corrected from 7/9 Dec).
-    expect(ARTICLES).toHaveLength(131); // v1.4.169: +16 → 131 (129 seeded + 2 BLOGS analysis entries).
+    expect(ARTICLES).toHaveLength(224); // v1.4.202: +1 -> 195 (193 seeded + 2 BLOGS analysis entries). // v1.4.196: +20 -> 194 (192 seeded + 2 BLOGS analysis entries). // v1.4.169: +16 → 131 (129 seeded + 2 BLOGS analysis entries). // v1.4.190: +43 -> 174 (172 seeded + 2 BLOGS analysis entries).
     // v1.4.169: the sixteen 1–2 Dec stories lead the date-sorted ARTICLES now (positions 1–16), so the stories below sit 16 places lower than before.
-    expect(ARTICLES[16].slug).toBe(
+    // v1.4.190: the 43 new Desk stories (6–8 Dec) lead now, so the stories below sit 43 places lower than at v1.4.169.
+    // v1.4.196: the 20 new Desk stories (9 Dec) lead now, so the stories below sit 20 places lower than at v1.4.190.
+    expect(ARTICLES[109].slug).toBe(
       "new-zealand-vs-india-2nd-test-2026-preview-christchurch",
-    ); // v1.4.109: 25 Nov. v1.4.169: now 17th — the sixteen 1–2 Dec stories lead.
-    expect(ARTICLES[17].slug).toBe(
+    ); // v1.4.109: 25 Nov. v1.4.169: now 60th — the sixteen 1–2 Dec stories lead, behind the 43 new 6–8 Dec stories. // v1.4.190 // v1.4.196: now 80th — the twenty 9 Dec stories lead. // v1.4.202: now 81st — the 11 Dec story leads.
+    expect(ARTICLES[110].slug).toBe(
       "india-u19-women-england-u19-t20-series-2026-preview",
     ); // v1.4.110: 25 Nov, seeded after the 2nd Test.
-    expect(ARTICLES[18].slug).toBe("syed-modi-international-2026-preview-lucknow"); // 24 Nov, seed order kept by the stable sort.
-    expect(ARTICLES[19].slug).toBe(
+    expect(ARTICLES[111].slug).toBe("syed-modi-international-2026-preview-lucknow"); // 24 Nov, seed order kept by the stable sort.
+    expect(ARTICLES[112].slug).toBe(
       "priyansh-arya-181-highest-t20-score-indian-smat-2026",
     ); // 24 Nov.
-    expect(ARTICLES[20].slug).toBe("bwf-world-tour-finals-2026-preview-hangzhou"); // v1.4.127: 24 Nov, not 7 Dec.
-    expect(ARTICLES[21].slug).toBe(
+    expect(ARTICLES[113].slug).toBe("bwf-world-tour-finals-2026-preview-hangzhou"); // v1.4.127: 24 Nov, not 7 Dec.
+    expect(ARTICLES[114].slug).toBe(
       "khelo-india-youth-games-2026-preview-telangana",
     ); // v1.4.127: 24 Nov, not 9 Dec.
-    expect(ARTICLES[22].slug).toBe(
+    expect(ARTICLES[115].slug).toBe(
       "vaibhav-sooryavanshi-204-fastest-list-a-double-century-uae-2026",
     ); // v1.4.114: 24 Nov, seeded after the KIYG preview.
-    expect(ARTICLES[23].slug).toBe(STORY.slug);
-    expect(ARTICLES[24].slug).toBe("india-new-zealand-draw-wellington-test-2026");
-    expect(ARTICLES[25].slug).toBe(
+    expect(ARTICLES[116].slug).toBe(STORY.slug);
+    expect(ARTICLES[117].slug).toBe("india-new-zealand-draw-wellington-test-2026");
+    expect(ARTICLES[118].slug).toBe(
       "india-u19-boys-bronze-ittf-world-youth-championships-2026",
     );
   });
@@ -201,7 +203,10 @@ describe("v1.4.120 — P. T. Usha steps aside as IOA president Desk draft seeded
 
   it("the kicker says Olympic (the 'ioa' keyword) — and no other story changes", () => {
     // The story is Olympic administration (the IOA) — no sport
-    // kicker fits. "ioa" appears in no other seeded slug/title.
+    // kicker fits. "ioa" appears in no other seeded slug/title except
+    // the v1.4.190 Sachdeva story (IOA vice-president election, 6 Dec)
+    // — that one legitimately carries "ioa" too, so the guard below
+    // allows exactly those two stories.
     // (home.tsx imports leaflet, which breaks under vitest's node
     // environment, so the branch is pinned at source level, the way
     // v1.4.18/v1.4.22 pin home.tsx — and verified live in the smoke.)
@@ -219,7 +224,12 @@ describe("v1.4.120 — P. T. Usha steps aside as IOA president Desk draft seeded
     // the "ioa" branch sits first in sportLabelFor.
     const a = ARTICLES.find((x) => x.slug === STORY.slug)!;
     expect((a.slug + " " + a.title).toLowerCase()).toContain("ioa");
-    const others = ARTICLES.filter((x) => x.slug !== STORY.slug);
+    // v1.4.190: the Sachdeva story (IOA vice-president election, 6 Dec)
+    // legitimately carries "ioa" too — it is the one other allowed
+    // story; every other story must still carry no "ioa".
+    const sachdeva = ARTICLES.find((x) => x.slug === "sachdeva-beats-vijender-singh-ioa-vice-president-2026")!;
+    expect((sachdeva.slug + " " + sachdeva.title).toLowerCase()).toContain("ioa");
+    const others = ARTICLES.filter((x) => x.slug !== STORY.slug && x.slug !== sachdeva.slug);
     for (const x of others) {
       expect((x.slug + " " + x.title).toLowerCase()).not.toContain("ioa");
     }

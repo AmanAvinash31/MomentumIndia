@@ -18,7 +18,10 @@
  * - Both stories land in the Desk window on 17 Nov 2026 (last 7 days,
  *   newest first) and are in the sitemap as /news/<slug>.
  * - The Calicut FC catch-up was NOT approved and is NOT seeded: no
- *   slug or text mentions Calicut. No credit line on either card.
+ *   slug or text mentions Calicut FC (v1.4.190 narrows the guard to
+ *   the FC catch-up itself — the approved PVL Calicut Heroes stories
+ *   dated 6–7 Dec legitimately mention Calicut). No credit line on
+ *   either card.
  */
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
@@ -52,7 +55,7 @@ const BADMINTON = {
 
 describe("v1.4.29 — two new Desk articles seeded verbatim", () => {
   it("both slugs are seeded in content.json with exact title/dek/body, dated 2026-11-16", () => {
-    expect(CONTENT.ARTICLES).toHaveLength(129); // v1.4.169: +16 Desk stories dated 2026-12-01 (8, ids 159–166) and 2026-12-02 (8, ids 167–174) → 129. // v1.4.108: +1 Desk story dated 2026-11-24 (Priyansh Arya 181, highest T20 score by an Indian); v1.4.107: +1 Desk story dated 2026-11-23 (ITTF U19 boys bronze); v1.4.103: +2 Desk stories dated 2026-11-23 (Wellington Test draw) and 2026-11-24 (Syed Modi preview); v1.4.48: +3 Desk stories dated 2026-11-18 (Lakshya Merkle, Blind Asia Cup semi, Bihar SMAT chase); v1.4.52: +2 Desk stories dated 2026-11-18 (Lakshya WTF qualification, Ramraj stuns Blichfeldt); v1.4.57: +6 Desk stories dated 2026-11-19; v1.4.59: +3 Desk stories dated 2026-11-20; v1.4.61: +2 Desk stories dated 2026-11-20; v1.4.70: +7 Desk stories dated 2026-11-20, +1 dated 2026-11-18 (Sonalben Patel), +1 dated 2026-10-11 (U17 women); v1.4.71: +3 Desk stories dated 2026-11-21 (Test day 3 Wellington, Satwik-Chirag lose Hong Kong Open SF, Hockey 2-2 Centenary Series); v1.4.74: +1 Desk story dated 2026-11-21 (Lakshya loses Hong Kong Open SF to Antonsen); v1.4.77: +4 Desk stories dated 2026-11-21 (Women's ACT South Korea 2-1, Anupama retains IBSF snooker title, Junior National badminton finals, Archery Asia Cup fifth); v1.4.81: +1 Desk story dated 2026-11-22 (Hockey Centenary Series 1-0); v1.4.83: +1 Desk story dated 2026-11-22 (Test day 4 Wellington, India declare 720/9); v1.4.87: +1 Desk story dated 2026-11-22 (Jamshed Alam four in four, Railways beat Saurashtra, SMAT round 5); v1.4.94: +3 Desk stories dated 2026-11-22 (Women's ACT Thailand 7-0, National squash champions, India A lose to Pakistan Shaheens); v1.4.109: +3 preview articles dated 2026-11-25 (2nd Test Christchurch), 2026-11-24 (BWF World Tour Finals), 2026-11-24 (Khelo India Youth Games) — v1.4.127 corrected both from 7/9 Dec. v1.4.110: +1 preview article dated 2026-11-25 (India U19 Women vs England T20 series). v1.4.114: +1 Desk story dated 2026-11-24 (Vaibhav Sooryavanshi 204, fastest List A double century).; v1.4.120: +1 Desk story dated 2026-11-24 (P. T. Usha steps aside as IOA president).
+    expect(CONTENT.ARTICLES).toHaveLength(222); // v1.4.202: +1 Desk story dated 2026-12-11 (WCC Game 13 final, panel id 213) -> 193. // v1.4.196: +20 Desk stories dated 2026-12-09 (ids 173–192) -> 192. // v1.4.169: +16 Desk stories dated 2026-12-01 (8, ids 159–166) and 2026-12-02 (8, ids 167–174) → 129. // v1.4.108: +1 Desk story dated 2026-11-24 (Priyansh Arya 181, highest T20 score by an Indian); v1.4.107: +1 Desk story dated 2026-11-23 (ITTF U19 boys bronze); v1.4.103: +2 Desk stories dated 2026-11-23 (Wellington Test draw) and 2026-11-24 (Syed Modi preview); v1.4.48: +3 Desk stories dated 2026-11-18 (Lakshya Merkle, Blind Asia Cup semi, Bihar SMAT chase); v1.4.52: +2 Desk stories dated 2026-11-18 (Lakshya WTF qualification, Ramraj stuns Blichfeldt); v1.4.57: +6 Desk stories dated 2026-11-19; v1.4.59: +3 Desk stories dated 2026-11-20; v1.4.61: +2 Desk stories dated 2026-11-20; v1.4.70: +7 Desk stories dated 2026-11-20, +1 dated 2026-11-18 (Sonalben Patel), +1 dated 2026-10-11 (U17 women); v1.4.71: +3 Desk stories dated 2026-11-21 (Test day 3 Wellington, Satwik-Chirag lose Hong Kong Open SF, Hockey 2-2 Centenary Series); v1.4.74: +1 Desk story dated 2026-11-21 (Lakshya loses Hong Kong Open SF to Antonsen); v1.4.77: +4 Desk stories dated 2026-11-21 (Women's ACT South Korea 2-1, Anupama retains IBSF snooker title, Junior National badminton finals, Archery Asia Cup fifth); v1.4.81: +1 Desk story dated 2026-11-22 (Hockey Centenary Series 1-0); v1.4.83: +1 Desk story dated 2026-11-22 (Test day 4 Wellington, India declare 720/9); v1.4.87: +1 Desk story dated 2026-11-22 (Jamshed Alam four in four, Railways beat Saurashtra, SMAT round 5); v1.4.94: +3 Desk stories dated 2026-11-22 (Women's ACT Thailand 7-0, National squash champions, India A lose to Pakistan Shaheens); v1.4.109: +3 preview articles dated 2026-11-25 (2nd Test Christchurch), 2026-11-24 (BWF World Tour Finals), 2026-11-24 (Khelo India Youth Games) — v1.4.127 corrected both from 7/9 Dec. v1.4.110: +1 preview article dated 2026-11-25 (India U19 Women vs England T20 series). v1.4.114: +1 Desk story dated 2026-11-24 (Vaibhav Sooryavanshi 204, fastest List A double century).; v1.4.120: +1 Desk story dated 2026-11-24 (P. T. Usha steps aside as IOA president). // v1.4.190: +43 Desk stories dated 2026-12-06 (13, ids 130-142), 2026-12-07 (25, ids 143-167) and 2026-12-08 (5, ids 168-172) -> 172.
     for (const want of [SMAT, BADMINTON]) {
       const a = CONTENT.ARTICLES.find((x: any) => x.slug === want.slug);
       expect(a, `seeded article missing: ${want.slug}`).toBeDefined();
@@ -100,7 +103,14 @@ describe("v1.4.29 — two new Desk articles seeded verbatim", () => {
   });
 
   it("the Calicut FC catch-up was not approved and is not seeded", () => {
-    expect(CONTENT.ARTICLES.some((a: any) => a.slug.includes("calicut"))).toBe(false);
-    expect(JSON.stringify(CONTENT).toLowerCase()).not.toContain("calicut");
+    // v1.4.190: the guard narrows to the FC catch-up itself (Calicut FC,
+    // Super League Kerala Shield, Kannur Warriors). The approved PVL
+    // Calicut Heroes stories dated 6–7 Dec legitimately mention Calicut
+    // (the city and the volleyball team) and must not trip it.
+    expect(CONTENT.ARTICLES.some((a: any) => a.slug.includes("calicut-fc"))).toBe(false);
+    const text = JSON.stringify(CONTENT).toLowerCase();
+    expect(text).not.toContain("calicut fc");
+    expect(text).not.toContain("super league kerala shield");
+    expect(text).not.toContain("kannur warriors");
   });
 });

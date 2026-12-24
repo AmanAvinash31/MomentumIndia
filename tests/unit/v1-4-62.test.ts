@@ -86,18 +86,19 @@ describe("v1.4.62 — Insights month chart paginated by year", () => {
     const n = insightsNumbers(loadRealEvents());
     expect(n.years).toEqual([2026, 2027]);
     expect(n.monthly).toHaveLength(24);
+    // v4.0.5: Dec 2026 44 -> 43, Jan 2027 18 -> 17, Sep 2027 7 -> 8.
     expect(n.monthly).toEqual([
-      51, 53, 63, 36, 26, 26, 11, 38, 31, 43, 55, 44,
-      18, 16, 6, 4, 3, 6, 2, 4, 7, 7, 0, 1,
+      48, 52, 62, 36, 25, 26, 11, 38, 29, 42, 52, 44, // v4.0.12: Nov 55->52, Dec 43->44 // v4.0.11
+      23, 18, 7, 4, 3, 5, 3, 5, 10, 8, 0, 1, // v4.0.12: Jan 2027 21->23 // v4.0.11
     ]);
-    // The switch shows twelve at a time: 2026 sums to 477, 2027 to 74.
+    // The switch shows twelve at a time: 2026 sums to 465, 2027 to 87 (v4.0.12).
     const y2026 = n.monthly.slice(0, 12);
     const y2027 = n.monthly.slice(12, 24);
-    expect(y2026).toEqual([51, 53, 63, 36, 26, 26, 11, 38, 31, 43, 55, 44]);
-    expect(y2027).toEqual([18, 16, 6, 4, 3, 6, 2, 4, 7, 7, 0, 1]);
-    expect(y2026.reduce((a, b) => a + b, 0)).toBe(477);
-    expect(y2027.reduce((a, b) => a + b, 0)).toBe(74);
-    expect(n.monthlyTotal).toBe(551);
+    expect(y2026).toEqual([48, 52, 62, 36, 25, 26, 11, 38, 29, 42, 52, 44]); // v4.0.12 // v4.0.11
+    expect(y2027).toEqual([23, 18, 7, 4, 3, 5, 3, 5, 10, 8, 0, 1]); // v4.0.12 // v4.0.11 // v4.0.10 roll-forward
+    expect(y2026.reduce((a, b) => a + b, 0)).toBe(465); // v4.0.12 // v4.0.11
+    expect(y2027.reduce((a, b) => a + b, 0)).toBe(87); // v4.0.12 // v4.0.11
+    expect(n.monthlyTotal).toBe(552); // v4.0.12 unchanged total // v4.0.8: v-347 fixed start
     // Labels line up with the slices the switch shows.
     expect(n.monthLabels.slice(0, 12)).toEqual([
       "Jan 2026", "Feb 2026", "Mar 2026", "Apr 2026", "May 2026", "Jun 2026",

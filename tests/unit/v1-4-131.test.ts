@@ -102,7 +102,7 @@ describe("v1.4.131 — the 11 verified date/venue changes, as stored", () => {
     // v1.4.141: the JSON is normalised to the canonical vocabulary.
     expect(e.date_status).toBe("CONFIRMED");
     expect(e.city).toBe("Pimpri Chinchwad");
-    expect(e.venue).toBe("PCMC Climbing Complex");
+    expect(e.venue).toBe("PCMC Climbing Complex, Yoga Park, Pimple Saudagar, Pimpri Chinchwad"); // v4.0.11 fuller venue
     expect(e.registration_deadline).toBeNull();
     expect(e.notes).toContain("20 Nov 2026 pre-registration deadline is NOT applied");
   });
@@ -129,35 +129,37 @@ describe("v1.4.131 — the 11 verified date/venue changes, as stored", () => {
     expect(e.event_description).toContain("competition 21-23 Dec");
   });
 
-  it("v-351 South Asian Games 2027: POSTPONED, dates TBA — year-window placeholder, NOT moved to November", () => {
+  it("v-351 South Asian Games 2027: 18–27 Sep 2027 Lahore/Islamabad (v4.0.5 supersedes the TBA placeholder)", () => {
     const e = rows["v-351"];
-    expect(e.start_date).toBe("2027-01-01");
-    expect(e.end_date).toBe("2027-12-31");
-    expect(e.date_status).toBe("TBA");
-    expect(e.date_precision).toBe("TBA");
-    // v1.4.141: the JSON is normalised to the canonical vocabulary
-    // (tba → UPCOMING with date_status TBA).
+    // v4.0.5: POA 27 Nov + OCA 29 Nov 2026 primaries confirm
+    // 18-27 Sep 2027; the v1.4.131 year-window placeholder is gone.
+    expect(e.start_date).toBe("2027-09-18");
+    expect(e.end_date).toBe("2027-09-27");
+    expect(e.date_status).toBe("CONFIRMED");
+    expect(e.date_precision).toBe("EXACT");
     expect(e.event_status).toBe("UPCOMING");
+    expect(e.city).toBe("Lahore and Islamabad");
     expect(e.registration_deadline).toBeNull();
     expect(e.notes).toContain("POSTPONED (sixth time)");
-    expect(e.notes).toContain("NOT moved to November");
-    expect(e.notes).toContain("3-11 Apr");
-    expect(e.notes).toContain("4-11 Apr");
-    expect(e.event_description).toContain("postponed for a sixth time");
-    expect(e.event_description).not.toContain("3-11 April 2027");
+    expect(e.notes).toContain("POA 27 Nov 2026");
+    expect(e.event_description).toContain("18-27 September 2027");
+    expect(e.event_description).toContain("not finally confirmed");
   });
 
-  it("v-368 Asian Relay Championships 2027: May 2027, exact dates TBA, Chandigarh", () => {
+  it("v-368 Asian Relay Championships 2027: 12-13 Aug 2027, Chandigarh (v4.0.7 AFI calendar)", () => {
     const e = rows["v-368"];
-    expect(e.start_date).toBe("2027-05-01");
-    expect(e.end_date).toBe("2027-05-31");
-    expect(e.date_status).toBe("TBA");
-    expect(e.date_precision).toBe("MONTH");
+    // v4.0.7: AFI's 2027 calendar (11 Dec 2026) reverses the May
+    // window this test originally pinned; AAA confirmation pending,
+    // so TENTATIVE.
+    expect(e.start_date).toBe("2027-08-12");
+    expect(e.end_date).toBe("2027-08-13");
+    expect(e.date_status).toBe("TENTATIVE");
+    expect(e.date_precision).toBe("EXACT");
     expect(e.city).toBe("Chandigarh");
     expect(e.venue).toBe("Sector 7 Sports Complex");
     expect(e.registration_deadline).toBeNull();
-    expect(e.notes).toContain("May 2027");
-    expect(e.event_description).not.toContain("12-13 August 2027");
+    expect(e.notes).toContain("12-13 Aug 2027");
+    expect(e.event_description).toContain("12-13 August 2027");
   });
 
   it("v-323 NESC 2026: real dates 6–7 Jun 2026 (not deleted)", () => {
@@ -175,9 +177,10 @@ describe("v1.4.131 — the 11 verified date/venue changes, as stored", () => {
   it("v-338 Hero Hockey India League 2027: first week of January 2027, no invented start day", () => {
     const e = rows["v-338"];
     expect(e.start_date).toBe("2027-01-01");
-    expect(e.end_date).toBe("2027-01-07");
+    // v4.0.5: exact 1-7 Jan days removed; January month window.
+    expect(e.end_date).toBe("2027-01-31");
     expect(e.date_status).toBe("TENTATIVE");
-    expect(e.date_precision).toBe("APPROXIMATE");
+    expect(e.date_precision).toBe("MONTH");
     expect(e.registration_deadline).toBeNull();
     expect(e.notes).toContain("first week of January 2027");
     expect(e.notes).toContain("not a confirmed start day");
@@ -209,17 +212,13 @@ describe("v1.4.131 — the 11 verified date/venue changes, as stored", () => {
 });
 
 describe("v1.4.131 — the 11 changes as the site derives them", () => {
-  it("v-351 derives as TBA (Dates TBA), not as a dated upcoming event", () => {
+  it("v-351 derives as a dated upcoming event (v4.0.5 confirmed dates)", () => {
     const all = realDirectory();
     const e = all.find((x) => x.event_id === "v-351")!;
-    expect(liveStatus(e, TODAY)).toBe("tba");
-    expect(eventDateLine(e as any, TODAY)).toBe("Dates TBA");
-    // LIMIT, recorded in the notes: the import scripts accept only
-    // completed/ongoing/upcoming/tba for event_status, so a stored
-    // POSTPONED cannot be produced from this JSON — the record derives
-    // as TBA until a code patch adds POSTPONED mapping.
+    expect(liveStatus(e, TODAY)).toBe("upcoming");
+    expect(eventDateLine(e as any, TODAY)).toBe("18 – 27 Sep 2027");
     expect(e.event_status).toBe("UPCOMING");
-    expect(e.date_status).toBe("TBA");
+    expect(e.date_status).toBe("CONFIRMED");
   });
 
   it("v-323 derives as Completed with its real 6–7 Jun 2026 line", () => {
@@ -246,14 +245,15 @@ describe("v1.4.131 — the 11 changes as the site derives them", () => {
     const all = realDirectory();
     const e = all.find((x) => x.event_id === "v-338")!;
     expect(liveStatus(e, TODAY)).toBe("upcoming");
-    expect(eventDateLine(e as any, TODAY)).toBe("1 – 7 Jan 2027 (Tentative)");
+    expect(eventDateLine(e as any, TODAY)).toBe("1 – 31 Jan 2027 (Tentative)");
   });
 
-  it("v-368 shows Dates TBA (May window, exact dates TBA)", () => {
+  it("v-368 shows 12-13 Aug 2027 (v4.0.7 AFI calendar, tentative)", () => {
     const all = realDirectory();
     const e = all.find((x) => x.event_id === "v-368")!;
-    expect(liveStatus(e, TODAY)).toBe("tba");
-    expect(eventDateLine(e as any, TODAY)).toBe("Dates TBA");
+    expect(liveStatus(e, TODAY)).toBe("upcoming");
+    expect(eventDateLine(e as any, TODAY)).toContain("Aug 2027");
+    expect(eventDateLine(e as any, TODAY)).not.toContain("May");
   });
 
   it("v-280 shows its firmed 27–29 Nov line", () => {
@@ -263,15 +263,18 @@ describe("v1.4.131 — the 11 changes as the site derives them", () => {
     expect(eventDateLine(e as any, TODAY)).toBe("27 – 29 Nov 2026");
   });
 
-  it("directory still 566; season 411 completed / 145 to come / 10 TBA; monthly 551", () => {
+  it("directory still 566; season 398 completed / 158 to come / 8 TBA / 2 postponed; monthly 552 (v4.0.12)", () => {
     const all = realDirectory();
     expect(all).toHaveLength(566);
     const n = insightsNumbers(all);
-    expect(n.monthlyTotal).toBe(551);
-    expect(n.noFixedStart).toBe(10);
-    expect(all.filter((e) => liveStatus(e, TODAY) === "completed")).toHaveLength(411);
-    expect(all.filter((e) => ["upcoming", "ongoing"].includes(liveStatus(e, TODAY)))).toHaveLength(145);
-    expect(all.filter((e) => liveStatus(e, TODAY) === "tba")).toHaveLength(10);
+    // v4.0.5 corrections move v-315 to postponed, v-298 to TBA,
+    // v-351 to dated upcoming.
+    expect(n.monthlyTotal).toBe(552); // v4.0.8: v-347 fixed start
+    expect(n.noFixedStart).toBe(9); // v4.0.8: v-347 MONTH fixed
+    expect(all.filter((e) => liveStatus(e, TODAY) === "completed")).toHaveLength(398) // v4.0.12; // v4.0.10; // v4.0.9 roll-forward
+    expect(all.filter((e) => ["upcoming", "ongoing"].includes(liveStatus(e, TODAY)))).toHaveLength(158) // v4.0.12; // v4.0.10; // v4.0.9 roll-forward
+    expect(all.filter((e) => liveStatus(e, TODAY) === "postponed")).toHaveLength(2); // v4.0.12
+    expect(all.filter((e) => liveStatus(e, TODAY) === "tba")).toHaveLength(8); // v4.0.8: v-347 dated
   });
 });
 
@@ -307,11 +310,12 @@ describe("v1.4.131 — the holds: nothing else touched", () => {
     expect(e.date_precision).toBe("APPROXIMATE");
   });
 
-  it("v-298 HFI Junior Boys handball NOT changed (no HFI announcement exists)", () => {
+  it("v-298 HFI Junior Boys handball moved Feb 2027 Haryana (v4.0.5, HFI calendar)", () => {
     const e = rows["v-298"];
-    expect(e.start_date).toBe("2026-12-26");
-    expect(e.end_date).toBeNull();
-    expect(e.state_or_union_territory).toBe("Meghalaya");
+    expect(e.start_date).toBe("2027-02-01");
+    expect(e.end_date).toBe("2027-02-28");
+    expect(e.date_precision).toBe("MONTH");
+    expect(e.state_or_union_territory).toBe("Haryana");
     expect(e.city).toBeNull();
     expect(e.registration_deadline).toBeNull();
   });

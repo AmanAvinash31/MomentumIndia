@@ -5,7 +5,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
    in this file) — it still pulled the 39 KiB motion-vendor chunk into
    the nation route. Removed; the MotionConfig the shell used to provide
    now lives in rise.tsx, the only route that animates. */
-import { ArrowRight, Check, CheckCircle2, ExternalLink, GraduationCap, Handshake, HeartHandshake, Landmark, Loader2, MapPin, Medal, School, ShieldCheck, Sparkles, Star, Trophy, Users, Building2, Megaphone, CalendarDays } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ExternalLink, GraduationCap, Handshake, HeartHandshake, Landmark, Loader2, MapPin, Medal, School, ShieldCheck, Star, Trophy, Users, Building2, Megaphone, CalendarDays } from "lucide-react";
 import { Container, Kicker, SectionHead, Img, PageHero, Tabs, Reveal, StackBar, MedalTriplet, CountUp, Logo } from "@/components/site";
 import { CompareSlider } from "@/components/compare-slider";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -32,7 +32,7 @@ export const Src = ({ href, children }: { href: string; children: string }) => (
 export const STATES_UT = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh", "Chhattisgarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jammu and Kashmir", "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Puducherry", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal"];
 const AGES = ["Under 12", "12–14", "15–17", "18–21", "22+"] as const;
 const MINOR = new Set(["Under 12", "12–14", "15–17"]);
-const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+const inr = (n: number) => "₹" + (Number(n ?? 0) || 0).toLocaleString("en-IN");
 
 /* ---------------- benchmark data ---------------- */
 const BENCH = [
@@ -238,7 +238,7 @@ function Systems() {
               ))}
             </div>
             <div className="mt-5 rounded-lg border border-border bg-card p-5">
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-indgreen"><Sparkles className="h-4 w-4" />What India can borrow</p>
+              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-indgreen"><Star className="h-4 w-4" />What India can borrow</p>
               <ul className="mt-3 space-y-2.5">{sys.india.map(x => <li key={x} className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-indgreen" /><span>{x}</span></li>)}</ul>
               {sys.caution && <p className="mt-4 flex gap-2 border-t border-border pt-4 text-sm text-muted-foreground"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-saffron" />{sys.caution}</p>}
             </div>
@@ -263,13 +263,13 @@ function Playbook() {
   const sub = useSubmit("/api/nation/pledge");
   const p = PLAY[role]; const mine = picked[role];
   const total = (data?.pledges ?? []).reduce((a, x) => a + x.n, 0);
-  const byRole = (r: Role) => data?.pledges.find(x => x.role === r)?.n ?? 0;
+  const byRole = (r: Role) => (data?.pledges ?? []).find(x => x.role === r)?.n ?? 0;
   const toggle = (a: string) => setPicked({ ...picked, [role]: mine.includes(a) ? mine.filter(x => x !== a) : [...mine, a] });
   return (
     <section id="playbook" className="scroll-mt-24 py-14 md:py-20">
       <Container>
         <SectionHead kicker="Grassroots playbook" title="Start from the ground up" dek="Champions come from places where lots of children play. Pick your role, tick what you will do this year, and take the pledge."
-          action={<div className="text-right">{summaryLoading ? <div className="mi-skeleton ml-auto h-9 w-20" aria-hidden="true" /> : <p className="font-display text-3xl font-semibold tnum" data-testid="pledge-total">{total.toLocaleString("en-IN")}</p>}<p className="text-xs text-muted-foreground">pledges so far</p></div>} />
+          action={<div className="text-right">{summaryLoading ? <div className="mi-skeleton ml-auto h-9 w-20" aria-hidden="true" /> : <p className="font-display text-3xl font-semibold tnum" data-testid="pledge-total">{(Number(total ?? 0) || 0).toLocaleString("en-IN")}</p>}<p className="text-xs text-muted-foreground">pledges so far</p></div>} />
         <Tabs tabs={ROLES} value={role} onChange={r => { setRole(r); sub.reset(); }} className="mb-6" />
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
           <div>
@@ -293,7 +293,7 @@ function Playbook() {
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted"><div className="tricolour h-full transition-all duration-500" style={{ width: `${(mine.length / p.acts.length) * 100}%` }} /></div>
               <p className="mt-2 text-sm text-muted-foreground">{mine.length} of {p.acts.length} actions ticked</p>
               {sub.isSuccess ? (
-                <div className="mt-4"><Done title="Pledge recorded" onReset={() => { sub.reset(); setPicked({ ...picked, [role]: [] }); }}>Thank you. You are one of {byRole(role).toLocaleString("en-IN")} {ROLES.find(r => r[0] === role)![1].toLowerCase()} who have pledged. Share this page to bring one more.</Done></div>
+                <div className="mt-4"><Done title="Pledge recorded" onReset={() => { sub.reset(); setPicked({ ...picked, [role]: [] }); }}>Thank you. You are one of {(Number(byRole(role) ?? 0) || 0).toLocaleString("en-IN")} {ROLES.find(r => r[0] === role)![1].toLowerCase()} who have pledged. Share this page to bring one more.</Done></div>
               ) : (
                 <form className="mt-4 space-y-4" onSubmit={e => { e.preventDefault(); sub.mutate({ role, actions: mine, state: state || null }); }}>
                   <F label="Your state (optional)"><StateSelect value={state} onChange={setState} testid="pledge-state" /></F>
@@ -329,7 +329,7 @@ function LocalStars() {
             <h2 className="text-balance font-display text-[clamp(1.6rem,1.1rem+1.8vw,2.6rem)] font-semibold leading-[1.02]">Every district has a champion waiting to be noticed</h2>
             <p className="mt-2 max-w-2xl text-paper/70">Nominate a young athlete from your town. We verify results with coaches and associations, then feature them in the briefing and share them with sponsors.</p>
           </div>
-          <p className="text-right">{summaryLoading ? <span className="mi-skeleton ml-auto block h-9 w-16" aria-hidden="true" /> : <span className="block font-display text-3xl font-semibold tnum">{(data?.nominations ?? 0).toLocaleString("en-IN")}</span>}<span className="text-xs text-paper/60">nominations</span></p>
+          <p className="text-right">{summaryLoading ? <span className="mi-skeleton ml-auto block h-9 w-16" aria-hidden="true" /> : <span className="block font-display text-3xl font-semibold tnum">{(Number(data?.nominations ?? 0) || 0).toLocaleString("en-IN")}</span>}<span className="text-xs text-paper/60">nominations</span></p>
         </div>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div>
@@ -361,6 +361,9 @@ function LocalStars() {
             ) : (
               <form className="grid gap-4 sm:grid-cols-2" onSubmit={e => { e.preventDefault(); sub.mutate({ ...f, link: f.link || null }); }} noValidate>
                 <p className="font-display text-2xl font-semibold sm:col-span-2">Nominate a local star</p>
+                {/* v1.4.189 (C9): the nomination workflow and the minors'
+                    data rule, stated on the form itself. */}
+                <p className="text-sm text-muted-foreground sm:col-span-2" data-testid="nomination-workflow">How it works: every nomination starts as <b>pending</b>. The Desk checks the results with the coach or association, then marks it <b>verified</b> (published in the spotlight) or <b>rejected</b> (never published). We never publish a minor&apos;s personal data without guardian consent — nominations for under-18s need a parent or guardian&apos;s agreement.</p>
                 <F label="Athlete's name"><input className={field} value={f.athlete} onChange={set("athlete")} data-testid="nom-athlete" /></F>
                 <F label="Sport"><input className={field} value={f.sport} onChange={set("sport")} placeholder="Kabaddi, archery, athletics…" data-testid="nom-sport" /></F>
                 <F label="District or town"><input className={field} value={f.district} onChange={set("district")} data-testid="nom-district" /></F>
@@ -434,7 +437,7 @@ function Competitions() {
               <ul className="max-h-[420px] divide-y divide-border overflow-y-auto rounded-lg border border-border bg-card">
                 {list.map(c => (
                   <li key={c.id} className="flex gap-4 p-4" data-testid={`comp-${c.id}`}>
-                    <div className="w-14 shrink-0 text-center"><p className="font-display text-2xl font-semibold leading-none tnum">{new Date(c.date).getDate()}</p><p className="text-xs uppercase text-muted-foreground">{new Date(c.date).toLocaleString("en-IN", { month: "short" })}</p></div>
+                    <div className="w-14 shrink-0 text-center"><p className="font-display text-2xl font-semibold leading-none tnum">{new Date(c.date).getDate()}</p><p className="text-xs uppercase text-muted-foreground">{new Date((Number(c.date) ?? 0) || 0).toLocaleString("en-IN", { month: "short" })}</p></div>
                     <div className="min-w-0"><p className="font-bold">{c.name}</p><p className="text-sm text-muted-foreground">{c.sport} · {c.ages} · {c.level}</p><p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground"><MapPin className="h-3 w-3" />{c.city}, {c.state}{c.link && <> · <a href={c.link} target="_blank" rel="noreferrer" className="font-bold text-primary hover:underline">Details</a></>}</p></div>
                   </li>
                 ))}
@@ -483,7 +486,7 @@ function Sponsor() {
     <section id="sponsor" className="scroll-mt-24 border-t border-border bg-muted/40 py-14 md:py-20">
       <Container>
         <SectionHead kicker="Find sponsors for budding talent" title="Back an athlete before they are famous" dek="The hardest years to fund are the early ones, before medals bring brand deals. We match sponsors with verified young athletes. No money passes through Momentum India; you pay the academy, coach or family directly after we introduce you."
-          action={<div className="text-right">{summaryLoading ? <div className="mi-skeleton ml-auto h-9 w-20" aria-hidden="true" /> : <p className="font-display text-3xl font-semibold tnum">{(data?.offers ?? 0).toLocaleString("en-IN")}</p>}<p className="text-xs text-muted-foreground">sponsor offers</p></div>} />
+          action={<div className="text-right">{summaryLoading ? <div className="mi-skeleton ml-auto h-9 w-20" aria-hidden="true" /> : <p className="font-display text-3xl font-semibold tnum">{(Number(data?.offers ?? 0) || 0).toLocaleString("en-IN")}</p>}<p className="text-xs text-muted-foreground">sponsor offers</p></div>} />
         <div className="grid gap-4 md:grid-cols-3">
           {TIERS.map((t, i) => (
             <Reveal key={t.k} delay={i * 0.06}>

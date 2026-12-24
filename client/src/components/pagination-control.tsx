@@ -14,6 +14,7 @@ interface PaginationControlProps {
   // disappears as filters narrow the list. Default false: other pages
   // keep the old behaviour of hiding the bar on short lists.
   alwaysShow?: boolean;
+  hrefForPage?: (p: number) => string;
   className?: string;
 }
 
@@ -26,6 +27,7 @@ export function PaginationControl({
   onLoadMore,
   label = "items",
   alwaysShow,
+  hrefForPage,
   className,
 }: PaginationControlProps) {
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
@@ -80,30 +82,56 @@ export function PaginationControl({
         )}
 
         {/* Previous Button */}
-        <button
-          type="button"
-          onClick={() => setPage(Math.max(1, page - 1))}
-          disabled={page <= 1}
-          className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs font-bold transition hover:bg-muted disabled:opacity-40"
-        >
-          <ChevronLeft className="h-3.5 w-3.5" />
-          Prev
-        </button>
+        {hrefForPage && page > 1 ? (
+          <a
+            href={hrefForPage(page - 1)}
+            onClick={(e) => { e.preventDefault(); setPage(Math.max(1, page - 1)); }}
+            className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-border px-3.5 py-2 text-xs font-bold transition hover:bg-muted"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+            Prev
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPage(Math.max(1, page - 1))}
+            disabled={page <= 1}
+            className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-border px-3.5 py-2 text-xs font-bold transition hover:bg-muted disabled:opacity-40"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+            Prev
+          </button>
+        )}
 
         {/* Page Number Buttons */}
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1.5">
           {getPageNumbers().map((p, idx) =>
             p === "..." ? (
               <span key={`dots-${idx}`} className="px-1 text-xs text-muted-foreground">
                 …
               </span>
+            ) : hrefForPage ? (
+              <a
+                key={p}
+                href={hrefForPage(p as number)}
+                aria-current={page === p ? "page" : undefined}
+                onClick={(e) => { e.preventDefault(); setPage(p as number); }}
+                className={cn(
+                  "grid h-9 w-9 place-items-center rounded-full text-xs font-bold transition",
+                  page === p
+                    ? "bg-foreground text-background"
+                    : "border border-border text-muted-foreground hover:border-foreground hover:text-foreground"
+                )}
+              >
+                {p}
+              </a>
             ) : (
               <button
                 key={p}
                 type="button"
                 onClick={() => setPage(p as number)}
                 className={cn(
-                  "grid h-7 w-7 place-items-center rounded-full text-xs font-bold transition",
+                  "grid h-9 w-9 place-items-center rounded-full text-xs font-bold transition",
                   page === p
                     ? "bg-foreground text-background"
                     : "border border-border text-muted-foreground hover:border-foreground hover:text-foreground"
@@ -116,15 +144,26 @@ export function PaginationControl({
         </div>
 
         {/* Next Button */}
-        <button
-          type="button"
-          onClick={() => setPage(Math.min(totalPages, page + 1))}
-          disabled={page >= totalPages}
-          className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs font-bold transition hover:bg-muted disabled:opacity-40"
-        >
-          Next
-          <ChevronRight className="h-3.5 w-3.5" />
-        </button>
+        {hrefForPage && page < totalPages ? (
+          <a
+            href={hrefForPage(page + 1)}
+            onClick={(e) => { e.preventDefault(); setPage(Math.min(totalPages, page + 1)); }}
+            className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-border px-3.5 py-2 text-xs font-bold transition hover:bg-muted"
+          >
+            Next
+            <ChevronRight className="h-3.5 w-3.5" />
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPage(Math.min(totalPages, page + 1))}
+            disabled={page >= totalPages}
+            className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-border px-3.5 py-2 text-xs font-bold transition hover:bg-muted disabled:opacity-40"
+          >
+            Next
+            <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+        )}
       </div>
     </div>
   );

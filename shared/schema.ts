@@ -14,7 +14,13 @@ export const insertSubscriberSchema = createInsertSchema(subscribers)
   .extend({
     email: z.string().trim().toLowerCase().email("Enter a valid email address, like name@example.com"),
     interests: z.string().default("[]"),
-    lang: z.enum(["en", "hi", "gu"]).default("en"),
+    // v1.4.185 §2.8 / B4: the site ships English only — the subscribe
+    // form hardcodes lang "en" (components/site.tsx), the document
+    // lang is hardcoded "en" (lib/prefs.tsx), and no language
+    // switcher exists. The old hi/gu enum values were unreachable
+    // dead schema; existing stored rows keep their value, new
+    // inserts are en only.
+    lang: z.enum(["en"]).default("en"),
   });
 
 export type InsertSubscriber = z.infer<typeof insertSubscriberSchema>;

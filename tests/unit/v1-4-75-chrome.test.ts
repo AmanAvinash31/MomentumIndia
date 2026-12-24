@@ -88,35 +88,54 @@ describe("v1.4.75 chrome — footer newsletter and Vision2030", () => {
     expect(footer).not.toContain('href="/sporting-nation">Vision2030');
     const header = section(site, '<nav className="primary"', "</nav>");
     expect(header).toContain('<Link href="/india-sports-vision-2030">Vision 2030 research');
-    // The hub keeps its link, under its own label, in the footer and the
-    // mobile sheet — never under the Vision2030 label.
+    // The hub keeps its link, under its own label, in the footer —
+    // never under the Vision2030 label.
     expect(footer).toContain('<Link href="/sporting-nation">Sporting Nation</Link>');
-    const mobile = read("client/src/components/mobile-nav.tsx");
-    expect(mobile).toContain('title: "Build a Sporting Nation"');
-    expect(mobile).toContain('href: "/sporting-nation"');
-    // v1.4.82: Vision2030 joins the mobile top 8 (Aman-approved), under its
-    // own label, pointing at the Vision 2030 document — never at the hub.
-    expect(mobile).toContain('title: "Vision2030"');
+    const mobile = read("client/src/components/tab-bar.tsx") + read("client/src/lib/tab-bar-203.ts");
+    // v1.4.197: the hub's mobile-nav link ("Build a Sporting Nation",
+    // Grassroots accordion) is gone with the Directories & Guides
+    // block, and the Vision2030 Top-8 tile is gone with the nine
+    // destination cards. The drawer menu keeps Vision2030 (label,
+    // same route) pointing at the Vision 2030 document — never at
+    // the hub.
+    expect(mobile).not.toContain('href: "/sporting-nation"');
+    expect(mobile).toContain('label: "Vision2030"');
     expect(mobile).toContain('href: "/india-sports-vision-2030"');
     expect(mobile).not.toContain('href: "/sporting-nation", title: "Vision2030"');
   });
 });
 
 describe("v1.4.75 chrome — mobile nav", () => {
-  it("the Results tab never implies a live match", () => {
-    const mobile = read("client/src/components/mobile-nav.tsx");
+  it("the Live tab never implies a live match", () => {
+    const mobile = read("client/src/components/tab-bar.tsx") + read("client/src/lib/tab-bar-203.ts");
     expect(mobile).not.toContain("animate-ping");
     expect(mobile).not.toContain("bg-emerald-500");
   });
 
-  it("keeps the 5-tab bar and the working More sheet", () => {
-    const mobile = read("client/src/components/mobile-nav.tsx");
-    for (const t of ["tab-home", "tab-results", "tab-news", "tab-search", "tab-more"]) {
-      expect(mobile).toContain(`data-testid="${t}"`);
+  it("keeps the 5-slot tab bar and the menu panel (drawer removed v1.4.203)", () => {
+    const mobile = read("client/src/components/tab-bar.tsx") + read("client/src/lib/tab-bar-203.ts");
+    // The tab testids live in TAB_ITEMS (lib) and are wired in with
+    // data-testid={item.testid}.
+    const lib = read("client/src/lib/tab-bar-203.ts");
+    for (const t of ["tab-home", "tab-events", "tab-news", "tab-search", "tab-menu"]) {
+      expect(lib).toContain(`testid: "${t}"`);
     }
-    expect(mobile).toContain("aria-expanded={isOpen}");
-    expect(mobile).toContain("LiteToggle");
-    expect(mobile).toContain("ThemeToggle");
+    expect(mobile).toContain("data-testid={item.testid}");
+    expect(mobile).not.toContain('data-testid="tab-live"');
+    expect(mobile).not.toContain('data-testid="tab-more"');
+    // v1.4.197: the accordions (aria-expanded={isOpen}) are gone with
+    // the Directories & Guides block. v1.4.203: the drawer and the
+    // + FAB are gone too — the Menu tab expands the pill into the
+    // menu panel (menu list, theme switch; Search / Lite rows
+    // removed in v1.4.205),
+    // keeping its aria-expanded state.
+    expect(mobile).not.toContain("aria-expanded={isOpen}");
+    expect(mobile).toContain('aria-expanded={item.key === "menu" ? menuOpen : searchOpen}');
+    expect(mobile).not.toContain("MobileDrawer196");
+    expect(mobile).toContain("MobileTabBar");
+    expect(mobile).not.toContain('data-testid="tabmenu-search"');
+    expect(mobile).not.toContain('data-testid="button-lite"');
+    expect(mobile).toContain('data-testid="tabmenu-theme"');
   });
 });
 

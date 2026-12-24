@@ -126,7 +126,7 @@ function FixtureCard({ fixture, onXp }: { fixture: PredictorFixture; onXp: (xp: 
               <p className="mt-2 text-xs text-muted-foreground">
                 {fixture.options.map((o) => `${o}: ${verdict!.votes_per_choice[o] ?? 0} vote${(verdict!.votes_per_choice[o] ?? 0) === 1 ? "" : "s"} (${verdictPct(verdict!, o)}%)`).join(" · ")}
                 {" · "}
-                {total.toLocaleString("en-IN")} total
+                {(Number(total ?? 0) || 0).toLocaleString("en-IN")} total
               </p>
             </>
           )}

@@ -24,7 +24,7 @@ import { useRef } from "react";
 import { Link } from "wouter";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { DirectoryPageEvent } from "./events-types";
-import { sortUpcomingFirst, liveStatus } from "@shared/events-directory";
+import { sortUpcomingFirst, liveStatus, eventCanonicalPath } from "@shared/events-directory";
 import { countdownLabel, eventDateLine } from "./events-directory";
 import { EventStartTimes } from "./event-start-times";
 
@@ -125,7 +125,7 @@ export function FollowIndiaCarousel({ events, today }: FollowIndiaCarouselProps)
                 <EventStartTimes ev={ev} today={today} variant="compact" />
                 <div className="mt-auto pt-1">
                   <Link
-                    href={`/events/${ev.event_id}`}
+                    href={eventCanonicalPath(ev)}
                     className="pv-btn pv-btn-saffron block !px-3 !py-2.5 !text-sm text-center"
                   >
                     Event page →

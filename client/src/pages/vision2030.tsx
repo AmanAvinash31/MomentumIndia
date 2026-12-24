@@ -325,8 +325,7 @@ export default function Vision2030() {
       <div className="mi2030-wrap">
         <header className="mi2030-hero">
           <div className="mi2030-hero-top"><span className="mi2030-src">Research cut-off 13 Nov 2026</span></div>
-          <div className="mi2030-fhead"><span className="mi2030-fno">01</span><span className="mi2030-flab">Frame 01 · The vision</span></div>
-          <div className="mi2030-kick" style={{ marginTop: 10 }}>India Sports Vision 2030 · The short version</div>
+          <div className="mi2030-kick" style={{ marginTop: 10 }}>India Sports Vision 2030</div>
           <h1>India: a <span>sporting nation.</span></h1>
           <p className="mi2030-lead">From grassroots participation to global excellence — where India stands, what has to change, and what success looks like.</p>
           <div className="mi2030-goalband">
@@ -357,9 +356,32 @@ export default function Vision2030() {
       </nav>
 
       <main className="mi2030-wrap">
+        {/* v1.4.189 (C10): table of contents, chapter progress and the
+            short version — the report-microsite layer. No report PDF
+            is published (that call is still open), so there is no
+            download link here. */}
+        <section id="contents" className="mi2030-band mi2030-band-white" aria-label="Contents">
+          <div className="mi2030-kick">Contents</div>
+          <h2>What this page covers</h2>
+          <p className="mi2030-sub">Twelve chapters, in order — the short version of the India Sports Vision 2030 research.</p>
+          <ol className="mi2030-toc" data-testid="vision-toc">
+            {NAV.map(([id, label], i) => (
+              <li key={id}><a href={`#${id}`} onClick={(e) => jump(e, id)}>{i + 1}. {label}</a></li>
+            ))}
+          </ol>
+          <p className="mi2030-note" data-testid="vision-progress">Chapter progress: you are reading “{NAV.find(([id]) => id === active)?.[1] ?? "Snapshot"}” — chapter {Math.max(1, NAV.findIndex(([id]) => id === active) + 1)} of {NAV.length}. The dot rail and the bar at the top of the sticky nav track the same progress.</p>
+          <div className="mi2030-grid mi2030-two" style={{ marginTop: 12 }} data-testid="vision-short-version">
+            <div className="mi2030-panel"><span className="mi2030-age">Short version · 1 of 5</span><h3 style={{ margin: "2px 0 4px", fontSize: 17 }}>The vision</h3><p style={{ margin: 0, fontSize: 14, color: "var(--mi-muted)" }}>Top 10 sporting nation in the world by 2036, Top 5 by 2047 — with Ahmedabad 2030 as the deadline that proves it.</p></div>
+            <div className="mi2030-panel"><span className="mi2030-age">Short version · 2 of 5</span><h3 style={{ margin: "2px 0 4px", fontSize: 17 }}>Where we stand</h3><p style={{ margin: 0, fontSize: 14, color: "var(--mi-muted)" }}>₹36,441 cr approved outlay; 49.4% of adults not active enough; 6 Olympic medals at Paris 2024; 47.2% of SAI coach posts vacant.</p></div>
+            <div className="mi2030-panel"><span className="mi2030-age">Short version · 3 of 5</span><h3 style={{ margin: "2px 0 4px", fontSize: 17 }}>The plan</h3><p style={{ margin: 0, fontSize: 14, color: "var(--mi-muted)" }}>Eight priorities, 42 proposed actions, three phases from 2027 to 2030: measure first, switch on, deliver.</p></div>
+            <div className="mi2030-panel"><span className="mi2030-age">Short version · 4 of 5</span><h3 style={{ margin: "2px 0 4px", fontSize: 17 }}>The money</h3><p style={{ margin: 0, fontSize: 14, color: "var(--mi-muted)" }}>₹29,054 cr for Khelo India plus ₹7,387 cr in federation assistance — an allocation, not money spent, and back-loaded.</p></div>
+            <div className="mi2030-panel"><span className="mi2030-age">Short version · 5 of 5</span><h3 style={{ margin: "2px 0 4px", fontSize: 17 }}>What you can do</h3><p style={{ margin: 0, fontSize: 14, color: "var(--mi-muted)" }}>Cheer, Compete, Climb — pick up sport as a lifestyle, play with passion and respect, and build a sporting culture. See the finale below.</p></div>
+          </div>
+          <p className="mi2030-note" data-testid="vision-version">Version: short version · Research cut-off 13 November 2026 · Figures re-verified 30 November 2026 · Gates A–F: not yet passed. No full report PDF is published yet.</p>
+        </section>
+
         <div className="mi2030-act"><div className="mi2030-ano">ACT I · THE VISION</div><h2>The vision</h2><p>The vision, stated plainly — top 10 by 2036, top 5 by 2047.</p></div>
         <section id="argues" className="mi2030-band mi2030-band-white">
-          <div className="mi2030-fhead"><span className="mi2030-fno">02</span><span className="mi2030-flab">Frame 02 · The argument</span></div>
           <div className="mi2030-kick">The argument</div>
           <h2>Funding is ahead of delivery. The next four years are about proving it.</h2>
           <p className="mi2030-sub">What the research argues — five things to get right before 2030.</p>
@@ -372,8 +394,7 @@ export default function Vision2030() {
 
         <div className="mi2030-act"><div className="mi2030-ano">ACT II · WHERE WE STAND</div><h2>Where we stand</h2><p>Progress is visible. So are the gaps.</p></div>
         <section id="snapshot">
-          <div className="mi2030-fhead"><span className="mi2030-fno">03</span><span className="mi2030-flab">Frame 03 · Snapshot</span></div>
-          <div className="mi2030-kick">01 · Where India stands</div>
+          <div className="mi2030-kick">Where India stands</div>
           <h2>Progress is visible. So are the gaps.</h2>
           <p className="mi2030-sub">Four numbers that frame the case.</p>
           <div className="mi2030-stats">
@@ -410,7 +431,6 @@ export default function Vision2030() {
         </section>
 
         <section id="trends">
-          <div className="mi2030-fhead"><span className="mi2030-fno">04</span><span className="mi2030-flab">Frame 04 · Trends</span></div>
           <div className="mi2030-kick">Trends from the 39 charts</div>
           <h2>Six trends that tell the story.</h2>
           <p className="mi2030-sub">Picked from the research data for what they change about the plan.</p>
@@ -433,6 +453,9 @@ export default function Vision2030() {
                 <text x="30" y="168">2000</text><text x="130" y="168">2010</text><text x="230" y="168">2020</text><text x="330" y="168">2030</text>
               </g>
             </svg>
+            {/* v1.4.189 (C10): visible chart alt summary — the same
+                figures the SVG's aria-label carries, in text. */}
+            <p className="mi2030-note" data-testid="vision-chart-inactivity">Chart summary: insufficient activity rose from 22.3% in 2000 to 49.4% in 2022, with about 60% modelled for 2030 if 2010–22 trends continue.</p>
             <p className="mi2030-tk">Up 27.1 points in 22 years. The 2030 figure is a modelled projection if 2010–22 trends continue, not a government target. The proposed ceiling is to hold it at 49.4%.</p>
           </div>
           <div className="mi2030-grid mi2030-two" style={{ marginTop: 12 }}>
@@ -493,8 +516,7 @@ export default function Vision2030() {
 
         <div className="mi2030-act"><div className="mi2030-ano">ACT III · THE PLAN</div><h2>The plan</h2><p>Eight priorities, one ecosystem, one sequence.</p></div>
         <section id="priorities">
-          <div className="mi2030-fhead"><span className="mi2030-fno">05</span><span className="mi2030-flab">Frame 05 · Priorities</span></div>
-          <div className="mi2030-kick">02 · The strategy</div>
+          <div className="mi2030-kick">The strategy</div>
           <h2>Eight priorities, one ecosystem.</h2>
           <p className="mi2030-sub">They link everyday participation to elite performance, and investment to delivery.</p>
           <div className="mi2030-grid mi2030-eight">
@@ -509,8 +531,7 @@ export default function Vision2030() {
         </section>
 
         <section id="roadmap" className="mi2030-band mi2030-band-white">
-          <div className="mi2030-fhead"><span className="mi2030-fno">06</span><span className="mi2030-flab">Frame 06 · Roadmap</span></div>
-          <div className="mi2030-kick">03 · Roadmap 2027–2030</div>
+          <div className="mi2030-kick">Roadmap 2027–2030</div>
           <h2>Build the base. Scale up. Deliver.</h2>
           <p className="mi2030-sub">A proposed sequence: measure first, then expand, then show results.</p>
           <div className="mi2030-film">
@@ -539,8 +560,7 @@ export default function Vision2030() {
         </section>
 
         <section id="aim-pathway">
-          <div className="mi2030-fhead"><span className="mi2030-fno">07</span><span className="mi2030-flab">Frame 07 · Schemes</span></div>
-          <div className="mi2030-kick">04 · Government schemes</div>
+          <div className="mi2030-kick">Government schemes</div>
           <h2>Schemes worth knowing.</h2>
           <p className="mi2030-sub">The government schemes behind the pathway, from the Pathway page: what each one offers and who it is for. Selection trials are not listed here.</p>
           <div className="mi2030-grid mi2030-two" style={{ marginTop: 12 }}>
@@ -557,8 +577,7 @@ export default function Vision2030() {
         </section>
 
         <section id="actions">
-          <div className="mi2030-fhead"><span className="mi2030-fno">08</span><span className="mi2030-flab">Frame 08 · Big ideas</span></div>
-          <div className="mi2030-kick">05 · Big ideas</div>
+          <div className="mi2030-kick">Big ideas</div>
           <h2>Eight actions worth a closer look.</h2>
           <p className="mi2030-sub">A hand-picked few from the 42 proposals: the ones that change who gets to play, who wins, and how we know.</p>
           <div className="mi2030-grid mi2030-two">
@@ -575,8 +594,7 @@ export default function Vision2030() {
 
         <div className="mi2030-act"><div className="mi2030-ano">ACT IV · THE MONEY</div><h2>The money</h2><p>Big numbers only matter if they turn into coaches, facilities and participation.</p></div>
         <section id="funding">
-          <div className="mi2030-fhead"><span className="mi2030-fno">09</span><span className="mi2030-flab">Frame 09 · Funding</span></div>
-          <div className="mi2030-kick">06 · Funding</div>
+          <div className="mi2030-kick">Funding</div>
           <h2>Follow the money. Measure the outcome.</h2>
           <p className="mi2030-sub">Big headline numbers only matter if they turn into coaches, facilities and participation.</p>
           <div className="mi2030-big">
@@ -618,6 +636,8 @@ export default function Vision2030() {
                 </g>
               </svg>
               <div className="mi2030-lg"><span><i style={{ background: "var(--mi-or)" }} />Allocated</span><span><i style={{ background: "var(--mi-gr)" }} />Spent</span></div>
+              {/* v1.4.189 (C10): visible chart alt summary. */}
+              <p className="mi2030-note" data-testid="vision-chart-khelo-spend">Chart summary: Khelo India allocation versus spend by year, 2020–21 to 2025–26 — utilisation 103%, 88%, 99%, 99%, 83% and 99%.</p>
               <p className="mi2030-note">Spending dipped to 88% in 2021–22 and 83% in 2024–25. The 2025–26 figure is the final full-year figure (99%), so the 95%+ target is reframed as sustained 95%+ utilisation.</p>
             </div>
             <div className="mi2030-panel">
@@ -631,8 +651,7 @@ export default function Vision2030() {
         </section>
 
         <section id="benchmark">
-          <div className="mi2030-fhead"><span className="mi2030-fno">10</span><span className="mi2030-flab">Frame 10 · Benchmark</span></div>
-          <div className="mi2030-kick">07 · Global benchmark</div>
+          <div className="mi2030-kick">Global benchmark</div>
           <h2>What comparable systems show.</h2>
           <p className="mi2030-sub">Paris 2024 medals for eight countries. The aim is lessons to adapt, not a ranking.</p>
           <div className="mi2030-tablewrap">
@@ -670,8 +689,7 @@ export default function Vision2030() {
 
         <div className="mi2030-act"><div className="mi2030-ano">ACT V · THE GAPS</div><h2>The gaps</h2><p>What we don’t know yet — and why it matters.</p></div>
         <section id="states">
-          <div className="mi2030-fhead"><span className="mi2030-fno">11</span><span className="mi2030-flab">Frame 11 · States</span></div>
-          <div className="mi2030-kick">08 · States &amp; UTs</div>
+          <div className="mi2030-kick">States &amp; UTs</div>
           <h2>Why this section is empty — for now.</h2>
           <p className="mi2030-sub">A national vision that can&rsquo;t be measured state by state isn&rsquo;t a plan yet. This is the honest gap.</p>
           <div className="mi2030-empty">
@@ -687,8 +705,7 @@ export default function Vision2030() {
         </section>
 
         <section id="notes">
-          <div className="mi2030-fhead"><span className="mi2030-fno">12</span><span className="mi2030-flab">Frame 12 · About the data</span></div>
-          <div className="mi2030-kick">09 · About the data</div>
+          <div className="mi2030-kick">About the data</div>
           <h2>Read this before quoting numbers.</h2>
           <p className="mi2030-sub">The evidence behind it, shown instead of pointed at.</p>
           <div className="mi2030-evgrid">
@@ -716,14 +733,31 @@ export default function Vision2030() {
           </div></details>
         </section>
 
+        {/* v1.4.189 (C10): sources appendix — the registers behind
+            the page, and the version metadata. No report PDF is
+            published (that call is still open), so there is no
+            download link. */}
+        <section id="sources-appendix" aria-label="Sources appendix">
+          <div className="mi2030-kick">Sources appendix</div>
+          <h2>Where every number comes from.</h2>
+          <p className="mi2030-sub">33 sources, from ministry replies and official tables to secondary estimates — each tagged actual, estimate, proposed or secondary. The registers below live in the research file.</p>
+          <div className="mi2030-evgrid">
+            <div className="mi2030-panel mi2030-ev"><div className="mi2030-k">Register · 42 items</div><h3>Recommendation register</h3><p>Every proposed action, with its owner, timing and costing status. A number of the 42 still carry a costing flag — count under reconciliation.</p></div>
+            <div className="mi2030-panel mi2030-ev"><div className="mi2030-k">Register · 39 figures</div><h3>Chart register</h3><p>All 39 figures behind the charts on this page, with their sources and status tags.</p></div>
+            <div className="mi2030-panel mi2030-ev"><div className="mi2030-k">Register · 33 sources</div><h3>Source list</h3><p>33 sources, from ministry replies and official tables to secondary estimates — each tagged actual, estimate, proposed or secondary.</p></div>
+            <div className="mi2030-panel mi2030-ev"><div className="mi2030-k">Register</div><h3>Evidence-gap register</h3><p>What the research could not verify — state data, children&rsquo;s activity, school PE, coach qualifications, safeguarding cases.</p></div>
+          </div>
+          <p className="mi2030-note" data-testid="vision-sources-meta">Version: short version · Research cut-off 13 November 2026 · Figures re-verified 30 November 2026 · Gates A–F: not yet passed. The full report PDF is not published yet — there is no download on this page.</p>
+          <p className="mi2030-note">How to read the evidence tags: <span className="mi2030-tag">A</span> actual or official figure · <span className="mi2030-tag">E</span> estimate · <span className="mi2030-tag">P</span> Momentum India proposal, never a government commitment · <span className="mi2030-tag">S</span> secondary source, needs primary verification · <span className="mi2030-tag">derived</span> calculated from the figures above · <span className="mi2030-tag">general</span> background context, not a counted figure.</p>
+        </section>
+
         <section id="start" className="mi2030-band mi2030-band-navy">
-          <div className="mi2030-fhead"><span className="mi2030-fno">FINALE</span><span className="mi2030-flab">Finale · What you can do</span></div>
           <div className="mi2030-kick">What you can do</div>
           <h2>The vision starts where you are.</h2>
           <p className="mi2030-sub">Cheer, Compete, Climb — pick up sport as a lifestyle, play with passion and respect, and build a sporting culture.</p>
           <div className="mi2030-cta">
             <Link href="/pathway"><div className="mi2030-panel"><span className="mi2030-age">For athletes &amp; parents</span><h3>See the pathway</h3><p>From school sport to the podium — schemes, trials and the steps in between.</p><span className="mi2030-go">Pathway &rarr;</span></div></Link>
-            <Link href="/events"><div className="mi2030-panel"><span className="mi2030-age">For fans &amp; players</span><h3>Find sport near you</h3><p>566 verified events across 86 sports and 36 states &amp; UTs — something is on near you.</p><span className="mi2030-go">Events &rarr;</span></div></Link>
+            <Link href="/events"><div className="mi2030-panel"><span className="mi2030-age">For fans &amp; players</span><h3>Find sport near you</h3><p>Browse verified events by sport, city or state.</p><span className="mi2030-go">Events &rarr;</span></div></Link>
             <Link href="/news"><div className="mi2030-panel"><span className="mi2030-age">For everyone</span><h3>Follow the story</h3><p>India&rsquo;s sporting nation, as it happens — results, records and the road to 2030.</p><span className="mi2030-go">News &rarr;</span></div></Link>
           </div>
           <div className="mi2030-pillars"><span>Cheer — celebrate the sweat, the sacrifices and the grit</span><span>Compete — pick up sport as a lifestyle</span><span>Climb — grassroots to podium</span></div>

@@ -161,12 +161,13 @@ describe("v1.4.136 — year toggle defaults and hubStartYearOf", () => {
 describe("v1.4.136 — month + year filtering (real 566-event directory)", () => {
   const events = loadRealHubEvents();
 
-  it("January + 2026 is 51 events, January + 2027 is 24", () => {
+  it("January + 2026 is 48 events, January + 2027 is 28 (v4.0.12)", () => {
     const jan = { ...emptyHubFilters(), month: ["January"] };
-    expect(filterHubEvents(events, jan, TODAY, 2026)).toHaveLength(51);
-    expect(filterHubEvents(events, jan, TODAY, 2027)).toHaveLength(24);
+    expect(filterHubEvents(events, jan, TODAY, 2026)).toHaveLength(48); // v4.0.10
+    // v4.0.5: v-351 placeholder and v-339 leave January 2027.
+    expect(filterHubEvents(events, jan, TODAY, 2027)).toHaveLength(28) // v4.0.12; // v4.0.10; // v4.0.8: v-358 Jan stage window
     // The default (no year passed) is 2026.
-    expect(filterHubEvents(events, jan, TODAY)).toHaveLength(51);
+    expect(filterHubEvents(events, jan, TODAY)).toHaveLength(48); // v4.0.10
   });
 
   it("the year alone applies no filter — 566 events either way", () => {
@@ -175,29 +176,29 @@ describe("v1.4.136 — month + year filtering (real 566-event directory)", () =>
     expect(filterHubEvents(events, emptyHubFilters(), TODAY)).toHaveLength(566);
   });
 
-  it("October 2026 is 43 — the Ranji Trophy (starts Oct 2025) does not match", () => {
+  it("October 2026 is 42 — the Ranji Trophy (starts Oct 2025) does not match (v4.0.9: v-246 rolled)", () => {
     const oct = { ...emptyHubFilters(), month: ["October"] };
     const matched = filterHubEvents(events, oct, TODAY, 2026);
-    expect(matched).toHaveLength(43);
+    expect(matched).toHaveLength(42); // v4.0.9
     expect(matched.map((e) => e.id)).not.toContain("v-001");
-    expect(filterHubEvents(events, oct, TODAY, 2027)).toHaveLength(7);
+    expect(filterHubEvents(events, oct, TODAY, 2027)).toHaveLength(8); // v4.0.9: v-246
   });
 
   it("November 2027 is 0 events; December 2027 is 1", () => {
     const nov = { ...emptyHubFilters(), month: ["November"] };
     expect(filterHubEvents(events, nov, TODAY, 2027)).toHaveLength(0);
-    expect(filterHubEvents(events, nov, TODAY, 2026)).toHaveLength(55);
+    expect(filterHubEvents(events, nov, TODAY, 2026)).toHaveLength(52); // v4.0.12
     const dec = { ...emptyHubFilters(), month: ["December"] };
     expect(filterHubEvents(events, dec, TODAY, 2027)).toHaveLength(1);
-    // December 2026 is 45: 44 dated events plus v-322 (Khelo India
-    // Para Games), whose served start is the documented Dec 2026 window.
-    expect(filterHubEvents(events, dec, TODAY, 2026)).toHaveLength(45);
+    // December 2026 is 45 (v4.0.12; v4.0.5: v-315 postponed/dateless and
+    // v-298 moved to Feb 2027 leave; v-339 tentative window joins).
+    expect(filterHubEvents(events, dec, TODAY, 2026)).toHaveLength(45); // v4.0.12
   });
 
   it("multiple months combine within the same year", () => {
     const janFeb = { ...emptyHubFilters(), month: ["January", "February"] };
-    expect(filterHubEvents(events, janFeb, TODAY, 2026)).toHaveLength(51 + 53);
-    expect(filterHubEvents(events, janFeb, TODAY, 2027)).toHaveLength(24 + 16);
+    expect(filterHubEvents(events, janFeb, TODAY, 2026)).toHaveLength(48 + 52) // v4.0.10 roll-forward;
+    expect(filterHubEvents(events, janFeb, TODAY, 2027)).toHaveLength(28 + 19); // v4.0.12 // v4.0.10 roll-forward
   });
 
   it("a month + year narrows other dimensions too (Cricket in Jan 2026 is 2)", () => {
@@ -209,17 +210,17 @@ describe("v1.4.136 — month + year filtering (real 566-event directory)", () =>
 describe("v1.4.136 — month facet counts follow the selected year", () => {
   const events = loadRealHubEvents();
 
-  it("2026 counts are Jan 51 … Nov 55, Dec 45 (478 total)", () => {
+  it("2026 counts are Jan 48 … Nov 52, Dec 45 (466 total) (v4.0.12)", () => {
     const counts = hubMonthFacetCounts(events, emptyHubFilters(), TODAY, 2026);
     expect(HUB_MONTHS.map((m) => counts.get(m) ?? 0)).toEqual([
-      51, 53, 63, 36, 26, 26, 11, 38, 31, 43, 55, 45,
+      48, 52, 62, 36, 25, 26, 11, 38, 29, 42, 52, 45, // v4.0.12 // v4.0.11: v-165 to Jul 2027 // v4.0.10 roll-forward
     ]);
   });
 
-  it("2027 counts are Jan 24 … Nov 0, Dec 1 (83 total)", () => {
+  it("2027 counts are Jan 28 … Nov 0, Dec 1 (94 total) (v4.0.12)", () => {
     const counts = hubMonthFacetCounts(events, emptyHubFilters(), TODAY, 2027);
     expect(HUB_MONTHS.map((m) => counts.get(m) ?? 0)).toEqual([
-      24, 16, 7, 4, 4, 6, 3, 4, 7, 7, 0, 1,
+      28, 19, 7, 4, 3, 5, 4, 5, 10, 8, 0, 1, // v4.0.12 // v4.0.11: v-165 Jul // v4.0.10 roll-forward
     ]);
     // November 2027 is the zero-count month: absent from the map.
     expect(counts.has("November")).toBe(false);
@@ -232,12 +233,12 @@ describe("v1.4.136 — month facet counts follow the selected year", () => {
     expect(counts.get("November")).toBe(5);
   });
 
-  it("the toggle counts are the live start-year totals: 2026 · 478, 2027 · 83", () => {
+  it("the toggle counts are the live start-year totals: 2026 · 466, 2027 · 94 (v4.0.12)", () => {
     const counts = hubMonthYearCounts(events);
-    expect(counts.get(2026)).toBe(478);
-    expect(counts.get(2027)).toBe(83);
+    expect(counts.get(2026)).toBe(466); // v4.0.12 // v4.0.11 // v4.0.10 roll-forward
+    expect(counts.get(2027)).toBe(94); // v4.0.12 // v4.0.11 // v4.0.10 roll-forward
     // The 5 events starting in 2025 fall in neither toggle year;
-    // 478 + 83 + 5 = 566, so every event has a served start year.
+    // 466 + 94 + 5 = 565, plus dateless postponed v-315 = 566 (v4.0.12).
     expect(counts.get(2025)).toBe(5);
   });
 });

@@ -291,7 +291,7 @@ describe("enumeration — only hubs with at least one event", () => {
     for (const h of hubs) expect(filterHubEvents(list, h.params)).toHaveLength(h.count);
   });
 
-  it("real directory: 3,595 hubs (1,817 pre-city shapes + 1,778 city shapes), and the breakdown by kind", () => {
+  it("real directory: 3,658 hubs (v4.0.12 seed corrections), and the breakdown by kind", () => {
     const log = { defaultedCoordinates: [], defaultedStateCity: [], defaultedDates: [], mappedGender: [], mappedCompleteness: [], unmappedFollowOrParticipate: [] };
     const raw2026 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../server/data/verified-events-2026.json"), "utf8")) as any[];
     const raw2027 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../server/data/verified-events-2027.json"), "utf8")) as any[];
@@ -303,23 +303,29 @@ describe("enumeration — only hubs with at least one event", () => {
     const hubs = enumerateHubs(all);
     const byKind = new Map<string, number>();
     for (const h of hubs) byKind.set(h.kind, (byKind.get(h.kind) ?? 0) + 1);
-    expect(hubs).toHaveLength(3595);
+    // v4.0.5 directory corrections: 3,595 -> 3,575 hubs. The v-351
+    // South Asian Games year-placeholder (Jan-Dec 2027) collapses to
+    // Sep 2027, v-315 Patna/Bihar and v-298 Meghalaya hubs go, Tonk
+    // -> Alwar, Shirdi -> Kokamthan, Lahore-and-Islamabad arrives.
+    expect(hubs).toHaveLength(3658); // v4.0.12 sets 4-6 corrections (state/city Multiple re-measured) // v4.0.11: v-165 Jeonju // v4.0.10 roll-forward + corrections // v4.0.9 roll-forward + corrections
     expect(byKind.get("sport")).toBe(82);
     expect(byKind.get("state")).toBe(38);
     expect(byKind.get("month")).toBe(27);
-    expect(byKind.get("sport-state")).toBe(323);
-    expect(byKind.get("sport-month")).toBe(403);
-    expect(byKind.get("state-month")).toBe(301);
+    expect(byKind.get("sport-state")).toBe(320); // v4.0.12 // v4.0.11: v-165 state null // v4.0.9: Running/Multiple
+    expect(byKind.get("sport-month")).toBe(409); // v4.0.12 // v4.0.11 // v4.0.10 roll-forward months // v4.0.9 roll-forward months
+    expect(byKind.get("state-month")).toBe(303); // v4.0.12 // v4.0.11
     // v1.4.161: v-322 went dateless, so its five count-1 month hubs
     // are gone (Multi-Sport / Delhi / New Delhi × Dec 2026 / Jan
     // 2027); every other kind is unchanged.
-    expect(byKind.get("sport-state-month")).toBe(641);
+    expect(byKind.get("sport-state-month")).toBe(644); // v4.0.12 // v4.0.11 // v4.0.10 // v4.0.9 roll-forward
     // v1.4.60 city shapes (the mappers default a city for every event,
     // so the city singles partition the 389 exactly, like sport/state).
-    expect(byKind.get("city")).toBe(191);
-    expect(byKind.get("sport-city")).toBe(417);
-    expect(byKind.get("city-month")).toBe(502);
-    expect(byKind.get("sport-city-month")).toBe(670);
+    // v4.0.5: Alwar, Kokamthan, Lahore-and-Islamabad city hubs in;
+    // Shirdi out (city 191 -> 193, sport-city 417 -> 419).
+    expect(byKind.get("city")).toBe(200); // v4.0.12 // v4.0.11 // v4.0.9: Jalandhar & Mohali
+    expect(byKind.get("sport-city")).toBe(420); // v4.0.12 // v4.0.11
+    expect(byKind.get("city-month")).toBe(530); // v4.0.12 // v4.0.11 // v4.0.10 // v4.0.9 roll-forward
+    expect(byKind.get("sport-city-month")).toBe(685); // v4.0.12 // v4.0.11 // v4.0.10 // v4.0.8 windows (was 661)
     expect(hubs.every((h) => h.count >= 1)).toBe(true);
     // Sport hubs and state hubs each partition the 566 events exactly once.
     const sportTotal = hubs.filter((h) => h.kind === "sport").reduce((s, h) => s + h.count, 0);
@@ -332,7 +338,7 @@ describe("enumeration — only hubs with at least one event", () => {
     expect(hubs.find((h) => h.path === "/events/sport/kho-kho")?.count).toBe(4);
     expect(hubs.find((h) => h.path === "/events/sport/cricket/state/kerala")?.count).toBe(2);
     expect(hubs.find((h) => h.path === "/events/sport/shooting/month/2027-03")?.count).toBe(1);
-    expect(hubs.find((h) => h.path === "/events/month/2026-03")?.count).toBe(73);
+    expect(hubs.find((h) => h.path === "/events/month/2026-03")?.count).toBe(72); // v4.0.10: v-114 rolled to Feb 2027
     expect(hubs.find((h) => h.path === "/events/month/2025-10")?.count).toBe(1);
     // Every hub round-trips: parse its path, resolve against the data,
     // rebuild the path — and the filter agrees with the enumerated count.

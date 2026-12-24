@@ -4,7 +4,9 @@
  * the F1 standings widget (MedalTallyWidget), which reads the same
  * dataset. (v1.4.158: the widget's COMPUTED sums are 863 / 1,506 after
  * the Hangzhou bronze correction; the published totals stay 864 / 1,507
- * — pinned in v1-4-158.)
+ * — pinned in v1-4-158. v1.4.186 §11: the widget is bound to
+ * /api/medals/overview with the canonical fallback, so it displays
+ * the pinned 1,507 — the computed 1,506 no longer reaches the page.)
  * The near-miss "width of a medal" content in the same section
  * was unique and stayed at the time; it was removed in v1.4.99 at
  * Aman's instruction ("Remove", 23 Nov 2026).
@@ -18,15 +20,22 @@ const home = fs.readFileSync(path.join(__dirname, "../../client/src/pages/home.t
 const widget = fs.readFileSync(path.join(__dirname, "../../client/src/components/medal-tally-widget.tsx"), "utf8");
 
 describe("v1.4.92 — one medal tally on the homepage", () => {
-  it("the F1 standings widget computes 863 Asian / 1,506 three-Games from the corrected edition rows", () => {
+  it("the F1 standings widget displays the pinned 1,507 via the medals API (v1.4.186 §11)", () => {
     expect(home).toContain("<MedalTallyWidget events={events} today={today} />");
+    // The edition rows themselves still sum 863 / 1,506 — that data
+    // fact is unchanged. What changed in 186 §11 is the widget: it
+    // no longer computes from the edition rows (which would display
+    // 1,506 against the pinned 1,507), it binds to
+    // /api/medals/overview with the canonical fallback.
     expect(total(sumEditions(OLY))).toBe(41);
     expect(total(sumEditions(ASIAN))).toBe(863);
     expect(total(sumEditions(CWG))).toBe(602);
     expect(total(sumEditions(OLY)) + total(sumEditions(ASIAN)) + total(sumEditions(CWG))).toBe(1506);
-    expect(widget).toContain("sumEditions(OLY)");
-    expect(widget).toContain("sumEditions(ASIAN)");
-    expect(widget).toContain("sumEditions(CWG)");
+    expect(widget).toContain('queryKey: ["/api/medals/overview"]');
+    expect(widget).toContain("resolveTallySplits");
+    expect(widget).not.toContain("sumEditions(OLY)");
+    expect(widget).not.toContain("sumEditions(ASIAN)");
+    expect(widget).not.toContain("sumEditions(CWG)");
   });
 
   it("the LegacySection totals block is gone from home.tsx", () => {

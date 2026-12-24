@@ -35,10 +35,12 @@ const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 const NOTES = () => read("PATCH_NOTES.md");
 const HERO_SRC = () => read("client/src/components/home-f1.tsx");
 
-/** Minimal event for the rollover branch — heroLead only reads the
- *  dates and the name there. */
+/** Minimal event for the rollover branch — heroLead reads the dates,
+ *  the name, and (since v1.4.192) the eligibility fields: a major
+ *  must be verified, EXACT-dated and non-null-dated to qualify for
+ *  step 2, so the helper supplies those. */
 const majorEvent = (start_date: string, end_date: string, event_name: string) =>
-  ({ start_date, end_date, event_name }) as unknown as DirectoryPageEvent;
+  ({ start_date, end_date, event_name, event_type: "Championship", competition_level: "National", age_category: "Senior", date_precision: "EXACT", verification_status: "CONFIRMED" }) as unknown as DirectoryPageEvent;
 
 describe("v1.4.151 — PATCH_NOTES stays cumulative", () => {
   it("keeps the v1.4.151 header in history", () => {

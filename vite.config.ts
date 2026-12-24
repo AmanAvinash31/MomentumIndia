@@ -1,9 +1,17 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { brandEntities } from "./shared/brand";
 import path from "node:path";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), {
+    name: "brand-schema",
+    transformIndexHtml() {
+      return brandEntities().map(node => ({
+        tag: "script", attrs: { type: "application/ld+json" }, children: JSON.stringify(node),
+      }));
+    },
+  }],
   resolve: {
     alias: [
       { find: "@", replacement: path.resolve(import.meta.dirname, "client", "src") },
@@ -19,7 +27,7 @@ export default defineConfig({
     ],
   },
   root: path.resolve(import.meta.dirname, "client"),
-  base: "./",
+  base: "/",
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,

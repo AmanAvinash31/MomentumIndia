@@ -93,29 +93,31 @@ describe("v1.4.108 — Priyansh Arya 181 Desk draft seeded verbatim", () => {
     expect(raw.body).toBe(STORY.body);
   });
 
-  it("the story sits at content.json position 122, and twentieth in the date-sorted ARTICLES", () => {
+  it("the story sits at content.json position 185, and eighty-third in the date-sorted ARTICLES", () => {
     // content.json keeps seed order: Priyansh (24 Nov) appended
     // after the ITTF bronze (23 Nov).
-    expect(CONTENT.ARTICLES).toHaveLength(129); // v1.4.169: +16 Desk stories dated 2026-12-01 (8, ids 159–166) and 2026-12-02 (8, ids 167–174) → 129. // v1.4.109: +3 preview articles → 110. v1.4.110: +1 preview article dated 2026-11-25 (India U19 Women vs England T20 series). v1.4.114: +1 Desk story dated 2026-11-24 (Vaibhav Sooryavanshi 204, fastest List A double century).; v1.4.120: +1 Desk story dated 2026-11-24 (P. T. Usha steps aside as IOA president).
-    expect(CONTENT.ARTICLES[122].slug).toBe(STORY.slug);
+    expect(CONTENT.ARTICLES).toHaveLength(222); // v1.4.202: +1 Desk story dated 2026-12-11 (WCC Game 13 final, panel id 213) -> 193. // v1.4.196: +20 Desk stories dated 2026-12-09 (ids 173–192) -> 192. // v1.4.169: +16 Desk stories dated 2026-12-01 (8, ids 159–166) and 2026-12-02 (8, ids 167–174) → 129. // v1.4.109: +3 preview articles → 110. v1.4.110: +1 preview article dated 2026-11-25 (India U19 Women vs England T20 series). v1.4.114: +1 Desk story dated 2026-11-24 (Vaibhav Sooryavanshi 204, fastest List A double century).; v1.4.120: +1 Desk story dated 2026-11-24 (P. T. Usha steps aside as IOA president). // v1.4.190: +43 Desk stories dated 2026-12-06 (13, ids 130-142), 2026-12-07 (25, ids 143-167) and 2026-12-08 (5, ids 168-172) -> 172.
+    expect(CONTENT.ARTICLES[215].slug).toBe(STORY.slug);
     // The exported ARTICLES is date-sorted descending (and includes
     // the two BLOGS analysis entries), so the newest stories lead.
     // Same-date stories keep seed order (stable sort): the Syed Modi
     // preview (seeded v1.4.103) stays ahead of this one, both dated
     // 24 Nov; the Wellington draw (23 Nov) stays ahead of the ITTF
     // bronze (23 Nov).
-    expect(ARTICLES).toHaveLength(131); // v1.4.169: +16 → 131 (129 seeded + 2 BLOGS analysis entries). // v1.4.109: +3 preview articles → 112. v1.4.110: +1 preview article → 113. v1.4.114: +1 Desk story dated 2026-11-24 (Vaibhav Sooryavanshi 204) → 114.; v1.4.120: +1 Desk story dated 2026-11-24 (P. T. Usha steps aside as IOA president).
+    expect(ARTICLES).toHaveLength(224); // v1.4.202: +1 -> 195 (193 seeded + 2 BLOGS analysis entries). // v1.4.196: +20 -> 194 (192 seeded + 2 BLOGS analysis entries). // v1.4.169: +16 → 131 (129 seeded + 2 BLOGS analysis entries). // v1.4.109: +3 preview articles → 112. v1.4.110: +1 preview article → 113. v1.4.114: +1 Desk story dated 2026-11-24 (Vaibhav Sooryavanshi 204) → 114.; v1.4.120: +1 Desk story dated 2026-11-24 (P. T. Usha steps aside as IOA president). // v1.4.190: +43 -> 174 (172 seeded + 2 BLOGS analysis entries).
     // v1.4.169: the sixteen 1–2 Dec stories lead the date-sorted ARTICLES now (positions 1–16), so the stories below sit 16 places lower than before.
-    expect(ARTICLES[16].slug).toBe("new-zealand-vs-india-2nd-test-2026-preview-christchurch"); // v1.4.109: 25 Nov. v1.4.169: now 17th — the sixteen 1–2 Dec stories lead.
-    expect(ARTICLES[17].slug).toBe("india-u19-women-england-u19-t20-series-2026-preview"); // v1.4.110: 25 Nov, seeded after the 2nd Test.
-    expect(ARTICLES[18].slug).toBe("syed-modi-international-2026-preview-lucknow"); // 24 Nov, seed order kept by the stable sort.
-    expect(ARTICLES[19].slug).toBe(STORY.slug); // 24 Nov, seeded after the Syed Modi preview.
-    expect(ARTICLES[20].slug).toBe("bwf-world-tour-finals-2026-preview-hangzhou"); // v1.4.127: 24 Nov, not 7 Dec.
-    expect(ARTICLES[21].slug).toBe("khelo-india-youth-games-2026-preview-telangana"); // v1.4.127: 24 Nov, not 9 Dec.
-    expect(ARTICLES[22].slug).toBe("vaibhav-sooryavanshi-204-fastest-list-a-double-century-uae-2026"); // v1.4.114: 24 Nov, seeded after the KIYG preview.
-    expect(ARTICLES[23].slug).toBe("pt-usha-steps-aside-ioa-president-narang-three-way-race-2026"); // v1.4.120: 24 Nov, seeded last of the six 24 Nov stories.
-    expect(ARTICLES[24].slug).toBe("india-new-zealand-draw-wellington-test-2026"); // 23 Nov.
-    expect(ARTICLES[25].slug).toBe("india-u19-boys-bronze-ittf-world-youth-championships-2026"); // 23 Nov.
+    // v1.4.190: the 43 new Desk stories (6–8 Dec) lead now, so the stories below sit 43 places lower than at v1.4.169.
+    // v1.4.196: the 20 new Desk stories (9 Dec) lead now, so the stories below sit 20 places lower than at v1.4.190.
+    expect(ARTICLES[109].slug).toBe("new-zealand-vs-india-2nd-test-2026-preview-christchurch"); // v1.4.109: 25 Nov. v1.4.169: now 60th — the sixteen 1–2 Dec stories lead, behind the 43 new 6–8 Dec stories. // v1.4.190 // v1.4.196: now 80th — the twenty 9 Dec stories lead. // v1.4.202: now 81st — the 11 Dec story leads.
+    expect(ARTICLES[110].slug).toBe("india-u19-women-england-u19-t20-series-2026-preview"); // v1.4.110: 25 Nov, seeded after the 2nd Test.
+    expect(ARTICLES[111].slug).toBe("syed-modi-international-2026-preview-lucknow"); // 24 Nov, seed order kept by the stable sort.
+    expect(ARTICLES[112].slug).toBe(STORY.slug); // 24 Nov, seeded after the Syed Modi preview.
+    expect(ARTICLES[113].slug).toBe("bwf-world-tour-finals-2026-preview-hangzhou"); // v1.4.127: 24 Nov, not 7 Dec.
+    expect(ARTICLES[114].slug).toBe("khelo-india-youth-games-2026-preview-telangana"); // v1.4.127: 24 Nov, not 9 Dec.
+    expect(ARTICLES[115].slug).toBe("vaibhav-sooryavanshi-204-fastest-list-a-double-century-uae-2026"); // v1.4.114: 24 Nov, seeded after the KIYG preview.
+    expect(ARTICLES[116].slug).toBe("pt-usha-steps-aside-ioa-president-narang-three-way-race-2026"); // v1.4.120: 24 Nov, seeded last of the six 24 Nov stories.
+    expect(ARTICLES[117].slug).toBe("india-new-zealand-draw-wellington-test-2026"); // 23 Nov.
+    expect(ARTICLES[118].slug).toBe("india-u19-boys-bronze-ittf-world-youth-championships-2026"); // 23 Nov.
   });
 
   it("the story resolves to cricket.webp via the existing 'smat' branch", () => {

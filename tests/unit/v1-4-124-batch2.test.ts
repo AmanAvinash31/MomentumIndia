@@ -42,9 +42,9 @@ describe("v1.4.124 batch 2 — static asset loading", () => {
   it("the public roster copy is byte-identical to the source of truth", () => {
     const dataFile = fs.readFileSync(path.join(ROOT, "client/src/data/athletes-all.json"));
     const publicFile = fs.readFileSync(path.join(ROOT, "client/public/athletes-all.json"));
-    expect(publicFile.length).toBe(2277502); // v1.4.164 fix-up: kumar-nitesh site_slug 'nitesh' -> 'kumar-nitesh' (+6 bytes; was v1.4.164: 4 new rows, 137 activations, 229 count backfills)
+    expect(publicFile.length).toBe(2284209); // v1.4.182 §182.8: researched Games years merged into the roster (149 years across 148 rows; rows with any year 1,555 -> 1,769; was v1.4.164 fix-up 2,277,502)
     expect(md5(publicFile)).toBe(md5(dataFile));
-    expect(md5(publicFile)).toBe("4f4851e6e1fb9e7c8282ea0d2b5ec742"); // v1.4.164 fix-up
+    expect(md5(publicFile)).toBe("c10ea3b22869afbbd227f9fec5dcbc1b"); // v1.4.182 §182.8: roster years merge (was v1.4.164 fix-up 4f4851e6e1fb9e7c8282ea0d2b5ec742)
     const parsed = JSON.parse(publicFile.toString("utf8")) as { counts: unknown; rows: unknown[] };
     expect(parsed.rows.length).toBe(3619);
   });

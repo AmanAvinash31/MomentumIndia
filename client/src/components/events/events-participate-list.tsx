@@ -71,7 +71,7 @@ function GoingButton({
       </button>
       <span className="inline-flex items-center gap-1 text-xs text-[var(--mi-muted)]">
         <Ticket className="h-3.5 w-3.5" />
-        {n.toLocaleString()} {n === 1 ? "person" : "people"} going
+        {(Number(n ?? 0) || 0).toLocaleString()} {n === 1 ? "person" : "people"} going
       </span>
     </span>
   );

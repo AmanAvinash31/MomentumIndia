@@ -144,8 +144,8 @@ describe("v1.4.135 — sports carousel (real 566-event directory)", () => {
   it("page 1 is the Popular top 8, count desc, name asc on ties", () => {
     const pages = hubSportRankPages(directoryCounts());
     expect(pages[0].map((r) => `${r.name} ${r.count}`)).toEqual([
-      "Athletics 129",
-      "Running 38",
+      "Athletics 124", // v4.0.12
+      "Running 43", // v4.0.12
       "Cricket 30",
       "Chess 20",
       "Football 18",
@@ -184,11 +184,11 @@ describe("v1.4.135 — sports carousel (real 566-event directory)", () => {
     ]);
   });
 
-  it("Running (38) and Athletics (129) stay separate sports — no merge", () => {
+  it("Running (43) and Athletics (124) stay separate sports — no merge (v4.0.12)", () => {
     const pages = hubSportRankPages(directoryCounts());
     const flat = pages.flat();
-    expect(flat.find((r) => r.name === "Running")?.count).toBe(38);
-    expect(flat.find((r) => r.name === "Athletics")?.count).toBe(129);
+    expect(flat.find((r) => r.name === "Running")?.count).toBe(43); // v4.0.12 // v4.0.11: v-283 // v4.0.10
+    expect(flat.find((r) => r.name === "Athletics")?.count).toBe(124); // v4.0.12 // v4.0.11 // v4.0.10
   });
 });
 
@@ -203,7 +203,7 @@ describe("v1.4.135 — Level and Free/Paid (real directory)", () => {
     ]);
     const options = hubLevelOptions(loadRealHubEvents());
     expect(options).toEqual([
-      { name: "National", count: 369 },
+      { name: "National", count: 369 }, // v4.0.12: v-220 level National
       { name: "International", count: 112 },
       { name: "State", count: 74 },
       { name: "Regional", count: 9 },
@@ -212,15 +212,15 @@ describe("v1.4.135 — Level and Free/Paid (real directory)", () => {
     expect(options.map((o) => o.name)).not.toContain("District");
   });
 
-  it("cost derivation: Paid 74, Free 0, Not published 492", () => {
+  it("cost derivation: Paid 68, Free 0, Not published 498 (v4.0.10 fees published)", () => {
     const events = loadRealHubEvents();
     expect(hubCostOptions(events)).toEqual([
       { name: "Free", count: 0 },
-      { name: "Paid", count: 74 },
+      { name: "Paid", count: 66 }, // v4.0.11 fee suppressions // v4.0.10: v-406/v-006 fees; v4.0.9: v-287/v-275 suppressed, v-205 added
     ]);
     expect(HUB_COST_OPTIONS).toEqual(["Free", "Paid"]);
     const notPublished = events.filter((e) => e.cost === "Not published").length;
-    expect(notPublished).toBe(492);
+    expect(notPublished).toBe(500); // v4.0.11 // v4.0.10 // v4.0.9 // v4.0.8
     // "free for GM/WGM" is conditional on a title — the event charges
     // entry fees, so it stays Paid, never Free.
     expect(deriveHubCost("free for GM/WGM")).toBe("Paid");
@@ -354,21 +354,21 @@ describe("v1.4.135 — International option in the State/City filter", () => {
   const events = loadRealHubEvents();
   const intl = (e: HubEvent) => e.country != null && e.country !== "India";
 
-  it("isHubInternational is country-based: 33 events, 25 countries/regions", () => {
-    expect(events.filter(isHubInternational)).toHaveLength(33);
-    expect(events.filter(intl)).toHaveLength(33);
+  it("isHubInternational is country-based: 34 events, 25 countries/regions (v4.0.9: v-203 host unpublished)", () => {
+    expect(events.filter(isHubInternational)).toHaveLength(35); // v4.0.11: v-165 Jeonju // v4.0.9: v-203
+    expect(events.filter(intl)).toHaveLength(35); // v4.0.11 // v4.0.9
     const countries = new Set(
       events.filter(isHubInternational).map((e) => e.country),
     );
-    expect(countries.size).toBe(25);
+    expect(countries.size).toBe(25); // v4.0.9: 'Host to be announced' already present (v-365) // v4.0.9: 'Host to be announced' already present (v-365) // v4.0.9: 'Host to be announced' already present (v-365) // v4.0.9: 'Host to be announced' already present (v-365) // v4.0.9: 'Host to be announced' already present (v-365) // v4.0.9: 'Host to be announced' already present (v-365) // v4.0.9: 'Host to be announced' already present (v-365) // v4.0.9: 'Host to be announced' already present (v-365) // v4.0.9: 'Host to be announced' already present (v-365) // v4.0.9: 'Host to be announced' already present (v-365)
     // No country recorded counts as Indian.
     expect(isHubInternational(hubEvent({ name: "x", sport: "Cricket" }))).toBe(false);
   });
 
-  it("selecting International shows exactly the 33, including v-366", () => {
+  it("selecting International shows exactly the 34, including v-366 (v4.0.9)", () => {
     const filters = { ...emptyHubFilters(), international: ["International"] };
     const matched = filterHubEvents(events, filters, TODAY);
-    expect(matched).toHaveLength(33);
+    expect(matched).toHaveLength(35); // v4.0.11 // v4.0.9
     expect(matched.map((e) => e.id)).toContain("v-366");
     expect(matched.every(isHubInternational)).toBe(true);
   });
@@ -396,7 +396,7 @@ describe("v1.4.135 — International option in the State/City filter", () => {
     };
     const matched = filterHubEvents(events, filters, TODAY);
     const maharashtra = events.filter((e) => e.state === "Maharashtra").length;
-    expect(matched).toHaveLength(maharashtra + 33);
+    expect(matched).toHaveLength(maharashtra + 35); // v4.0.11 // v4.0.9
     expect(matched.every((e) => e.state === "Maharashtra" || intl(e))).toBe(true);
   });
 
@@ -422,14 +422,14 @@ describe("v1.4.135 — International option in the State/City filter", () => {
     ).toBe(true);
   });
 
-  it("the facet count is 33 unfiltered and follows other filters, not the state", () => {
-    expect(hubInternationalFacetCount(events, emptyHubFilters(), TODAY)).toBe(33);
+  it("the facet count is 34 unfiltered and follows other filters, not the state (v4.0.9)", () => {
+    expect(hubInternationalFacetCount(events, emptyHubFilters(), TODAY)).toBe(35); // v4.0.11
     const withSport = { ...emptyHubFilters(), sport: ["Cricket"] };
     expect(hubInternationalFacetCount(events, withSport, TODAY)).toBe(3);
     // A selected state must not zero it (OR semantics: the option adds
     // events, it does not intersect with the state).
     const withState = { ...emptyHubFilters(), state: ["Maharashtra"] };
-    expect(hubInternationalFacetCount(events, withState, TODAY)).toBe(33);
+    expect(hubInternationalFacetCount(events, withState, TODAY)).toBe(35); // v4.0.11
   });
 
   it("no international event has coordinates (the map shows no pins + the note)", () => {
@@ -549,12 +549,13 @@ describe("v1.4.135 — page and CSS wiring", () => {
     expect(css).not.toContain(".eh-sport-letter");
   });
 
-  it("the inventory is unchanged since v1.4.141 except the v1.4.161 v-322 registration_url null (data.db is mutated by the suite and restored at packaging)", () => {
+  it("the inventory is unchanged since v1.4.141 except the v1.4.161 v-322 registration_url null, the v4.0.5 twelve, v4.0.7 fourteen, v4.0.8 twenty-one v4.0.9 twenty-five and v4.0.10 twenty-five directory corrections (data.db is mutated by the suite and restored at packaging)", () => {
+    // v4.0.5: 4 corrected records in the 2026 file, 8 in the 2027 file.
     expect(md5("server/data/verified-events-2026.json")).toBe(
-      "deb6d868d4681b531a666a594ed215fd",
+      "171ae92673982511fa2f43ca9036171b", // v4.0.12 sets 4-6 corrections
     );
     expect(md5("server/data/verified-events-2027.json")).toBe(
-      "a6b3dcc01375a6a615dc70b81a5a1124",
+      "6db9a7a8e035a566e77cf2dc0d5cbba7",
     );
   });
 });

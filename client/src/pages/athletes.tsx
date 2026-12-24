@@ -1,19 +1,54 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { athleteDirectoryHref } from "@/lib/seo";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "wouter";
-import { Search } from "lucide-react";
+import { Search, ArrowRight, X } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
+import { useUserHub } from "@/lib/user-hub";
+import { updateClientSeo, withSite } from "@/lib/seo";
+import { cleanSportLabel } from "@shared/events-directory";
+
+import { athleteSportKey } from "@/lib/athlete-events";
+import { AthleteCalendar } from "@/components/athlete-calendar";
+import { AthleteFollow } from "@/components/athlete-follow";
 import { PEOPLE, findPerson, personMedals, personGames, ARTICLES, personalPhoto, type Person } from "@/data";
 import { findRosterAthlete, loadMergedAthletes } from "@/data/athletes-all-loader";
-import { ROSTER_FULL_NAMES, mergedAthleteSports, isMergedMedallist, displayMedals, sameSportPeers, sportContext, type SportContext, type MergedAthlete } from "@/data/athletes-all-core";
-import { RosterAthleteProfile } from "@/components/roster-athlete-profile";
+import { ROSTER_FULL_NAMES, mergedAthleteSports, isMergedMedallist, displayMedals, isKnownMedallistWithUnverifiedCounts, sameSportPeers, sportContext, type MergedAthlete } from "@/data/athletes-all-core";
+import { getAthleteExtras } from "@/data/athlete-profile-extras";
+import { hubSportOf, slugify } from "@shared/events-hubs";
+import { INDIA_STATES_AND_UTS } from "@shared/india-cities";
+import { RosterAthleteProfile, HUB_SPORT_SLUGS } from "@/components/roster-athlete-profile";
+import { UnifiedSearch } from "@/components/unified-search";
 import { Container, Kicker, MedalTriplet, Img, SectionHead } from "@/components/site";
 import { AthleteSpotlight } from "@/components/athlete-spotlight";
 import { AthleteRedesign } from "@/components/athlete-profile";
 import { StoryCard } from "./home";
 import NotFound from "./not-found";
 import { cn } from "@/lib/utils";
-import { useFlipList, useInViewOnce } from "@/lib/motion";
+import { useFlipList, useInViewOnce, useRevealScope } from "@/lib/motion";
+import { Stat } from "@/components/premium";
+
+/* v1.4.189 — the review's profile card: Olympic medals and
+ * Asian/Commonwealth medals separately, counted from the verified
+ * career (never from the roster's unverified 0/0/0). Shown only when
+ * the career carries medals at those Games; roster-only rows show the
+ * verified triplet (or nothing) instead. */
+function gamesMedalSplit(p: MergedAthlete): { oly: number; ac: number } {
+  let oly = 0, ac = 0;
+  for (const c of p.career) {
+    if (!c.medal) continue;
+    if (c.games === "Olympics") oly++;
+    else if (c.games === "Asian Games" || c.games === "Commonwealth Games") ac++;
+  }
+  return { oly, ac };
+}
+
+/* v1.4.189 — "Data still being verified" badge (review). The roster
+ * row's verification_status is the flag; a known medallist whose
+ * counts are still being verified is flagged too. */
+function isStillBeingVerified(p: MergedAthlete): boolean {
+  if (!p.roster) return false;
+  return p.roster.verification_status === "needs-check" || isKnownMedallistWithUnverifiedCounts(p.roster);
+}
 
 /* v1.4.175 — featured champion card: pointer tilt (desktop only — the
  * (pointer:fine) gate), photo zoom on hover (the Img's
@@ -23,6 +58,7 @@ function FeaturedAthleteCard({ p }: { p: MergedAthlete }) {
   const [ref, inView] = useInViewOnce<HTMLAnchorElement>(0.3);
   const dm = displayMedals(p);
   const photo = personalPhoto(p.slug);
+  const spDisp = cleanSportLabel(p.sport);
   return (
     <Link
       ref={ref}
@@ -43,8 +79,13 @@ function FeaturedAthleteCard({ p }: { p: MergedAthlete }) {
       }}
       className={cn("group relative aspect-[3/4] overflow-hidden rounded-lg bg-ink text-paper", "mi-tilt mi-gleam", inView && "mi-inview")}
     >
-      <Img src={p.img} alt={photo ? p.name : `Illustrative ${p.sport} photography`} fit={photo ? "contain" : "cover"} className="transition-transform duration-1000 group-hover:scale-105" /><div className="scrim-b absolute inset-0" />
-      <div className="absolute inset-x-0 bottom-0 p-4"><p className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-saffron">{p.sport}</p><p className="mt-1 font-display text-xl font-semibold leading-tight md:text-2xl">{p.name}</p>{dm && <MedalTriplet g={dm.G} s={dm.S} b={dm.B} size="sm" className="mt-2 gap-3" />}</div>
+      <Img src={p.img} alt={photo ? p.name : `Illustrative ${spDisp || "Indian sports"} photography`} fit="cover" className="object-[50%_20%] transition-transform duration-1000 group-hover:scale-105" /><div className="scrim-b absolute inset-0" />
+      <div className="absolute inset-x-0 bottom-0 p-4">{spDisp && <p className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-saffron">{spDisp}</p>}<p className="mt-1 font-display text-xl font-semibold leading-tight md:text-2xl">{p.name}</p>{dm && <MedalTriplet g={dm.G} s={dm.S} b={dm.B} size="sm" className="mt-2 gap-3" />}
+        {(() => { const split = gamesMedalSplit(p); return split.oly + split.ac > 0 ? (
+          <p className="mt-1 text-xs text-white/80">Olympics: {split.oly} {split.oly === 1 ? "medal" : "medals"} · Asian/Commonwealth: {split.ac} {split.ac === 1 ? "medal" : "medals"}</p>
+        ) : null; })()}
+        
+      </div>
     </Link>
   );
 }
@@ -53,9 +94,32 @@ import { PaginationControl } from "@/components/pagination-control";
 import { avatarSrcSet } from "@/lib/image-fit";
 
 export function AthletesIndex() {
+  const routeParams = useParams<{ sport?: string }>();
   const [q, setQ] = useState(""); const [sp, setSp] = useState("all"); const [gm, setGm] = useState("all"); const [g, setG] = useState("all");
   const [senior, setSenior] = useState("all"); const [medallist, setMedallist] = useState("all"); const [chessGm, setChessGm] = useState("all");
-  const [page, setPage] = useState(1);
+  /* v1.4.189 — medal-type filter (review: filters include medal type).
+     Matches the verified display count (displayMedals), so an athlete
+     with no verified count for that medal never matches — the filter
+     can only narrow to a verified fact, never to a 0. */
+  const [mt, setMt] = useState<"all" | "G" | "S" | "B">("all");
+  const [page, setPage] = useState(() => {
+    try {
+      const p = Number.parseInt(new URLSearchParams(window.location.search).get("page") ?? "1", 10);
+      return Number.isFinite(p) && p >= 1 ? p : 1;
+    } catch {
+      return 1;
+    }
+  });
+  const { followedAthletes } = useUserHub();
+  const [followingOnly, setFollowingOnly] = useState(false);
+  const sportSlug = athleteSportKey(sp);
+  /* v1.4.184 §21: the shared search, scoped to athletes. The local
+     input below stays — it live-filters the whole 3,630-row directory
+     and syncs ?q=, which the scoped search (PEOPLE profiles only)
+     does not cover. Picking an athlete in the scoped search filters
+     this directory to that name instead of navigating away. */
+  const [unifiedOpen, setUnifiedOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const PAGE_SIZE = 20;
 
   // v1.4.124 batch 3: the directory IS the merged roster list (3,630) —
@@ -101,8 +165,10 @@ export function AthletesIndex() {
   // the roster row carries senior-team stints. Medallist: see
   // isMergedMedallist in athletes-all-core.ts (verified career tally, or
   // a verified roster count, or a known medallist whose counts are still
-  // being verified). Chess GM: roster.chess_gm.
-  const list = useMemo(() => athletesList.filter(p => (sp === "all" || mergedAthleteSports(p).includes(sp)) && (gm === "all" || personGames(p).includes(gm)) && (g === "all" || p.gender === g) && (senior === "all" || (senior === "yes" && !!p.roster?.senior_teams)) && (medallist === "all" || (medallist === "yes" && isMergedMedallist(p))) && (chessGm === "all" || (chessGm === "yes" && p.roster?.chess_gm === true)) && (!q || `${p.name} ${mergedAthleteSports(p).join(" ")}`.toLowerCase().includes(q.toLowerCase()))), [athletesList, q, sp, gm, g, senior, medallist, chessGm]);
+  // being verified). Chess GM: roster.chess_gm. Medal type: the verified
+  // display count (displayMedals) holds that medal — a null display
+  // count never matches, so the filter cannot surface an unverified 0.
+  const list = useMemo(() => athletesList.filter(p => (!followingOnly || followedAthletes.includes(p.slug)) && (sp === "all" || mergedAthleteSports(p).includes(sp)) && (gm === "all" || personGames(p).includes(gm)) && (g === "all" || p.gender === g) && (senior === "all" || (senior === "yes" && !!p.roster?.senior_teams)) && (medallist === "all" || (medallist === "yes" && isMergedMedallist(p))) && (chessGm === "all" || (chessGm === "yes" && p.roster?.chess_gm === true)) && (mt === "all" || (displayMedals(p)?.[mt] ?? 0) > 0) && (!q || `${p.name} ${mergedAthleteSports(p).join(" ")}`.toLowerCase().includes(q.toLowerCase()))), [athletesList, q, sp, gm, g, senior, medallist, chessGm, mt, followingOnly, followedAthletes]);
   const featured = list.filter(p => p.featured), rest = list.filter(p => !p.featured);
 
   // Reset page when filters change
@@ -121,8 +187,12 @@ export function AthletesIndex() {
      snapping. */
   const featuredFlipRef = useFlipList(featured.map((p) => p.slug).join(","));
   const restFlipRef = useFlipList<HTMLUListElement>(paginatedRest.map((p) => p.slug).join(",") + "|" + page);
+  /* v1.4.186 §9: scroll reveal on the featured cards. The scan
+     re-runs when the directory loads, so the grid — which only
+     renders once the roster is ready — is observed. */
+  const revealRef = useRevealScope<HTMLDivElement>([directory.status]);
 
-  const reset = () => { setQ(""); setSp("all"); setGm("all"); setG("all"); setSenior("all"); setMedallist("all"); setChessGm("all"); setPage(1); };
+  const reset = () => { setFollowingOnly(false); setQ(""); setSp("all"); setGm("all"); setG("all"); setSenior("all"); setMedallist("all"); setChessGm("all"); setMt("all"); setPage(1); };
 
   // v1.4.172: URL-sync the filters (replaceState — no history spam,
   // mirroring /events): a shared link re-applies the same filters.
@@ -138,8 +208,18 @@ export function AthletesIndex() {
     try {
       const params = new URLSearchParams(window.location.search);
       const gamesOptions = ["Olympics", "Asian Games", "Commonwealth Games", "World Championships", "Paralympics", "Asian Para Games"];
+      const routeSportSlug = routeParams.sport?.toLowerCase();
       const sport = params.get("sport");
-      if (sport && sportsOptions.includes(sport)) setSp(sport);
+      if (routeSportSlug) {
+        const selection = sportsOptions.find(s => slugify(s) === routeSportSlug || slugify(hubSportOf(s)) === routeSportSlug);
+        if (selection) setSp(selection);
+      } else if (sport) {
+        const selection = sportsOptions.includes(sport) ? sport : sportsOptions.find(s => s.toLowerCase() === sport.toLowerCase());
+        if (selection) setSp(selection);
+      }
+      const pNum = Number.parseInt(params.get("page") ?? "1", 10);
+      if (Number.isFinite(pNum) && pNum >= 1) setPage(pNum);
+      if (params.get("following") === "yes") setFollowingOnly(true);
       const games = params.get("games");
       if (games && gamesOptions.includes(games)) setGm(games);
       const cat = params.get("cat");
@@ -147,6 +227,8 @@ export function AthletesIndex() {
       if (params.get("senior") === "yes") setSenior("yes");
       if (params.get("medallist") === "yes") setMedallist("yes");
       if (params.get("chessgm") === "yes") setChessGm("yes");
+      const medal = params.get("medal");
+      if (medal === "G" || medal === "S" || medal === "B") setMt(medal);
       const query = params.get("q");
       if (query) setQ(query);
     } catch {
@@ -160,19 +242,22 @@ export function AthletesIndex() {
     try {
       const params = new URLSearchParams();
       if (q.trim()) params.set("q", q.trim());
-      if (sp !== "all") params.set("sport", sp);
+      if (sp !== "all" && !routeParams.sport) params.set("sport", sp);
+      if (followingOnly) params.set("following", "yes");
       if (gm !== "all") params.set("games", gm);
       if (g !== "all") params.set("cat", g);
       if (senior !== "all") params.set("senior", senior);
       if (medallist !== "all") params.set("medallist", medallist);
       if (chessGm !== "all") params.set("chessgm", chessGm);
+      if (mt !== "all") params.set("medal", mt);
+      if (page > 1) params.set("page", String(page));
       const qs = params.toString();
       const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
       window.history.replaceState(null, "", url);
     } catch {
       /* history unavailable — filters still work in-memory */
     }
-  }, [q, sp, gm, g, senior, medallist, chessGm, filtersRestored]);
+  }, [q, sp, gm, g, senior, medallist, chessGm, mt, page, filtersRestored, followingOnly, routeParams.sport]);
 
   // Directory at-a-glance, computed live from the same merged list the
   // directory renders — no separate figures. The medals sum is the sum of
@@ -188,40 +273,87 @@ export function AthletesIndex() {
       featured: athletesList.filter(p => p.featured).length,
     };
   }, [athletesList, sportsOptions]);
+  // v1.4.188 (item B): hero counters are gated on the directory load —
+  // athletesList is [] while loading, so the intro and the Stat strip
+  // would flash "0 athletes" / "0" values. One shared skeleton value
+  // (the shared Stat takes a ReactNode, so no shared-component change).
+  // Loaded numbers are unchanged.
+  const heroLoadingValue = (
+    <span className="mi-skeleton" role="status" aria-label="Loading athlete counts" style={{ display: "inline-block", width: "2.5em", height: "1em", verticalAlign: "text-bottom" }}>&nbsp;</span>
+  );
   return (
-    <Container className="py-12 md:py-16">
-      <Kicker className="text-gold-ink">Athletes</Kicker>
-      <h1 className="mt-3 font-display text-[clamp(2.4rem,1.2rem+4vw,4.5rem)] font-semibold leading-[0.95]">India's athletes</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{athletesList.length} athletes and teams — every Indian who represented India at the Olympics, Paralympics, Asian Games, Asian Para Games or Commonwealth Games, plus senior national-team players and chess grandmasters.</p>
-      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">Medal counts shown on each profile are verified counts — Olympics, Asian Games, Commonwealth Games and World Championships, including team events — as shown in each athlete's timeline. Where a record is still being verified, no count is shown. The Legacy explorer counts individual medals at the three Games only.</p>
-      <dl className="mt-8 grid grid-cols-2 gap-y-6 border-y border-border py-6 md:grid-cols-4">
-        <div><dt className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">Athletes and teams</dt><dd className="mt-1 font-display text-4xl font-semibold tnum">{totals.athletes}</dd><dd className="mt-1 text-sm text-muted-foreground">in the directory</dd></div>
-        <div><dt className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">Sports</dt><dd className="mt-1 font-display text-4xl font-semibold tnum">{totals.sports}</dd><dd className="mt-1 text-sm text-muted-foreground">represented</dd></div>
-        <div><dt className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">Career medals</dt><dd className="mt-1 font-display text-4xl font-semibold tnum">{totals.medals}</dd><dd className="mt-1 text-sm text-muted-foreground">{totals.gold} gold · {totals.silver} silver · {totals.bronze} bronze</dd></div>
-        <div><dt className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">Featured</dt><dd className="mt-1 font-display text-4xl font-semibold tnum">{totals.featured}</dd><dd className="mt-1 text-sm text-muted-foreground">champions in focus</dd></div>
-      </dl>
-      {page === 1 && !q && sp === "all" && gm === "all" && g === "all" && senior === "all" && medallist === "all" && chessGm === "all" && <AthleteSpotlight people={athletesList} />}
-      <div className="sticky top-[67px] z-20 -mx-4 mt-8 border-b border-border bg-background/90 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:px-0">
+    <Container className="mi-wrap py-5 md:py-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-2" data-testid="athletes-glance">
+        <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">India&apos;s athletes</h1>
+        <p className="text-xs font-semibold text-muted-foreground">
+          {athletesLoading ? heroLoadingValue : totals.athletes} profiles · {athletesLoading ? "" : totals.sports + " sports"}
+        </p>
+      </div>
+      {page === 1 && !followingOnly && !q && sp === "all" && gm === "all" && g === "all" && senior === "all" && medallist === "all" && chessGm === "all" && mt === "all" && <AthleteSpotlight people={athletesList} />}
+      <div className="mt-4 py-2">
         <div className="flex flex-col gap-2 lg:flex-row">
           <label className="relative flex-1"><span className="sr-only">Search athletes</span><Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input value={q} onChange={e => { setQ(e.target.value); setPage(1); }} placeholder="Search by name or sport" data-testid="input-athlete-search" className="h-11 w-full rounded-full border border-input bg-background pl-11 pr-4 outline-none focus:ring-2 focus:ring-primary" /></label>
-          <div className="grid grid-cols-3 gap-2 lg:flex">
-            <select value={sp} onChange={e => handleFilterChange(setSp)(e.target.value)} aria-label="Sport" data-testid="select-athlete-sport" className="h-11 min-w-0 rounded-full border border-input bg-background px-3 text-sm font-bold"><option value="all">All sports</option>{sportsOptions.map(s => <option key={s}>{s}</option>)}</select>
-            <select value={gm} onChange={e => handleFilterChange(setGm)(e.target.value)} aria-label="Games" data-testid="select-athlete-games" className="h-11 min-w-0 rounded-full border border-input bg-background px-3 text-sm font-bold"><option value="all">All Games</option><option>Olympics</option><option>Asian Games</option><option>Commonwealth Games</option><option>World Championships</option><option>Paralympics</option><option>Asian Para Games</option></select>
-            <select value={g} onChange={e => handleFilterChange(setG)(e.target.value)} aria-label="Category" data-testid="select-athlete-gender" className="h-11 min-w-0 rounded-full border border-input bg-background px-3 text-sm font-bold"><option value="all">All</option><option value="M">Men</option><option value="F">Women</option><option value="X">Mixed</option></select>
-          </div>
-          <div className="grid grid-cols-3 gap-2 lg:flex">
-            <select value={senior} onChange={e => handleFilterChange(setSenior)(e.target.value)} aria-label="Senior team" data-testid="select-athlete-senior" className="h-11 min-w-0 rounded-full border border-input bg-background px-3 text-sm font-bold"><option value="all">All athletes</option><option value="yes">Senior-team players</option></select>
-            <select value={medallist} onChange={e => handleFilterChange(setMedallist)(e.target.value)} aria-label="Medallist" data-testid="select-athlete-medallist" className="h-11 min-w-0 rounded-full border border-input bg-background px-3 text-sm font-bold"><option value="all">All athletes</option><option value="yes">Medallists only</option></select>
-            <select value={chessGm} onChange={e => handleFilterChange(setChessGm)(e.target.value)} aria-label="Chess grandmaster" data-testid="select-athlete-gm" className="h-11 min-w-0 rounded-full border border-input bg-background px-3 text-sm font-bold"><option value="all">All athletes</option><option value="yes">Chess grandmasters</option></select>
-          </div>
+          <button type="button" onClick={() => setUnifiedOpen(true)} data-testid="button-athlete-unified-search" className="hidden h-11 shrink-0 items-center gap-2 rounded-full border border-input bg-background px-4 text-sm font-bold hover:border-primary">
+            <Search className="h-4 w-4 text-muted-foreground" />Search athletes
+          </button>
+          <UnifiedSearch
+            open={unifiedOpen}
+            onClose={() => setUnifiedOpen(false)}
+            scope="athletes"
+            onSelect={(_href, term) => {
+              if (term) {
+                setQ(term);
+                setPage(1);
+              }
+            }}
+          />
+          <div>
+              <div className="mt-2.5 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+                <button type="button" onClick={reset} className={cn("shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition", !followingOnly && medallist === "all" && gm === "all" && sp === "all" ? "bg-[#1D1D1F] text-white dark:bg-white dark:text-[#1D1D1F]" : "bg-[#F5F5F7] text-[#1D1D1F] dark:bg-white/10 dark:text-slate-200")}>All</button>
+                {(followedAthletes.length > 0 || followingOnly) && (
+                  <button type="button" aria-pressed={followingOnly} onClick={() => { setFollowingOnly(!followingOnly); setPage(1); }}
+                    className={cn("min-h-11 shrink-0 rounded-full px-3.5 text-xs font-semibold", followingOnly ? "bg-foreground text-background" : "bg-muted text-foreground")}>
+                    My athletes ({followedAthletes.length})
+                  </button>
+                )}
+                <button type="button" onClick={() => handleFilterChange(setMedallist)(medallist === "yes" ? "all" : "yes")} className={cn("shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition", medallist === "yes" ? "bg-[#1D1D1F] text-white dark:bg-white dark:text-[#1D1D1F]" : "bg-[#F5F5F7] text-[#1D1D1F] dark:bg-white/10 dark:text-slate-200")}>Medallists</button>
+                <button type="button" onClick={() => handleFilterChange(setGm)(gm === "Olympics" ? "all" : "Olympics")} className={cn("shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition", gm === "Olympics" ? "bg-[#1D1D1F] text-white dark:bg-white dark:text-[#1D1D1F]" : "bg-[#F5F5F7] text-[#1D1D1F] dark:bg-white/10 dark:text-slate-200")}>Olympics</button>
+                <button type="button" onClick={() => handleFilterChange(setGm)(gm === "Asian Games" ? "all" : "Asian Games")} className={cn("shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition", gm === "Asian Games" ? "bg-[#1D1D1F] text-white dark:bg-white dark:text-[#1D1D1F]" : "bg-[#F5F5F7] text-[#1D1D1F] dark:bg-white/10 dark:text-slate-200")}>Asian Games</button>
+                <button type="button" onClick={() => handleFilterChange(setGm)(gm === "Commonwealth Games" ? "all" : "Commonwealth Games")} className={cn("shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition", gm === "Commonwealth Games" ? "bg-[#1D1D1F] text-white dark:bg-white dark:text-[#1D1D1F]" : "bg-[#F5F5F7] text-[#1D1D1F] dark:bg-white/10 dark:text-slate-200")}>CWG</button>
+                <button type="button" onClick={() => setFiltersOpen(v => !v)} className={cn("shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition", filtersOpen ? "bg-[#0071E3] text-white" : "bg-[#F5F5F7] text-[#0071E3] dark:bg-white/10 dark:text-amber-300")}>{filtersOpen ? "Hide filters" : "More filters ▾"}</button>
+              </div>
+              {filtersOpen && (
+                <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  <select value={sp} onChange={e => handleFilterChange(setSp)(e.target.value)} aria-label="Sport" data-testid="select-athlete-sport" className="h-10 min-w-0 rounded-xl bg-[#F5F5F7] px-3 text-xs font-semibold dark:bg-white/10"><option value="all">All sports</option>{sportsOptions.map(s => <option key={s}>{s}</option>)}</select>
+                  <select value={gm} onChange={e => handleFilterChange(setGm)(e.target.value)} aria-label="Games" data-testid="select-athlete-games" className="h-10 min-w-0 rounded-xl bg-[#F5F5F7] px-3 text-xs font-semibold dark:bg-white/10"><option value="all">All Games</option><option>Olympics</option><option>Asian Games</option><option>Commonwealth Games</option><option>World Championships</option><option>Paralympics</option><option>Asian Para Games</option></select>
+                  <select value={g} onChange={e => handleFilterChange(setG)(e.target.value)} aria-label="Category" data-testid="select-athlete-gender" className="h-10 min-w-0 rounded-xl bg-[#F5F5F7] px-3 text-xs font-semibold dark:bg-white/10"><option value="all">All genders</option><option value="M">Men</option><option value="F">Women</option><option value="X">Mixed</option></select>
+                  <select value={mt} onChange={e => { setMt(e.target.value as "all" | "G" | "S" | "B"); setPage(1); }} aria-label="Medal type" data-testid="select-athlete-medal-type" className="h-10 min-w-0 rounded-xl bg-[#F5F5F7] px-3 text-xs font-semibold dark:bg-white/10"><option value="all">Any medal</option><option value="G">Gold</option><option value="S">Silver</option><option value="B">Bronze</option></select>
+                  <select value={senior} onChange={e => handleFilterChange(setSenior)(e.target.value)} aria-label="Senior team" data-testid="select-athlete-senior" className="h-10 min-w-0 rounded-xl bg-[#F5F5F7] px-3 text-xs font-semibold dark:bg-white/10"><option value="all">All squads</option><option value="yes">Senior-team players</option></select>
+                  <select value={medallist} onChange={e => handleFilterChange(setMedallist)(e.target.value)} aria-label="Medallist" data-testid="select-athlete-medallist" className="h-10 min-w-0 rounded-xl bg-[#F5F5F7] px-3 text-xs font-semibold dark:bg-white/10"><option value="all">Medal status</option><option value="yes">Medallists only</option></select>
+                  <select value={chessGm} onChange={e => handleFilterChange(setChessGm)(e.target.value)} aria-label="Chess grandmaster" data-testid="select-athlete-gm" className="h-10 min-w-0 rounded-xl bg-[#F5F5F7] px-3 text-xs font-semibold dark:bg-white/10"><option value="all">Chess titles</option><option value="yes">Chess grandmasters</option></select>
+                </div>
+              )}
+            </div>
+            </div>
+</div>
+      {sp !== "all" && (
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <button type="button" aria-label={"Clear " + sp + " filter"} onClick={() => handleFilterChange(setSp)("all")}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-semibold text-background">
+            {sp} <X aria-hidden="true" className="h-4 w-4" />
+          </button>
+          {HUB_SPORT_SLUGS.has(sportSlug) && (
+            <Link href={"/events/sport/" + sportSlug} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold hover:underline">
+              Sport calendar <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          )}
         </div>
-      </div>
-      <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
-        <span aria-live="polite">{list.length} {list.length === 1 ? "result" : "results"}{featured.length > 0 ? ` · ${featured.length} featured` : ""}</span>
+      )}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+        <span aria-live="polite">{athletesLoading ? "Loading athletes…" : `${list.length} ${list.length === 1 ? "result" : "results"}${featured.length > 0 ? ` · ${featured.length} featured` : ""}`}</span>
         <span className="flex items-center gap-1.5 font-medium">
-          <span className="h-2 w-2 rounded-full bg-indgreen animate-pulse" />
-          Source: Wikidata &amp; Wikipedia medal tables; site records from IOA &amp; SAI
+          {followingOnly ? "Saved on this device" : "Sources include Wikidata, Wikipedia, IOA and SAI."}
         </span>
       </div>
       {athletesError ? (
@@ -234,9 +366,9 @@ export function AthletesIndex() {
           <p className="sr-only">Loading athletes…</p>
         </div>
       ) : list.length === 0 ? (
-        <div className="mi-empty mt-6"><p>No athletes match those filters.</p><span className="mi-empty--sub">Try widening the sport, Games or category filters.</span><button onClick={reset} data-testid="button-reset-filters" className="mi-btn mi-btn--outline mt-4">Clear all filters</button></div>
+        <div className="mi-empty mt-6"><p>{followingOnly && followedAthletes.length === 0 ? "Follow an athlete to save their profile here." : "No athletes match those filters."}</p><span className="mi-empty--sub">Try widening the sport, Games or category filters.</span><button onClick={reset} data-testid="button-reset-filters" className="mi-btn mi-btn--outline mt-4">Clear all filters</button></div>
       ) : <>
-        {page === 1 && featured.length > 0 && <><h2 className="mt-8 font-display text-2xl font-semibold">Featured champions</h2><div ref={featuredFlipRef} className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">{featured.map(p => <FeaturedAthleteCard key={p.slug} p={p} />)}</div></>}
+        {page === 1 && featured.length > 0 && <div ref={revealRef}><h2 className="mt-8 font-display text-2xl font-semibold">Featured champions</h2><div ref={featuredFlipRef} className="mi-reveal mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">{featured.map(p => <FeaturedAthleteCard key={p.slug} p={p} />)}</div></div>}
         {rest.length > 0 && (
           <>
             <ul ref={restFlipRef} className="mt-8 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -246,105 +378,111 @@ export function AthletesIndex() {
                     /* v1.4.116: the 44px avatars used to download the full
                        200–700 KiB originals; the 144w variant (2x DPR)
                        is the right size, and they load lazy. Same photos. */
-                    <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-muted"><img src={photo} srcSet={avatarSrcSet(photo)} sizes="144px" loading="lazy" alt="" className="h-full w-full object-contain" /></span>
+                    <span className="aspect-square h-11 w-11 shrink-0 overflow-hidden rounded-full bg-muted"><img src={photo} srcSet={avatarSrcSet(photo)} sizes="144px" loading="lazy" alt="" className="h-full w-full object-cover object-[50%_20%]" /></span>
                   ) : (
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-muted font-display font-semibold">{p.name.split(" ").map(w => w[0]).slice(0, 2).join("")}</span>
                   )}
-                  <span className="min-w-0 flex-1"><span className="block truncate font-bold group-hover:text-primary">{p.name}</span><span className="block truncate text-xs text-muted-foreground">{p.sport} · {personGames(p).join(", ")}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block truncate font-bold group-hover:text-primary">{p.name}</span><span className="block truncate text-xs text-muted-foreground">{[cleanSportLabel(p.sport), personGames(p).join(", ")].filter(Boolean).join(" · ")}</span></span>
                   {dm && <MedalTriplet g={dm.G} s={dm.S} b={dm.B} size="sm" className="gap-2 text-sm" />}
                 </Link></li>); })}
             </ul>
             <PaginationControl
               page={page}
-              setPage={setPage}
+              setPage={(next) => { setPage(next); window.scrollTo({ top: 0, behavior: "smooth" }); }}
               pageSize={PAGE_SIZE}
               totalItems={rest.length}
               label="more athletes"
+              hrefForPage={(next) => next <= 1 ? (routeParams.sport ? `/athletes/sport/${routeParams.sport}` : "/athletes") : `${routeParams.sport ? `/athletes/sport/${routeParams.sport}` : "/athletes"}?page=${next}`}
               alwaysShow
             />
           </>
         )}
       </>}
+      {sportsOptions.length > 0 && (
+        <section className="mt-12 rounded-2xl border border-border bg-card p-6" aria-label="Browse athletes by sport">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="font-display text-xl font-bold text-foreground">Browse athletes by sport</h2>
+              <p className="mt-0.5 text-xs text-muted-foreground">Jump directly to verified Indian medallists and squads across every Olympic and Asian Games discipline.</p>
+            </div>
+            <Link href="/events" className="text-xs font-bold text-primary hover:underline">Browse 2026–27 Events Directory →</Link>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {sportsOptions.slice(0, 28).map((s) => (
+              <Link
+                key={s}
+                href={athleteDirectoryHref(s)}
+                className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground transition hover:border-primary hover:text-primary"
+              >
+                {s}
+              </Link>
+            ))}
+          </div>
+          <div className="mt-5 border-t border-border pt-4">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Upcoming sports events across India&apos;s States &amp; UTs</p>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {INDIA_STATES_AND_UTS.map((st) => (
+                <Link
+                  key={st.name}
+                  href={`/events/state/${slugify(st.name)}`}
+                  className="rounded-md bg-muted px-2.5 py-1 text-[11px] font-medium text-foreground/85 hover:bg-primary/15 hover:text-primary"
+                >
+                  {st.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </Container>
   );
 }
 
+import {TournamentLinks} from "@/components/tournament-results";
 export function AthleteProfile() {
   const { slug } = useParams<{ slug: string }>();
 
-  // v1.4.74 (B30): the verified static index is the source of truth for a
-  // profile. The /api/athletes/:slug route exists and works, but the
-  // athletes table is sparsely seeded (6 rows), so the per-slug call 404s
-  // on nearly every profile load — console noise, no visible breakage, the
-  // old code already fell back to the static record. Only consult the API
-  // for athletes the static index lacks (Sheetal Devi, Sumit Antil and the
-  // men's hockey team live in the database only), so no request is ever
-  // made for a URL known to 404.
-  const staticPerson = findPerson(slug);
-  const { data: profileData, isLoading: profileLoading } = useQuery<{
-    athlete: Person;
-    telemetry_source: string;
-    updated_at: string;
-  }>({
-    queryKey: ["/api/athletes", slug],
-    queryFn: async () => {
-      const res = await apiRequest("GET", `/api/athletes/${slug}`);
-      return res.json();
-    },
+  const staticPerson = findPerson(slug === "ankush-panghal" ? "ankush" : slug);
+  // A missing database row is normal for a roster-only profile. Keep the API
+  // 404 for direct lookups and opt into a nullable result for this fallback.
+  const { data: profileData, isLoading: profileLoading } = useQuery<{ athlete: Person | null }>({
+    queryKey: ["/api/athletes", slug, { fallback: "roster" }],
     enabled: !!slug && !staticPerson,
     staleTime: 60000,
   });
 
-  // v1.4.124 batch 2: the all-athletes roster (3,619 rows) is the fallback
-  // for every slug the static index and the API both lack. The roster is
-  // fetched as a static JSON asset (/athletes-all.json) ONLY once the API
-  // attempt has settled with no athlete — so the DB-first behaviour for
-  // Sheetal Devi, Sumit Antil and the hockey team is unchanged, and no
-  // roster fetch ever happens for the 118 on-site profiles. A failed
-  // fetch renders an honest error with a retry, never a blank page.
-  //
-  // The in-flight guard is a ref, NOT roster state: setRoster({ status:
-  // "loading" }) inside this effect re-renders, and if roster.status were
-  // an effect dep that re-render would run this effect's cleanup and
-  // cancel the fetch it just started — the profile would sit on its
-  // loading skeleton forever. (Found by the batch-2 smoke check.)
-  type RosterState =
-    | { status: "idle" }
-    | { status: "loading" }
-    | { status: "ready"; athlete?: MergedAthlete; peers: MergedAthlete[]; sportCtx: SportContext | null }
-    | { status: "error" };
-  const [roster, setRoster] = useState<RosterState>({ status: "idle" });
-  const [rosterAttempt, setRosterAttempt] = useState(0);
-  const rosterStarted = useRef(false);
+  const rosterQuery = useQuery({
+    queryKey: ["athlete-roster", slug],
+    enabled: !!slug && !staticPerson && !profileLoading && !profileData?.athlete,
+    queryFn: async () => {
+      const [athlete, all] = await Promise.all([findRosterAthlete(slug), loadMergedAthletes()]);
+      return {
+        athlete,
+        peers: athlete ? sameSportPeers(all, athlete, 12) : [],
+        sportCtx: athlete?.roster
+          ? sportContext(all.flatMap(x => x.roster ? [x.roster] : []), athlete.roster)
+          : null,
+      };
+    },
+  });
+  const roster = rosterQuery.data;
+
   useEffect(() => {
-    if (staticPerson || profileLoading || profileData?.athlete || !slug) return;
-    if (rosterStarted.current) return;
-    rosterStarted.current = true;
-    let cancelled = false;
-    setRoster({ status: "loading" });
-    // v1.4.149: the roster profile also gets same-sport peers for its
-    // "More on Momentum India" section. Both calls share the one cached
-    // merged promise (findRosterAthlete loads it internally), so this
-    // is still a single roster fetch.
-    Promise.all([findRosterAthlete(slug), loadMergedAthletes()])
-      .then(([athlete, all]) => {
-        if (!cancelled)
-          setRoster({
-            status: "ready",
-            athlete,
-            peers: athlete ? sameSportPeers(all, athlete, 12) : [],
-            sportCtx: athlete?.roster
-              ? sportContext(all.flatMap((x) => (x.roster ? [x.roster] : [])), athlete.roster)
-              : null,
-          });
-      })
-      .catch(() => {
-        if (!cancelled) setRoster({ status: "error" });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [slug, staticPerson, profileLoading, profileData, rosterAttempt]);
+    const person = profileData?.athlete;
+    if (staticPerson || !person) return;
+    const path = "/athletes/" + person.slug;
+    const description = [person.name, person.sport, person.tagline].filter(Boolean).join(" · ");
+    updateClientSeo(path, {
+      path, title: withSite(person.name + " – " + person.sport), description,
+      image: personalPhoto(person.slug) || "/img/relay.webp", type: "profile",
+      status: 200, noindex: true, h1: person.name, body: [description],
+      crumbs: [["Athletes", "/athletes"]],
+      jsonld: [{
+        "@context": "https://schema.org", "@type": person.isTeam ? "SportsTeam" : "Person",
+        name: person.name, description, url: path,
+      }],
+    });
+  }, [profileData, staticPerson]);
 
   const p = staticPerson ?? profileData?.athlete;
   if (p) {
@@ -361,9 +499,33 @@ export function AthleteProfile() {
     // the site name, it surfaces as a secondary "Full name:" line — the
     // heading, slug and URL never change.
     const fullName = ROSTER_FULL_NAMES[p.slug];
+    const primarySp = p.sport.split(",")[0].trim();
+    const extras = getAthleteExtras(p.slug);
     return (
       <>
         <AthleteRedesign p={p} fullName={fullName} />
+        <TournamentLinks sport={p.sport.split(",")[0]} slug={p.slug}/>
+        {(primarySp || extras?.state) && (
+          <Container className="pt-8">
+            <div className="flex flex-wrap items-center gap-2.5">
+              {primarySp && HUB_SPORT_SLUGS.has(slugify(hubSportOf(primarySp))) && (
+                <Link href={`/events/sport/${slugify(hubSportOf(primarySp))}`} className="rounded-full border border-border bg-card px-4 py-2 text-xs font-bold text-foreground hover:border-primary hover:text-primary">
+                  Upcoming {primarySp} events →
+                </Link>
+              )}
+              {primarySp && (
+                <Link href={athleteDirectoryHref(primarySp)} className="rounded-full border border-border bg-card px-4 py-2 text-xs font-bold text-foreground hover:border-primary hover:text-primary">
+                  All Indian {primarySp} athletes →
+                </Link>
+              )}
+              {extras?.state && (
+                <Link href={`/events/state/${slugify(extras.state)}`} className="rounded-full border border-border bg-card px-4 py-2 text-xs font-bold text-foreground hover:border-primary hover:text-primary">
+                  {extras.state} sports calendar →
+                </Link>
+              )}
+            </div>
+          </Container>
+        )}
         {similar.length > 0 && (
           <Container className="pb-12">
             <SectionHead kicker="Keep exploring" title={`More in ${p.sport.split(",")[0]}`} dek="Ranked by career medals" />
@@ -391,9 +553,21 @@ export function AthleteProfile() {
 
   // Roster fallback: a merged roster athlete renders the thin template;
   // an unknown slug is a 404 once both the API and the roster have spoken.
-  if (roster.status === "ready") {
+  if (roster) {
     return roster.athlete ? (
-      <RosterAthleteProfile m={roster.athlete} peers={roster.peers} sportCtx={roster.sportCtx} />
+      <RosterAthleteProfile
+        m={roster.athlete}
+        peers={roster.peers}
+        sportCtx={roster.sportCtx}
+        follow={<AthleteFollow p={roster.athlete} />}
+        calendar={<>
+          <TournamentLinks sport={roster.athlete.sport} slug={roster.athlete.slug}/>
+          <AthleteCalendar
+            sports={mergedAthleteSports(roster.athlete)}
+            historyTerms={roster.athlete.games}
+          /></>
+        }
+      />
     ) : (
       <NotFound />
     );
@@ -401,7 +575,7 @@ export function AthleteProfile() {
 
   // The roster asset failed to load: say so, and offer a retry — never a
   // blank page, never a 404 for a slug that may exist.
-  if (roster.status === "error") {
+  if (rosterQuery.isError) {
     return (
       <Container className="py-24">
         <div role="alert">
@@ -412,11 +586,7 @@ export function AthleteProfile() {
           <div className="mt-6 flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={() => {
-                rosterStarted.current = false;
-                setRoster({ status: "idle" });
-                setRosterAttempt((n) => n + 1);
-              }}
+              onClick={() => void rosterQuery.refetch()}
               data-testid="button-retry-roster"
               className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground"
             >

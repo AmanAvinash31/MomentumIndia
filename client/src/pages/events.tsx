@@ -24,7 +24,7 @@
  * filtered set as Discover — the v1.4.128 state-bar list is gone.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { type DirectoryPageEvent } from "@/components/events/events-types";
 import { type EventCounts } from "@/components/events/event-counters";
@@ -37,15 +37,22 @@ const EventsHubMap = React.lazy(
   () => import("@/components/events/events-hub-map"),
 );
 import { getVisitorId } from "@/lib/visitor-id";
-import { todayIstIso, msUntilNextIstMidnight } from "@shared/events-directory";
+import { readSsrData } from "@/lib/seo";
+import {CardPhoto} from "@/components/events/coverage";
+import { useRevealScope } from "@/lib/motion";
+import { dedupePlaceParts, isLocalParticipationEvent, todayIstIso, msUntilNextIstMidnight, eventCanonicalPath } from "@shared/events-directory";
+import { canonicalIndianCity } from "@shared/india-cities";
+import { hubSportOf, localPlaceSummary, slugify } from "@shared/events-hubs";
 import {
+  applyIndiaDirectoryExtraFilters,
   buildHubVocabulary,
   computeHubInsights,
+  defaultHubFilters,
+  EMPTY_INDIA_EXTRA_FILTERS,
   emptyHubFilters,
   filterHubEvents,
   hubCardFields,
   hubHeroMeta,
-  hubEventSportImage,
   hubCostFacetCounts,
   hubCostOptions,
   hubDateRangeLabel,
@@ -89,9 +96,19 @@ import {
   type HubFilterState,
   type HubSort,
   type HubVocabulary,
+  type IndiaDirectoryExtraFilters,
 } from "@/components/events/events-hub-model";
+import {
+  CITY_TIER_OPTIONS,
+  formatCityTierLabel,
+  INDIA_STATES_AND_UTS,
+  normalizeCityTier,
+  type CityTier,
+} from "@shared/india-cities";
 import { SportIcon } from "@/components/events/sport-icons";
+import { ArrowUpRight, Bell, Building2, CalendarDays, Check, Layers, MapPin, Ticket, Trophy, Tv, Users } from "lucide-react";
 import { useVoiceSearch } from "@/components/events/voice-search";
+import { MethodologyDrawer } from "@/components/design-system";
 import "./events-hub.css";
 
 /* ================================================================== */
@@ -298,51 +315,36 @@ export async function toggleHubFollow(
 }
 
 /* ================================================================== */
-/* Small inline SVG icons (the reference card's pin + people icons)   */
-/* ================================================================== */
-
-function PinIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" />
-      <circle cx="12" cy="10" r="2.5" />
-    </svg>
-  );
-}
-
-function PeopleIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M8 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zM2 19c0-2.2 2.7-4 6-4s6 1.8 6 4v1H2zm14 1v-1c0-1.2-.5-2.3-1.4-3.1 2.9.3 5.4 1.9 5.4 4.1v1z" />
-    </svg>
-  );
-}
-
-/* ================================================================== */
 /* Reference event card                                                */
 /* ================================================================== */
 
 function HubEventCard({
   event,
+  href,
   counts,
   onToggleFollow,
-  onOpen,
 }: {
   event: HubEvent;
+  href: string;
   counts: EventCounts | undefined;
   onToggleFollow: (id: string) => void;
-  onOpen: (event: HubEvent) => void;
+  onOpen?: (event: HubEvent) => void;
 }) {
+  const [, navigate] = useLocation();
   const fields = hubCardFields(event);
-  // v1.4.130: the card shows this event's own sport photo — deterministic
-  // by event id, so the same event always shows the same photo, and a
-  // sport's cards spread across its images instead of all showing one.
-  const img = hubEventSportImage(event.sport, event.id);
   const color = sportColor(event.sport);
   const following = counts?.following_by_you ?? false;
-  const location = [event.city !== "Not published" ? event.city : null, event.state !== "Not published" ? event.state : null]
-    .filter((p): p is string => p !== null)
-    .join(", ");
+  const cityLabel = event.city !== "Not published" ? event.city : null;
+  const distSuffix =
+    cityLabel && event.district && event.district.toLowerCase() !== cityLabel.toLowerCase()
+      ? `${cityLabel} (${event.district} dist.)`
+      : cityLabel;
+  const stateLabel = event.state !== "Not published" ? event.state : null;
+  const location =
+    cityLabel && stateLabel && cityLabel.toLowerCase() === stateLabel.toLowerCase()
+      ? (distSuffix ?? stateLabel)
+      : dedupePlaceParts(distSuffix, stateLabel).join(", ");
+  const tierLabel = formatCityTierLabel(event.cityTier);
   // v1.4.159: the card's lane (gold Follow / green Participate / both /
   // grey completed-dateless). The status pill is NEUTRAL now — plain
   // text, no fill — because the old tones reused gold for Upcoming and
@@ -355,11 +357,14 @@ function HubEventCard({
       data-testid="hub-card"
       data-event-id={event.id}
       data-lane={lane}
-      onClick={() => onOpen(event)}
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest("a, button")) return;
+        navigate(href);
+      }}
       onKeyDown={(e) => {
-        if ((e.key === "Enter" || e.key === " ") && (e.target as HTMLElement).tagName !== "BUTTON") {
+        if ((e.key === "Enter" || e.key === " ") && !(e.target as HTMLElement).closest("a, button")) {
           e.preventDefault();
-          onOpen(event);
+          navigate(href);
         }
       }}
       tabIndex={0}
@@ -367,33 +372,27 @@ function HubEventCard({
     >
       {/* Top row: status pill left, date range right. */}
       <div className="eh-card-top">
-        <span className="eh-status-pill eh-status-neutral">{fields.statusPlain}</span>
-        <span className="eh-card-date">{fields.dateRangeUpper}</span>
+        <span className="eh-status-pill eh-status-neutral">
+          {fields.statusTone === "live" && <span className="eh-live-pulse" aria-hidden="true" />}
+          {fields.statusPlain}
+        </span>
+        <span className="eh-card-date">
+          <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          {fields.dateRangeUpper}
+        </span>
       </div>
       <div className="eh-card-main">
-        {/* Visual: the sport's real image, else the strong graphic treatment. */}
         <div className="eh-visual" aria-hidden="true">
-          {img ? (
-            <img src={img} alt="" loading="lazy" />
-          ) : (
-            <div
-              className="eh-visual-graphic"
-              style={{ background: `linear-gradient(135deg, ${color}, #0e1826 135%)` }}
-            >
-              <span className="eh-visual-badge">{sportInitials(event.sport)}</span>
-              <span className="eh-visual-sport">{event.sport}</span>
-            </div>
-          )}
+          <CardPhoto event={{sport:event.sport,event_name:event.name,event_id:event.id,gender_category:event.gender,age_category:event.age_category}}/>
         </div>
         <div className="eh-card-body">
-          <div className="eh-eyebrow">{fields.eyebrow}</div>
-          <h3>{event.name}</h3>
+          <h3><Link href={href} className="eh-title-link">{event.name}</Link></h3>
           <div className="eh-meta-row">
-            <PinIcon />
+            <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{location || "Not published"}</span>
           </div>
           <div className="eh-meta-row">
-            <PeopleIcon />
+            <Users className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{fields.categoryLine}</span>
           </div>
           {/* v1.4.138: the pills row shows just the level pill — the
@@ -407,7 +406,28 @@ function HubEventCard({
               Completed tag stays on a finished event. Dateless events
               carry no tag; the "Dates TBA" pill already says it. */}
           <div className="eh-pills">
-            <span className="eh-pill eh-pill-level">{fields.levelPill}</span>
+            <span className="eh-pill eh-pill-level">
+              <Layers className="h-3 w-3 shrink-0" aria-hidden="true" />
+              {fields.levelPill}
+            </span>
+            {tierLabel && (
+              <span className="eh-pill eh-pill-tier" data-tier={event.cityTier ?? undefined}>
+                <Building2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+                {tierLabel}
+              </span>
+            )}
+            {event.prizePool && (
+              <span className="eh-pill eh-pill-prize">
+                <Trophy className="h-3 w-3 shrink-0" aria-hidden="true" />
+                Prize: {event.prizePool}
+              </span>
+            )}
+            {event.watchUrl && (
+              <span className="eh-pill eh-pill-watch">
+                <Tv className="h-3 w-3 shrink-0" aria-hidden="true" />
+                Watch link
+              </span>
+            )}
             {fields.statusTone === "completed" && (
               <span className="eh-tag eh-tag-neutral">Completed</span>
             )}
@@ -433,7 +453,8 @@ function HubEventCard({
                       onToggleFollow(event.id);
                     }}
                   >
-                    {following ? "✓ Following" : "+ Follow"}
+                    {following ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Bell className="h-3.5 w-3.5" aria-hidden="true" />}
+                    {following ? "Following" : "Follow"}
                   </button>
                 )}
                 {(lane === "participate" || lane === "both") &&
@@ -445,30 +466,20 @@ function HubEventCard({
                       className="eh-register"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      Register →
+                      <Ticket className="h-3.5 w-3.5" aria-hidden="true" />
+                      Register
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   ) : (
-                    <button
-                      type="button"
-                      className="eh-register"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpen(event);
-                      }}
-                    >
-                      Register →
-                    </button>
+                    <Link href={href} className="eh-register">
+                      <Ticket className="h-3.5 w-3.5" aria-hidden="true" />
+                      Register
+                    </Link>
                   ))}
-                <button
-                  type="button"
-                  className="eh-details"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onOpen(event);
-                  }}
-                >
-                  Event details →
-                </button>
+                <Link href={href} className="eh-details">
+                  Event details
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </span>
             </div>
           </div>
@@ -484,7 +495,15 @@ function HubEventCard({
  * the full filtered set). Hidden when the list fits on one page. Page
  * numbers are windowed (first, last, current ± 1, ellipses) so 20 pages
  * never render as 20 buttons on a phone. */
-function HubPagination({ paged, onPage }: { paged: HubPage<HubEvent>; onPage: (n: number) => void }) {
+function HubPagination({
+  paged,
+  onPage,
+  pageHref,
+}: {
+  paged: HubPage<HubEvent>;
+  onPage: (n: number) => void;
+  pageHref: (n: number) => string;
+}) {
   if (paged.totalPages <= 1) return null;
   const window = hubPageWindow(paged.page, paged.totalPages);
   return (
@@ -493,45 +512,67 @@ function HubPagination({ paged, onPage }: { paged: HubPage<HubEvent>; onPage: (n
         Showing {paged.start}–{paged.end} of {paged.total} events
       </span>
       <div className="eh-page-btns">
-        <button
-          type="button"
-          className="eh-page-btn"
-          data-testid="hub-page-prev"
-          disabled={paged.page <= 1}
-          onClick={() => onPage(paged.page - 1)}
-          aria-label="Previous page"
-        >
-          ‹ Previous
-        </button>
+        {paged.page > 1 ? (
+          <a
+            href={pageHref(paged.page - 1)}
+            className="eh-page-btn"
+            data-testid="hub-page-prev"
+            onClick={(e) => { e.preventDefault(); onPage(paged.page - 1); }}
+            aria-label="Previous page"
+          >
+            ‹ Previous
+          </a>
+        ) : (
+          <button
+            type="button"
+            className="eh-page-btn"
+            data-testid="hub-page-prev"
+            disabled
+            aria-label="Previous page"
+          >
+            ‹ Previous
+          </button>
+        )}
         {window.map((p, i) =>
           p === "…" ? (
             <span key={`gap-${i}`} className="eh-page-gap" aria-hidden="true">
               …
             </span>
           ) : (
-            <button
+            <a
               key={p}
-              type="button"
+              href={pageHref(p)}
               className={`eh-page-btn${p === paged.page ? " eh-page-current" : ""}`}
               data-testid={`hub-page-${p}`}
               aria-label={`Page ${p}`}
               aria-current={p === paged.page ? "page" : undefined}
-              onClick={() => onPage(p)}
+              onClick={(e) => { e.preventDefault(); onPage(p); }}
             >
               {p}
-            </button>
+            </a>
           ),
         )}
-        <button
-          type="button"
-          className="eh-page-btn"
-          data-testid="hub-page-next"
-          disabled={paged.page >= paged.totalPages}
-          onClick={() => onPage(paged.page + 1)}
-          aria-label="Next page"
-        >
-          Next ›
-        </button>
+        {paged.page < paged.totalPages ? (
+          <a
+            href={pageHref(paged.page + 1)}
+            className="eh-page-btn"
+            data-testid="hub-page-next"
+            onClick={(e) => { e.preventDefault(); onPage(paged.page + 1); }}
+            aria-label="Next page"
+          >
+            Next ›
+          </a>
+        ) : (
+          <button
+            type="button"
+            className="eh-page-btn"
+            data-testid="hub-page-next"
+            disabled
+            aria-label="Next page"
+          >
+            Next ›
+          </button>
+        )}
       </div>
     </nav>
   );
@@ -646,19 +687,30 @@ function DrawerSection({
  * button removes the one filter that restores the most events (a
  * computed count, never invented); the Clear-all button resets
  * everything.
+ * v1.4.184 §10: the empty state explains itself — `activeFilters`
+ * names the filters that are on (display labels, e.g. "Status:
+ * Ongoing"), so the reader can see why nothing matches before
+ * clearing them.
  */
 function HubEmptyState({
   suggestion,
   onRemoveSuggestion,
   onClearAll,
+  activeFilters = [],
 }: {
   suggestion: { label: string; count: number } | null;
   onRemoveSuggestion: () => void;
   onClearAll: () => void;
+  activeFilters?: string[];
 }) {
   return (
     <div className="eh-empty" data-testid="hub-empty">
       <p className="eh-empty-title">No events match these filters.</p>
+      {activeFilters.length > 0 && (
+        <p className="eh-empty-summary" data-testid="hub-empty-summary">
+          Active filters: {activeFilters.join(" · ")}
+        </p>
+      )}
       {suggestion && suggestion.count > 0 ? (
         <p>
           <button
@@ -710,6 +762,8 @@ const HUB_EXAMPLE_QUERIES = [
 ];
 
 export function EventsPage() {
+  const [routeLoc] = useLocation();
+  const isLocalRoute = routeLoc.startsWith("/local-events");
   // The visitor's current date (IST). Computed once per page load; the
   // page reloads at midnight, so statuses roll with the date.
   const today = useMemo(() => todayIstIso(), []);
@@ -720,11 +774,9 @@ export function EventsPage() {
   // Page-scoped dark body (white-stripe rule) + midnight reload.
   useEffect(() => {
     document.body.classList.add(HUB_PAGE_BODY_CLASS);
-    document.body.style.background = HUB_PAGE_BODY_BACKGROUND;
-    return () => {
+        return () => {
       document.body.classList.remove(HUB_PAGE_BODY_CLASS);
-      document.body.style.background = "";
-    };
+          };
   }, []);
   useEffect(() => {
     const timer = setTimeout(() => window.location.reload(), msUntilNextIstMidnight());
@@ -742,10 +794,24 @@ export function EventsPage() {
       if (!res.ok) throw new Error("Failed to fetch events directory");
       return res.json();
     },
+    initialData: () => {
+      const ssr = readSsrData<{ kind?: string; directory?: { events: DirectoryPageEvent[]; total: number; today: string } }>();
+      return (ssr?.kind === "events" || ssr?.kind === "major-events" || ssr?.kind === "local-events") && ssr.directory?.events?.length
+        ? ssr.directory
+        : undefined;
+    },
     staleTime: 1000 * 60 * 5,
   });
 
-  const rawEvents = directoryData?.events ?? [];
+  const rawEventsAll = directoryData?.events ?? [];
+  const rawEvents = useMemo(
+    () => (isLocalRoute ? rawEventsAll.filter((ev) => isLocalParticipationEvent(ev)) : rawEventsAll),
+    [rawEventsAll, isLocalRoute],
+  );
+  const localBrowseSummary = useMemo(
+    () => (rawEventsAll.length ? localPlaceSummary(rawEventsAll, today) : { states: [], cities: [] }),
+    [rawEventsAll, today],
+  );
   const hubEvents = useMemo(() => buildHubPageEvents(rawEvents, today), [rawEvents, today]);
   const vocab: HubVocabulary = useMemo(() => buildHubVocabulary(hubEvents), [hubEvents]);
   const rawById = useMemo(() => new Map(rawEvents.map((e) => [e.event_id, e])), [rawEvents]);
@@ -760,7 +826,8 @@ export function EventsPage() {
     setQuery(text);
     document.getElementById("eh-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  const [manualFilters, setManualFilters] = useState<HubFilterState>(() => emptyHubFilters());
+  const [manualFilters, setManualFilters] = useState<HubFilterState>(() => defaultHubFilters());
+  const [extraFilters, setExtraFilters] = useState<IndiaDirectoryExtraFilters>(EMPTY_INDIA_EXTRA_FILTERS);
   /* Month year toggle (v1.4.136): the APPLIED year qualifying the
      month selection. It is NOT a filter dimension — the year alone
      never filters, it only matters once a month is picked. */
@@ -775,7 +842,11 @@ export function EventsPage() {
     () => combineHubFilters(parsedQuery, manualFilters),
     [parsedQuery, manualFilters],
   );
-  const activeCount = hubActiveFilterCount(filters);
+  const extraActiveCount =
+    (extraFilters.tier ? 1 : 0) +
+    (extraFilters.district ? 1 : 0) +
+    (extraFilters.hasPrize ? 1 : 0);
+  const activeCount = hubActiveFilterCount(filters) + extraActiveCount;
   const chips = hubFilterChips(filters, manualMonthYear);
 
   const [view, setView] = useState<HubView>("discover");
@@ -793,19 +864,53 @@ export function EventsPage() {
      to 1 whenever the query, a filter, the sort, or the calendar
      day/month changes. The map pins and the calendar month grid are
      NOT paginated — they visualise the full filtered set. --- */
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(() => {
+    try {
+      const p = Number.parseInt(new URLSearchParams(window.location.search).get("page") ?? "1", 10);
+      return Number.isFinite(p) && p >= 1 ? p : 1;
+    } catch {
+      return 1;
+    }
+  });
+  const filterKeyRef = useRef<string | null>(null);
+  const currentFilterKey = JSON.stringify([query, manualFilters, extraFilters, manualMonthYear, explicitSort, calDay, calMonth, calYear]);
   useEffect(() => {
-    setPage(1);
-  }, [query, manualFilters, manualMonthYear, explicitSort, calDay, calMonth, calYear]);
+    if (filterKeyRef.current === null) {
+      filterKeyRef.current = currentFilterKey;
+      return;
+    }
+    if (filterKeyRef.current !== currentFilterKey) {
+      filterKeyRef.current = currentFilterKey;
+      setPage(1);
+    }
+  }, [currentFilterKey]);
   const goToPage = useCallback((next: number) => {
     setPage(next);
     document.getElementById("eh-results")?.scrollIntoView({ block: "start" });
+  }, []);
+  const pageHref = useCallback((next: number) => {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      if (next > 1) sp.set("page", String(next));
+      else sp.delete("page");
+      const qs = sp.toString();
+      return qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    } catch {
+      return next > 1 ? `/events?page=${next}` : "/events";
+    }
   }, []);
 
   /* --- Follow counts (real API, batched) --- */
   const [counts, setCounts] = useState<Record<string, EventCounts>>({});
   const visitorId = getVisitorId();
-  const filtered = useMemo(() => filterHubEvents(hubEvents, filters, today, manualMonthYear), [hubEvents, filters, today, manualMonthYear]);
+  const filtered = useMemo(
+    () =>
+      applyIndiaDirectoryExtraFilters(
+        filterHubEvents(hubEvents, filters, today, manualMonthYear),
+        extraFilters,
+      ),
+    [hubEvents, filters, extraFilters, today, manualMonthYear],
+  );
   const filteredIdsKey = useMemo(
     () => [...filtered.map((e) => e.id)].sort().join(","),
     [filtered],
@@ -1078,6 +1183,7 @@ export function EventsPage() {
   const clearAllApplied = useCallback(() => {
     setQuery("");
     commitApplied(emptyHubFilters());
+    setExtraFilters(EMPTY_INDIA_EXTRA_FILTERS);
     setManualMonthYear(HUB_DEFAULT_MONTH_YEAR);
     setDraftMonthYear(null);
   }, [commitApplied]);
@@ -1086,6 +1192,7 @@ export function EventsPage() {
   const clearDrawerFilters = useCallback(() => {
     setQuery("");
     writeFilters(() => emptyHubFilters());
+    setExtraFilters(EMPTY_INDIA_EXTRA_FILTERS);
     writeMonthYear(HUB_DEFAULT_MONTH_YEAR);
   }, [writeFilters, writeMonthYear]);
 
@@ -1098,15 +1205,31 @@ export function EventsPage() {
     if (restoredRef.current || directoryLoading || !directoryData) return;
     restoredRef.current = true;
     let saved = null as ReturnType<typeof hubFiltersFromParams> | null;
+    const rawSearch =
+      window.location.search.length > 1
+        ? window.location.search
+        : (() => {
+            try {
+              return localStorage.getItem(HUB_FILTERS_STORAGE_KEY) || "";
+            } catch {
+              return "";
+            }
+          })();
     if (window.location.search.length > 1) {
       saved = hubFiltersFromParams(window.location.search, vocab);
-    } else {
-      try {
-        const raw = localStorage.getItem(HUB_FILTERS_STORAGE_KEY);
-        if (raw) saved = hubFiltersFromParams(raw, vocab);
-      } catch {
-        /* storage unavailable — start unfiltered */
-      }
+    } else if (rawSearch) {
+      saved = hubFiltersFromParams(rawSearch, vocab);
+    }
+    const rawParams = new URLSearchParams(rawSearch.startsWith("?") ? rawSearch.slice(1) : rawSearch);
+    const tierParam = normalizeCityTier(rawParams.get("tier")) ?? "";
+    const districtParam = (rawParams.get("district") ?? "").trim();
+    const prizeParam = rawParams.get("prize") === "1";
+    if (tierParam || districtParam || prizeParam) {
+      setExtraFilters({
+        tier: tierParam,
+        district: districtParam,
+        hasPrize: prizeParam,
+      });
     }
     if (saved) {
       const hasAny =
@@ -1126,25 +1249,60 @@ export function EventsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [directoryLoading, directoryData]);
   /* Mirror the applied state to the URL (replaceState — no history
-     spam) and localStorage on every change. Drafts are never written. */
+     spam) and localStorage on every change. Drafts are never written.
+     Keep clean /events canonical URL when still in the untouched default
+     state (Upcoming + Live only, no search/sort/view/year override) so
+     hydration never appends ?status=Upcoming%2CLive on clean /events. */
   useEffect(() => {
     if (!restoredRef.current) return;
     try {
+      const isDefaultStatusOnly =
+        manualFilters.status.length === 2 &&
+        manualFilters.status[0] === "Upcoming" &&
+        manualFilters.status[1] === "Live" &&
+        (Object.keys(manualFilters) as (keyof HubFilterState)[]).every(
+          (k) => k === "status" || manualFilters[k].length === 0,
+        );
+      const isUntouchedDefault =
+        isDefaultStatusOnly &&
+        !extraFilters.tier &&
+        !extraFilters.district &&
+        !extraFilters.hasPrize &&
+        !query.trim() &&
+        !explicitSort &&
+        view === "discover" &&
+        manualMonthYear === HUB_DEFAULT_MONTH_YEAR;
       const params = hubFiltersToParams(manualFilters, {
         query,
         sort: explicitSort,
         view,
         monthYear: manualMonthYear,
       });
-      const qs = params.toString();
-      const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-      window.history.replaceState(null, "", url);
-      if (qs) localStorage.setItem(HUB_FILTERS_STORAGE_KEY, qs);
-      else localStorage.removeItem(HUB_FILTERS_STORAGE_KEY);
+      if (extraFilters.tier) params.set("tier", extraFilters.tier);
+      if (extraFilters.district) params.set("district", extraFilters.district);
+      if (extraFilters.hasPrize) params.set("prize", "1");
+      if (isUntouchedDefault) {
+        const qs = page > 1 ? `page=${page}` : "";
+        const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        const current = `${window.location.pathname}${window.location.search}`;
+        if (url !== current) window.history.replaceState(null, "", url);
+        localStorage.removeItem(HUB_FILTERS_STORAGE_KEY);
+      } else {
+        const filterQs = params.toString();
+        if (page > 1) params.set("page", String(page));
+        const qs = params.toString();
+        const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        const current = `${window.location.pathname}${window.location.search}`;
+        if (url !== current) {
+          window.history.replaceState(null, "", url);
+        }
+        if (filterQs) localStorage.setItem(HUB_FILTERS_STORAGE_KEY, filterQs);
+        else localStorage.removeItem(HUB_FILTERS_STORAGE_KEY);
+      }
     } catch {
       /* storage unavailable — filters still work in-memory */
     }
-  }, [manualFilters, manualMonthYear, query, explicitSort, view]);
+  }, [manualFilters, extraFilters, manualMonthYear, query, explicitSort, view, page]);
 
   /* --- collapsible drawer sections (v1.4.135): collapsed by default --- */
   const [openSections, setOpenSections] = useState<Set<string>>(new Set());
@@ -1263,6 +1421,33 @@ export function EventsPage() {
   const insightsSecond = insights.top[1];
   const insightsThird = insights.top[2];
   const selectedState = shownFilters.state.length === 1 ? shownFilters.state[0] : null;
+  const appliedState = filters.state.length === 1 ? filters.state[0] : "";
+  const appliedSport = filters.sport.length === 1 ? filters.sport[0] : "";
+  const allStateOptions = useMemo(() => {
+    const known = new Set<string>(vocab.states.filter((s) => s !== "Not published"));
+    for (const s of INDIA_STATES_AND_UTS) known.add(s.name);
+    return [...known].sort((a, b) => a.localeCompare(b));
+  }, [vocab.states]);
+  const districtCityOptions = useMemo(() => {
+    const names = new Map<string, number>();
+    for (const ev of hubEvents) {
+      if (appliedState && ev.state !== appliedState) continue;
+      if (ev.country && !/^india$/i.test(ev.country.trim())) continue;
+      const canon = canonicalIndianCity(ev.city, ev.district);
+      if (canon) {
+        names.set(canon, (names.get(canon) ?? 0) + 1);
+      }
+    }
+    return [...names.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([name, count]) => ({ name, count }));
+  }, [hubEvents, appliedState]);
+  const statusQuickMode: "live" | "upcoming" | "all" =
+    manualFilters.status.length === 1 && manualFilters.status[0] === "Live"
+      ? "live"
+      : manualFilters.status.length === 1 && manualFilters.status[0] === "Upcoming"
+        ? "upcoming"
+        : "all";
   const cityOptions = selectedState
     ? (vocab.citiesByState[selectedState] ?? []).map((c) => c.name)
     : vocab.cities;
@@ -1358,44 +1543,90 @@ export function EventsPage() {
     [sportSearching, sportPage, goSportPage],
   );
 
+  /* v1.4.186 §8: scroll reveal on the hero and the grid. The hub
+     card design is untouched (177/179 history) — only the hero and
+     the results wrapper reveal. */
+  const revealRef = useRevealScope<HTMLDivElement>();
+
   return (
-    <div className="eh-page">
+    <div className="eh-page" ref={revealRef}>
       <div className="eh-wrap">
         {/* ================= Hero ================= */}
-        <section className="eh-hero">
+        <section className="eh-hero mi-reveal">
+          <div className="eh-mode-switch" role="navigation" aria-label="Event category">
+            <Link href="/major-events" className="eh-mode-pill">Major Tournaments</Link>
+            <Link href="/events" className={`eh-mode-pill ${!isLocalRoute ? "eh-mode-pill--active" : ""}`}>All Events</Link>
+            <Link href="/local-events" className={`eh-mode-pill ${isLocalRoute ? "eh-mode-pill--active" : ""}`}>City &amp; Local Events</Link>
+          </div>
           <div className="eh-hero-eyebrow">
             <span className="eh-dash" aria-hidden="true" />
-            THE EVENTS HUB
+            {isLocalRoute ? "LOCAL & PARTICIPATION HUB" : "THE EVENTS HUB"}
           </div>
-          <h1>
-            Find your next <span className="eh-grad">sporting moment.</span>
+          <h1 className="mi-196-collapse-title">
+            {isLocalRoute ? (
+              <>
+                Local &amp; Domestic Events <span className="eh-grad">across India.</span>
+              </>
+            ) : (
+              <>
+                Find your next <span className="eh-grad">sporting moment.</span>
+              </>
+            )}
           </h1>
+          {/* v1.4.188 (item B): hero counters are gated on the directory
+              fetch — while it is loading the counts are skeletons, never
+              "0". hubHeroMeta([]) is {0,0,0}, so rendering it before the
+              fetch resolves flashes "Discover 0 verified competitions".
+              Loaded numbers are unchanged. */}
           <p className="eh-sub">
-            Discover {heroMeta.total} verified competitions across India — follow tournaments and find events to take part in, from the Khelo India Games to the Cricket World Cup.
+            {isLocalRoute ? (
+              directoryLoading || heroMeta.total === 0 ? (
+                <>Browse open-participation marathons, state championships, grassroots qualifiers, and city-level sports events across India.</>
+              ) : (
+                <>Browse {heroMeta.total} verified open-participation marathons, state championships, and city-level sports events across India.</>
+              )
+            ) : directoryLoading || heroMeta.total === 0 ? (
+              <>Discover verified competitions across India — follow tournaments and find events to take part in, from the Khelo India Games to the Cricket World Cup.</>
+            ) : (
+              <>Discover {heroMeta.total} verified competitions across India — follow tournaments and find events to take part in, from the Khelo India Games to the Cricket World Cup.</>
+            )}
           </p>
-          <div className="eh-hero-meta" data-testid="hub-hero-meta">
-            <b>{heroMeta.total}</b> events · <b>{heroMeta.sports}</b> sports ·{" "}
-            <b>{heroMeta.states}</b> states &amp; UTs · 2026–27
+          <div className="eh-hero-meta" data-testid="hub-hero-meta" aria-busy={(directoryLoading || heroMeta.total === 0) || undefined}>
+            {directoryLoading ? (
+              <>
+                <span className="mi-skeleton" style={{ display: "inline-block", width: "2.5em", height: "1em", verticalAlign: "text-bottom" }} aria-hidden="true">&nbsp;</span> events ·{" "}
+                <span className="mi-skeleton" style={{ display: "inline-block", width: "1.5em", height: "1em", verticalAlign: "text-bottom" }} aria-hidden="true">&nbsp;</span> sports ·{" "}
+                <span className="mi-skeleton" style={{ display: "inline-block", width: "1.5em", height: "1em", verticalAlign: "text-bottom" }} aria-hidden="true">&nbsp;</span> states &amp; UTs · 2026–27
+                <span className="sr-only">Loading event counts…</span>
+              </>
+            ) : heroMeta.total === 0 ? (
+              <span>Verified pan-India calendar · 2026–27</span>
+            ) : (
+              <>
+                <b>{heroMeta.total}</b> events · <b>{heroMeta.sports}</b> sports ·{" "}
+                <b>{heroMeta.states}</b> states &amp; UTs · 2026–27
+              </>
+            )}
           </div>
           {/* v1.4.144 (item 4): crawlable links to the major event pages. */}
           <p className="eh-majors" data-testid="hub-major-links">
-            <span>Major events:</span>{" "}
-            <Link href="/events/v-377">ICC Men&apos;s Cricket World Cup 2027</Link>
+            <span>Featured major events:</span>{" "}
+            <Link href="/events/icc-mens-cricket-world-cup-2027">ICC Men&apos;s Cricket World Cup 2027</Link>
             {" · "}
-            <Link href="/events/v-370">World Athletics Championships 2027</Link>
+            <Link href="/events/world-athletics-championships-2027">World Athletics Championships 2027</Link>
             {" · "}
-            <Link href="/events/v-347">39th National Games 2027</Link>
+            <Link href="/events/39th-national-games-2027">39th National Games 2027</Link>
             {" · "}
-            <Link href="/events/v-345">India Open 2027</Link>
+            <Link href="/events/india-open-2027-bwf-world-tour-super-750">India Open 2027</Link>
             {" · "}
-            <Link href="/events/v-322">Khelo India Para Games</Link>
+            <Link href="/events/khelo-india-para-games-2026">Khelo India Para Games</Link>
           </p>
         </section>
 
         {/* ================= Momentum Intelligence search ================= */}
-        <section className="eh-searchbox" aria-label="AI event search">
+        <section className="eh-searchbox" aria-label="Event search">
           <div className="eh-searchlabel">
-            <span className="eh-pulse-dot" aria-hidden="true" /> ✦ Momentum Intelligence
+            <span className="eh-pulse-dot" aria-hidden="true" /> Momentum Intelligence
           </div>
           <form
             className="eh-searchrow"
@@ -1451,14 +1682,19 @@ export function EventsPage() {
 
         {/* ================= Toolbar ================= */}
         <div className="eh-toolbar">
-          <button
-            type="button"
-            className="eh-filterbtn"
-            data-testid="hub-filters-button"
-            onClick={openDrawer}
-          >
-            ☰ &nbsp; All filters <span className="eh-count">{activeCount} active</span>
-          </button>
+          <div className="eh-toolbar-left">
+            <button
+              type="button"
+              className="eh-filterbtn"
+              data-testid="hub-filters-button"
+              onClick={openDrawer}
+            >
+              ☰ &nbsp; All filters <span className="eh-count">{activeCount} active</span>
+            </button>
+            <Link href="/submit-event" className="eh-submit-cta" data-testid="hub-submit-event-cta">
+              + Submit Event
+            </Link>
+          </div>
           <div className="eh-views" role="group" aria-label="Views">
             <button
               type="button"
@@ -1490,6 +1726,137 @@ export function EventsPage() {
           </div>
         </div>
 
+        {/* Instant Pan-India State / District / Tier / Sport / Prize / Status bar */}
+        <div className="eh-quickbar" data-testid="hub-pan-india-filters" aria-label="Pan-India quick filters">
+          <div className="eh-quickbar-selects">
+            <label className="eh-quick-field">
+              <span>State / UT</span>
+              <select
+                data-testid="hub-quick-state"
+                aria-label="Filter by State or Union Territory"
+                value={appliedState}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  commitApplied({
+                    ...manualFilters,
+                    state: val ? [val] : [],
+                    city: [],
+                  });
+                  if (!val || (extraFilters.district && !hubEvents.some((ev) => ev.state === val && (ev.district === extraFilters.district || ev.city === extraFilters.district)))) {
+                    setExtraFilters((p) => ({ ...p, district: "" }));
+                  }
+                }}
+              >
+                <option value="">All 36 States &amp; UTs</option>
+                {allStateOptions.map((st) => (
+                  <option key={st} value={st}>{st}</option>
+                ))}
+              </select>
+            </label>
+
+            <label className="eh-quick-field">
+              <span>District / City</span>
+              <select
+                data-testid="hub-quick-district"
+                aria-label="Filter by District or City"
+                value={extraFilters.district}
+                onChange={(e) => setExtraFilters((p) => ({ ...p, district: e.target.value }))}
+              >
+                <option value="">All Districts &amp; Cities ({districtCityOptions.length})</option>
+                {districtCityOptions.map((d) => (
+                  <option key={d.name} value={d.name}>{d.name} ({d.count})</option>
+                ))}
+              </select>
+            </label>
+
+            <label className="eh-quick-field">
+              <span>Sport</span>
+              <select
+                data-testid="hub-quick-sport"
+                aria-label="Filter by Sport"
+                value={appliedSport}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  commitApplied({ ...manualFilters, sport: val ? [val] : [] });
+                }}
+              >
+                <option value="">All Sports ({vocab.sports.length})</option>
+                {vocab.sports.map((sp) => (
+                  <option key={sp} value={sp}>{sp}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <div className="eh-quickbar-pills">
+            <div className="eh-tier-pills" role="group" aria-label="City Tier filter">
+              <button
+                type="button"
+                className={`eh-qpill${extraFilters.tier === "" ? " eh-qpill--active" : ""}`}
+                aria-pressed={extraFilters.tier === ""}
+                onClick={() => setExtraFilters((p) => ({ ...p, tier: "" }))}
+                data-testid="hub-tier-all"
+              >
+                All Tiers
+              </button>
+              {CITY_TIER_OPTIONS.map((t) => (
+                <button
+                  key={t.value}
+                  type="button"
+                  className={`eh-qpill${extraFilters.tier === t.value ? " eh-qpill--active" : ""}`}
+                  aria-pressed={extraFilters.tier === t.value}
+                  onClick={() =>
+                    setExtraFilters((p) => ({ ...p, tier: p.tier === t.value ? "" : (t.value as CityTier) }))
+                  }
+                  data-testid={`hub-tier-${t.value}`}
+                >
+                  {t.shortLabel}
+                </button>
+              ))}
+            </div>
+
+            <div className="eh-status-pills" role="group" aria-label="Event status quick filter">
+              <button
+                type="button"
+                className={`eh-qpill${statusQuickMode === "all" ? " eh-qpill--active" : ""}`}
+                aria-pressed={statusQuickMode === "all"}
+                onClick={() => commitApplied({ ...manualFilters, status: [] })}
+                data-testid="hub-status-all"
+              >
+                All Status
+              </button>
+              <button
+                type="button"
+                className={`eh-qpill${statusQuickMode === "live" ? " eh-qpill--active" : ""}`}
+                aria-pressed={statusQuickMode === "live"}
+                onClick={() => commitApplied({ ...manualFilters, status: ["Live"] })}
+                data-testid="hub-status-live"
+              >
+                Live
+              </button>
+              <button
+                type="button"
+                className={`eh-qpill${statusQuickMode === "upcoming" ? " eh-qpill--active" : ""}`}
+                aria-pressed={statusQuickMode === "upcoming"}
+                onClick={() => commitApplied({ ...manualFilters, status: ["Upcoming"] })}
+                data-testid="hub-status-upcoming"
+              >
+                Upcoming
+              </button>
+            </div>
+
+            <button
+              type="button"
+              className={`eh-qpill${extraFilters.hasPrize ? " eh-qpill--active" : ""}`}
+              aria-pressed={extraFilters.hasPrize}
+              onClick={() => setExtraFilters((p) => ({ ...p, hasPrize: !p.hasPrize }))}
+              data-testid="hub-filter-prize"
+            >
+              Has Prize Pool
+            </button>
+          </div>
+        </div>
+
         {/* Active-filter chips */}
         <div className="eh-chips" data-testid="hub-chips">
           {chips.map((chip) => (
@@ -1500,7 +1867,25 @@ export function EventsPage() {
               </button>
             </span>
           ))}
-          {chips.length > 0 && (
+          {extraFilters.tier && (
+            <span className="eh-chip">
+              City Tier: {formatCityTierLabel(extraFilters.tier)}
+              <button type="button" aria-label="Remove City Tier" onClick={() => setExtraFilters((p) => ({ ...p, tier: "" }))}>×</button>
+            </span>
+          )}
+          {extraFilters.district && (
+            <span className="eh-chip">
+              District / City: {extraFilters.district}
+              <button type="button" aria-label="Remove District filter" onClick={() => setExtraFilters((p) => ({ ...p, district: "" }))}>×</button>
+            </span>
+          )}
+          {extraFilters.hasPrize && (
+            <span className="eh-chip">
+              Has Prize Pool
+              <button type="button" aria-label="Remove Prize Pool filter" onClick={() => setExtraFilters((p) => ({ ...p, hasPrize: false }))}>×</button>
+            </span>
+          )}
+          {(chips.length > 0 || extraActiveCount > 0) && (
             <button type="button" className="eh-chip" onClick={clearAllApplied}>
               Clear all ×
             </button>
@@ -1581,9 +1966,18 @@ export function EventsPage() {
 
         {/* ================= Views (one shared filtered + sorted set) ================= */}
         {!directoryError && (
-          <div className="eh-events" data-testid="hub-results">
+          <div className="eh-events mi-reveal" data-testid="hub-results">
             {directoryLoading ? (
-              <div className="eh-empty">Loading the directory…</div>
+              /* v1.4.186 §8: shimmer loading — skeleton cards as direct
+                 children of the .eh-events grid, in the grid's own
+                 shape, instead of the old loading line.
+                 The hub cards themselves are untouched. */
+              <>
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="mi-skeleton" role="status" aria-label="Loading events" style={{ minHeight: 220 }}>&nbsp;</div>
+                ))}
+                <p className="sr-only">Loading events…</p>
+              </>
             ) : view === "map" ? (
               visible.length === 0 ? (
                 <HubEmptyState
@@ -1592,6 +1986,7 @@ export function EventsPage() {
                     relaxSuggestion && removeChip(relaxSuggestion.key, relaxSuggestion.value)
                   }
                   onClearAll={clearAllApplied}
+                  activeFilters={chips.map((c) => `${c.label}: ${c.display}`)}
                 />
               ) : (
               <React.Suspense
@@ -1674,6 +2069,7 @@ export function EventsPage() {
                           relaxSuggestion && removeChip(relaxSuggestion.key, relaxSuggestion.value)
                         }
                         onClearAll={clearAllApplied}
+                        activeFilters={chips.map((c) => `${c.label}: ${c.display}`)}
                       />
                     ) : (
                       <div className="eh-empty">No events in this month.</div>
@@ -1681,16 +2077,17 @@ export function EventsPage() {
                   ) : (
                     pagedCalList.items.map((ev) => (
                       <HubEventCard
-                        key={ev.id}
-                        event={ev}
-                        counts={counts[ev.id]}
-                        onToggleFollow={toggleFollow}
-                        onOpen={openEvent}
-                      />
+                    key={ev.id}
+                    event={ev}
+                    href={rawById.get(ev.id) ? eventCanonicalPath(rawById.get(ev.id)!) : "/events/" + ev.id}
+                    counts={counts[ev.id]}
+                    onToggleFollow={toggleFollow}
+                    onOpen={openEvent}
+                  />
                     ))
                   )}
                 </div>
-                <HubPagination paged={pagedCalList} onPage={goToPage} />
+                <HubPagination paged={pagedCalList} onPage={goToPage} pageHref={pageHref} />
               </div>
             ) : visible.length === 0 ? (
               <HubEmptyState
@@ -1699,6 +2096,7 @@ export function EventsPage() {
                   relaxSuggestion && removeChip(relaxSuggestion.key, relaxSuggestion.value)
                 }
                 onClearAll={clearAllApplied}
+                activeFilters={chips.map((c) => `${c.label}: ${c.display}`)}
               />
             ) : (
               <>
@@ -1706,64 +2104,77 @@ export function EventsPage() {
                   <HubEventCard
                     key={ev.id}
                     event={ev}
+                    href={rawById.get(ev.id) ? eventCanonicalPath(rawById.get(ev.id)!) : "/events/" + ev.id}
                     counts={counts[ev.id]}
                     onToggleFollow={toggleFollow}
                     onOpen={openEvent}
                   />
                 ))}
-                <HubPagination paged={pagedVisible} onPage={goToPage} />
+                <HubPagination paged={pagedVisible} onPage={goToPage} pageHref={pageHref} />
               </>
             )}
           </div>
         )}
 
         {/* ================= Insights (below the grid, live data) ================= */}
-        <section className="eh-insights-section" aria-label="Insights" data-testid="hub-insights">
+        <section className="eh-insights-section" aria-label="Insights" data-testid="hub-insights" aria-busy={(directoryLoading || rawEvents.length === 0) || undefined}>
           <div className="eh-insights-head">
             <h2>Insights</h2>
             <div className="eh-muted">
-              The picture in numbers · from the {insights.total}-event directory
+              {(directoryLoading || rawEvents.length === 0) ? "Loading directory insights…" : `The picture in numbers · from the ${insights.total}-event directory`}
             </div>
           </div>
-          <div className="eh-insights" aria-label="Events at a glance">
-            <div className="eh-insight">
-              <div className="eh-ilab">TOTAL EVENTS</div>
-              <div className="eh-inum">{insights.total}</div>
-              <div className="eh-isub">Verified directory · 2026–27</div>
+          {(directoryLoading || rawEvents.length === 0) ? (
+            <div className="eh-insights" aria-label="Loading events insights">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="eh-insight">
+                  <div className="mi-skeleton" style={{ height: 14, width: "55%", marginBottom: 10 }}>&nbsp;</div>
+                  <div className="mi-skeleton" style={{ height: 28, width: "45%", marginBottom: 8 }}>&nbsp;</div>
+                  <div className="mi-skeleton" style={{ height: 12, width: "75%" }}>&nbsp;</div>
+                </div>
+              ))}
             </div>
-            <div className="eh-insight">
-              <div className="eh-ilab">
-                <span className="eh-dot" aria-hidden="true" />
-                LIVE NOW
+          ) : (
+            <div className="eh-insights" aria-label="Events at a glance">
+              <div className="eh-insight">
+                <div className="eh-ilab">TOTAL EVENTS</div>
+                <div className="eh-inum">{insights.total}</div>
+                <div className="eh-isub">Verified directory · 2026–27</div>
               </div>
-              <div className="eh-inum eh-live-num">{insights.live}</div>
-              <div className="eh-isub">
-                Happening today · {todayDay} {HUB_MONTHS[todayMonth0]} {todayYear}
+              <div className="eh-insight">
+                <div className="eh-ilab">
+                  <span className="eh-dot" aria-hidden="true" />
+                  LIVE NOW
+                </div>
+                <div className="eh-inum eh-live-num">{insights.live}</div>
+                <div className="eh-isub">
+                  Happening today · {todayDay} {HUB_MONTHS[todayMonth0]} {todayYear}
+                </div>
+              </div>
+              <div className="eh-insight">
+                <div className="eh-ilab">THIS WEEK</div>
+                <div className="eh-inum">{insights.week}</div>
+                <div className="eh-isub">{weekLabel} · starting or running</div>
+              </div>
+              <div className="eh-insight">
+                <div className="eh-ilab">TOP SPORT</div>
+                <div className="eh-inum" style={{ fontSize: 24 }}>
+                  {insightsTop ? (
+                    <>
+                      <span className="eh-gold">{insightsTop[0]}</span> · {insightsTop[1]}
+                    </>
+                  ) : (
+                    "—"
+                  )}
+                </div>
+                <div className="eh-isub">
+                  {insightsSecond && insightsThird
+                    ? `#2 ${insightsSecond[0]} ${insightsSecond[1]} · #3 ${insightsThird[0]} ${insightsThird[1]}`
+                    : "Verified 2026–27 sports"}
+                </div>
               </div>
             </div>
-            <div className="eh-insight">
-              <div className="eh-ilab">THIS WEEK</div>
-              <div className="eh-inum">{insights.week}</div>
-              <div className="eh-isub">{weekLabel} · starting or running</div>
-            </div>
-            <div className="eh-insight">
-              <div className="eh-ilab">TOP SPORT</div>
-              <div className="eh-inum" style={{ fontSize: 24 }}>
-                {insightsTop ? (
-                  <>
-                    <span className="eh-gold">{insightsTop[0]}</span> · {insightsTop[1]}
-                  </>
-                ) : (
-                  "—"
-                )}
-              </div>
-              <div className="eh-isub">
-                {insightsSecond && insightsThird
-                  ? `#2 ${insightsSecond[0]} ${insightsSecond[1]} · #3 ${insightsThird[0]} ${insightsThird[1]}`
-                  : "No events yet"}
-              </div>
-            </div>
-          </div>
+          )}
         </section>
 
         {/* ================= "The years, counted" (v1.4.130 restore) =================
@@ -1771,7 +2182,99 @@ export function EventsPage() {
             strip at the bottom of the page — a separate section, never
             merged with the strip. Computed from the FULL live directory
             (rawEvents), never from the filtered set, never hardcoded. */}
-        <EventsInsights events={rawEvents} today={today} />
+        {!directoryLoading && !directoryError && rawEvents.length > 0 && (
+          <EventsInsights events={rawEvents} today={today} />
+        )}
+
+        <section className="eh-insights-section" aria-label="Browse events by State and Sport" data-testid="hub-directory-mesh">
+          <div className="eh-insights-head">
+            <h2>Browse by State &amp; Sport</h2>
+            <div className="eh-muted">
+              Every State, Union Territory &amp; verified sport hub · <Link href="/athletes" className="underline hover:text-white">Indian Athletes</Link>
+            </div>
+          </div>
+          {vocab.sports.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {vocab.sports.slice(0, 32).map((sp) => (
+                <Link
+                  key={sp}
+                  href={`/events/sport/${slugify(hubSportOf(sp))}`}
+                  className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400 hover:bg-sky-500/15 hover:text-white"
+                >
+                  {sp}
+                </Link>
+              ))}
+            </div>
+          )}
+          <div className="mt-5 border-t border-white/10 pt-4">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              {isLocalRoute ? "Browse by State & Top Cities (Local Events)" : "All 36 Indian States & Union Territories"}
+            </p>
+            {isLocalRoute && localBrowseSummary.cities.some((ct) => ct.indexable) && (
+              <div className="mt-2.5 flex flex-wrap gap-1.5" data-testid="local-top-cities-links">
+                {localBrowseSummary.cities.filter((ct) => ct.indexable).map((ct) => (
+                  <Link
+                    key={ct.slug}
+                    href={ct.path}
+                    className="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-200 transition hover:border-emerald-300 hover:bg-emerald-500/20 hover:text-white"
+                  >
+                    {ct.name} ({ct.events.length})
+                  </Link>
+                ))}
+              </div>
+            )}
+            <div className="mt-2.5 flex flex-wrap gap-1.5" data-testid={isLocalRoute ? "local-states-links" : undefined}>
+              {(isLocalRoute && localBrowseSummary.states.some((st) => st.indexable)
+                ? localBrowseSummary.states.filter((st) => st.indexable).map((st) => ({ name: st.name, href: st.path, count: st.events.length }))
+                : INDIA_STATES_AND_UTS.map((st) => ({ name: st.name, href: `/events/state/${slugify(st.name)}`, count: undefined }))
+              ).map((st) => (
+                <Link
+                  key={st.name}
+                  href={st.href}
+                  className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-sky-400 hover:bg-sky-500/15 hover:text-white"
+                >
+                  {st.name}{st.count !== undefined ? ` (${st.count})` : ""}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= Sources & methodology (v1.4.189) ============
+            The review's section 8: how the directory is verified, in
+            the shared MethodologyDrawer — same counting rules the hub
+            already applies, no new claims. */}
+        <section className="eh-insights-section" aria-label="Sources and methodology" data-testid="hub-methodology">
+          <div className="eh-insights-head">
+            <h2>Sources &amp; methodology</h2>
+            <div className="eh-muted">
+              How this directory is verified · <Link href="/about/sources" className="underline hover:text-white">full photo credits</Link>
+            </div>
+          </div>
+          <p className="eh-muted" style={{ marginTop: 8 }}>
+            Every event here is cross-verified or confirmed against a published source — federation
+            calendars, Khelo India, the National Sports Repository and organiser announcements.
+            Partially verified and unconfirmed entries stay in an internal re-check queue and never
+            appear in the directory.
+          </p>
+          <div style={{ marginTop: 12 }}>
+            <MethodologyDrawer
+              title="How this directory is counted"
+              triggerLabel="How this directory is counted"
+              rules={[
+                "Only CROSS-VERIFIED or CONFIRMED events appear here. Partially verified and unconfirmed entries are kept in an internal re-check queue and never shown.",
+                "Event statuses (Ongoing, Upcoming, Concluded) are computed from today's date against the published dates — never stored.",
+                "Fees, deadlines and entry links are published-only: where nothing is published, the page says so instead of inventing a figure.",
+                "Follow is for hand-picked major events; Participate marks events with a live entry route. Events with no published dates stay grey with “Dates TBA”.",
+              ]}
+              caveats={[
+                "The directory covers 2026–27. A 2028 edition needs fresh research and a rebuild.",
+                "International events with no published Indian city do not plot on the India map; they still appear in Discover and Calendar.",
+                "Dates and venues change — check the organiser's page before you travel.",
+              ]}
+            />
+          </div>
+        </section>
 
         <footer className="eh-foot">
           India Sports Events 2026–27 · The Momentum India · Event statuses update with today&apos;s

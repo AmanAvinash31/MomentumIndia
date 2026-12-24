@@ -135,6 +135,9 @@ describe("v1.4.141 — normalised JSONs: counts and enums", () => {
   });
 
   it("the validator passes with zero violations on both files", () => {
+    // v4.0.12: canonical again after the seed fixes — v-220 level
+    // "National", v-237 gender "Open", v-390 gender "Men" (the
+    // researched authority/gender disputes live in the profiles).
     const violations = validateEventFiles([
       { label: "verified-events-2026.json", rows: rows2026 },
       { label: "verified-events-2027.json", rows: rows2027 },
@@ -142,13 +145,13 @@ describe("v1.4.141 — normalised JSONs: counts and enums", () => {
     expect(violations).toEqual([]);
   });
 
-  it("verification re-tag: 278 CROSS-VERIFIED / 288 CONFIRMED (163 downgraded in 141; fold adds 85/92)", () => {
-    expect(all.filter((r) => r.verification_status === "CROSS-VERIFIED")).toHaveLength(278);
-    expect(all.filter((r) => r.verification_status === "CONFIRMED")).toHaveLength(288);
-    expect(rows2026.filter((r) => r.verification_status === "CROSS-VERIFIED")).toHaveLength(248);
-    expect(rows2026.filter((r) => r.verification_status === "CONFIRMED")).toHaveLength(231);
-    expect(rows2027.filter((r) => r.verification_status === "CROSS-VERIFIED")).toHaveLength(30);
-    expect(rows2027.filter((r) => r.verification_status === "CONFIRMED")).toHaveLength(57);
+  it("verification re-tag: 272 CROSS-VERIFIED / 294 CONFIRMED (v4.0.12: 3 more downgraded in sets 4-6) (163 downgraded in 141; fold adds 85/92)", () => {
+    expect(all.filter((r) => r.verification_status === "CROSS-VERIFIED")).toHaveLength(272); // v4.0.12
+    expect(all.filter((r) => r.verification_status === "CONFIRMED")).toHaveLength(294); // v4.0.12
+    expect(rows2026.filter((r) => r.verification_status === "CROSS-VERIFIED")).toHaveLength(243); // v4.0.12
+    expect(rows2026.filter((r) => r.verification_status === "CONFIRMED")).toHaveLength(236); // v4.0.12
+    expect(rows2027.filter((r) => r.verification_status === "CROSS-VERIFIED")).toHaveLength(29); // v4.0.7 v-561
+    expect(rows2027.filter((r) => r.verification_status === "CONFIRMED")).toHaveLength(58);
     // Every remaining CROSS-VERIFIED row meets the rubric.
     for (const r of all.filter((x) => x.verification_status === "CROSS-VERIFIED")) {
       expect(meetsCrossVerified(r)).toBe(true);
@@ -158,7 +161,8 @@ describe("v1.4.141 — normalised JSONs: counts and enums", () => {
   it("every enum is canonical — no case-duplicates, no ints, no strings-as-numbers", () => {
     expect([...new Set(all.map((r) => r.date_precision))].sort()).toEqual(["APPROXIMATE", "EXACT", "MONTH", "TBA"]);
     expect([...new Set(all.map((r) => r.date_status))].sort()).toEqual(["CONFIRMED", "TBA", "TENTATIVE"]);
-    expect([...new Set(all.map((r) => r.event_status))].sort()).toEqual(["COMPLETED", "ONGOING", "UPCOMING"]);
+    // v4.0.5: POSTPONED joined the JSON vocabulary (v-315).
+    expect([...new Set(all.map((r) => r.event_status))].sort()).toEqual(["COMPLETED", "ONGOING", "POSTPONED", "UPCOMING"]);
     expect([...new Set(all.map((r) => r.verification_status))].sort()).toEqual(["CONFIRMED", "CROSS-VERIFIED"]);
     expect([...new Set(all.map((r) => r.gender_category))].sort()).toEqual(["Men", "Mixed", "Open", "Women"]);
     for (const r of all) {
@@ -175,20 +179,20 @@ describe("v1.4.141 — normalised JSONs: counts and enums", () => {
     }
   });
 
-  it("coordinates: 21 venue + 246 city-enriched + 299 without", () => {
-    expect(all.filter((r) => r.coordinate_source === "venue")).toHaveLength(21);
-    expect(all.filter((r) => r.coordinate_source === "city")).toHaveLength(246);
-    expect(all.filter((r) => r.coordinate_source == null)).toHaveLength(299);
-    expect(all.filter((r) => r.latitude != null && r.longitude != null)).toHaveLength(267);
-    expect(all.filter((r) => r.latitude == null)).toHaveLength(299);
+  it("coordinates: 20 venue + 232 city-enriched + 314 without (v4.0.12)", () => {
+    expect(all.filter((r) => r.coordinate_source === "venue")).toHaveLength(20); // v4.0.9: v-210
+    expect(all.filter((r) => r.coordinate_source === "city")).toHaveLength(232); // v4.0.12: 12 city coords removed in sets 4-6
+    expect(all.filter((r) => r.coordinate_source == null)).toHaveLength(314); // v4.0.12
+    expect(all.filter((r) => r.latitude != null && r.longitude != null)).toHaveLength(252); // v4.0.12
+    expect(all.filter((r) => r.latitude == null)).toHaveLength(314); // v4.0.12
     // No row carries a (0, 0) coordinate.
     for (const r of all) {
       expect(r.latitude === 0 && r.longitude === 0).toBe(false);
     }
     // Enriched rows carry the city centre, not a venue claim.
     const enriched = all.filter((r) => r.coordinate_source === "city");
-    expect(enriched.length).toBe(246);
-    // The 21 venue rows are untouched by the enrichment.
+    expect(enriched.length).toBe(232); // v4.0.12
+    // The 20 venue rows are untouched by the enrichment. // v4.0.12
     expect(all.filter((r) => r.coordinate_source === "venue").every((r) => r.latitude != null)).toBe(true);
   });
 
@@ -198,17 +202,21 @@ describe("v1.4.141 — normalised JSONs: counts and enums", () => {
       for (const r of rows) m.set(r[field], (m.get(r[field]) ?? 0) + 1);
       return m;
     };
-    expect(byDate(rows2026, "last_updated_at").get("2026-11-07")).toBe(326);
+    // v4.0.5: 12 corrected records re-dated 2026-12-13;
+    // v4.0.7: 14 more seed corrections re-dated 2026-12-13.
+    expect(byDate(rows2026, "last_updated_at").get("2026-11-07")).toBe(212); // v4.0.12: 75 corrected in the 2026 file
     expect(byDate(rows2026, "last_updated_at").get("2026-11-09")).toBe(1);
-    expect(byDate(rows2026, "last_updated_at").get("2026-11-14")).toBe(1);
-    expect(byDate(rows2026, "last_updated_at").get("2026-11-26")).toBe(5);
-    expect(byDate(rows2026, "last_updated_at").get("2026-11-30")).toBe(146);
-    expect(byDate(rows2027, "last_updated_at").get("2026-11-16")).toBe(50);
-    expect(byDate(rows2027, "last_updated_at").get("2026-11-26")).toBe(6);
-    expect(byDate(rows2027, "last_updated_at").get("2026-11-30")).toBe(31);
+    expect(byDate(rows2026, "last_updated_at").get("2026-11-14")).toBeUndefined(); // v4.0.12: last 2026-11-14 row re-dated
+    expect(byDate(rows2026, "last_updated_at").get("2026-11-26")).toBe(4); // v4.0.11
+    expect(byDate(rows2026, "last_updated_at").get("2026-11-30")).toBe(111); // v4.0.12
+    expect(byDate(rows2026, "last_updated_at").get("2026-12-13")).toBe(151); // v4.0.12: 76 + 75
+    expect(byDate(rows2027, "last_updated_at").get("2026-11-16")).toBe(34); // v4.0.11 // v4.0.8 corrections
+    expect(byDate(rows2027, "last_updated_at").get("2026-11-26")).toBe(2);
+    expect(byDate(rows2027, "last_updated_at").get("2026-11-30")).toBe(6); // v4.0.8 corrections
+    expect(byDate(rows2027, "last_updated_at").get("2026-12-13")).toBe(45); // v4.0.11 // v4.0.8: 20 more
     const verifiedDates = all.map((r) => r.last_verified_at).sort();
     expect(verifiedDates[0]).toBe("2026-11-07");
-    expect(verifiedDates[verifiedDates.length - 1]).toBe("2026-11-30");
+    expect(verifiedDates[verifiedDates.length - 1]).toBe("2026-12-13");
   });
 
   it("no duplicate IDs and no name+start_date duplicates", () => {
@@ -267,11 +275,13 @@ describe("v1.4.141 — map tier honesty (coordinate_source gate)", () => {
   const hub = all.map((r) => mapToHubEvent(r, TODAY));
   const vocab = buildHubVocabulary(hub);
 
-  it("tier counts after the v1.4.146 fold: venue 21 / city 183 / state-hub 136 / state-capital 182 / unplottable 44", () => {
+  it("tier counts after the v1.4.146 fold: venue 20 / city 176 / state-hub 137 / state-capital 182 / unplottable 51 (v4.0.12)", () => {
     const res = resolveHubMapPoints(hub, vocab);
-    expect(res.tierCounts).toEqual({ venue: 21, city: 183, "state-hub": 136, "state-capital": 182 });
-    expect(res.points).toHaveLength(522);
-    expect(res.unplotted).toHaveLength(44);
+    // v4.0.5: postponed v-315 has no city/state and is unplottable.
+    expect(res.tierCounts).toEqual({ venue: 20, city: 176, "state-hub": 137, // v4.0.12
+       "state-capital": 182 });
+    expect(res.points).toHaveLength(515); // v4.0.12
+    expect(res.unplotted).toHaveLength(51); // v4.0.12
   });
 
   it("a city-enriched row resolves to the city tier, never the venue tier", () => {
@@ -284,9 +294,11 @@ describe("v1.4.141 — map tier honesty (coordinate_source gate)", () => {
     for (const p of res.points.filter((x) => x.tier === "venue")) {
       expect(p.event.coordinate_source).toBe("venue");
     }
-    // Every city-tier point is a city-sourced row.
+    // Every city-tier point is a city-sourced row, or (v4.0.9: v-210,
+    // whose BKC coordinates were removed) a null-sourced row plotted
+    // by its published city name — never a venue-sourced row.
     for (const p of res.points.filter((x) => x.tier === "city")) {
-      expect(p.event.coordinate_source).toBe("city");
+      expect(["city", null]).toContain(p.event.coordinate_source ?? null);
     }
   });
 
@@ -396,20 +408,20 @@ describe("v1.4.141 — startup check + data-quality dashboard (throwaway DB)", (
   it("the data-quality summary matches the measured JSONs", () => {
     const dq = adminMod.getDataQuality();
     expect(dq.total).toBe(566);
-    expect(dq.verification).toEqual({ crossVerified: 278, confirmed: 288 });
+    expect(dq.verification).toEqual({ crossVerified: 272, confirmed: 294 }); // v4.0.12
     expect(dq.enumViolations).toBe(0);
     expect(dq.enumViolationDetails).toEqual([]);
-    expect(dq.coordinates).toEqual({ venue: 21, city: 246, none: 299, withCoords: 267 });
+    expect(dq.coordinates).toEqual({ venue: 20, city: 232, none: 314, withCoords: 252 }); // v4.0.12
     expect(dq.lastVerified.min?.slice(0, 10)).toBe("2026-11-07");
-    expect(dq.lastVerified.max?.slice(0, 10)).toBe("2026-11-30");
+    expect(dq.lastVerified.max?.slice(0, 10)).toBe("2026-12-13");
     const coverage = new Map(dq.fieldCoverage.map((f) => [f.field, f.published]));
-    expect(coverage.get("organizer")).toBe(563);
-    expect(coverage.get("venue")).toBe(363);
-    expect(coverage.get("official_event_url")).toBe(381);
-    expect(coverage.get("registration_deadline")).toBe(62);
+    expect(coverage.get("organizer")).toBe(562); // v4.0.12
+    expect(coverage.get("venue")).toBe(380); // v4.0.12
+    expect(coverage.get("official_event_url")).toBe(413); // v4.0.12
+    expect(coverage.get("registration_deadline")).toBe(72); // v4.0.12
     // Rubric gaps: rows that cannot be CROSS-VERIFIED.
     expect(dq.sources.oneSource).toBe(121);
-    expect(dq.sources.noOfficialUrl).toBe(185);
+    expect(dq.sources.noOfficialUrl).toBe(153); // v4.0.12
   });
 
   it("the admin event list carries the freshness fields", () => {

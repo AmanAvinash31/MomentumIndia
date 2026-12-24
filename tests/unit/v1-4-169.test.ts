@@ -5,7 +5,9 @@
  * "Fold them in as well".
  *
  * 113 -> 129 articles. The 16 sit at the top of ARTICLES in id order
- * (159 -> 174); same-date stories order by ARTICLES array order. All 16
+ * (159 -> 174); same-date stories order by ARTICLES array order.
+ * v1.4.190: 43 newer Desk stories (5–8 Dec, as corrected by v1.4.191) now sit ahead of the 16 in
+ * content.json and at the top of ARTICLES — 129 -> 172, 131 -> 174. All 16
  * are verbatim as approved and as pushed to the live panel — the run
  * drafts in fresh-news-pending.md match the live /api/articles rows
  * title/dek/body exactly (checked for all 16 before seeding), and the
@@ -80,16 +82,19 @@ const SEEDED: Array<[string, string, string, string | null]> = [
 const bySlug = new Map<string, any>(ARTICLES.map((a: any) => [a.slug, a]));
 
 describe("v1.4.169 — 16 panel stories seeded into content.json", () => {
-  it("ARTICLES grows 113 -> 129, the 16 on top in id order", () => {
-    expect(RAW.length).toBe(129);
-    expect(RAW.slice(0, 16).map((a: any) => a.slug)).toEqual(
+  it("ARTICLES grows 129 -> 193, the 16 behind the 64 newer Desk stories", () => {
+    expect(RAW.length).toBe(222); // v4.0.11: +29 baked // v1.4.202: +1 Desk story dated 2026-12-11 (WCC Game 13 final, panel id 213) -> 193. // v1.4.196: +20 Desk stories dated 2026-12-09 (ids 173–192) -> 192. // v1.4.190: +43 Desk stories dated 2026-12-06 (13), 2026-12-07 (25) and 2026-12-08 (5) -> 172. // v1.4.191: the same 43, re-dated — 2026-12-05 (4), 2026-12-06 (16), 2026-12-07 (18), 2026-12-08 (5).
+    // v1.4.190: the 43 new stories are prepended, so the 16 now sit at
+    // content.json positions 43–58, in id order. // v1.4.196: the 20 new 9 Dec stories prepend ahead of those, so the 16 now sit at positions 63–78. // v1.4.202: the 1 new 11 Dec story prepends ahead of those, so the 16 now sit at positions 64–79.
+    expect(RAW.slice(93, 109) /* v4.0.11 */.map((a: any) => a.slug)).toEqual(
       SEEDED.map(([, slug]) => slug),
     );
     // The exported ARTICLES appends the 2 BLOGS as kind "analysis",
     // and sorts everything by date descending (stable, so same-date
-    // entries keep file order): the 2 Dec group first, then 1 Dec.
-    expect(ARTICLES.length).toBe(131);
-    expect(ARTICLES.slice(0, 16).map((a: any) => a.slug)).toEqual([
+    // entries keep file order): the 1 new 11 Dec story leads, then the 20 9 Dec stories, then the 43 (5–8 Dec), then the
+    // 2 Dec group, then 1 Dec.
+    expect(ARTICLES.length).toBe(224); // v4.0.11 // v1.4.202: +1 -> 195 (193 seeded + 2 BLOGS analysis entries). // v1.4.196: +20 -> 194 (192 seeded + 2 BLOGS analysis entries). // v1.4.190: +43 -> 174 (172 seeded + 2 BLOGS analysis entries).
+    expect(ARTICLES.slice(93, 109) /* v4.0.11 */.map((a: any) => a.slug)).toEqual([
       ...SEEDED.slice(8).map(([, slug]) => slug),
       ...SEEDED.slice(0, 8).map(([, slug]) => slug),
     ]);
@@ -104,9 +109,9 @@ describe("v1.4.169 — 16 panel stories seeded into content.json", () => {
   });
 
   it("no duplicate slugs anywhere in ARTICLES", () => {
-    expect(new Set(RAW.map((a: any) => a.slug)).size).toBe(129);
+    expect(new Set(RAW.map((a: any) => a.slug)).size).toBe(222); // v4.0.11 // v1.4.190: 129 + 43. // v1.4.196: +20 -> 192. // v1.4.202: +1 -> 193.
     const slugs = ARTICLES.map((a: any) => a.slug);
-    expect(new Set(slugs).size).toBe(131);
+    expect(new Set(slugs).size).toBe(224); // v4.0.11 // v1.4.190: 131 + 43. // v1.4.196: +20 -> 194. // v1.4.202: +1 -> 195.
   });
 
   it("all 16 carry their exact date, title and dek", () => {
@@ -306,7 +311,7 @@ describe("v1.4.169 — 16 panel stories seeded into content.json", () => {
   });
 
   it("the 113 originals are unchanged (spot-check by slug+date)", () => {
-    const rest = RAW.slice(16);
+    const rest = RAW.slice(109); // v4.0.11: +29 // v1.4.190: the 43 new stories + the 16 sit ahead of the 113 originals. // v1.4.196: the 20 new 9 Dec stories sit ahead of those too, so the slice starts at 79. // v1.4.202: the 1 new 11 Dec story sits ahead of those too, so the slice starts at 80.
     expect(rest.length).toBe(113);
     expect(rest[0].slug).toBe("biten-singh-ironman-703-goa-course-record");
     expect(rest[0].date).toBe("2026-11-01");
@@ -332,7 +337,7 @@ describe("v1.4.169 — 16 panel stories seeded into content.json", () => {
     }
   });
 
-  it("on 2 Dec the 16 sit in the Desk window with the 25 Nov pair", () => {
+  it("on 2 Dec the 16 sit in the Desk window with the 25 Nov pair and the 63 future-dated Dec stories", () => {
     const today = new Date(2026, 11, 2, 12, 0, 0); // 2 Dec 2026, noon
     for (const [, slug, date] of SEEDED) {
       expect(storyWindow(date, today), slug).toBe("desk");
@@ -342,8 +347,9 @@ describe("v1.4.169 — 16 panel stories seeded into content.json", () => {
     const desk = ARTICLES.filter(
       (a: any) => storyWindow(String(a.date), today) === "desk",
     );
-    // 16 seeded + the 2x 25 Nov originals = 18 Desk stories.
-    expect(desk.length).toBe(18);
+    // 1 future-dated 11 Dec story + 20 future-dated 9 Dec stories + 43 (5–8 Dec, as corrected by v1.4.191, always "desk") + 16 seeded + the
+    // 2x 25 Nov originals = 82 Desk stories. // v1.4.196 // v1.4.202: +1 (11 Dec)
+    expect(desk.length).toBe(111); // v4.0.11: +29 future-dated baked
   });
 });
 

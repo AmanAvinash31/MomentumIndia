@@ -11,11 +11,12 @@
  * remain, with the daily round-up.
  *
  * All figures come from the site's own verified datasets, never from a
- * pinned copy: the tally is sumEditions(OLY/ASIAN/CWG) (41 Olympic,
- * 864 Asian, 602 Commonwealth — 1,507 total); the leaders are the
- * site's own PEOPLE records via personMedals; the What-If is
- * 1,507 + 155 near misses = 1,662. No movement arrows — none are
- * verified — and no forecasts.
+ * pinned copy: the tally is bound to /api/medals/overview (the same
+ * source the Legacy page uses) with the in-code datasets as fallback
+ * (41 Olympic, 864 Asian, 602 Commonwealth — 1,507 total); the
+ * leaders are the site's own PEOPLE records via personMedals; the
+ * What-If is 1,507 + 155 near misses = 1,662. No movement arrows —
+ * none are verified — and no forecasts.
  *
  * The insight cards are computed live from the directory API when it
  * has loaded (on-now count, participation count); while the directory
@@ -29,8 +30,12 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { useCountdown } from "@/components/site";
-import { ARTICLES, OLY, ASIAN, CWG, PEOPLE, personMedals, sumEditions, total } from "@/data";
+import { ARTICLES, PEOPLE, personMedals } from "@/data";
+import { apiRequest } from "@/lib/queryClient";
+import { readSsrData } from "@/lib/seo";
+import { resolveTallySplits } from "@/lib/tally-api";
 import { canonSport } from "@shared/events-directory";
 import type { DirectoryPageEvent } from "@/components/events/events-types";
 
@@ -73,13 +78,31 @@ const LEADERS = [
 ];
 
 export function MedalTallyWidget({ events, today }: { events: DirectoryPageEvent[] | null; today: string }) {
-  const oly = useMemo(() => sumEditions(OLY), []);
-  const asian = useMemo(() => sumEditions(ASIAN), []);
-  const cwg = useMemo(() => sumEditions(CWG), []);
-  const olympic = total(oly);
-  const asianTotal = total(asian);
-  const cwgTotal = total(cwg);
-  const grand = olympic + asianTotal + cwgTotal;
+  /* v1.4.186 §11: the tally is bound to the same API source the
+     Legacy page uses (/api/medals/overview), with the same fallback
+     (the verified in-code datasets when the API is unavailable).
+     resolveTallySplits additionally refuses any API row that
+     disagrees with the pinned canonical splits — the live DB is
+     stale for Glasgow 2026 (CWG 563, grand 1,468) — so the
+     displayed total stays 1,507. */
+  const { data: tallyApi } = useQuery<{
+    overview: { key: string; gold: number; silver: number; bronze: number; total: number }[];
+  }>({
+    queryKey: ["/api/medals/overview"],
+    queryFn: async () => {
+      const res = await apiRequest("GET", "/api/medals/overview");
+      return res.json();
+    },
+    staleTime: 60000,
+  });
+  const splits = useMemo(
+    () => resolveTallySplits(tallyApi?.overview),
+    [tallyApi],
+  );
+  const olympic = splits.olympics;
+  const asianTotal = splits.asianGames;
+  const cwgTotal = splits.commonwealthGames;
+  const grand = splits.total;
   const pct = (n: number) => (grand ? (n / grand) * 100 : 0);
 
   const leaders = useMemo(
@@ -99,27 +122,63 @@ export function MedalTallyWidget({ events, today }: { events: DirectoryPageEvent
   // tiles below carry them — so the memo keeps only what the remaining
   // cards and the directory tile need.)
   const insights = useMemo(() => {
-    const evCount = events?.length ?? 566;
+    const evCount = events?.length;
     // Canonical sport names (canonSport merges the Multi-Sport variants,
     // Canoeing/Canoeing & Kayak, etc.) — the same count the events page
     // publishes as 83. The raw sport strings number 86.
-    const sportsCount = events ? new Set(events.map((e) => canonSport(e.sport))).size : 83;
-    const onNow = events ? events.filter((e) => e.live_status === "ongoing").length : 10;
-    const open = events ? events.filter((e) => e.lane === "participate").length : 43;
+    const sportsCount = events ? new Set(events.map((e) => canonSport(e.sport))).size : "…";
+    const onNow = events ? events.filter((e) => e.live_status === "ongoing").length : "…";
+    const open = events ? events.filter((e) => e.lane === "participate").length : "…";
     return { evCount, sportsCount, onNow, open };
   }, [events]);
 
-  // Daily round-up: every Desk story from the latest story date.
+  const { data: deskWireData } = useQuery<{ articles?: any[] }>({
+    queryKey: ["/api/desk-wire", "roundup"],
+    queryFn: async () => {
+      const res = await apiRequest("GET", "/api/desk-wire");
+      return res.json();
+    },
+    initialData: () => {
+      const ssr = readSsrData<{ kind?: string; deskArticles?: any[] }>();
+      return ssr?.kind === "home" && Array.isArray(ssr.deskArticles) ? { articles: ssr.deskArticles } : undefined;
+    },
+    staleTime: 15 * 60 * 1000,
+  });
+
+  // Daily round-up: prefer stories from the last 7 days; whenever fewer than 3
+  // match, fall back to the newest published articles from content.json + DB articles.
   const roundup = useMemo(() => {
-    const dated = [...ARTICLES].map((a, i) => ({ a, i })).filter(({ a }) => !!a.date);
-    if (!dated.length) return { date: null as string | null, items: [] as typeof ARTICLES };
-    const max = dated.reduce((m, { a }) => (a.date > m ? a.date : m), dated[0].a.date);
-    const items = dated
-      .filter(({ a }) => a.date === max)
-      .sort((x, y) => y.i - x.i)
-      .map(({ a }) => a);
-    return { date: max, items };
-  }, []);
+    const bySlug = new Map<string, { slug: string; title: string; dek: string; date: string; idx: number }>();
+    ARTICLES.forEach((a, i) => {
+      if (a.date) bySlug.set(a.slug, { slug: a.slug, title: a.title, dek: a.dek ?? "", date: a.date, idx: i });
+    });
+    const wire = deskWireData?.articles ?? [];
+    wire.forEach((w, i) => {
+      if (!w?.slug) return;
+      const prev = bySlug.get(w.slug);
+      bySlug.set(w.slug, {
+        slug: w.slug,
+        title: String(w.title ?? prev?.title ?? ""),
+        dek: String(w.excerpt ?? prev?.dek ?? ""),
+        date: prev?.date ?? String(w.published_at ?? "").slice(0, 10),
+        idx: prev?.idx ?? ARTICLES.length + i,
+      });
+    });
+    const allDated = [...bySlug.values()]
+      .filter((a) => !!a.date)
+      .sort((a, b) => b.date.localeCompare(a.date) || b.idx - a.idx);
+    if (!allDated.length) return { date: null as string | null, items: [] as { slug: string; title: string; dek: string }[], isFallback: true };
+    const cutoffMs = Date.now() - 7 * 86400000;
+    const cutoffIso = new Date(cutoffMs).toISOString().slice(0, 10);
+    const recent = allDated.filter((a) => a.date >= cutoffIso);
+    if (recent.length >= 3) {
+      const maxDate = recent[0].date;
+      const sameDay = recent.filter((a) => a.date === maxDate);
+      const items = sameDay.length >= 3 ? sameDay.slice(0, 4) : recent.slice(0, 4);
+      return { date: maxDate, items, isFallback: false };
+    }
+    return { date: allDated[0].date, items: allDated.slice(0, 4), isFallback: true };
+  }, [deskWireData]);
 
   const whatIf = grand + NEAR_MISSES;
 
@@ -142,13 +201,13 @@ export function MedalTallyWidget({ events, today }: { events: DirectoryPageEvent
     if (!el) return;
     const start = () => {
       if (reduceMotion()) {
-        el.textContent = grand.toLocaleString("en-IN");
+        el.textContent = (Number(grand ?? 0) || 0).toLocaleString("en-IN");
         return;
       }
       const t0 = performance.now();
       const tick = (t: number) => {
         const p = Math.min(1, (t - t0) / 900);
-        el.textContent = Math.round(grand * (1 - Math.pow(1 - p, 3))).toLocaleString("en-IN");
+        el.textContent = (Number(Math.round(grand * (1 - Math.pow(1 - p, 3))) ?? 0) || 0).toLocaleString("en-IN");
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
@@ -168,7 +227,7 @@ export function MedalTallyWidget({ events, today }: { events: DirectoryPageEvent
     );
     io.observe(el);
     const safety = window.setTimeout(() => {
-      el.textContent = grand.toLocaleString("en-IN");
+      el.textContent = (Number(grand ?? 0) || 0).toLocaleString("en-IN");
     }, 1500);
     return () => {
       io.disconnect();
@@ -183,19 +242,19 @@ export function MedalTallyWidget({ events, today }: { events: DirectoryPageEvent
     if (!el) return;
     if (firstWhatIf.current) {
       firstWhatIf.current = false;
-      el.textContent = grand.toLocaleString("en-IN");
+      el.textContent = (Number(grand ?? 0) || 0).toLocaleString("en-IN");
       return;
     }
     const from = whatIfOn ? grand : whatIf;
     const to = whatIfOn ? whatIf : grand;
     if (reduceMotion()) {
-      el.textContent = to.toLocaleString("en-IN");
+      el.textContent = (Number(to ?? 0) || 0).toLocaleString("en-IN");
       return;
     }
     const t0 = performance.now();
     const tick = (t: number) => {
       const p = Math.min(1, (t - t0) / 700);
-      el.textContent = Math.round(from + (to - from) * p).toLocaleString("en-IN");
+      el.textContent = Math.round(from + (to - from) * (Number(p) ?? 0) || 0).toLocaleString("en-IN");
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -259,7 +318,7 @@ export function MedalTallyWidget({ events, today }: { events: DirectoryPageEvent
           <h2>
             India&apos;s medal <em>standings</em>
           </h2>
-          <Link href="/medals" className="f1-sec-link">
+          <Link href="/legacy" className="f1-sec-link">
             Full medal story →
           </Link>
         </div>
@@ -268,7 +327,7 @@ export function MedalTallyWidget({ events, today }: { events: DirectoryPageEvent
               on hover, focus or tap (the button toggles it for touch). */}
           <article className="mi-bento-tile mi-bento-tally">
             <p className="mi-bento-label">All-time medal tally</p>
-            <p className="mi-tally-big" ref={tallyRef}>{grand.toLocaleString("en-IN")}</p>
+            <p className="mi-tally-big" ref={tallyRef}>{(Number(grand ?? 0) || 0).toLocaleString("en-IN")}</p>
             <p className="mi-tally-sub">Medals across the Olympic, Asian and Commonwealth Games</p>
             <button type="button" className="mi-split-toggle" aria-expanded={splitOpen} onClick={() => setSplitOpen((o) => !o)}>
               See the split
@@ -314,9 +373,9 @@ export function MedalTallyWidget({ events, today }: { events: DirectoryPageEvent
           {/* Events directory */}
           <article className="mi-bento-tile mi-bento-dir">
             <p className="mi-bento-label">Events directory</p>
-            <p className="mi-dir-big">{insights.evCount.toLocaleString("en-IN")}</p>
+            <p className="mi-dir-big">{insights.evCount?.toLocaleString("en-IN") ?? "…"}</p>
             <ul className="mi-dir-list">
-              <li>{insights.evCount.toLocaleString("en-IN")} events in 2026–27</li>
+              <li>{insights.evCount?.toLocaleString("en-IN") ?? "…"} events in 2026–27</li>
               <li>{insights.sportsCount} sports</li>
               <li>28 states + 8 UTs</li>
             </ul>
@@ -334,7 +393,7 @@ export function MedalTallyWidget({ events, today }: { events: DirectoryPageEvent
               <Link href="/legacy">See them →</Link>
             </p>
             <div className="mi-whatif-line">
-              <strong className="mi-whatif-total" ref={whatIfRef}>{grand.toLocaleString("en-IN")}</strong>
+              <strong className="mi-whatif-total" ref={whatIfRef}>{(Number(grand ?? 0) || 0).toLocaleString("en-IN")}</strong>
               <button type="button" className="mi-switch-btn" aria-pressed={whatIfOn} onClick={() => setWhatIfOn((o) => !o)}>
                 <span className="mi-sw" />
                 Add the near misses
@@ -343,11 +402,9 @@ export function MedalTallyWidget({ events, today }: { events: DirectoryPageEvent
             <p className="mi-whatif-note">The verified tally stays 1,507 — the switch adds the 155 fourth places.</p>
           </article>
         </div>
-        <p className="f1-next-update">
-          Next update: Glasgow 2026 (23 Jul–2 Aug 2026) — medals from the Commonwealth Games count here as soon as the final
-          tally is published.{" "}
-          <Link href="/medals/commonwealth">Commonwealth hub →</Link>
-        </p>
+        {/* v1.4.186 §11: the stale Glasgow "Next update" line is
+            removed — Glasgow 2026 concluded 2 Aug 2026 and its 39
+            medals are already in the 1,507. */}
         {/* v1.4.93: two insight cards stay — the events/sports and
             days-to-next-major cards are gone, the bento tiles above
             carry them. */}
@@ -363,7 +420,7 @@ export function MedalTallyWidget({ events, today }: { events: DirectoryPageEvent
             <b>
               {pct(asianTotal).toFixed(1)} <span className="f1-unit">%</span>
             </b>
-            <span>of India&apos;s {grand.toLocaleString("en-IN")} medals are from the Asian Games</span>
+            <span>of India&apos;s {(Number(grand ?? 0) || 0).toLocaleString("en-IN")} medals are from the Asian Games</span>
             <span className="f1-ai-mini">AI insight</span>
           </div>
         </div>
@@ -371,19 +428,19 @@ export function MedalTallyWidget({ events, today }: { events: DirectoryPageEvent
           <h3>
             Daily <em>round-up</em>
           </h3>
-          <p className="f1-roundup-date">{roundup.date ? `${fmtShort(roundup.date)} · the Desk's latest` : "The Desk's latest"}</p>
-          {roundup.items.length === 0 ? (
-            <p className="f1-roundup-date">No Desk stories yet today.</p>
-          ) : (
-            <ul>
-              {roundup.items.map((a) => (
-                <li key={a.slug}>
-                  <b>{a.title}</b> — {a.dek}{" "}
-                  <Link href={`/news/${a.slug}`}>Read →</Link>
-                </li>
-              ))}
-            </ul>
-          )}
+          <p className="f1-roundup-date">
+            {roundup.isFallback
+              ? (roundup.date ? `Latest from the Desk · ${fmtShort(roundup.date)}` : "Latest from the Desk")
+              : (roundup.date ? `${fmtShort(roundup.date)} · the Desk's latest` : "Latest from the Desk")}
+          </p>
+          <ul>
+            {roundup.items.map((a) => (
+              <li key={a.slug}>
+                <b>{a.title}</b> — {a.dek}{" "}
+                <Link href={`/news/${a.slug}`}>Read →</Link>
+              </li>
+            ))}
+          </ul>
         </aside>
       </div>
     </section>

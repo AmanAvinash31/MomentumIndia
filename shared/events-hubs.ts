@@ -53,7 +53,8 @@
  * on /events. Events with no usable dates belong to no month hub.
  */
 
-import { canonSport, type DirectoryEventInput } from "./events-directory";
+import { canonSport, eventCanonicalPath, liveStatus, type DirectoryEventInput } from "./events-directory";
+import { canonicalIndianCity, isOfficialIndianState, normalizeIndianState } from "./india-cities";
 
 export const MONTHS_LONG = [
   "January", "February", "March", "April", "May", "June",
@@ -116,7 +117,9 @@ export function slugify(value: string): string {
  */
 export function hubSportOf(rawSport: string): string {
   const canon = canonSport(rawSport);
-  return canon === "Kho-Kho" ? "Kho Kho" : canon;
+  if (canon === "Kho-Kho") return "Kho Kho";
+  if (/^running\s*\/\s*marathon$/i.test(canon)) return "Running";
+  return canon;
 }
 
 /** "2026-11" -> "November 2026". Returns the input unchanged when malformed. */
@@ -247,6 +250,14 @@ export function resolveHubSlugs(slugs: HubSlugs, events: DirectoryEventInput[]):
     const found = new Set(events.map((e) => e.state_or_union_territory).filter(Boolean));
     let match: string | undefined;
     for (const s of found) if (slugify(s) === slugs.state) { match = s; break; }
+    if (!match) {
+      const normMap = new Map<string, string>();
+      for (const e of events) {
+        const st = isOfficialIndianState(e.state_or_union_territory);
+        if (st && slugify(st) === slugs.state) normMap.set(slugify(st), st);
+      }
+      match = normMap.get(slugs.state);
+    }
     if (!match) return null;
     out.state = match;
   }
@@ -255,10 +266,6 @@ export function resolveHubSlugs(slugs: HubSlugs, events: DirectoryEventInput[]):
     out.month = slugs.month;
   }
   if (slugs.city !== undefined) {
-    // City matches the stored city string exactly — "Delhi" (1 event)
-    // and "New Delhi" (19 events) are different cities and different
-    // hubs. No spelling merge: the directory stores "Bengaluru" only,
-    // never "Bangalore".
     const found = new Set(events.map((e) => e.city).filter(Boolean));
     let match: string | undefined;
     for (const s of found) if (slugify(s) === slugs.city) { match = s; break; }
@@ -368,7 +375,7 @@ export function hubItemListJsonLd(params: HubParams, events: DirectoryEventInput
       "@type": "ListItem",
       position: i + 1,
       name: ev.event_name,
-      url: `/events/${ev.event_id}`,
+      url: eventCanonicalPath(ev),
     })),
   };
 }
@@ -461,6 +468,7 @@ export const FOCUSED_SPORTS = [
 ];
 
 export const FOCUSED_CITIES = [
+  "Darbhanga", "Patna",
   "Bengaluru", "New Delhi", "Chennai", "Pune", "Mumbai", "Hyderabad",
 ];
 
@@ -493,4 +501,141 @@ export function focusedHubPath(params: HubParams): string | null {
 /** The published hub set: enumerateHubs filtered to the focus allowlist. */
 export function enumerateFocusedHubs(events: DirectoryEventInput[]): HubDef[] {
   return enumerateHubs(events).filter((h) => isFocusedHub(h.params));
+}
+
+export type LocalPlaceKind = "state" | "city";
+export interface ParsedLocalPlace {
+  kind: LocalPlaceKind;
+  slug: string;
+}
+
+export function parseLocalPlacePath(rawPath: string): ParsedLocalPlace | null {
+  const path = (rawPath.split(/[?#]/)[0] || "/").replace(/\/+$/, "") || "/";
+  const stateM = path.match(/^\/local-events\/state\/([a-z0-9-]+)$/i);
+  if (stateM) return { kind: "state", slug: stateM[1].toLowerCase() };
+  const cityM = path.match(/^\/local-events\/city\/([a-z0-9-]+)$/i);
+  if (cityM) return { kind: "city", slug: cityM[1].toLowerCase() };
+  return null;
+}
+
+export interface LocalPlaceEntry<T> {
+  kind: LocalPlaceKind;
+  slug: string;
+  name: string;
+  path: string;
+  state?: string;
+  events: T[];
+  activeCount: number;
+  upcomingCount: number;
+  topSports: string[];
+  nextDate: string | null;
+  indexable: boolean;
+}
+
+export type LocalPlaceEventInput = {
+  event_id?: string;
+  event_name: string;
+  country?: string | null;
+  city?: string | null;
+  district?: string | null;
+  state_or_union_territory?: string | null;
+  sport: string;
+  start_date?: string | null;
+  end_date?: string | null;
+  date_status?: string | null;
+  date_precision?: string | null;
+  event_status?: string | null;
+};
+
+export function localPlaceSummary<T extends LocalPlaceEventInput>(
+  events: T[],
+  today: string,
+): { states: LocalPlaceEntry<T>[]; cities: LocalPlaceEntry<T>[] } {
+  const stateMap = new Map<string, { name: string; events: T[] }>();
+  const cityMap = new Map<string, { name: string; state?: string; events: T[] }>();
+
+  for (const ev of events) {
+    const rawCountry = (ev.country ?? "").trim();
+    const normState = isOfficialIndianState(ev.state_or_union_territory);
+    // Strict India-only gate: reject foreign countries and require official Indian State/UT when country is omitted.
+    const isIndia = rawCountry ? /^india$/i.test(rawCountry) : Boolean(normState);
+    if (!isIndia) continue;
+
+    if (normState) {
+      const sSlug = slugify(normState);
+      if (sSlug) {
+        const entry = stateMap.get(sSlug);
+        if (entry) entry.events.push(ev);
+        else stateMap.set(sSlug, { name: normState, events: [ev] });
+      }
+    }
+
+    const cleanCity = canonicalIndianCity(ev.city?.replace(/\s+district$/i, ""));
+    if (cleanCity) {
+      const cSlug = slugify(cleanCity);
+      if (cSlug) {
+        const entry = cityMap.get(cSlug);
+        if (entry) {
+          entry.events.push(ev);
+          if (!entry.state && normState) entry.state = normState;
+        } else {
+          cityMap.set(cSlug, { name: cleanCity, state: normState || undefined, events: [ev] });
+        }
+      }
+    }
+  }
+
+  const finalize = (kind: LocalPlaceKind, slug: string, name: string, evs: T[], state?: string): LocalPlaceEntry<T> => {
+    const withSt = evs.map((ev) => ({ ev, st: liveStatus(ev as any, today) }));
+    const rank = (st: string) => (st === "ongoing" ? 0 : st === "upcoming" ? 1 : 2);
+    withSt.sort(
+      (a, b) =>
+        rank(a.st) - rank(b.st) ||
+        (a.ev.start_date || "9999-99-99").localeCompare(b.ev.start_date || "9999-99-99") ||
+        a.ev.event_name.localeCompare(b.ev.event_name),
+    );
+    const activeCount = withSt.filter((x) => x.st === "ongoing").length;
+    const upcomingCount = withSt.filter((x) => x.st === "upcoming").length;
+    const sportCounts = new Map<string, number>();
+    for (const { ev } of withSt) {
+      const sp = hubSportOf(ev.sport) || ev.sport;
+      if (sp) sportCounts.set(sp, (sportCounts.get(sp) ?? 0) + 1);
+    }
+    const topSports = [...sportCounts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 3)
+      .map(([sp]) => sp);
+    const nextItem = withSt.find((x) => (x.st === "ongoing" || x.st === "upcoming") && x.ev.start_date && x.ev.date_precision === "EXACT");
+    return {
+      kind,
+      slug,
+      name,
+      path: `/local-events/${kind}/${slug}`,
+      ...(state ? { state } : {}),
+      events: withSt.map((x) => x.ev),
+      activeCount,
+      upcomingCount,
+      topSports,
+      nextDate: nextItem?.ev.start_date ?? null,
+      indexable: activeCount + upcomingCount >= (kind === "state" ? 3 : 5),
+    };
+  };
+
+  // All Indian States/UTs (>= 1 event -> HTTP 200; indexable: >= 3 current events for index,follow & sitemap)
+  const states: LocalPlaceEntry<T>[] = [];
+  for (const [slug, { name, events: evs }] of stateMap) {
+    if (evs.length < 1) continue;
+    states.push(finalize("state", slug, name, evs));
+  }
+  states.sort((a, b) => Number(b.indexable) - Number(a.indexable) || (b.activeCount + b.upcomingCount) - (a.activeCount + a.upcomingCount) || b.events.length - a.events.length || a.name.localeCompare(b.name));
+
+  // All verified Indian Cities (>= 1 event -> HTTP 200; indexable: >= 5 current events for index,follow & sitemap)
+  const cities: LocalPlaceEntry<T>[] = [];
+  for (const [slug, { name, state, events: evs }] of cityMap) {
+    if (evs.length < 1) continue;
+    cities.push(finalize("city", slug, name, evs, state));
+  }
+  cities.sort((a, b) => Number(b.indexable) - Number(a.indexable) || b.events.length - a.events.length || (b.activeCount + b.upcomingCount) - (a.activeCount + a.upcomingCount) || a.name.localeCompare(b.name));
+
+  return { states, cities };
 }

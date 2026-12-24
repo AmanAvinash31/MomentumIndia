@@ -13,9 +13,30 @@ import {
   EventAdminError,
 } from "./events-admin";
 import { publicCache } from "./cache";
+import { csv } from "./csv";
+import { exportThrottle } from "./throttle";
+import { publicFail } from "./errors";
+import { buildExportManifest } from "./export-manifest";
 import { isGoingAllowedForEvent, todayIst } from "./registration-overrides";
 import { liveStatus, laneOf, registerUrlFor, type DirectoryEvent } from "../shared/events-directory";
+import { eventProvenance } from "../shared/provenance";
 import { z } from "zod";
+
+/**
+ * v1.4.189 (dataset validation #19): the CSV export's header row,
+ * as one constant — the CSV builder and the export manifest both
+ * read it, so the manifest can never describe different fields
+ * than the file carries. The manifest version is the patch the
+ * exports were built against; the coordinator bumps it per patch.
+ */
+export const CSV_EXPORT_FIELDS = [
+  "Event ID", "Event Name", "Official Name", "Sport", "Discipline",
+  "Category", "Competition Level", "Start Date", "End Date", "Country",
+  "State / UT", "City", "Venue", "Latitude", "Longitude",
+  "Organizer", "Governing Federation", "Status", "Verification",
+  "Registration URL", "Official URL",
+];
+export const EXPORT_MANIFEST_VERSION = "1.4.189";
 
 export function registerEventsRoutes(app: Express) {
 
@@ -25,54 +46,58 @@ export function registerEventsRoutes(app: Express) {
    * NOT the 457 rows list() returns (the extra 68 are the old slug-ID
    * seed rows, absent from the directory).
    */
-  app.get("/api/events/export/csv", (_req, res) => {
+  app.get("/api/events/export/csv", (req, res) => {
+    // v1.4.185 §1.7: exports are throttled, 10 per 10 min per IP.
+    const ip = req.ip ?? req.socket.remoteAddress ?? "?";
+    if (!exportThrottle.allow(ip)) {
+      res.setHeader("Retry-After", "600");
+      return res.status(429).json({ message: "Too many exports from your connection. Try again in a few minutes." });
+    }
     try {
       const items = eventsStorage.listVerified();
 
-      const headers = [
-        "Event ID", "Event Name", "Official Name", "Sport", "Discipline",
-        "Category", "Competition Level", "Start Date", "End Date", "Country",
-        "State / UT", "City", "Venue", "Latitude", "Longitude",
-        "Organizer", "Governing Federation", "Status", "Verification",
-        "Registration URL", "Official URL"
-      ];
-
-      const csvRows = [headers.join(",")];
+      // v1.4.185 §1.8: every cell goes through sanitizeCsvCell (via
+      // the shared csv() helper) — the old code built quoted cells by
+      // hand and never prefixed formula-leading values, so a value
+      // starting with = + - @ could execute in a spreadsheet.
+      const rows: unknown[][] = [CSV_EXPORT_FIELDS];
 
       for (const ev of items) {
-        const row = [
-          `"${ev.event_id}"`,
-          `"${(ev.event_name || "").replace(/"/g, '""')}"`,
-          `"${(ev.official_event_name || "").replace(/"/g, '""')}"`,
-          `"${ev.sport}"`,
-          `"${ev.discipline || ""}"`,
-          `"${ev.sport_category}"`,
-          `"${ev.competition_level}"`,
-          `"${ev.start_date ?? ""}"`,
-          `"${ev.end_date ?? ""}"`,
-          `"${ev.country}"`,
-          `"${ev.state_or_union_territory}"`,
-          `"${ev.city}"`,
-          `"${(ev.venue || "").replace(/"/g, '""')}"`,
+        rows.push([
+          ev.event_id,
+          ev.event_name || "",
+          ev.official_event_name || "",
+          ev.sport,
+          ev.discipline || "",
+          ev.sport_category,
+          ev.competition_level,
+          ev.start_date ?? "",
+          ev.end_date ?? "",
+          ev.country,
+          ev.state_or_union_territory,
+          ev.city,
+          ev.venue || "",
           ev.latitude,
           ev.longitude,
-          `"${(ev.organizer || "").replace(/"/g, '""')}"`,
-          `"${(ev.governing_federation || "").replace(/"/g, '""')}"`,
-          `"${ev.event_status}"`,
-          `"${ev.verification_status}"`,
-          `"${ev.registration_url || ""}"`,
-          `"${ev.official_event_url || ""}"`,
-        ];
-        csvRows.push(row.join(","));
+          ev.organizer || "",
+          ev.governing_federation || "",
+          ev.event_status,
+          ev.verification_status,
+          ev.registration_url || "",
+          ev.official_event_url || "",
+        ]);
       }
 
-      const csvContent = csvRows.join("\r\n");
+      // sanitizeCsvCell (via the shared csv() helper) renders every
+      // cell — see the comment on the rows above.
+      const csvContent = csv(rows).split("\n").join("\r\n");
 
       res.setHeader("Content-Type", "text/csv; charset=utf-8");
       res.setHeader("Content-Disposition", 'attachment; filename="India_Sports_Events_2026-27.csv"');
       res.send(csvContent);
     } catch (err: any) {
-      res.status(500).json({ error: "Failed to export CSV", message: err?.message });
+      // §1.6: a public 500 carries a reference, never err.message.
+      publicFail(res, 500, "Failed to export CSV.", req);
     }
   });
 
@@ -81,7 +106,13 @@ export function registerEventsRoutes(app: Express) {
    * as the CSV export above: listVerified() (389 rows), not list()
    * (457 rows incl. the 68 old slug-ID seed rows).
    */
-  app.get("/api/events/export/ics", (_req, res) => {
+  app.get("/api/events/export/ics", (req, res) => {
+    // v1.4.185 §1.7: same export throttle as the CSV route.
+    const ip = req.ip ?? req.socket.remoteAddress ?? "?";
+    if (!exportThrottle.allow(ip)) {
+      res.setHeader("Retry-After", "600");
+      return res.status(429).json({ message: "Too many exports from your connection. Try again in a few minutes." });
+    }
     try {
       const items = eventsStorage.listVerified();
 
@@ -125,7 +156,33 @@ export function registerEventsRoutes(app: Express) {
       res.setHeader("Content-Disposition", 'attachment; filename="India_Sports_Events_2026-27.ics"');
       res.send(ics);
     } catch (err: any) {
-      res.status(500).json({ error: "Failed to export ICS calendar", message: err?.message });
+      // §1.6: a public 500 carries a reference, never err.message.
+      publicFail(res, 500, "Failed to export ICS calendar.", req);
+    }
+  });
+
+  /**
+   * Export manifest (v1.4.189, dataset validation #19): a stable
+   * machine-readable description of the CSV + ICS exports —
+   * fields, row/event counts, generated-at, version — so a machine
+   * can validate the exports without downloading and parsing them
+   * first. The counts come from the same listVerified() rows the
+   * export builders use, so the manifest and the files can never
+   * disagree; export contents are unchanged. Not throttled: it is
+   * metadata, not a file download.
+   */
+  app.get("/api/events/export/manifest", (_req, res) => {
+    try {
+      const items = eventsStorage.listVerified();
+      res.json(buildExportManifest({
+        version: EXPORT_MANIFEST_VERSION,
+        generatedAt: new Date().toISOString(),
+        csvFields: CSV_EXPORT_FIELDS,
+        csvRows: items.length,
+        icsEvents: items.filter((ev) => ev.start_date && ev.end_date).length,
+      }));
+    } catch (err: any) {
+      publicFail(res, 500, "Failed to build export manifest.", _req);
     }
   });
 
@@ -155,6 +212,12 @@ export function registerEventsRoutes(app: Express) {
       const overrides = new Map(eventsStorage.listRegistrationOverrides().map((o) => [o.event_id, o]));
       const events: DirectoryEvent[] = eventsStorage.listVerified().map((ev) => {
         const elig = isGoingAllowedForEvent(ev, overrides.get(ev.event_id) ?? null, today);
+        /* v1.4.189: provenance from the stored row — federation /
+           organiser name, official/source URL, last_verified_at,
+           last_updated_at, confidence from verification_status.
+           Omitted when the row names no source (no shipped row
+           does). */
+        const provenance = eventProvenance(ev);
         return {
           ...ev,
           live_status: liveStatus(ev, today),
@@ -163,6 +226,7 @@ export function registerEventsRoutes(app: Express) {
           going_reason: elig.reason,
           register_url: registerUrlFor(ev),
           effective_registration_deadline: overrides.get(ev.event_id)?.deadline ?? ev.registration_deadline ?? null,
+          ...(provenance ? { provenance } : {}),
         };
       });
       res.json({ events, total: events.length, today });
@@ -265,7 +329,12 @@ export function registerEventsRoutes(app: Express) {
       if (!event) {
         return res.status(404).json({ error: "Event not found" });
       }
-      res.json(event);
+      /* v1.4.189: same provenance as the directory list. A row
+         below "verified" (PARTIALLY VERIFIED / UNCONFIRMED) keeps
+         its status in the provenance instead of being silently
+         presented as verified. */
+      const provenance = eventProvenance(event);
+      res.json(provenance ? { ...event, provenance } : event);
     } catch (err: any) {
       res.status(500).json({ error: "Failed to retrieve event", message: err?.message });
     }

@@ -1,5 +1,5 @@
 import "dotenv/config";
-import express, { Response, NextFunction } from 'express';
+import express from 'express';
 import type { Request } from 'express';
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
@@ -10,6 +10,11 @@ import { getManageSecret } from "./manage-token";
 import { runEventsSyncCheck } from "./events-sync-check";
 
 import compression from "compression";
+import { requestIdMiddleware, errorHandler } from "./errors";
+import { cspMiddleware, cspReportHandler } from "./csp";
+import { runReconcile } from "./reconcile";
+import { sqlite } from "./storage";
+import { logger } from "./log";
 
 // Refuse to boot in production if MANAGE_SECRET is unset
 getManageSecret();
@@ -21,6 +26,17 @@ const httpServer = createServer(app);
 app.set("trust proxy", 1);
 app.disable("x-powered-by");
 
+// v1.4.185 §2.9 / B5: every request gets an id (X-Request-Id) that
+// ties log lines to the reference a visitor sees in an error body.
+app.use(requestIdMiddleware);
+
+// v1.4.185 §1.3: CSP header (nonce variant behind CSP_NONCE=on).
+app.use(cspMiddleware);
+
+// CSP violation reports (report-uri target, §1.3). Accepts the
+// application/csp-report content type browsers send. Logs only.
+app.post("/api/csp-report", express.json({ type: ["application/json", "application/csp-report"], limit: "16kb" }), cspReportHandler);
+
 // v1.4.19 — www.themomentumindia.com → themomentumindia.com, permanent.
 // Runs first so it covers every route (pages, /api, sitemaps, robots.txt).
 // Only the www host redirects; localhost, onrender.com and other hosts
@@ -31,11 +47,10 @@ app.use((req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
-  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(self)");
-  res.setHeader(
-    "Content-Security-Policy",
-    "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' ws: wss: https://www.google-analytics.com https://*.google-analytics.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self';"
-  );
+  // v1.4.185 §2.5: extended Permissions-Policy. geolocation=() is
+  // PRESERVED from v1.4.184 (the Events-near-me feature stays held
+  // behind it — B11 / §3.4, blocked on the geolocation policy).
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()");
   if (req.secure) res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   next();
 });
@@ -136,7 +151,9 @@ app.use((req, res, next) => {
         logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
       }
 
-      log(logLine);
+      // v1.4.185 §2.9: the request id ties this line to the public
+      // reference in any error body for the same request.
+      logger.info(logLine, { requestId: req.requestId, source: "express" });
     }
   });
 
@@ -152,20 +169,20 @@ app.use((req, res, next) => {
   // so a Codespaces server booting before the imports is not blocked.
   runEventsSyncCheck();
 
+  // v1.4.185 §5.3: medal reconciliation against 41 / 864 / 602 at
+  // boot. Warn-only — a mismatch (including the known Asian 863 vs
+  // 864 wrinkle) is reported, never fatal.
+  try {
+    runReconcile(sqlite);
+  } catch (e: any) {
+    logger.warn("Medal reconciliation failed to run", { error: String(e?.message ?? e) });
+  }
+
   initCronJobs();
 
-  app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
-    const status = err.status || err.statusCode || 500;
-    const message = err.message || "Internal Server Error";
-
-    console.error("Internal Server Error:", err);
-
-    if (res.headersSent) {
-      return next(err);
-    }
-
-    return res.status(status).json({ message });
-  });
+  // v1.4.185 §1.6: the global handler answers public 500s with a
+  // reference, never err.message (server/errors.ts).
+  app.use(errorHandler);
 
   // importantly only setup vite in development and after
   // setting up all the other routes so the catch-all route

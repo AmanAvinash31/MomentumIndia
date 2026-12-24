@@ -253,7 +253,20 @@ describe("v1.4.124 batch 3 — no stale hardcoded athlete count remains in copy"
   it("no source file carries a stale athlete-count string", () => {
     for (const f of sourceFiles()) {
       const text = read(f);
-      for (const s of stale) expect(text, f).not.toContain(s);
+      for (const s of stale) {
+        // v4.0.6: "US$3,575" in shared/event-profiles.ts is the
+        // v-345 India Open doubles last-16 prize (BWF prospectus),
+        // not the stale 3,575 athlete total. Every occurrence in
+        // that file must carry the US$ prize context; the sweep
+        // stays exact everywhere else.
+        if (f === "shared/event-profiles.ts" && s === "3,575") {
+          for (const line of text.split("\n")) {
+            if (line.includes(s)) expect(line, f).toContain("US$3,575");
+          }
+          continue;
+        }
+        expect(text, f).not.toContain(s);
+      }
     }
   });
 
@@ -269,7 +282,9 @@ describe("v1.4.124 batch 3 — no stale hardcoded athlete count remains in copy"
 
   it("the athletes page count is computed, not hardcoded", () => {
     const athletes = read("client/src/pages/athletes.tsx");
-    expect(athletes).toContain("{athletesList.length} athletes and teams");
+    // v1.4.188 (B): the count is gated on athletesLoading so the hero
+    // shows a skeleton while loading — still computed, never hardcoded.
+    expect(athletes).toContain("{athletesLoading ? heroLoadingValue : athletesList.length} athletes and teams");
     expect(athletes).not.toContain("140 athletes and teams");
   });
 
@@ -320,6 +335,35 @@ describe("v1.4.124 batch 3 — no stale hardcoded athlete count remains in copy"
       ["shared/events-validator.ts", "v1.4.141"],
       ["shared/events-validator.ts", "v1-4-141"],
       ["shared/events-vocabulary.ts", "v1.4.141"],
+      // v1.4.203 tab bar: a scroll threshold in px (preview value),
+      // not an athlete count.
+      ["client/src/lib/tab-bar-203.ts", "DOCK_SHRINK_Y_PX = 140"],
+      // v4.0.6 Batch 1 profiles: a cricket score (England A 141,
+      // v-291 1st T20) and a hotel rate (EUR 140–210, v-352) —
+      // genuine researched figures, not athlete counts.
+      ["shared/event-profiles.ts", "210/3 to 141"],
+      ["shared/event-profiles.ts", "beat England A 141"],
+      ["shared/event-profiles.ts", "EUR 140–210"],
+      // v4.0.7 Batch 1 profiles: BWF Super 100 prize money
+      // US$140,000 from 2027 (v-364) — a genuine researched figure.
+      ["shared/event-profiles.ts", "US$140,000"],
+      // v4.0.10 Batch 2 set-2 profiles: the Hero Indian Open 2026
+      // field of 138 players (v-126) — a genuine researched figure.
+      ["shared/event-profiles.ts", "138 players"],
+      ["shared/event-profiles.ts", '"value": "138"'],
+      // v4.0.11 Batch 2 set-3 profile v-262: genuine cricket scores
+      // (141 chase, 140/5, 140/8) — not athlete counts.
+      ["shared/event-profiles.ts", "chasing 141 to beat Uttar Pradesh"],
+      ["shared/event-profiles.ts", "Uttar Pradesh in the Elite final"],
+      ["shared/event-profiles.ts", "143/0 chasing 140/5"],
+      ["shared/event-profiles.ts", "Elite final margin over Uttar Pradesh (140/8)"],
+      ["shared/event-profiles.ts", "Maharashtra 143/7 beat Uttar Pradesh 140/8"],
+      // v4.0.12 Batch 2 set-4 profile v-254 (Senior National Archery):
+      // the women's compound final score is reported conflictedly as
+      // 147-141 / 146-141 (Bridge passage vs its summary) and is not
+      // republished as settled — a genuine researched score, not an
+      // athlete count.
+      ["shared/event-profiles.ts", "147–141"],
     ];
     const numRe = /\b(138|140|141)\b/g;
     const uncovered: string[] = [];

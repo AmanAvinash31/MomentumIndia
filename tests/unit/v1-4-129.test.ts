@@ -94,19 +94,20 @@ function vocabWith(
 }
 
 describe("v1.4.129 — 4-tier resolution on the real 566-event directory", () => {
-  it("venue 21 / city 183 / state-hub 136 / state-capital 182 / unplottable 44 → 522 plottable", () => {
+  it("venue 20 / city 176 / state-hub 137 / state-capital 182 / unplottable 51 → 515 plottable (v4.0.12)", () => {
     const events = loadRealHubEvents();
     const vocab = buildHubVocabulary(events);
     const { points, unplotted, tierCounts } = resolveHubMapPoints(events, vocab);
     expect(events).toHaveLength(566);
     expect(tierCounts).toEqual({
-      venue: 21,
-      city: 183,
-      "state-hub": 136,
+      venue: 20, // v4.0.9: v-210 BKC coordinates removed
+      city: 176, // v4.0.12 // v4.0.11: v-165 Jeonju unplotted // v4.0.7: v-291 two-city name -> state-hub tier
+      // v4.0.5: postponed v-315 has no city/state, unplottable.
+      "state-hub": 137, // v4.0.12
       "state-capital": 182,
     });
-    expect(points).toHaveLength(522);
-    expect(unplotted).toHaveLength(44);
+    expect(points).toHaveLength(515); // v4.0.12 // v4.0.11 // v4.0.9: v-203 unplotted
+    expect(unplotted).toHaveLength(51); // v4.0.12 // v4.0.11 // v4.0.9
     expect(points.length + unplotted.length).toBe(events.length);
     // Every point is inside India; every point belongs to a directory event.
     const ids = new Set(events.map((e) => e.id));
@@ -118,10 +119,10 @@ describe("v1.4.129 — 4-tier resolution on the real 566-event directory", () =>
       expect(p.lng).toBeLessThanOrEqual(98);
     }
     // One point per plottable event — no duplicates, no invented extras.
-    expect(new Set(points.map((p) => p.event.id)).size).toBe(522);
+    expect(new Set(points.map((p) => p.event.id)).size).toBe(515); // v4.0.12 // v4.0.11 // v4.0.9
   });
 
-  it("the 44 unplottable are leagues with no single venue + foreign events — never plotted", () => {
+  it("the 51 unplottable are leagues with no single venue + foreign events — never plotted", () => {
     const events = loadRealHubEvents();
     const vocab = buildHubVocabulary(events);
     const { unplotted, points } = resolveHubMapPoints(events, vocab);
@@ -148,7 +149,7 @@ describe("v1.4.129 — 4-tier resolution on the real 566-event directory", () =>
     // 246 rows now carry city-centre coordinates (coordinate_source
     // "city"). Only the 21 venue-sourced rows take the venue tier.
     const venueEvents = events.filter((e) => e.coordinate_source === "venue");
-    expect(venueEvents).toHaveLength(21);
+    expect(venueEvents).toHaveLength(20); // v4.0.9: v-210
     for (const ev of venueEvents) {
       const point = resolveHubMapPoint(ev, vocab);
       expect(point?.tier).toBe("venue");
@@ -158,7 +159,7 @@ describe("v1.4.129 — 4-tier resolution on the real 566-event directory", () =>
     // And no city-sourced row ever takes the venue tier, even though its
     // lat/lng sits in India bounds.
     const cityEvents = events.filter((e) => e.coordinate_source === "city");
-    expect(cityEvents).toHaveLength(246);
+    expect(cityEvents).toHaveLength(232); // v4.0.12 // v4.0.11: v-165 // v4.0.9: v-203
     for (const ev of cityEvents) {
       expect(resolveHubMapPoint(ev, vocab)?.tier).not.toBe("venue");
     }
@@ -171,9 +172,9 @@ describe("v1.4.129 — 4-tier resolution on the real 566-event directory", () =>
     );
     // v1.4.141: 21 venue + 133 city-enriched rows carry coordinates;
     // v1.4.146 adds 113 more city-enriched rows (246 total).
-    expect(withCoords.length).toBe(267);
+    expect(withCoords.length).toBe(252); // v4.0.12 // v4.0.11 // v4.0.9: v-203/v-210
     const without = events.filter((e) => e.latitude === null);
-    expect(without.length).toBe(566 - 267);
+    expect(without.length).toBe(566 - 252); // v4.0.12 // v4.0.11 // v4.0.9
     // A hand-built row with null coords maps to null, not 0.
     const row = {
       event_id: "v-x",
@@ -323,18 +324,18 @@ describe("v1.4.129 — STATE_CAPITAL_COORDS", () => {
 });
 
 describe("v1.4.129 — the plotted set follows the filters", () => {
-  it("Cricket filter: 30 events → 26 plotted, 4 unplotted", () => {
+  it("Cricket filter: 30 events → 24 plotted, 6 unplotted (v4.0.12)", () => {
     const events = loadRealHubEvents();
     const vocab = buildHubVocabulary(events);
     const filtered = filterHubEvents(events, { ...emptyHubFilters(), sport: ["Cricket"] }, TODAY);
     expect(filtered).toHaveLength(30);
     const { points, unplotted, tierCounts } = resolveHubMapPoints(filtered, vocab);
-    expect(points).toHaveLength(26);
-    expect(unplotted).toHaveLength(4);
+    expect(points).toHaveLength(24); // v4.0.12
+    expect(unplotted).toHaveLength(6); // v4.0.12
     expect(tierCounts).toEqual({
       venue: 1,
-      city: 12,
-      "state-hub": 7,
+      city: 10, // v4.0.12 // v4.0.7: v-291 two-city name -> state-hub tier
+      "state-hub": 7, // v4.0.12 // v4.0.7: v-291 two-city name
       "state-capital": 6,
     });
     // The plotted set is exactly the plottable part of the filtered set.
@@ -509,19 +510,20 @@ describe("v1.4.129 — overview tiles (REMOVED in v1.4.132, at Aman's request)",
     })) as unknown as DirectoryPageEvent[];
   }
 
-  it("kpiNumbers on the live payload: total 566, still to come 145, you can enter 255, cross-verified 278", () => {
+  it("kpiNumbers on the live payload: total 566, still to come 158, you can enter 223, cross-verified 272 (v4.0.12)", () => {
     const rows = loadLiveRows();
     const kpis = kpiNumbers(rows, TODAY);
     expect(kpis.total).toBe(566);
     // v1.4.141 re-tag (rubric: two independent sources AND an official URL).
-    expect(kpis.crossVerified).toBe(278);
-    expect(kpis.confirmed).toBe(288);
-    expect(kpis.stillToCome).toBe(145);
-    expect(kpis.canEnter).toBe(255);
+    expect(kpis.crossVerified).toBe(272); // v4.0.12 // v4.0.11 downgrades // v4.0.7: v-561 downgraded
+    expect(kpis.confirmed).toBe(294); // v4.0.12 // v4.0.11
+    // v4.0.5: v-315 postponed + lane both -> follow.
+    expect(kpis.stillToCome).toBe(158); // v4.0.12 // v4.0.11: v-165 rolls to 2027 // v4.0.10: five more rolled to 2027
+    expect(kpis.canEnter).toBe(223); // v4.0.12: follow 343, participate 110, both 113 // v4.0.11 lane corrections + gating // v4.0.10: v-149 lane follow
     expect(kpis.international).toBe(114);
-    expect(kpis.withFees).toBe(74);
-    // Completed computes to 411 on the folded fixture for 26 Nov 2026
-    // (upcoming 133 + ongoing 12 + tba 10 = 566 - 411). The v1.4.141
+    expect(kpis.withFees).toBe(66); // v4.0.11 fee suppressions // v4.0.10: v-406/v-006 fees published
+    // Completed computes to 398 on the folded fixture for 26 Nov 2026
+    // (upcoming 145 + ongoing 13 + tba 8 + postponed 2 = 566 - 398; v4.0.12). The v1.4.141
     // note still holds: v-252 Khel Maharan 3.0 (start 2026-11-07, no
     // end date) carried a lowercase "exact" date_precision, so
     // hasFixedStartDate returned false and liveStatus left it "tba".
@@ -530,13 +532,13 @@ describe("v1.4.129 — overview tiles (REMOVED in v1.4.132, at Aman's request)",
     // start, documented in scripts/import-verified-events-2026.ts).
     // The tiles use the computed live value — verified by the rendered
     // check, never forced.
-    expect(kpis.completed).toBe(411);
+    expect(kpis.completed).toBe(398); // v4.0.12 // v4.0.11: v-165 // v4.0.10 roll-forward
   });
 
   it("states: the hero counts 36 Indian states & UTs (v1.4.132 — Chungcheong excluded)", () => {
     const rows = loadLiveRows();
     const events = buildHubPageEvents(rows, TODAY);
-    expect(hubHeroMeta(events)).toEqual({ total: 566, sports: 86, states: 36 });
+    expect(hubHeroMeta(events)).toEqual({ total: 566, sports: 86, states: 36 }); // v4.0.12: back to 36 after v-188/v-206/v-224 state null
     // The one-event difference from the old 37 is Chungcheong: the FISU
     // Games 2027 (v-366) sits in Chungcheong, country South Korea — a
     // foreign host region, not an Indian state/UT.

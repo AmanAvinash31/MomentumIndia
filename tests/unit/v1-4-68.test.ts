@@ -100,9 +100,13 @@ describe("v1.4.68 — the Asian Para Games page is gone", () => {
 
 describe("v1.4.68 — every link to the page is gone or repointed", () => {
   it("mobile nav no longer lists the page", () => {
-    const nav = read("client/src/components/mobile-nav.tsx");
+    const nav = read("client/src/components/tab-bar.tsx") + read("client/src/lib/tab-bar-203.ts");
     expect(nav).not.toContain(`href: "${PAGE}"`);
-    expect(nav).toContain('href: "/para"');
+    // v1.4.197: the /para control was the Grassroots accordion link,
+    // removed with the Directories & Guides block; the drawer menu's
+    // /legacy link is the control now. /para itself is untouched
+    // (still a route, still the repoint target).
+    expect(nav).toContain('href: "/legacy"');
   });
 
   it("v1.4.72: the dead SearchPalette is gone, so its answers list goes with it (UnifiedSearch is the live search)", () => {
@@ -117,12 +121,16 @@ describe("v1.4.68 — every link to the page is gone or repointed", () => {
     expect(fs.existsSync(path.join(ROOT, "client/src/components/command-center.tsx"))).toBe(false);
   });
 
-  it("unified search repoints its quick link to /para with final-results wording", () => {
+  it("unified search carries no /para quick link (v1.4.204: Popular Destinations removed)", () => {
     const us = read("client/src/components/unified-search.tsx");
     expect(us).not.toContain(PAGE);
     expect(us).not.toContain("Live Hub");
-    expect(us).toContain('handleSelect("/para")');
-    expect(us).toContain("Asian Para Games 2026 · Final results");
+    // The quick link repointed to /para in v1.4.68 lived in the
+    // Popular Destinations card; Aman removed that card whole in
+    // v1.4.204, so the link and its wording are gone with it.
+    expect(us).not.toContain('handleSelect("/para")');
+    expect(us).not.toContain("Asian Para Games 2026 · Final results");
+    expect(us).not.toContain("Popular Destinations");
   });
 
   it("the watch list row and the athlete NextUp countdown repoint to /para", () => {
@@ -206,7 +214,10 @@ describe("v1.4.68 — GAMES_HUBS is gone and what stays is untouched", () => {
     const seo = read("client/src/lib/seo.ts");
     expect(seo).toContain("1,507");
     expect(seoFor("/legacy").title).toContain("1,507");
-    expect(seoFor("/medals/asian-games").title).toContain("Asian Games");
+    // /medals/asian-games is removed (seoFor 404s it; LEGACY 301s to
+    // /legacy) — the split stays pinned where it now lives.
+    expect(seoFor("/medals/asian-games").status).toBe(404);
+    expect(read("client/src/pages/plus.tsx")).toContain("(Olympics 41, Asian Games 864, Commonwealth Games 602)");
   });
 
   it("server data for the Para Games stays", () => {

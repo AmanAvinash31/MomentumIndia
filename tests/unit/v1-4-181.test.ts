@@ -63,7 +63,10 @@ function ruleBlock(css: string, selector: string): string {
 describe("v1.4.181 — PATCH_NOTES stays cumulative", () => {
   it("prepends the v1.4.181 header and keeps the history", () => {
     const notes = NOTES();
-    expect(notes.startsWith("# PATCH_NOTES — v1.4.181 (on v1.4.180)")).toBe(true);
+    // v1.4.184: the header is no longer the top one (184 prepends
+    // above it), so this asserts presence, not position. The 184
+    // test asserts startsWith on its own header.
+    expect(notes).toContain("# PATCH_NOTES — v1.4.181 (on v1.4.180)");
     expect(notes).toContain("# PATCH_NOTES — v1.4.180 (on v1.4.179)");
     expect(notes).toContain("## §181.0 What changed (summary)");
     expect(notes).toContain("## §181.1 What changed (files)");
@@ -153,7 +156,9 @@ describe("v1.4.181 — no min-height hack and nothing else touched", () => {
 
   it("all four scrollIntoView calls are still click handlers only", () => {
     const tsx = read(TSX);
-    const hits = [...tsx.matchAll(/scrollIntoView/g)];
+    // v1.4.189's go() landing fix mentions scrollIntoView in a prose
+    // comment — count code calls only (".scrollIntoView(").
+    const hits = [...tsx.matchAll(/\.scrollIntoView\(/g)];
     expect(hits.length).toBe(4);
     // Each call sits inside an onClick handler (the nearest onClick
     // before it), never on a timer or an effect.

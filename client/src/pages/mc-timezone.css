@@ -1,0 +1,50 @@
+/* v1.4.196 — Match Centre timezone selector (IST / SGT / Local).
+ *
+ * All colours come from the page's own --mc-* tokens (defined in
+ * match-centre.css for both themes), so nothing is hardcoded here
+ * and the control reads correctly in light and dark mode. The
+ * pressed state mirrors .mc-pill[aria-pressed="true"] (green fill,
+ * dark text). */
+
+.mc-tz {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.mc-tz-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mc-muted);
+  margin-right: 2px;
+}
+
+.mc-tz-btn {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--mc-line2);
+  background: transparent;
+  color: var(--mc-soft);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mc-tz-btn:hover {
+  color: var(--mc-text);
+  border-color: var(--mc-amb);
+}
+
+.mc-tz-btn[aria-pressed="true"] {
+  color: #06281c;
+  background: var(--mc-green);
+  border-color: transparent;
+}
+
+.mc-tz-btn:focus-visible {
+  outline: 2px solid var(--mc-amb);
+  outline-offset: 2px;
+}

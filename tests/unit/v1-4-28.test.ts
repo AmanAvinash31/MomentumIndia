@@ -49,22 +49,29 @@ describe("v1.4.28 — /next-major (Road to the Games)", () => {
     expect(nav).toContain('data-testid="nav-next-major"');
     expect(nav).toContain('href="/next-major"');
     expect(nav).toContain("Next Major");
-    const mobile = read("client/src/components/mobile-nav.tsx");
+    const mobile = read("client/src/components/tab-bar.tsx") + read("client/src/lib/tab-bar-203.ts");
     expect(mobile).toContain('href: "/next-major"');
-    expect(mobile).toContain('title: "Next Major"');
+    // v1.4.197: the Top-8 tile (title: "Next Major") is gone; the
+    // drawer menu keeps Next Major (label, same route).
+    expect(mobile).toContain('label: "Next Major"');
   });
 
-  it("the page has the preview's five sections and no section 06", () => {
-    for (const id of ["sec-identity", "sec-roadmap", "sec-qual", "sec-comp", "sec-medal"]) {
-      expect(page).toContain(`id="${id}"`);
+  it("the page has the preview's six sections in review order", () => {
+    // v1.4.189 §189.0 item 13: the Next Major campaign hub rebuild —
+    // six sections in review order, replacing the old five.
+    const ids = ["sec-confirmed", "sec-qual", "sec-watch", "sec-comp", "sec-programme", "sec-medal"];
+    let last = -1;
+    for (const id of ids) {
+      const at = page.indexOf(`id="${id}"`);
+      expect(at).toBeGreaterThan(last);
+      last = at;
     }
-    expect(page).toContain("Event identity");
-    expect(page).toContain("India’s roadmap");
-    expect(page).toContain("Qualification and squads");
+    expect(page).toContain("What is confirmed");
+    expect(page).toContain("India qualification tracker");
+    expect(page).toContain("Athletes and teams to watch");
     expect(page).toContain("Competition centre");
+    expect(page).toContain("Programme changes");
     expect(page).toContain("Medal tracker");
-    expect(page).not.toContain("sec-06");
-    expect(page).not.toContain("Key milestones");
   });
 
   it("the verified facts are present: KPIs, roadmap, tracker, watchlist, fixtures", () => {

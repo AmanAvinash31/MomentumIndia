@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "momentum-india",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "ai": { "binding": "AI" },
+  "assets": {
+    "directory": "./dist/public",
+    "not_found_handling": "none",
+    "run_worker_first": ["/", "/index.html"],
+    "binding": "ASSETS"
+  },
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "momentum-db",
+      "database_id": "4bc15ec0-bc3e-431c-bc0d-d779daa94689",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 * * * *",
+      "0 */6 * * *",
+      "0 0 * * *",
+      "0 6 * * 1"
+    ]
+  }
+}

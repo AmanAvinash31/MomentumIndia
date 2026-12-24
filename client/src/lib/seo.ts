@@ -1,17 +1,38 @@
 /* Search and social metadata for every route.
    Pure data, no browser APIs: imported by the client (titles while navigating)
    and by the server (meta tags, JSON-LD, crawler-readable HTML, sitemap). */
-import { ARTICLES, PEOPLE, FAQS, UPDATED, personMedals, fmtDate, type Person } from "../data";
-import { QA_QUESTIONS } from "../data/qa-weekly";
-import { primarySport, verifiedMedalCount, isKnownMedallistWithUnverifiedCounts, gamesYears, type RosterAthlete } from "../data/athletes-all-core";
-import { parseHubPath, hubParamsFromSlugs, hubTitle, hubDescription, hubCrumbs } from "@shared/events-hubs";
+import { ARTICLES, PEOPLE, FAQS, SPORTS, personMedals, fmtDate, sportImage, type Person } from "../data";
+import { getAthleteExtras } from "../data/athlete-profile-extras";
+import { OPEN_FACILITIES, cleanFacilityName, findFacilityBySlug, isIndexableFacility, FAC_DATE, type FacilityEntry } from "../data/rise";
+import { primarySport, verifiedMedalCount, isKnownMedallistWithUnverifiedCounts, gamesYears, rosterProfileSummary, type RosterAthlete, type SportContext } from "../data/athletes-all-core";
+import { parseHubPath, parseLocalPlacePath, hubParamsFromSlugs, hubSportOf, hubTitle, hubDescription, hubCrumbs, slugify } from "@shared/events-hubs";
+import { clipSeoText, formatTitleWithCap, eventMetaTitle, eventMetaDescription } from "@shared/events-directory";
+import { isIndexableAthlete, maxYearFromMap } from "@shared/athlete-seo";
 
-export const SITE_NAME = "The Momentum India";
+import { SITE_NAME, SITE_ORIGIN, HOME_TITLE, HOME_DESCRIPTION, ORG_ID, brandEntities } from "@shared/brand";
+import { pageSchema } from "@shared/route-schema";
+import { eventBrief, eventSubEventsFor, startStamp, type CoveredEvent } from "@shared/coverage";
+import { eventSchema } from "@shared/event-schema";
+import { eventCanonicalPath } from "@shared/events-directory";
+import { articleDate, INDEX_ROBOTS, indexEvent, ASIAN_PARA, protectedPages, robotsValue } from "@shared/search-policy";
+import type { LinkGroup } from "../components/discovery-links";
+import { editorialImage, sourceLinks } from "./editorial";
+import { decodeHtmlEntities } from "@shared/article-guards";
+import { eventOgImage } from "@shared/event-photo";
+export function coveredSeo(ev:CoveredEvent, today?:string):Seo {
+  const b=eventBrief(ev,today);
+  const image=eventOgImage(ev);
+  const schema=eventSchema(ev,image,{status:b.status,description:b.description,start:startStamp(ev),subEvents:eventSubEventsFor(ev.event_id)});
+  return {title:b.title,description:b.description,path:eventCanonicalPath(ev),image,h1:ev.event_name,
+    status:200,type:"website",...(!indexEvent(ev, today)?{noindex:true}:{}),crumbs:[["Events","/events"]],body:[],jsonld:schema?[schema]:[]};
+}
+export { SITE_NAME };
 export const TAGLINE = "Celebrating the rise of a sporting nation";
 const DEFAULT_IMG = "/img/hero-javelin.webp";
 
 export type Crumb = [string, string];
 export interface Seo {
+  groups?: LinkGroup[];
   path: string;            // canonical path
   title: string;           // full <title>
   description: string;
@@ -20,38 +41,93 @@ export interface Seo {
   type: "website" | "article" | "profile";
   status: 200 | 404;
   noindex?: boolean;
+  nofollow?: boolean;
   h1: string;
   body: string[];          // crawler-readable paragraphs
   links?: Crumb[];         // related internal links [label, path]
   crumbs?: Crumb[];
   jsonld?: Record<string, unknown>[];
   published?: string;
+  sources?: Crumb[];
+  sport?: string | null;
+  gender?: "M" | "F" | "X";
 }
 
 type Page = { t: string; d: string; img?: string; h1?: string; body?: string[]; links?: Crumb[]; crumbs?: Crumb[] };
 const P: Record<string, Page> = {
-  "/": { t: "The Momentum India | Indian Sports, Live Scores & Records", h1: "The Momentum India | Indian Sports, Live Scores & Records",
-    d: "The pulse of Indian sport. Independent coverage of India at the Olympics, Asian Games and Commonwealth Games — news, medals, verified events and LA 2028.",
-    body: ["India achieved a historic record haul of 106 medals at the Hangzhou Asian Games and 60 medals at Birmingham. Follow every medal, athlete and Games, and help build the next generation."] },
+  "/": { t: HOME_TITLE, h1: SITE_NAME, d: HOME_DESCRIPTION, body: [HOME_DESCRIPTION],
+    links: [
+      ["Live & Trending Now", "/live"],
+      ["India Sports Events 2026–27", "/events"],
+      ["SAI & Khelo India Facilities", "/facilities"],
+      ["Major Events & Road to LA 2028", "/major-events"],
+      ["Meet Indian athletes", "/athletes"],
+      ["Read sports news", "/news"],
+    ] },
+  "/live": {t:"Live & Trending Now — Everything Updating Today", h1:"Live & Trending Now — Everything Updating Today", d:"Follow Indian sport today, check tournament days and IST schedules, track the next 14 days and catch up on results.",img:"/img/hero-javelin.webp"},
+  "/funzone": {t:"Funzone | Daily Indian sports games",h1:"Funzone",d:"Guess the athlete, compare records, play a 60-second sports quiz and join the fan vote.",img:"/img/crowd-1200.webp"},
   "/news": { t: "Indian sports news, updated daily: results, medals and stories", d: "The latest Indian sports news from the Momentum India Desk — results, medals and stories from the Olympics, Asian Games, Commonwealth Games and Indian sport, updated daily.", img: "/img/crowd.webp" },
-  "/medals": { t: "India medal history: Olympics, Commonwealth and Asian Games", d: "Every Indian medal across the Olympics, Commonwealth Games and Asian Games, with edition-by-edition tables and downloadable data.", img: "/img/hockey.webp" },
   "/legacy": { t: "India's Sporting Legacy: 1,507 medals, 1900–2026", d: "India's sporting legacy in one page — the 1,507-medal hexagon orbit, defining moments, 138 champions, sport-wise medals and 155 fourth-place near misses across the Olympics, Asian Games and Commonwealth Games.", img: "/img/hockey.webp" },
-  "/medals/olympics": { t: "India at the Olympics: all 41 medals since 1900", d: "Every Olympic medal India has won, by year, sport and athlete, from 1900 to Paris 2024 — all 41 medals, from Norman Pritchard's two silvers in 1900 to six medals at Paris 2024.", img: "/img/hockey.webp", crumbs: [["Medal history", "/medals"]] },
-  "/medals/commonwealth": { t: "Glasgow 2026: India won 39 Commonwealth Games medals — 13 gold, 17 silver, 9 bronze", d: "Glasgow 2026 (23 July–2 August): India finished 4th with 39 medals — 13 gold, 17 silver, 9 bronze — from a 124-member contingent flagged off in Delhi on 7 July 2026, of whom 122 competed. Every Commonwealth Games edition since 1934, by sport and athlete.", img: "/img/weightlifting.webp", crumbs: [["Medal history", "/medals"]] },
-  "/medals/asian-games": { t: "India at the Asian Games: medal history", d: "India's Asian Games medal tally across editions, headlined by the historic 106-medal haul at Hangzhou 2022 — every edition from 1951 to Aichi-Nagoya 2026, by sport and athlete.", img: "/img/cricket.webp", crumbs: [["Medal history", "/medals"]] },
+  "/khelo-india-medal-tally": {
+    t: "KIYG 2026 Medal Tally: Final Results, States & Sports",
+    h1: "Khelo India Youth Games 2026 Medal Tally",
+    d: "Completed · Final Results for the 8th Khelo India Youth Games 2026 (Telangana, 11–22 Dec 2026). Maharashtra finished #1: 58G, 35S, 50B — 143 total.",
+    img: "/img/hero-javelin-1200.webp",
+    body: [
+      "Final official results from the 8th Khelo India Youth Games 2026 in Telangana (11–22 Dec 2026): Maharashtra finished #1 with 58 gold, 35 silver and 50 bronze (143 total medals).",
+    ],
+    crumbs: [["Events", "/events"]],
+    links: [
+      ["8th Khelo India Youth Games 2026 Event Hub", "/events/khelo-india-youth-games-2026"],
+      ["SAI & Khelo India Facilities", "/facilities"],
+      ["India's All-Time Medal Tally", "/medals"],
+      ["Live & Trending Now", "/live"],
+    ],
+  },
+  "/medals": {
+    t: "India Medals & Gold Count: 41 Olympic, 864 Asian, 602 CWG & 60 Paralympic",
+    h1: "India's All-Time Medal Tally",
+    d: "How many medals has India won? 41 Olympic medals (10 gold, 10 silver, 21 bronze), 864 Asian Games (204G), 602 CWG (215G) — 1,507 total, plus 60 Paralympic medals (16 gold).",
+    img: "/img/hockey.webp",
+    body: [
+      "India has won 1,507 medals across the three Games: 41 at the Olympics (10 gold, 10 silver, 21 bronze), 864 at the Asian Games (204 gold, 266 silver, 394 bronze), and 602 at the Commonwealth Games (215 gold, 207 silver, 180 bronze).",
+      "Paralympic and Asian Para Games medals are counted separately: 60 Paralympic medals (16 gold, 21 silver, 23 bronze) plus 114 medals at the 5th Asian Para Games Aichi-Nagoya 2026 (30 gold, 35 silver, 49 bronze).",
+    ],
+    links: [["India's Sporting Legacy (1,507)", "/legacy"], ["India Para Sports & Tally", "/para"], ["All 3,600+ Indian Athletes", "/athletes"]],
+  },
   "/watch": { t: "Where to watch Indian sport: TV channels, streaming and times in IST", h1: "Where to watch",
     d: "Which channel and app shows the ISL, Asian Para Games, Pro Kabaddi, Hockey India League and LA 2028 in India, with start times in IST and calendar reminders.", img: "/img/crowd.webp",
     body: ["The Indian Super League 2026-27 is on Sony Sports Network and SonyLIV, and free on YouTube. The season starts on 10 October 2026."] },
   "/leagues": { t: "Indian sports leagues: ISL, Pro Kabaddi and Hockey India League", h1: "India's leagues",
     d: "Fixtures, results, tables and where to watch for the Indian Super League, Pro Kabaddi League and Hockey India League — every round, updated through the season.", img: "/img/stadium.webp",
     body: ["The ISL 2026-27 season starts on 10 October 2026 with 13 clubs. Pro Kabaddi Season 13 dates are yet to be announced. The Hockey India League returns in January 2027."] },
-  "/match-centre": { t: "Match Centre & Results: 55 Sports Daily Ledger", h1: "All 55 Sports Daily Results",
-    d: "Real daily match outcomes, scorelines, and competition milestones across Indian sports, updated automatically via news agency RSS feeds.", img: "/img/stadium.webp" },
-  "/events": { t: "India Sports Events 2026–27: National Calendar, Map & Directory", h1: "India Sports Events 2026–27",
-    d: "India's verified sports events directory for 2026–27 — national championships, marathons, Khelo India Games and multi-sport Games across all 28 states and 8 Union Territories, with an interactive map, calendar and entries to follow or join.",
+  "/match-centre": { t: "Match Centre & Results: 55 Sports Daily Ledger", h1: "What happened. What is next.",
+    d: "Results and fixtures verified by the Momentum India Desk — what happened, and what is next, across Indian sport.", img: "/img/stadium.webp" },
+  "/events": { t: "India Sports Events 2026–27: National Calendar & Directory", h1: "India Sports Events 2026–27",
+    d: "India's verified sports events directory for 2026–27 — national championships, marathons, Khelo India and multi-sport Games across all 36 states & UTs.",
     img: "/img/stadium.webp",
     body: ["Explore national championships, marathons, Khelo India, BCCI, AIFF, AFI, AICF, SAI, HYROX, and IRONMAN events across all 36 States and Union Territories of India."],
-    links: [["ICC Men's Cricket World Cup 2027", "/events/v-377"], ["World Athletics Championships 2027", "/events/v-370"], ["39th National Games 2027", "/events/v-347"], ["India Open 2027", "/events/v-345"], ["Khelo India Para Games", "/events/v-322"]] },
+    links: [["Live & Trending Now", "/live"], ["Major Events & Road to LA 2028", "/major-events"], ["Local & Domestic Events", "/local-events"], ["SAI & Khelo India Facilities", "/facilities"]] },
+  "/major-events": { t: "Major Events: Schedule, Medal Tally & Watch | The Momentum India", h1: "Major Events & Road to LA 2028",
+    d: "Major international events & Road to LA 2028: schedule, medal tally, qualification tracker, dates & where to watch India compete globally.",
+    img: "/img/hero-javelin.webp",
+    body: ["Follow India's major multi-sport Games, World Championships and Road to LA 2028 qualification milestones, dates, medal tallies and broadcast guides."],
+    links: [["All India Sports Events 2026–27", "/events"], ["Local & Domestic Events", "/local-events"], ["Aichi-Nagoya 2026 Asian Games", "/games/asian-games/aichi-nagoya-2026"], ["Glasgow 2026 Commonwealth Games", "/games/commonwealth-games/glasgow-2026"]] },
+  "/local-events": { t: "Local Sports Events India: Dates & Entry | The Momentum India", h1: "Local & National Events in India",
+    d: "Verified domestic & local Indian sports events 2026–27: dates, venue, entry & how to reach marathons, nationals and state championships across India.",
+    img: "/img/hero-javelin.webp",
+    body: ["Browse verified domestic competitions, marathons, federation championships and open participation events across India's 28 states and 8 Union Territories."],
+    links: [["Major Events & Road to LA 2028", "/major-events"], ["Full 2026–27 Events Directory", "/events"], ["Sports Facilities by State", "/facilities"]] },
+  "/submit-event": { t: "Submit a Local or National Tournament | The Momentum India", h1: "Submit an Indian Sports Event",
+    d: "Organisers, coaches and athletes in any Tier-2, Tier-3 or district town in India can submit tournaments with prize pool, watch link and registration details.",
+    img: "/img/hero-javelin.webp",
+    body: ["Submit local, district, state or national tournaments across all 36 States and Union Territories of India for verification on The Momentum India directory."],
+    links: [["Browse All India Events", "/events"], ["Local & Domestic Events", "/local-events"], ["Build a sporting nation", "/sporting-nation"]] },
+  "/support": { t: "Support Indian Sport: Adopt a Ground & Gear | The Momentum India", h1: "Support grassroots Indian sport",
+    d: "Fund upkeep, floodlights or kit for a local Indian sports ground and pass on outgrown sports gear to young athletes across India.",
+    img: "/img/youth-training.webp",
+    body: ["Support grassroots athletes in India by adopting a local sports ground or exchanging outgrown kit with verified community academies and schools."],
+    links: [["Build a sporting nation", "/sporting-nation"], ["Facilities by state", "/facilities"], ["Pathway for parents", "/pathway"]] },
   "/states": { t: "State medal leaderboards: Khelo India Youth Games and National Games", h1: "State leaderboards",
     d: "Which Indian states win the most medals: Khelo India Youth Games 2025 and National Games 2025 tables, plus districts producing local stars.", img: "/img/youth-training.webp",
     body: ["Maharashtra topped the 2025 Khelo India Youth Games with 158 medals, 58 of them gold. Services won the 2025 National Games with 68 gold medals."] },
@@ -60,19 +136,16 @@ const P: Record<string, Page> = {
   "/polls": { t: "The People's Verdict: live polls on Indian sport", h1: "The People's Verdict",
     d: "Have your say on the future of Indian sport — live polls on the next Olympic gold, LA 2028 medals and the big events, with results from past polls in the archive.",
     img: "/img/celebration.webp", crumbs: [["Fan zone", "/fan-zone"]],
-    links: [["Fan zone", "/fan-zone"], ["India Sports Events 2026–27", "/events"], ["India's medal story", "/medals"]] },
+    links: [["Fan zone", "/fan-zone"], ["India Sports Events 2026–27", "/events"], ["India's medal legacy", "/legacy"]] },
   "/adopt-a-ground": { t: "Adopt a ground and donate sports gear", h1: "Adopt a ground and gear exchange",
     d: "Fund the upkeep, floodlights or kit for a local sports ground, and pass on outgrown sports gear to young athletes in India.", img: "/img/youth-training.webp" },
-  "/games/ahmedabad-2030": { t: "Ahmedabad 2030: India hosts the Centenary Commonwealth Games", d: "Guide to the 2030 Commonwealth Games in Ahmedabad: venues, tickets, volunteering and the city — India's second Commonwealth Games, a century after Hamilton 1930.", img: "/img/stadium.webp" },
-  // v1.4.158: 2026 Games wrap-up story pages. Nested URLs — the short
-  // /games/…-2026 paths 301-redirect to the medals pages and are NOT
-  // these pages. BreadcrumbList is built by headTags from crumbs
-  // (server/seo.ts); do not add one in jsonld.
-  "/games/asian-games/aichi-nagoya-2026": { t: "Aichi-Nagoya 2026: India won 85 Asian Games medals — 21 gold, 27 silver, 37 bronze", d: "India's Asian Games 2026 wrap-up: 85 medals — 21 gold, 27 silver, 37 bronze, fourth — the archers' five golds, boxing's comeback and both hockey titles, with the full 85-name medallist list.", img: "/img/real-nagoya-stadium-1200.webp", crumbs: [["Medal history", "/medals"], ["Asian Games", "/medals/asian-games"]], links: [["India's Asian Games medal history", "/medals/asian-games"], ["The Games in the events directory", "/events/asian-games-2026"]] },
-  "/games/commonwealth-games/glasgow-2026": { t: "Glasgow 2026: India won 39 Commonwealth Games medals — 13 gold, 17 silver, 9 bronze", d: "India's Commonwealth Games 2026 wrap-up: 39 medals — 13 gold, 17 silver, 9 bronze, fourth — boxing's perfect day, Mirabai Chanu's third straight gold and the para breakthrough, with the full 39-name medallist list.", img: "/img/ovo-hydro-glasgow-1200.webp", crumbs: [["Medal history", "/medals"], ["Commonwealth Games", "/medals/commonwealth"]], links: [["India's Commonwealth Games medal history", "/medals/commonwealth"], ["Ahmedabad 2030 — India hosts next", "/games/ahmedabad-2030"], ["The Games in the events directory", "/events/glasgow-commonwealth-games-2026"]] },
+  "/games/ahmedabad-2030": { t: "Ahmedabad 2030 CWG: Dates, Venues & Guide | The Momentum India", h1: "Ahmedabad 2030 Commonwealth Games", d: "Ahmedabad 2030 Centenary Commonwealth Games: dates, venues, confirmed sports schedule, medal history, tickets & host city guide.", img: "/img/hero-javelin.webp" },
+  "/games/asian-games/aichi-nagoya-2026": { t: "Aichi-Nagoya 2026 Medal Tally & Results | The Momentum India", h1: "Aichi-Nagoya 2026 Asian Games", d: "Aichi-Nagoya 2026 Asian Games India Medal Tally, Winners & Results: 85 medals (21 gold, 27 silver, 37 bronze), 4th overall.", img: "/img/real-nagoya-stadium-1200.webp", crumbs: [["Legacy", "/legacy"]], links: [["India's medal legacy", "/legacy"], ["The Games in the events directory", "/events/asian-games-2026-aichi-nagoya"]] },
+  "/games/commonwealth-games/glasgow-2026": { t: "Glasgow 2026 India Medal Tally & Results | The Momentum India", h1: "Glasgow 2026 Commonwealth Games", d: "Glasgow 2026 Commonwealth Games India Medal Tally, Winners & Results: 39 medals (13 gold, 17 silver, 9 bronze), 4th overall.", img: "/img/ovo-hydro-glasgow-1200.webp", crumbs: [["Legacy", "/legacy"]], links: [["India's medal legacy", "/legacy"], ["Ahmedabad 2030 — India hosts next", "/games/ahmedabad-2030"], ["The Games in the events directory", "/events/glasgow-commonwealth-games-2026"]] },
   "/athletes": { t: "Indian athletes: the full directory of 3,630 athletes and teams", d: "The full directory of Indian athletes — 3,630 athletes and teams: every India representative at the Olympics, Paralympics, Asian Games, Asian Para Games and Commonwealth Games, plus senior national-team players and chess grandmasters.", img: "/img/relay.webp" },
+  "/athletes/compare": { t: "Compare Indian athletes: medals, sport and Games side by side", d: "Pick any two Indian athletes and compare their verified medal records — gold, silver, bronze — sport and Games, side by side.", img: "/img/relay.webp", crumbs: [["Athletes", "/athletes"]] },
   "/guide": { t: "New to Indian sport? A beginner's guide", d: "Plain answers for new fans of Indian sport: how the Olympics, Asian Games and Commonwealth Games work, what a repechage is, and how to follow India at a Games.", img: "/img/crowd.webp" },
-  "/next-major": { t: "Next Major: India's road to LA28 — countdown, qualification and fixtures", h1: "Next Major", d: "India's road to the Los Angeles 2028 Olympic and Paralympic Games: live countdown, qualification tracker, fixtures calendar and medal tracker.", img: "/img/hub-la28.webp", links: [["India Sports Events 2026–27", "/events"]] },
+  "/next-major": { t: "Next Major: India's road to LA28 — countdown, qualification and fixtures", h1: "Next Major", d: "India's road to the Los Angeles 2028 Olympic and Paralympic Games: live countdown, qualification tracker, fixtures calendar and medal tracker.", img: "/img/hero-javelin.webp", links: [["India Sports Events 2026–27", "/events"]] },
   "/sporting-nation": { t: "Build a sporting nation: grassroots sport in India", h1: "Build a sporting nation",
     d: "What the US, China and the Netherlands do differently, and how India can catch up: a grassroots playbook, local stars, competitions and sponsors for budding talent.", img: "/img/youth-training.webp",
     body: ["At Paris 2024 the United States won 126 Olympic medals, China 91, the Netherlands 34 and India 6. Each leading nation built a system: college sport in the US, mass talent identification and play spaces in China, and volunteer community clubs in the Netherlands.",
@@ -84,10 +157,31 @@ const P: Record<string, Page> = {
       "The pathway runs from school sport and Khelo India Centres through district and state events, the Khelo India Games, national camps and the Target Olympic Podium Scheme."],
     links: [["Build a sporting nation", "/sporting-nation"], ["Pathway for parents", "/pathway"], ["Facilities by state", "/facilities"]] },
   "/pathway": { t: "Sports pathway for young athletes and parents in India", d: "From school sport to Khelo India and TOPS: the pathway, schemes, scholarships, safety and a find-my-sport quiz — for parents and young athletes, from first tryout to national camp.", img: "/img/youth-training.webp" },
-  "/facilities": { t: "Sports facilities by state: SAI centres and Khelo India academies", d: "Find SAI training centres, Khelo India academies and centres in every Indian state, with maps and contacts — search by state to find where to train.", img: "/img/academy.webp" },
+  "/facilities": {
+    t: `SAI Centres, Khelo India Academies & Selection Trials (${OPEN_FACILITIES.length} Facilities)`,
+    h1: "SAI Centres, Khelo India Academies & Facilities",
+    d: `Explore ${OPEN_FACILITIES.length} verified Sports Authority of India (SAI) centres & Khelo India accredited academies across India, plus selection trials by state.`,
+    img: "/img/academy.webp",
+    body: [`Search ${OPEN_FACILITIES.length} verified SAI training centres, Khelo India accredited academies and National Centres of Excellence (NCOEs) across Indian states, alongside open selection trials and athlete pathways.`],
+    links: [["Local & Open Selection Trials", "/local-events"], ["All India Sports Events 2026–27", "/events"], ["Sports Pathway for Young Athletes", "/pathway"]],
+  },
   "/stories": { t: "Where champions began: origin stories of Indian athletes", d: "Sourced stories of how India's champions started, from village grounds to the podium — the grounds, coaches and first breaks behind the medals.", img: "/img/wrestling.webp" },
-  "/para": { t: "India won 114 medals at the Asian Para Games 2026 — 30 gold, 35 silver, 49 bronze", d: "India finished 4th at the Asian Para Games in Aichi-Nagoya 2026 with 114 medals — 30 gold, 35 silver, 49 bronze. The full medal table, India's top para athletes and the road to LA 2028.", img: "/img/relay.webp",
-    links: [["Medal history", "/medals"], ["India at the Asian Games", "/medals/asian-games"], ["Khelo India Para Games", "/events/v-322"], ["India Sports Events 2026–27", "/events"]] },
+  [ASIAN_PARA]: {
+    t: "Asian Para Games 2026: India 4th, 114 Medals (30G, 35S, 49B)",
+    h1: "Asian Para Games 2026 in Aichi-Nagoya",
+    d: "India finished 4th at the 5th Asian Para Games 2026 in Aichi-Nagoya (18–24 Oct) with 114 medals: 30 gold, 35 silver & 49 bronze. Full standings.",
+    img: "/img/real-nagoya-stadium-1200.webp", crumbs: [["Para sport", "/para"]],
+    body: ["India finished fourth at the fifth Asian Para Games, held in Aichi-Nagoya, Japan, from 18 to 24 October 2026.",
+      "India won 30 gold, 35 silver and 49 bronze medals. The total of 114 surpassed the previous best of 111 at Hangzhou by three medals."],
+    links: [["India’s Paralympic record and classification guide", "/para"], ["India’s medal history", "/medals"]],
+  },
+  "/para": {
+    t: "India Para Sports, Asian Para Games 2026 Tally (114) & Khelo India Para Games",
+    h1: "India Para Sports & Asian Para Games 2026 (114 Medals)",
+    d: "India Para Sports hub: 5th Asian Para Games 2026 India medal tally (114 medals — 30 gold, 35 silver, 49 bronze, 4th place), 60 Paralympic medals & Khelo India Para Games schedule.",
+    img: "/img/relay.webp",
+    links: [["Khelo India Para Games 2026", "/events/khelo-india-para-games-2026"], ["India's All-Time Medal Tally", "/medals"], ["India's Sporting Legacy", "/legacy"], ["India Sports Events 2026–27", "/events"]],
+  },
   "/women": { t: "Women in Indian sport", d: "Every Olympic medal won by Indian women, girls' places in sport and safe-sport resources — from Karnam Malleswari's bronze in 2000 to Manu Bhaker's two bronzes at Paris 2024.", img: "/img/badminton.webp" },
   "/schedule": { t: "Schedule and countdowns: upcoming Games for India", d: "Dates and countdowns for the Asian Para Games, LA 2028 Olympics and Ahmedabad 2030 — every major Games on India's calendar, with start dates in IST.", img: "/img/stadium.webp" },
   "/sports": { t: "Sports guide: where India wins medals", d: "Every sport India competes in at the Olympics, Asian Games and Commonwealth Games, with India's medal record in each — from hockey and cricket to shooting and badminton.", img: "/img/archery.webp" },
@@ -96,8 +190,17 @@ const P: Record<string, Page> = {
   "/about": { t: "About The Momentum India", d: "An independent fan publication covering India at the Olympics, Asian Games and Commonwealth Games — news, medals and verified events, written by the Momentum India Desk." },
   "/about/standards": { t: "Editorial standards and corrections", d: "How The Momentum India sources, checks and corrects its reporting on Indian sport: our editorial standards, how we handle errors, and how to report a mistake.", crumbs: [["About", "/about"]] },
   "/about/sources": { t: "Data Sources & Methodology", d: "Verified open automated data providers powering The Momentum India: Wikipedia, Wikidata, TheSportsDB, GDELT — how each source is used, and the checks every number passes first.", crumbs: [["About", "/about"]] },
+  "/about/corrections": { t: "Corrections log: what we fixed", d: "Every correction The Momentum India has published: what was wrong, what it now says, and when it was fixed.", crumbs: [["About", "/about"]] },
   "/about/legal": { t: "Privacy and terms", d: "How The Momentum India handles your data, and the terms of use for the site: what we collect, how it is used, your choices, and the rules for using our content.", crumbs: [["About", "/about"]] },
   "/privacy": { t: "Privacy policy", d: "What The Momentum India collects, why it collects it, and what it never does with it. Plain-language privacy policy covering data, cookies, alerts and your choices.", crumbs: [["About", "/about"]] },
+  /* v1.4.188 (G) — legal split: the full privacy policy also lives at
+     /about/privacy (same PrivacyPolicy component as /privacy, which
+     keeps working exactly as-is); /about/terms is a shell until the
+     terms copy is approved — its description says so honestly. Both
+     enter the sitemap through the Object.keys(P) pattern, like
+     /privacy, /about/legal, /about/sources and /about/corrections. */
+  "/about/privacy": { t: "Privacy policy", d: "What The Momentum India collects, why it collects it, and what it never does with it. Plain-language privacy policy covering data, cookies, alerts and your choices.", crumbs: [["About", "/about"]] },
+  "/about/terms": { t: "Terms of use", d: "The terms of use for The Momentum India are being prepared — this page will carry them once they are ready.", crumbs: [["About", "/about"]] },
   "/contact": { t: "Contact us", d: "A wrong score, a missing event, a correction, or just feedback — tell The Momentum India, and the Desk will look into every message.", },
 };
 const ALIASES: Record<string, string> = {
@@ -107,21 +210,39 @@ const ALIASES: Record<string, string> = {
   "/sporting-nation/compete": "/sporting-nation",
   "/sporting-nation/sponsor": "/sporting-nation",
   "/sources": "/about/sources",
+
 };
 
-const clip = (s: string, n = 158) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)) + "…");
+const clip = (s: string, n = 155) => clipSeoText(s, n);
 const imgPath = (p: string) => p.replace(/^\.\//, "/");
-export const DEFAULT_TITLE = "The Momentum India | Indian Sports, Live Scores & Records";
+export const DEFAULT_TITLE = HOME_TITLE;
 export const TITLE_SUFFIX = `| ${SITE_NAME}`;
 
 export const withSite = (t: string): string => {
   if (!t || t === "/") return DEFAULT_TITLE;
   if (t === DEFAULT_TITLE) return DEFAULT_TITLE;
+  if (t.includes("| Momentum India")) return t.replace(/\|\s*Momentum India\b/g, TITLE_SUFFIX);
   if (t.includes(TITLE_SUFFIX)) return t;
   if (t.includes(` · ${SITE_NAME}`)) return t.replace(` · ${SITE_NAME}`, ` ${TITLE_SUFFIX}`);
   if (t.endsWith(SITE_NAME)) return t;
   return `${t} ${TITLE_SUFFIX}`;
 };
+
+export function shareTitleFor(title: string): string {
+  const normalized = String(title ?? "").replace(/\|\s*Momentum India\b/g, TITLE_SUFFIX).trim();
+  if (!normalized) return `Indian Sports Events, Athletes & News ${TITLE_SUFFIX}`;
+  if (normalized.endsWith(TITLE_SUFFIX)) return normalized;
+  if (normalized.startsWith(`${SITE_NAME} – `)) {
+    return `${normalized.slice(`${SITE_NAME} – `.length)} ${TITLE_SUFFIX}`;
+  }
+  if (normalized.startsWith(`${SITE_NAME} - `)) {
+    return `${normalized.slice(`${SITE_NAME} - `.length)} ${TITLE_SUFFIX}`;
+  }
+  if (normalized === SITE_NAME) {
+    return `Indian Sports Events, Athletes & News ${TITLE_SUFFIX}`;
+  }
+  return `${normalized} ${TITLE_SUFFIX}`;
+}
 
 /** A Desk-published article row, as articlesStorage.get() returns it
  * (v1.4.141). `paras` is JSON text in the DB — parsed defensively here,
@@ -134,16 +255,17 @@ export interface DeskArticle {
   paras?: string[] | string | null;
   image?: string | null;
   published_at?: string | null;
+  updated_at?: string | null;
+  author?: string | null;
+  sport?: string | null;
+  sources?: unknown;
 }
 
 /**
- * SEO for a Desk-published (DB) article (v1.4.141) — the same shape as
+ * SEO for a Desk-published (DB) article — the same shape as
  * the code-seeded article branch: title/dek/image from the DB row,
  * type "article", status 200, NewsArticle JSON-LD, published from
- * published_at. The image is the DB's '/img/…'-prefixed library image,
- * or the default hero when the article has none (imageless Desk
- * stories). Unpublished/pending rows never reach this builder — the
- * server render path checks row.status === "published" first.
+ * published_at. The photo is selected from the measured editorial library.
  */
 export function deskArticleSeo(path: string, row: DeskArticle): Seo {
   let paras: string[] = [];
@@ -151,39 +273,293 @@ export function deskArticleSeo(path: string, row: DeskArticle): Seo {
     const parsed = typeof row.paras === "string" ? JSON.parse(row.paras || "[]") : row.paras;
     if (Array.isArray(parsed)) paras = parsed.filter((p) => typeof p === "string" && p.trim());
   } catch {}
-  const lead = row.dek || row.body || "";
-  const body = paras.length ? paras : lead ? [lead] : [];
-  const d = clip(lead.length < 110 ? [lead, ...paras.filter((x) => x !== lead)].join(" ") : lead);
-  const img = row.image && row.image.startsWith("/img/") ? row.image : DEFAULT_IMG;
-  const date = String(row.published_at ?? "").slice(0, 10);
+  const lead = decodeHtmlEntities(row.dek || row.body || paras[0] || "");
+  const body = paras.length ? paras : [row.body || lead].filter(Boolean);
+  const d = clip(lead.length < 110 ? [lead, ...body.filter(x => x !== lead)].join(" ") : lead);
+  const img = editorialImage(row.title, row.image, row.sport);
+  const published = articleDate(row.published_at);
+  const updated = articleDate(row.updated_at);
+  const modified = updated && published && Date.parse(updated) >= Date.parse(published) ? updated : published;
+  const author = row.author?.trim() || "Momentum India Desk";
+  const authorType = /desk|momentum india|staff|editorial/i.test(author) ? "Organization" : "Person";
   return {
     path, title: withSite(row.title), description: d, image: img, type: "article", status: 200, h1: row.title, body,
-    published: date || undefined, crumbs: [["News", "/news"]],
-    jsonld: [{ "@context": "https://schema.org", "@type": "NewsArticle", headline: row.title, description: d, datePublished: date, dateModified: date,
-      image: [img], author: { "@type": "Organization", name: SITE_NAME }, publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: "/favicon.svg" } }, mainEntityOfPage: path }],
+    published, crumbs: [["News", "/news"]], sport: row.sport, sources: sourceLinks(row.sources),
+    jsonld: [{ "@context": "https://schema.org", "@type": "NewsArticle", headline: row.title, description: d,
+      datePublished: published, dateModified: modified, image: [img],
+      author: { "@type": authorType, name: author, ...(authorType === "Organization" ? { url: SITE_ORIGIN + "/" } : {}) },
+      publisher: { "@id": ORG_ID, "@type": "Organization", name: SITE_NAME, url: SITE_ORIGIN, logo: { "@type": "ImageObject", url: "/icon-512.png", width: 512, height: 512 } },
+      mainEntityOfPage: path }],
   };
 }
 
-export function seoFor(rawPath: string, deskArticle?: DeskArticle | null): Seo {
-  let path = (rawPath.split(/[?#]/)[0] || "/").replace(/\/+$/, "") || "/";
-  path = ALIASES[path] ?? path;
+export const CORE_STATIC_SITEMAP_PATHS: readonly string[] = [
+  "/", "/khelo-india-medal-tally", "/medals", "/para", "/facilities", "/sports", "/legacy", "/events", "/local-events", "/major-events",
+  "/live", "/news", "/match-centre", "/faq", "/athletes", "/about", "/states", "/india-sports-vision-2030",
+  "/games/asian-games/aichi-nagoya-2026", "/games/commonwealth-games/glasgow-2026", "/games/ahmedabad-2030", ASIAN_PARA,
+];
 
+export const NOINDEX_STATIC_PATHS = new Set<string>([
+  "/admin", "/about/terms", "/about/privacy", "/about/legal", "/about/corrections",
+  "/athletes/compare",
+]);
+
+export const TOP_ATHLETE_SITEMAP_LIMIT = 0;
+export const TOP_ARTICLE_SITEMAP_LIMIT = Number.POSITIVE_INFINITY;
+
+export const FLAGSHIP_ROSTER_SLUGS = new Set<string>([
+  "gukesh-d",
+  "rameshbabu-praggnanandhaa",
+  "arjun-erigaisi",
+  "koneru-humpy",
+  "harika-dronavalli",
+  "r-vaishali",
+  "vidit-gujrathi",
+  "pentala-harikrishna",
+]);
+
+/** Qualified curated PEOPLE slugs that pass data-gated permanent indexing. */
+export function indexablePeopleSlugs(): string[] {
+  return PEOPLE.filter((per) => {
+    const m = personMedals(per);
+    const extras = getAthleteExtras(per.slug);
+    return isIndexableAthlete({
+      slug: per.slug,
+      bio: per.tagline,
+      featured: per.featured,
+      isTeam: per.isTeam,
+      careerCount: per.career.length,
+      medalsCount: m.G + m.S + m.B,
+      honoursCount: per.honours.length,
+      recentYear: per.career.reduce((mx, c) => Math.max(mx, c.year || 0), 0),
+      hasLinkedContent: Boolean(extras?.pb),
+    });
+  }).map((per) => per.slug);
+}
+
+/** Curated featured champions & qualified athletes for discovery files. */
+export function flagshipAthleteSlugs(_limit = TOP_ATHLETE_SITEMAP_LIMIT): Set<string> {
+  return new Set(indexablePeopleSlugs());
+}
+
+export function isEditorialArticle(a: { body?: string | null; paras?: string[] | null }): boolean {
+  const bodyLen = String(a.body ?? "").trim().length;
+  const parasLen = Array.isArray(a.paras) ? a.paras.reduce((n, p) => n + String(p ?? "").trim().length, 0) : 0;
+  return bodyLen + parasLen >= 800;
+}
+
+export function editorialArticleSlugs(dbSlugs: readonly string[] = [], limit: number = TOP_ARTICLE_SITEMAP_LIMIT): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const s of dbSlugs) {
+    if (s && !seen.has(s)) { seen.add(s); out.push(s); }
+  }
+  const sorted = [...ARTICLES]
+    .filter((a) => isEditorialArticle(a))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));
+  for (const a of sorted) {
+    if (Number.isFinite(limit) && out.length >= limit) break;
+    if (!seen.has(a.slug)) { seen.add(a.slug); out.push(a.slug); }
+  }
+  return out;
+}
+
+export function facilityMetaTitle(fac: FacilityEntry): string {
+  const cleanName = cleanFacilityName(fac.name);
+  const shortName = cleanName.replace(/\s*\((?:Boys\s*&\s*Girls|Boys|Girls)\)\s*$/i, "").trim() || cleanName;
+  const city = fac.district || fac.state;
+  const suffix = " | The Momentum India";
+  const withCity = shortName.toLowerCase().includes(city.toLowerCase()) ? shortName : `${shortName}, ${city}`;
+  if (`${withCity}: Sports & Location${suffix}`.length <= 72) {
+    return `${withCity}: Sports & Location${suffix}`;
+  }
+  if (`${withCity}${suffix}`.length <= 80) {
+    return `${withCity}${suffix}`;
+  }
+  return `${shortName}${suffix}`;
+}
+
+export function facilityMetaDescription(fac: FacilityEntry): string {
+  const cleanName = cleanFacilityName(fac.name);
+  const city = fac.district ? `${fac.district}, ${fac.state}` : fac.state;
+  const sportsList = fac.sports.length ? fac.sports.join(", ") : "multiple Olympic and national sports";
+  return clipSeoText(
+    `${cleanName}, ${city}: Sports Offered (${sportsList}), Location & How to Reach. Official registry verified ${FAC_DATE}.`,
+    155,
+  );
+}
+
+export function buildFacilitySeo(fac: FacilityEntry): Seo {
+  const path = `/facilities/${fac.slug}`;
+  const cleanName = cleanFacilityName(fac.name);
+  const city = fac.district || fac.state;
+  const desc = facilityMetaDescription(fac);
+  const sportsText = fac.sports.length ? fac.sports.join(", ") : "Disciplines listed by SAI / Khelo India";
+  const body = [
+    `${cleanName} is a verified ${fac.kind === "sai" ? `Sports Authority of India (${fac.type}) centre` : "Khelo India accredited academy"} in ${fac.district ? `${fac.district}, ` : ""}${fac.state}.`,
+    `Sports offered: ${sportsText}.`,
+    `Location & how to reach: ${city}, India. Official registry checked ${FAC_DATE}.`,
+  ];
+  const jsonld: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "SportsActivityLocation",
+      name: cleanName,
+      description: desc,
+      url: path,
+      hasMap: fac.mapsUrl,
+      address: {
+        "@type": "PostalAddress",
+        ...(fac.district ? { addressLocality: fac.district } : {}),
+        addressRegion: fac.state,
+        addressCountry: "IN",
+      },
+      ...(fac.sports.length ? { sport: fac.sports } : {}),
+      ...(fac.kind === "sai" && fac.sai.ll
+        ? { geo: { "@type": "GeoCoordinates", latitude: fac.sai.ll[0], longitude: fac.sai.ll[1] } }
+        : {}),
+    },
+  ];
+  return {
+    path,
+    title: facilityMetaTitle(fac),
+    description: desc,
+    image: "/img/academy.webp",
+    type: "website",
+    status: 200,
+    noindex: !isIndexableFacility(fac),
+    h1: cleanName,
+    body,
+    crumbs: [["Facilities", "/facilities"]],
+    links: [["All Indian sports facilities", "/facilities"], ["Pathway for young athletes", "/pathway"]],
+    jsonld,
+  };
+}
+
+export function athleteFaqJsonLd(opts: {
+  name: string;
+  sport?: string | null;
+  state?: string | null;
+  pbText?: string | null;
+  medalsText?: string | null;
+}): Record<string, unknown> {
+  const sportAns = opts.sport
+    ? `${opts.name} competes for India in ${opts.sport}${opts.state ? ` and hails from ${opts.state}` : ""}.`
+    : `${opts.name} represents India in international and national competition.`;
+  const pbAns = opts.pbText || `Official career records, Games appearances and verified highlights for ${opts.name} are tracked on The Momentum India.`;
+  const medalAns = opts.medalsText || `Verified Olympic, Paralympic, Asian Games and Commonwealth Games honours for ${opts.name} are listed in the profile table.`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: `Which sport and state does ${opts.name} represent?`,
+        acceptedAnswer: { "@type": "Answer", text: sportAns },
+      },
+      {
+        "@type": "Question",
+        name: `What is ${opts.name}'s personal best or career milestone?`,
+        acceptedAnswer: { "@type": "Answer", text: pbAns },
+      },
+      {
+        "@type": "Question",
+        name: `What major medals has ${opts.name} won for India?`,
+        acceptedAnswer: { "@type": "Answer", text: medalAns },
+      },
+    ],
+  };
+}
+
+export function hasFilters(query: string) {
+  return [...new URLSearchParams(query).keys()].some(key => !/^(page|utm_.*|gclid|fbclid|msclkid)$/i.test(key));
+}
+
+function cleanPaginationPath(path: string, _queryPart: string, _hasQuery: boolean): string {
+  return path;
+}
+
+// A sport may exist in the full roster without a curated athlete hub.
+export function athleteDirectoryHref(sport:string){
+  const slug=slugify(sport);
+  const supported=SPORTS.some(s=>slugify(s.n)===slug||slugify(hubSportOf(s.n))===slug)
+    || PEOPLE.some(p=>!p.isTeam&&p.sport&&[slugify(p.sport.split(",")[0].trim()),slugify(hubSportOf(p.sport.split(",")[0].trim()))].includes(slug));
+  return supported?"/athletes/sport/"+slug:"/athletes?sport="+encodeURIComponent(sport);
+}
+export function seoFor(rawPath: string, deskArticle?: DeskArticle | null): Seo {
+  const queryPart = rawPath.includes("?") ? rawPath.slice(rawPath.indexOf("?") + 1).split("#")[0] : "";
+  const hasQuery = hasFilters(queryPart) && !protectedPages.has(rawPath.split(/[?#]/)[0] || "/");
+  let path = (rawPath.split(/[?#]/)[0] || "/").replace(/\/+$/, "") || "/";
+  if (Object.hasOwn(ALIASES, path)) path = ALIASES[path];
+  const canonicalPath = cleanPaginationPath(path, queryPart, hasQuery);
+  const withQueryNoindex = (s: Seo): Seo => (hasQuery ? { ...s, noindex: true } : s);
+
+  if (path === "/athletes/ankush-panghal") return { ...seoFor("/athletes/ankush"), path, noindex: true };
   const a = path.match(/^\/news\/([^/]+)$/);
   if (a) {
     const art = ARTICLES.find(x => x.slug === a[1]);
     if (art) {
-      const lead = art.body || ""; const d = clip(lead.length < 110 ? [lead, ...art.paras.filter(x => x !== lead)].join(" ") : lead);
-      return { path, title: withSite(art.title), description: d, image: imgPath(art.img), type: "article", status: 200, h1: art.title, body: art.paras.length ? art.paras : [art.body],
-        published: art.date, crumbs: [["News", "/news"]],
-        jsonld: [{ "@context": "https://schema.org", "@type": "NewsArticle", headline: art.title, description: d, datePublished: art.date, dateModified: art.date,
-          image: [imgPath(art.img)], author: { "@type": "Organization", name: SITE_NAME }, publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: "/favicon.svg" } }, mainEntityOfPage: path }] };
+      return withQueryNoindex(deskArticleSeo(path, {
+        ...art, image: art.img, published_at: art.date,
+      }));
     }
     // Desk-published (DB) article (v1.4.141): the row is passed in by the
     // server render path — seoFor is pure and never touches the DB, so
     // the caller looks the slug up. A mismatched slug is ignored, so a
     // stale row can never leak onto another article's page.
     if (deskArticle && deskArticle.slug === a[1]) {
-      return deskArticleSeo(path, deskArticle);
+      return withQueryNoindex(deskArticleSeo(path, deskArticle));
+    }
+  }
+  const asp = path.match(/^\/athletes\/sport\/([^/]+)$/);
+  if (asp) {
+    const slugParam = asp[1].toLowerCase();
+    const candidateSports = new Set<string>([
+      ...SPORTS.map(s => s.n),
+      ...PEOPLE.filter(p => !p.isTeam && p.sport).map(p => p.sport.split(",")[0].trim()),
+    ]);
+    let sportLabel: string | undefined;
+    for (const s of candidateSports) {
+      if (slugify(s) === slugParam || slugify(hubSportOf(s)) === slugParam) {
+        sportLabel = s;
+        break;
+      }
+    }
+    if (sportLabel) {
+      const sportLower = sportLabel.toLowerCase();
+      const matching = PEOPLE
+        .filter(x => !x.isTeam && (x.sport.toLowerCase().includes(sportLower) || slugify(hubSportOf(x.sport)) === slugParam))
+        .slice(0, 60);
+      const d = clip(`Explore ${matching.length > 0 ? matching.length + "+ " : ""}verified Indian ${sportLabel} athletes, Olympic & Asian Games medallists, career records and upcoming 2026–27 ${sportLabel} events.`);
+      const eventHubSlug = slugify(hubSportOf(sportLabel));
+      return withQueryNoindex({
+        path,
+        title: withSite(`Indian ${sportLabel} Athletes: Medals & Profiles`),
+        description: d,
+        image: sportImage(sportLabel),
+        type: "website",
+        status: 200,
+        h1: `Indian ${sportLabel} Athletes`,
+        body: [d],
+        crumbs: [["Athletes", "/athletes"]],
+        links: [
+          [`${sportLabel} 2026–27 events calendar`, `/events/sport/${eventHubSlug}`],
+          [`${sportLabel} medal guide`, `/sports/${slugify(sportLabel)}`],
+          ...matching.slice(0, 30).map((x): Crumb => [`${x.name} · ${x.sport}`, `/athletes/${x.slug}`]),
+        ],
+        jsonld: [{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: `Indian ${sportLabel} Athletes`,
+          numberOfItems: matching.length,
+          itemListElement: matching.slice(0, 20).map((x, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: x.name,
+            url: `/athletes/${x.slug}`,
+          })),
+        }],
+      });
     }
   }
   const p = path.match(/^\/athletes\/([^/]+)$/);
@@ -191,15 +567,19 @@ export function seoFor(rawPath: string, deskArticle?: DeskArticle | null): Seo {
     const per = PEOPLE.find(x => x.slug === p[1]);
     if (per) {
       const m = personMedals(per); const tot = m.G + m.S + m.B;
-      // v1.4.147 — meta descriptions too short (Bing): the on-site
-      // PEOPLE profiles never went through rosterProfileSeo(), so the
-      // roster fix alone left the most-visited on-site profiles short
-      // (Saina Nehwal served 75 chars). Same treatment here, from the
-      // verified career record: Games with years, the medal count with
-      // zero parts filtered (the old code rendered "0 gold, 0 silver"
-      // — never a verified 0, per the v1.4.124 rule), and the identical
-      // site-context tail. No clip(): roster profiles are not clipped
-      // either, and clipping would cut the tail off the longest ones.
+      const extras = getAthleteExtras(per.slug);
+      const isFlagship =
+        isIndexableAthlete({
+          slug: per.slug,
+          bio: per.tagline,
+          featured: per.featured,
+          isTeam: per.isTeam,
+          careerCount: per.career.length,
+          medalsCount: tot,
+          honoursCount: per.honours.length,
+          recentYear: per.career.reduce((mx, c) => Math.max(mx, c.year || 0), 0),
+          hasLinkedContent: Boolean(extras?.pb),
+        });
       const GAMES = ["Olympics", "Paralympics", "Asian Games", "Asian Para Games", "Commonwealth Games"];
       const byGame = new Map<string, number[]>();
       for (const c of per.career) {
@@ -210,6 +590,11 @@ export function seoFor(rawPath: string, deskArticle?: DeskArticle | null): Seo {
       }
       const yearsParts = [...byGame.entries()].map(([g, ys]) => `${g} (${[...ys].sort((a, b) => a - b).join(", ")})`);
       const medalParts = ([["gold", m.G], ["silver", m.S], ["bronze", m.B]] as [string, number][]).filter(([, n]) => n > 0);
+      const medalsSummary = tot > 0
+        ? `${tot} major Games medal${tot > 1 ? "s" : ""}: ${medalParts.map(([label, n]) => `${n} ${label}`).join(", ")}.`
+        : per.honours.length > 0
+          ? per.honours.slice(0, 3).join("; ")
+          : undefined;
       const d = [
         `${per.name}, ${per.sport}.`,
         ...(per.tagline ? [per.tagline] : []),
@@ -217,122 +602,177 @@ export function seoFor(rawPath: string, deskArticle?: DeskArticle | null): Seo {
         ...(tot > 0 ? [`${tot} major Games medal${tot > 1 ? "s" : ""}: ${medalParts.map(([label, n]) => `${n} ${label}`).join(", ")}.`] : []),
         "Full profile and results on Momentum India — the Pulse of Indian Sport.",
       ].join(" ");
-      return { path, title: withSite(`${per.name}: ${per.sport} profile and medals`), description: d, image: imgPath(per.img), type: "profile", status: 200, h1: per.name,
+      const primarySp = per.sport.split(",")[0].trim();
+      const crossLinks: Crumb[] = [];
+      if (primarySp) {
+        crossLinks.push([`${primarySp} events`, `/events/sport/${slugify(hubSportOf(primarySp))}`]);
+        crossLinks.push([`All Indian ${primarySp} athletes`, `/athletes/sport/${slugify(primarySp)}`]);
+      }
+      if (extras?.state) {
+        crossLinks.push([`${extras.state} sports events`, `/events/state/${slugify(extras.state)}`]);
+      }
+      for (const rel of PEOPLE.filter(x => x.slug !== per.slug && !x.isTeam && x.sport.split(",")[0].trim() === primarySp).slice(0, 4)) {
+        crossLinks.push([`${rel.name} · ${rel.sport}`, `/athletes/${rel.slug}`]);
+      }
+      const pbText = extras?.pb ? `${extras.pb.label}: ${extras.pb.value}${extras.pb.note ? ` (${extras.pb.note})` : ""}` : per.honours[0] ?? null;
+      const jsonld: Record<string, unknown>[] = [
+        { "@context": "https://schema.org", "@type": per.isTeam ? "SportsTeam" : "Person", name: per.name, ...(per.isTeam ? { sport: per.sport } : { nationality: "Indian", jobTitle: `${per.sport} athlete` }), ...(tot > 0 ? { award: `${tot} major Games medal${tot > 1 ? "s" : ""} (${medalParts.map(([label, n]) => `${n} ${label}`).join(", ")})` } : {}), description: d, url: path },
+      ];
+      return withQueryNoindex({ path, title: withSite(`${per.name}: ${per.sport} profile, medals & records`), description: d, image: imgPath(per.img), type: "profile", status: 200, noindex: !isFlagship, h1: per.name,
         body: [d, ...per.career.slice(0, 12).map(c => `${c.games} ${c.year}: ${c.medal ? ({ G: "Gold", S: "Silver", B: "Bronze" } as const)[c.medal] + ", " : ""}${c.event}`), ...per.honours.slice(0, 8)],
+        links: crossLinks,
         crumbs: [["Athletes", "/athletes"]],
-        jsonld: [{ "@context": "https://schema.org", "@type": per.isTeam ? "SportsTeam" : "Person", name: per.name, ...(per.isTeam ? { sport: per.sport } : { nationality: "Indian", jobTitle: `${per.sport} athlete` }), description: d, url: path }] };
+        jsonld });
     }
   }
-  const evm = path.match(/^\/events\/([^/]+)$/);
+  const evm = path.match(/^\/events\/([^/]+)$/) ?? path.match(/^\/major-events\/([^/]+)$/);
   if (evm) {
     const label = evm[1].replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-    return { path, title: withSite(label), description: `${label} — India sports event 2026–27, with dates, city, venue and details.`, image: DEFAULT_IMG, type: "website", status: 200, h1: label, body: [`${label} is listed in The Momentum India 2026–27 events directory.`], crumbs: [["Events", "/events"]] };
+    const isMajor = path.startsWith("/major-events/");
+    const title = eventMetaTitle({
+      event_name: label,
+      competition_level: isMajor ? "International" : "National",
+      event_type: isMajor ? "Multi-sport Games" : "National Championship",
+      event_status: "UPCOMING",
+    });
+    const description = eventMetaDescription({
+      event_name: label,
+      sport: "Indian Sport",
+      city: null,
+      state_or_union_territory: null,
+      start_date: null,
+      end_date: null,
+      date_status: "TBA",
+      date_precision: "TBA",
+      event_description: null,
+      competition_level: isMajor ? "International" : "National",
+    });
+    return withQueryNoindex({ path, title, description, image: DEFAULT_IMG, type: "website", status: 200, h1: label, body: [`${label} is listed in The Momentum India 2026–27 events directory.`], crumbs: [[isMajor ? "Major Events" : "Events", isMajor ? "/major-events" : "/events"]] });
+  }
+  const fm = path.match(/^\/facilities\/([^/]+)$/);
+  if (fm) {
+    const fac = findFacilityBySlug(fm[1]);
+    if (fac) return withQueryNoindex(buildFacilitySeo(fac));
+  }
+  // Sport hub pages (v1.4.189 C8): /sports/:slug for the 22 sports in
+  // the directory data. Unknown slugs fall through to the 404 below —
+  // the page itself renders the static fallback grid.
+  const sm = path.match(/^\/sports\/([^/]+)$/);
+  if (sm) {
+    const spSlug = sm[1].toLowerCase();
+    const sp = SPORTS.find(s => slugify(s.n) === spSlug);
+    if (sp) {
+      const d = clip(`${sp.n} — ${sp.t} India's medal record, top athletes and 2026–27 events.`);
+      return withQueryNoindex({ path, title: formatTitleWithCap(`${sp.n} India`, [": Athletes, Medals & Events", ": Records & Events", ""]), description: d, image: sportImage(sp.n), type: "website", status: 200, h1: sp.n,
+        body: [d, `Games where India medals in ${sp.n}: ${sp.gm.join(", ")}.`],
+        links: [["Athletes", `/athletes?sport=${encodeURIComponent(sp.n)}`], ["Legacy", "/legacy"], ["Events", `/events/sport/${slugify(sp.n)}`], ["All sports", "/sports"]],
+        crumbs: [["Sports", "/sports"]] });
+    }
+    const DIR_SPORT_NAMES: Record<string, string> = {
+      chess: "Chess", running: "Running", marathon: "Marathon", kabaddi: "Kabaddi", "kho-kho": "Kho-Kho",
+      "lawn-tennis": "Lawn Tennis", motorsport: "Motorsport", "cue-sports": "Cue Sports",
+      fencing: "Fencing", cycling: "Cycling", taekwondo: "Taekwondo", karate: "Karate", judo: "Judo",
+      gymnastics: "Gymnastics", volleyball: "Volleyball", handball: "Handball", basketball: "Basketball",
+      rugby: "Rugby", golf: "Golf", sailing: "Sailing", rowing: "Rowing", triathlon: "Triathlon",
+      "canoeing-kayaking": "Canoeing & Kayaking", wushu: "Wushu", sepaktakraw: "Sepaktakraw",
+      "pencak-silat": "Pencak Silat", yogasana: "Yogasana", mallakhamb: "Mallakhamb",
+      "arm-wrestling": "Arm Wrestling", "muay-thai": "Muay Thai", netball: "Netball",
+      skateboarding: "Skateboarding", "sport-climbing": "Sport Climbing", esports: "Esports",
+      "para-athletics": "Para Athletics", "para-badminton": "Para Badminton", "para-shooting": "Para Shooting",
+      "para-swimming": "Para Swimming", "para-table-tennis": "Para Table Tennis", "para-archery": "Para Archery",
+      "para-powerlifting": "Para Powerlifting", "multi-sport": "Multi-sport",
+    };
+    const dirName = DIR_SPORT_NAMES[spSlug];
+    if (dirName) {
+      const d = clip(`Explore ${dirName} tournaments in India: upcoming 2026–27 events, schedules, venues, results, and top Indian athletes.`);
+      return withQueryNoindex({ path, title: formatTitleWithCap(`${dirName} in India`, [": 2026–27 Tournaments, Schedule & Results", ": Tournaments & Schedule", ""]), description: d, image: sportImage(dirName), type: "website", status: 200, h1: `${dirName} in India`,
+        body: [d, `Browse live and upcoming ${dirName} competitions across India on The Momentum India.`],
+        links: [["Events", `/events/sport/${spSlug}`], ["Athletes", `/athletes?sport=${encodeURIComponent(dirName)}`], ["All sports", "/sports"]],
+        crumbs: [["Sports", "/sports"]] });
+    }
   }
   // Events hub pages (v1.4.54): /events/sport/:sport, /events/state/:state,
   // /events/month/:yyyy-mm and the two-/three-dimension combinations.
-  // Client-side SEO has no event data, so the title/description are
-  // generic (no counts): the server shell (server/seo.ts) overrides
-  // them with the real counts + ItemList for crawlers, and the hub
-  // page sets the counted title once its data loads. A slug that
-  // matches nothing in the data is 404'd server-side and shows the
-  // in-app 404 panel client-side; seoFor cannot know that here.
+  // Excluded from sitemap.xml -> live for visitors, noindex, follow for crawlers.
+  const lp = parseLocalPlacePath(path);
+  if (lp) {
+    const label = lp.slug
+      .split("-")
+      .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ""))
+      .join(" ");
+    const title = withSite(`Sports Events & Tournaments in ${label} (2026–27)`);
+    const desc = clip(`Verified domestic & local sports events and tournaments in ${label} (2026–27) — dates, venues, sports and registration details.`);
+    return withQueryNoindex({
+      path,
+      title,
+      description: desc,
+      image: "/img/hero-javelin.webp",
+      type: "website",
+      status: 200,
+      h1: `Sports Events & Tournaments in ${label} (2026–27)`,
+      body: [desc],
+      crumbs: [["Local Events", "/local-events"]],
+      links: [["All Local Events", "/local-events"], ["Full 2026–27 Events Directory", "/events"]],
+    });
+  }
   const hubSlugs = parseHubPath(path);
   if (hubSlugs) {
     const params = hubParamsFromSlugs(hubSlugs);
     const title = hubTitle(params);
     const d = hubDescription(params);
-    return { path, title: withSite(title), description: d, image: "/img/stadium.webp", type: "website", status: 200, h1: title, body: [d], crumbs: hubCrumbs(params) };
+    const singleDim = Object.keys(hubSlugs).length === 1 && !params.month;
+    return withQueryNoindex({ path, title: withSite(title), description: d, image: params.sport ? sportImage(params.sport) : "/img/relay.webp", type: "website", status: 200, ...(singleDim ? {} : { noindex: true }), h1: title, body: [d], crumbs: hubCrumbs(params) });
   }
-  if (path === "/admin") return { path, title: withSite("Admin"), description: "Moderation dashboard.", image: DEFAULT_IMG, type: "website", status: 200, noindex: true, h1: "Admin", body: [] };
-  const page = P[path];
+  if (/^\/month(\/|$)/.test(path)) {
+    return { path, title: withSite("Monthly Sports Calendar Archive"), description: "Monthly sports calendar archive on The Momentum India.", image: "/img/relay.webp", type: "website", status: 200, noindex: true, h1: "Monthly Sports Calendar Archive", body: ["Browse the full verified events calendar at /events."], links: [["All events", "/events"]] };
+  }
+  if (path === "/admin") return { path, title: withSite("Admin"), description: "Moderation dashboard.", image: DEFAULT_IMG, type: "website", status: 200, noindex: true, nofollow: true, h1: "Admin", body: [] };
+  const page = Object.hasOwn(P, path) ? P[path] : undefined;
   if (!page) return { path, title: withSite("Page not found"), description: "This page doesn't exist.", image: DEFAULT_IMG, type: "website", status: 404, noindex: true, h1: "Page not found", body: [] };
 
-  const s: Seo = { path, title: withSite(page.t), description: page.d, image: page.img ?? DEFAULT_IMG, type: "website", status: 200, h1: page.h1 ?? page.t, body: page.body ?? [page.d], links: page.links, crumbs: page.crumbs, jsonld: [] };
+  const s: Seo = { path: canonicalPath, title: withSite(page.t), description: page.d, image: page.img ?? DEFAULT_IMG, type: "website", status: 200, ...(hasQuery || NOINDEX_STATIC_PATHS.has(path) ? { noindex: true } : {}), h1: page.h1 ?? page.t, body: page.body ?? [page.d], links: page.links, crumbs: page.crumbs, jsonld: [] };
   if (path === "/news") s.links = ARTICLES.slice(0, 30).map(x => [`${x.title} (${fmtDate(x.date)})`, `/news/${x.slug}`]);
-  if (path === "/athletes") s.links = PEOPLE.slice(0, 80).map(x => [`${x.name}, ${x.sport}`, `/athletes/${x.slug}`]);
-  if (path === "/faq") {
-    s.body = FAQS.flatMap(([q, ans]) => [q, ans]);
-    // v1.4.144: the FAQPage covers the 8 standing FAQs AND the 50
-    // weekly Desk questions (the code set from qa-weekly.ts) — the
-    // page's own content, so the structured data matches what renders.
-    // A panel-pushed newer set is served to readers before the next
-    // code refresh; the shell then lags one set behind until then.
-    s.jsonld!.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [
-      ...FAQS.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })),
-      ...QA_QUESTIONS.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
-    ] });
-  }
-  if (path === "/events") {
-    // v1.4.20: the fixtures are the 2027 headliners, verified 16 Nov
-    // 2026 (research/2027-major-tournaments-events-trials.md) — names
-    // + dates only, no venue invented. The 39th National Games has no
-    // finalised dates (March 2027, TBA), so no start/end date is
-    // asserted for it. Descriptions and organizers are the verified
-    // facts only. Google's Events report flags image as missing on
-    // SportsEvent entries.
-    // v1.4.113: the addressCountry ternary only mapped Meghalaya→IN
-    // and Beijing→CN and defaulted everything else to "ZA", so the
-    // India Open in New Delhi was tagged ZA (South Africa). The
-    // headliner cities map explicitly now — Beijing→CN,
-    // Johannesburg→ZA, Indian cities (New Delhi, Meghalaya)→IN —
-    // and the image is absolute (canonical origin), since a
-    // relative image is what Google flags as missing.
-    const headlinerCountry = (city: string): string =>
-      city === "Beijing" ? "CN" : city === "Johannesburg" ? "ZA" : "IN";
-    const fixtures: [string, string, string, string, string, string, string][] = [
-      ["India Open", "2027-02-02", "2027-02-07", "New Delhi", "https://schema.org/EventScheduled", "BWF World Tour Super 750 badminton tournament.", "Badminton Association of India"],
-      ["World Athletics Championships", "2027-09-10", "2027-09-19", "Beijing", "https://schema.org/EventScheduled", "The 21st World Athletics Championships.", "World Athletics"],
-      ["ICC Men's Cricket World Cup", "2027-10-02", "2027-11-21", "Johannesburg", "https://schema.org/EventScheduled", "The ICC Men's Cricket World Cup 2027, hosted by South Africa, Zimbabwe and Namibia.", "International Cricket Council"],
-      ["39th National Games", "", "", "Meghalaya", "https://schema.org/EventScheduled", "The 39th National Games, in Meghalaya in March 2027; exact dates not yet finalised.", "Indian Olympic Association"],
-    ];
-    for (const [name, start, end, city, status, description, organizer] of fixtures) s.jsonld!.push({ "@context": "https://schema.org", "@type": "SportsEvent", name, ...(start ? { startDate: start } : {}), ...(end ? { endDate: end } : {}), eventStatus: status, eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", description, organizer: { "@type": "Organization", name: organizer }, image: `${CANONICAL_ORIGIN}/img/stadium.webp`, location: { "@type": "Place", name: city, address: { "@type": "PostalAddress", addressLocality: city, addressCountry: headlinerCountry(city) } }, url: "/events" });
-  }
-  if (path === "/") {
+  if (path === "/athletes") {
+    s.links = PEOPLE.slice(0, 80).map(x => [`${x.name}, ${x.sport}`, `/athletes/${x.slug}`]);
     s.jsonld!.push({
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: "The Momentum India",
-      alternateName: ["Momentum India Sports", "TheMomentumIndia"],
-      url: "/",
-      description: "The pulse of Indian sport. Independent coverage of India at the Olympics, Asian Games and Commonwealth Games — news, medals, verified events and LA 2028.",
-      publisher: {
-        "@type": "SportsOrganization",
-        name: "The Momentum India",
-        url: "/",
-        logo: {
-          "@type": "ImageObject",
-          url: "/favicon.svg",
-        },
-      },
+      "@type": "ItemList",
+      name: "Indian Athletes Directory",
+      numberOfItems: PEOPLE.length,
+      itemListElement: PEOPLE.slice(0, 30).map((x, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: x.name,
+        url: `/athletes/${x.slug}`,
+      })),
     });
   }
-  // v1.4.144: the Asian Para Games page carried no JSON-LD at all. The
-  // SportsEvent is the 5th Asian Para Games itself (Aichi-Nagoya,
-  // 18–24 Oct 2026 — paralympic telemetry, verified against final
-  // reporting 24 Oct 2026), with India's verified tally in the
-  // description; the BreadcrumbList is Home → Para sport.
+  if (path === "/faq") {
+    s.body = FAQS.flatMap(([q, ans]) => [q, ans]);
+  }
+  if (path === ASIAN_PARA) {
+    s.jsonld!.push({ "@context": "https://schema.org", "@type": "SportsEvent", name: s.h1, url: path,
+      startDate: "2026-10-18T00:00:00+05:30", endDate: "2026-10-24T23:59:59+05:30", eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", description: s.description,
+      location: { "@type": "Place", name: "Aichi-Nagoya, Japan", address: { "@type": "PostalAddress", addressLocality: "Aichi-Nagoya", addressCountry: "JP" } } });
+  }
+  // Single-event markup belongs on each event's own dated detail page.
+  if (path === "/") s.jsonld!.push(...brandEntities());
   if (path === "/para") {
     s.jsonld!.push(
-      { "@context": "https://schema.org", "@type": "SportsEvent", name: "5th Asian Para Games (Aichi-Nagoya 2026)", startDate: "2026-10-18", endDate: "2026-10-24", eventStatus: "https://schema.org/EventCompleted", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", description: "India finished 4th at the 5th Asian Para Games in Aichi-Nagoya 2026 with 114 medals — 30 gold, 35 silver, 49 bronze.", location: { "@type": "Place", name: "Aichi-Nagoya, Japan", address: { "@type": "PostalAddress", addressLocality: "Aichi-Nagoya", addressCountry: "JP" } }, url: "/para" },
+      { "@context": "https://schema.org", "@type": "SportsEvent", name: "5th Asian Para Games (Aichi-Nagoya 2026)", startDate: "2026-10-18T00:00:00+05:30", endDate: "2026-10-24T23:59:59+05:30", eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", description: "India finished 4th at the 5th Asian Para Games in Aichi-Nagoya 2026 with 114 medals — 30 gold, 35 silver, 49 bronze.", location: { "@type": "Place", name: "Aichi-Nagoya, Japan", address: { "@type": "PostalAddress", addressLocality: "Aichi-Nagoya", addressCountry: "JP" } }, url: "/para" },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "/" }, { "@type": "ListItem", position: 2, name: "Para sport", item: "/para" }] },
     );
   }
-  // v1.4.158: the two 2026 Games wrap-up story pages. Each carries a
-  // SportsEvent (the Games itself, completed) and an Article (the
-  // wrap-up story, published 30 Nov 2026) with India's verified tally
-  // in the description. BreadcrumbList comes from headTags via crumbs —
-  // never add one here. Corrected figures only: Aichi-Nagoya 85 =
-  // 21/27/37, Glasgow 39 = 13/17/9, Hangzhou 106, Birmingham 60.
   if (path === "/games/asian-games/aichi-nagoya-2026") {
     s.jsonld!.push(
-      { "@context": "https://schema.org", "@type": "SportsEvent", name: "20th Asian Games (Aichi-Nagoya 2026)", startDate: "2026-09-19", endDate: "2026-10-04", eventStatus: "https://schema.org/EventCompleted", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", description: "India finished 4th at the 20th Asian Games in Aichi-Nagoya 2026 with 85 medals — 21 gold, 27 silver, 37 bronze — its second-best Asian Games.", location: { "@type": "Place", name: "Aichi-Nagoya, Japan", address: { "@type": "PostalAddress", addressLocality: "Aichi-Nagoya", addressCountry: "JP" } }, url: "/games/asian-games/aichi-nagoya-2026" },
-      { "@context": "https://schema.org", "@type": "Article", headline: s.title, description: s.description, datePublished: "2026-11-30", author: { "@type": "Organization", name: "The Momentum India", url: "/" }, publisher: { "@type": "Organization", name: "The Momentum India", url: "/" }, url: "/games/asian-games/aichi-nagoya-2026" },
+      { "@context": "https://schema.org", "@type": "SportsEvent", name: "20th Asian Games (Aichi-Nagoya 2026)", startDate: "2026-09-19T00:00:00+05:30", endDate: "2026-10-04T23:59:59+05:30", eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", description: "India finished 4th at the 20th Asian Games in Aichi-Nagoya 2026 with 85 medals — 21 gold, 27 silver, 37 bronze — its second-best Asian Games.", location: { "@type": "Place", name: "Aichi-Nagoya, Japan", address: { "@type": "PostalAddress", addressLocality: "Aichi-Nagoya", addressCountry: "JP" } }, url: "/games/asian-games/aichi-nagoya-2026" },
+      { "@context": "https://schema.org", "@type": "Article", headline: s.title, description: s.description, datePublished: "2026-11-30", image: ["/img/real-nagoya-stadium-1200.webp"], author: { "@type": "Organization", name: SITE_NAME, url: "/" }, publisher: { "@id": ORG_ID, "@type": "Organization", name: SITE_NAME, url: "/" }, url: "/games/asian-games/aichi-nagoya-2026" },
     );
   }
   if (path === "/games/commonwealth-games/glasgow-2026") {
     s.jsonld!.push(
-      { "@context": "https://schema.org", "@type": "SportsEvent", name: "23rd Commonwealth Games (Glasgow 2026)", startDate: "2026-07-23", endDate: "2026-08-02", eventStatus: "https://schema.org/EventCompleted", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", description: "India finished 4th at the 23rd Commonwealth Games in Glasgow 2026 with 39 medals — 13 gold, 17 silver, 9 bronze — ahead of hosts Scotland on silvers.", location: { "@type": "Place", name: "Glasgow, Scotland", address: { "@type": "PostalAddress", addressLocality: "Glasgow", addressCountry: "GB" } }, url: "/games/commonwealth-games/glasgow-2026" },
-      { "@context": "https://schema.org", "@type": "Article", headline: s.title, description: s.description, datePublished: "2026-11-30", author: { "@type": "Organization", name: "The Momentum India", url: "/" }, publisher: { "@type": "Organization", name: "The Momentum India", url: "/" }, url: "/games/commonwealth-games/glasgow-2026" },
+      { "@context": "https://schema.org", "@type": "SportsEvent", name: "23rd Commonwealth Games (Glasgow 2026)", startDate: "2026-07-23T00:00:00+05:30", endDate: "2026-08-02T23:59:59+05:30", eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", description: "India finished 4th at the 23rd Commonwealth Games in Glasgow 2026 with 39 medals — 13 gold, 17 silver, 9 bronze — ahead of hosts Scotland on silvers.", location: { "@type": "Place", name: "Glasgow, Scotland", address: { "@type": "PostalAddress", addressLocality: "Glasgow", addressCountry: "GB" } }, url: "/games/commonwealth-games/glasgow-2026" },
+      { "@context": "https://schema.org", "@type": "Article", headline: s.title, description: s.description, datePublished: "2026-11-30", image: ["/img/ovo-hydro-glasgow-1200.webp"], author: { "@type": "Organization", name: SITE_NAME, url: "/" }, publisher: { "@id": ORG_ID, "@type": "Organization", name: SITE_NAME, url: "/" }, url: "/games/commonwealth-games/glasgow-2026" },
     );
   }
   // v1.4.154: the Vision 2030 page carried no JSON-LD at all. The
@@ -385,7 +825,7 @@ export function seoFor(rawPath: string, deskArticle?: DeskArticle | null): Seo {
     description never contains the word "medal" (the v1.4.124 guard for
     senior-only players stays meaningful). If a field is absent, its
     clause is absent; nothing is ever invented to fill the description. */
-export function rosterProfileSeo(r: RosterAthlete, siteSport?: string): Seo {
+export function rosterProfileSeo(r: RosterAthlete, siteSport?: string, sportCtx?: SportContext | null): Seo {
   const slug = r.on_site && r.site_slug ? r.site_slug : r.slug;
   const path = `/athletes/${slug}`;
   const sport = primarySport(r, siteSport);
@@ -435,62 +875,88 @@ export function rosterProfileSeo(r: RosterAthlete, siteSport?: string): Seo {
   // The identical site-context tail stays last; the directory sentence
   // goes before it, only for profiles that would be under 150 chars.
   const description = (lead + facts + TAIL).length < 150 ? lead + facts + DIR_TAIL + TAIL : lead + facts + TAIL;
+  const summary = rosterProfileSummary(r, sportCtx ?? null);
   const body = [
-    sport ? `${r.name} — ${sport} athlete.` : `${r.name} — Indian athlete.`,
-    ...(r.games.length ? [`Represented India at ${r.games.join(", ")}.`] : []),
-    ...(medals && total > 0
-      ? [`${total} major Games medal${total > 1 ? "s" : ""}: ${medalParts.map(([label, n]) => `${n} ${label}`).join(", ")}.`]
-      : []),
-    ...(medals === null && isKnownMedallistWithUnverifiedCounts(r) ? ["Medal record being verified."] : []),
+    ...summary.paragraphs,
+    ...(medals && total > 0 && r.medals_source ? [`Medal source: ${r.medals_source}.`] : []),
+    ...summary.faq.map(([q, a]) => `${q} ${a}`),
   ];
+  const sources: Crumb[] | undefined = r.wikidata_id
+    ? [[`Wikidata ${r.wikidata_id}`, `https://www.wikidata.org/wiki/${r.wikidata_id}`]]
+    : undefined;
+  const yearsCount = Object.values(r.years ?? {}).reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0);
+  const olympicYearsCount =
+    (Array.isArray(r.years?.Olympics) ? r.years.Olympics.length : 0) +
+    (Array.isArray(r.years?.Paralympics) ? r.years.Paralympics.length : 0);
+  const isRich = isIndexableAthlete({
+    slug,
+    featured: FLAGSHIP_ROSTER_SLUGS.has(slug),
+    medalsCount: total,
+    chessGm: r.chess_gm,
+    gamesCount: r.games.length,
+    yearsCount,
+    olympicYearsCount,
+    recentYear: maxYearFromMap(r.years),
+    photoVerified: Boolean(r.photo_verified),
+    hasUnverifiedMedals: isKnownMedallistWithUnverifiedCounts(r),
+  });
+  const medalsSummary = medals && total > 0
+    ? `${total} major Games medal${total > 1 ? "s" : ""}: ${medalParts.map(([label, n]) => `${n} ${label}`).join(", ")}.`
+    : undefined;
+  const rosterOverride = slug === "suraj-karkera"
+    ? {
+        title: "Suraj Karkera: India Hockey Goalkeeper Stats, 100 Caps & Profile",
+        description: "Suraj Karkera earned his 100th senior India hockey cap at the 2026 Asian Games (Aichi-Nagoya). View goalkeeper stats, gold medal & tournament record.",
+        leadNote: "Suraj Karkera earned his 100th senior international cap for India at the 2026 Asian Games in Aichi-Nagoya, helping India win men's hockey gold.",
+      }
+    : undefined;
+  const finalTitle = rosterOverride?.title ?? withSite(sport ? `${r.name}: ${sport} profile` : `${r.name} profile`);
+  const finalDescription = rosterOverride?.description ?? description;
+  const finalBody = rosterOverride?.leadNote ? [rosterOverride.leadNote, ...body] : body;
+  const jsonld: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: r.name,
+      nationality: "Indian",
+      ...(sport ? { jobTitle: `${sport} athlete` } : {}),
+      ...(medals && total > 0 ? { award: `${total} major Games medal${total > 1 ? "s" : ""} (${medalParts.map(([label, n]) => `${n} ${label}`).join(", ")})` } : {}),
+      description: finalDescription,
+      url: path,
+    },
+  ];
+  const gender = r.senior_gender === "M" || r.senior_gender === "F" ? r.senior_gender : undefined;
   return {
     path,
-    title: withSite(sport ? `${r.name}: ${sport} profile` : `${r.name} profile`),
-    description,
-    image: "/img/relay.webp",
+    title: finalTitle,
+    description: finalDescription,
+    image: "/img/relay-1200.webp",
     type: "profile",
     status: 200,
+    noindex: !isRich,
     h1: r.name,
-    body,
+    body: finalBody,
     crumbs: [["Athletes", "/athletes"]],
-    jsonld: [
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        name: r.name,
-        nationality: "Indian",
-        ...(sport ? { jobTitle: `${sport} athlete` } : {}),
-        description,
-        url: path,
-      },
-    ],
+    sources,
+    sport: sport || undefined,
+    gender,
+    jsonld,
   };
 }
 
-/** Last-change date for an athlete page (v1.4.90): 31 December of the
-    year of their latest verified career result, capped at the build
-    date (buildIso) so no lastmod is ever in the future. The career
-    data carries only the year — never a month or day — so the
-    day/month is the year-end convention, documented here and in
-    PATCH_NOTES §90, not a claim that a result happened on 31 Dec.
-    Athletes with no career record use the build date. Before this,
-    every athlete page shared the single build date, so the sitemap
-    carried no per-athlete change signal at all. */
-export function athleteLastmod(p: Person, buildIso: string): string {
-  const maxY = p.career.length ? Math.max(...p.career.map(c => c.year)) : 0;
-  if (!maxY) return buildIso;
-  const yearEnd = `${maxY}-12-31`;
-  return yearEnd < buildIso ? yearEnd : buildIso;
+/** Profiles are excluded from all sitemaps, including the roster shards. */
+export function athleteLastmod(_person: Pick<Person, "slug"> & Record<string, unknown>, _buildIso: string) {
+  return "";
 }
+export const SITEMAP_MIN_LASTMOD = "2020-01-01";
 
 /** A real calendar date in YYYY-MM-DD form (v1.4.174). The shape test
     alone lets impossible dates through ("2026-02-30", "2026-13-01"),
     and the sitemap used to trust whatever the database held after a
     blind `.slice(0, 10)` — Google Search Console flags those as
-    "Invalid date" on /sitemap.xml (314 of them, 3 Dec 2026, from an
-    earlier fetch while the live database was being rebuilt). The
-    calendar check (construct the UTC date, read it back) rejects
-    impossible month/day values, including 29 Feb on a non-leap year. */
+    "Invalid date" on /sitemap.xml. The calendar check (construct the
+    UTC date, read it back) rejects impossible month/day values,
+    including 29 Feb on a non-leap year. */
 export function isRealDateString(value: unknown): value is string {
   if (typeof value !== "string") return false;
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -503,28 +969,50 @@ export function isRealDateString(value: unknown): value is string {
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
 }
 
-/** The lastmod to emit for a stored timestamp (v1.4.174): the first 10
-    characters when they are a real YYYY-MM-DD date, else the fallback
-    (today). Handles the shapes the database actually holds — ISO with a
-    time part ("2026-12-03T00:59:15.672Z"), SQLite datetime('now')
-    ("2026-12-03 11:40:00") — and refuses the shapes it must never
-    emit: "Dec 3, 2026", "03/12/2026", a Unix timestamp number, null,
-    an empty string, or an impossible date. Valid inputs pass through
-    unchanged. */
-export function sitemapLastmod(value: unknown, fallback: string): string {
-  const s = typeof value === "string" ? value.slice(0, 10) : "";
-  return isRealDateString(s) ? s : fallback;
+/** The lastmod to emit for a stored timestamp: the YYYY-MM-DD date when
+    it is a real calendar date in [2020-01-01, todayIso], else the
+    fallback (empty by default). Handles ISO timestamps
+    ("2026-12-03T00:59:15.672Z"), SQLite datetime('now')
+    ("2026-12-03 11:40:00"), and Date objects, while rejecting wrong
+    shapes, impossible dates, historical dates before 2020-01-01, and
+    future dates. Passing fallback = "" returns "" on rejection. */
+export function sitemapLastmod(
+  value: unknown,
+  fallback?: string,
+  todayIso: string = new Date().toISOString().split("T")[0],
+): string {
+  const maxIso = isRealDateString(todayIso) ? todayIso : new Date().toISOString().split("T")[0];
+  const safeFallback =
+    fallback === ""
+      ? ""
+      : fallback !== undefined && isRealDateString(fallback) && fallback >= SITEMAP_MIN_LASTMOD && fallback <= maxIso
+        ? fallback
+        : "";
+
+  let candidate = "";
+  if (typeof value === "string") {
+    candidate = value.trim().slice(0, 10);
+  } else if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    candidate = value.toISOString().slice(0, 10);
+  }
+
+  if (!isRealDateString(candidate)) return safeFallback;
+  if (candidate < SITEMAP_MIN_LASTMOD || candidate > maxIso) return safeFallback;
+  return candidate;
 }
 
-/** Every indexable path, for sitemap.xml. */
-export function sitemapEntries(): { path: string; lastmod: string; priority: number }[] {
-  const updated = new Date(UPDATED + " UTC");
-  const iso = !isNaN(+updated) ? updated.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
-  return [
-    ...Object.keys(P).map(path => ({ path, lastmod: iso, priority: path === "/" ? 1 : path.split("/").length > 2 ? 0.6 : 0.8 })),
-    ...ARTICLES.map(a => ({ path: `/news/${a.slug}`, lastmod: sitemapLastmod(a.date, iso), priority: 0.7 })),
-    ...PEOPLE.map(x => ({ path: `/athletes/${x.slug}`, lastmod: athleteLastmod(x, iso), priority: x.featured ? 0.6 : 0.4 })),
-  ];
+/** Strict YYYY-MM-DD formatter for sitemap <lastmod> and news-sitemap dates.
+ *  Never returns "Invalid Date". */
+export function toIsoDate(
+  value: unknown,
+  fallback = "",
+): string {
+  return sitemapLastmod(value, fallback);
+}
+
+/** Static pages have no database edit timestamp. Dynamic rows are added by the host. */
+export function sitemapEntries() {
+  return CORE_STATIC_SITEMAP_PATHS.map(path => ({ path, lastmod: "", priority: path === "/" ? 1 : 0.8 }));
 }
 
 export interface NewsSitemapItem { slug: string; title: string; date: string } // date: YYYY-MM-DD publication date
@@ -608,41 +1096,132 @@ export function recentNewsItems(
 
 /** Old addresses that permanently move. Used for client redirects and server 301s. */
 export const LEGACY: [string, string][] = [
-  ["/india-medal-history", "/medals"], ["/medal-history", "/medals"], ["/olympic-history", "/medals/olympics"], ["/cwg-history", "/medals/commonwealth"],
-  ["/history", "/medals"], ["/asian-games-2026", "/medals/asian-games"], ["/glasgow-2026", "/medals/commonwealth"], ["/cwg-2030", "/games/ahmedabad-2030"],
+  ["/medals/overview", "/medals"], ["/medals/olympics", "/medals"], ["/medals/asian-games", "/medals"], ["/medals/commonwealth", "/medals"], ["/medals/history", "/medals"],
+  ["/india-medal-history", "/medals"], ["/medal-history", "/medals"], ["/olympic-history", "/medals"], ["/cwg-history", "/medals"],
+  ["/history", "/legacy"], ["/asian-games-2026", "/games/asian-games/aichi-nagoya-2026"], ["/glasgow-2026", "/games/commonwealth-games/glasgow-2026"], ["/cwg-2030", "/games/ahmedabad-2030"],
+  ["/games", "/major-events"], ["/games/commonwealth-games-2026", "/games/commonwealth-games/glasgow-2026"], ["/commonwealth-games/glasgow-2026", "/games/commonwealth-games/glasgow-2026"],
+  ["/games/aichi-nagoya-2026", "/games/asian-games/aichi-nagoya-2026"], ["/games/asian-games/2026", "/games/asian-games/aichi-nagoya-2026"], ["/asian-games/aichi-nagoya-2026", "/games/asian-games/aichi-nagoya-2026"],
+  ["/games/asian-para-games/aichi-nagoya-2026", "/para"], ["/games/asian-para-games", "/para"], ["/games/para-games-2026", "/para"],
+  ["/games/commonwealth-games/ahmedabad-2030", "/games/ahmedabad-2030"], ["/games/cwg-2030", "/games/ahmedabad-2030"], ["/ahmedabad-2030", "/games/ahmedabad-2030"],
+  ["/games/la-2028", "/next-major"], ["/games/la28", "/next-major"], ["/games/los-angeles-2028", "/next-major"], ["/la28", "/next-major"],
   ["/tickets", "/games/ahmedabad-2030"], ["/volunteers", "/games/ahmedabad-2030"], ["/venues", "/games/ahmedabad-2030"], ["/city", "/games/ahmedabad-2030"],
-  ["/blog", "/news"], ["/updates", "/news"], ["/hall", "/athletes"], ["/hall-of-fame", "/athletes"], ["/credits", "/about/sources"], ["/legal", "/about/legal"], ["/medals-table", "/medals"], ["/la-2028", "/next-major"], ["/road-to-la-2028", "/next-major"], ["/parents", "/pathway"], ["/grassroots", "/sporting-nation"], ["/sponsor", "/sporting-nation/sponsor"], ["/local-stars", "/sporting-nation/stars"], ["/academies", "/facilities"], ["/success-stories", "/stories"], ["/gallery", "/fan-zone"], ["/paralympics", "/para"], ["/para-sport", "/para"], ["/women-in-sport", "/women"], ["/following", "/fan-zone"], ["/standards", "/about/standards"], ["/corrections", "/about/standards"], ["/live", "/match-centre"], ["/asian-para-games", "/para"], ["/fan", "/fan-zone"], ["/quiz", "/fan-zone"], ["/predictions", "/fan-zone"], ["/coaches", "/facilities"], ["/gear", "/adopt-a-ground"], ["/tv", "/watch"], ["/isl", "/leagues"], ["/agent", "/match-centre"], ["/pkl", "/leagues"], ["/games/events", "/events"], ["/sources", "/about/sources"], ["/games/asian-games-2026", "/medals/asian-games"], ["/games/glasgow-2026", "/medals/commonwealth"], ["/games/asian-para-games-2026", "/para"],
-  ["/my-momentum", "/fan-zone"], ["/clubs", "/facilities"], ["/golden-moments", "/fan-zone"], ["/medal-story", "/medals"],
-  // v1.4.124 batch 2: the old roster slug for Ankush Panghal, retired when
-  // he merged onto the site boxer's canonical slug 'ankush'. Served as a
-  // 301 by the server (server/static.ts) and as a client-side redirect by
-  // App.tsx, both from this table.
-  ["/athletes/ankush-panghal", "/athletes/ankush"],
+  ["/blog", "/news"], ["/updates", "/news"], ["/hall", "/athletes"], ["/hall-of-fame", "/athletes"], ["/credits", "/about/sources"], ["/legal", "/about/legal"], ["/medals-table", "/medals"], ["/la-2028", "/major-events"], ["/road-to-la-2028", "/major-events"],  ["/parents", "/pathway"], ["/grassroots", "/sporting-nation"], ["/sponsor", "/sporting-nation/sponsor"], ["/local-stars", "/sporting-nation/stars"], ["/academies", "/facilities"], ["/success-stories", "/stories"], ["/gallery", "/fan-zone"], ["/paralympics", "/para"], ["/para-sport", "/para"], ["/women-in-sport", "/women"], ["/following", "/fan-zone"], ["/standards", "/about/standards"], ["/corrections", "/about/standards"], ["/asian-para-games", "/para"], ["/fan", "/fan-zone"], ["/quiz", "/fan-zone"], ["/predictions", "/fan-zone"], ["/coaches", "/facilities"], ["/gear", "/adopt-a-ground"], ["/tv", "/watch"], ["/isl", "/leagues"], ["/agent", "/match-centre"], ["/pkl", "/leagues"], ["/games/events", "/events"], ["/sources", "/about/sources"], ["/games/asian-games-2026", "/games/asian-games/aichi-nagoya-2026"], ["/games/glasgow-2026", "/games/commonwealth-games/glasgow-2026"], ["/sports/yoga", "/sports/yogasana"],
+  ["/my-momentum", "/fan-zone"], ["/clubs", "/facilities"], ["/golden-moments", "/fan-zone"], ["/medal-story", "/legacy"],
+  ["/event", "/events"], ["/athlete", "/athletes"], ["/sport", "/sports"], ["/poll", "/polls"],
+  ["/events/39th-national-games-of-india-2027-meghalaya", "/events/39th-national-games-2027"],
+  ["/events/61st-national-cross-country-championships-2027-ranchi", "/events/61st-national-cross-country-championships-2027"],
+  ["/events/54th-hfi-senior-mens-national-handball-championship-2026-kurukshetra", "/events/54th-hfi-senior-mens-national-handball-championship-2026"],
+  ["/sports/running-marathon", "/sports/running"],
+  ["/local-events/city/new-delhi", "/local-events/state/delhi"],
+  ["/local-events/city/delhi", "/local-events/state/delhi"],
 ];
 
 /** Primary navigation for crawler-readable HTML. */
-export const CRAWL_NAV: Crumb[] = [["Home", "/"], ["News", "/news"], ["Medal history", "/medals"], ["Athletes", "/athletes"], ["Where to watch", "/watch"], ["Leagues", "/leagues"], ["State leaderboards", "/states"], ["Fan zone", "/fan-zone"], ["The People's Verdict", "/polls"], ["Adopt a ground", "/adopt-a-ground"], ["Ahmedabad 2030", "/games/ahmedabad-2030"], ["Road to LA 2028", "/next-major"], ["Next Major", "/next-major"], ["Build a sporting nation", "/sporting-nation"], ["India Sports Vision 2030", "/india-sports-vision-2030"], ["Pathway", "/pathway"], ["Facilities", "/facilities"], ["Para sport", "/para"], ["Women in sport", "/women"], ["FAQ", "/faq"], ["About", "/about"], ["Data Sources", "/about/sources"], ["Privacy policy", "/privacy"], ["Contact", "/contact"]];
+export const CRAWL_NAV: Crumb[] = [["Home", "/"], ["Live", "/live"], ["Major Events", "/major-events"], ["Events", "/events"], ["Athletes", "/athletes"], ["News", "/news"], ["Funzone", "/funzone"], ["Legacy", "/legacy"], ["Local Events","/local-events"], ["Sports", "/sports"], ["Facilities", "/facilities"], ["Support", "/support"], ["Where to watch", "/watch"], ["Leagues", "/leagues"], ["State leaderboards", "/states"], ["Ahmedabad 2030", "/games/ahmedabad-2030"], ["Build a sporting nation", "/sporting-nation"], ["India Sports Vision 2030", "/india-sports-vision-2030"], ["Pathway", "/pathway"], ["Para sport", "/para"], ["Women in sport", "/women"], ["FAQ", "/faq"], ["About", "/about"], ["Data Sources", "/about/sources"], ["Privacy policy", "/privacy"], ["Contact", "/contact"]];
 
-export const CANONICAL_ORIGIN = "https://themomentumindia.com";
+export const CANONICAL_ORIGIN = SITE_ORIGIN;
 
 /** Returns absolute canonical URL locked to https://themomentumindia.com (never window.location.origin) */
 export function canonicalUrl(rawPath: string = "/"): string {
   let path = (rawPath.split(/[?#]/)[0] || "/").replace(/\/+$/, "") || "/";
-  path = ALIASES[path] ?? path;
+  if (Object.hasOwn(ALIASES, path)) path = ALIASES[path];
   return path === "/" ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-/** Updates client-side document.title, canonical link, and social meta tags */
-export function updateClientSeo(rawPath?: string): Seo {
-  const path = rawPath ?? (typeof window !== "undefined" ? window.location.pathname : "/");
-  const s = seoFor(path);
+export interface SsrSeoState {
+  groups?: LinkGroup[];
+  path: string;
+  h1?: string;
+  noindex?: boolean;
+  nofollow?: boolean;
+  canonical?: string;
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: Seo["type"];
+  jsonld?: Record<string, unknown>[];
+}
+
+export function readSsrSeoState(): SsrSeoState | null {
+  if (typeof document === "undefined") return null;
+  try {
+    const el = document.getElementById("__MI_SSR_SEO__");
+    if (!el?.textContent) return null;
+    return JSON.parse(el.textContent) as SsrSeoState;
+  } catch {
+    return null;
+  }
+}
+
+export function readSsrData<T = unknown>(): T | null {
+  if (typeof window !== "undefined") {
+    try {
+      const w = (window as unknown as { __MI_SSR_DATA__?: unknown }).__MI_SSR_DATA__;
+      if (w !== undefined && w !== null) return w as T;
+    } catch {}
+  }
+  if (typeof document === "undefined") return null;
+  try {
+    const el = document.getElementById("__MI_SSR_DATA__");
+    if (!el?.textContent) return null;
+    return JSON.parse(el.textContent) as T;
+  } catch {
+    return null;
+  }
+}
+
+// History events and ScrollTop can run after the page has resolved its API row.
+let resolvedHead: { path: string; page: Seo } | undefined;
+
+/** Updates client-side document.title, robots meta, canonical link, and social meta tags */
+export function updateClientSeo(rawPath?: string, resolved?: Seo): Seo {
+  const path = rawPath ?? (typeof window !== "undefined" ? `${window.location.pathname}${window.location.search}` : "/");
+  if (typeof window !== "undefined") {
+    const route = path.split("#")[0];
+    if (resolved) resolvedHead = { path: route, page: resolved };
+    else if (resolvedHead?.path === route) resolved = resolvedHead.page;
+    else resolvedHead = undefined;
+  }
+  const s = resolved ?? seoFor(path);
+  const currentNorm = (path.split(/[?#]/)[0] || "/").replace(/\/+$/, "") || "/";
+  const ssr = readSsrSeoState();
+  const ssrNorm = ssr?.path ? (ssr.path.replace(/\/+$/, "") || "/") : null;
+  const ssrMatches = !!(!resolved && ssr && ssrNorm === currentNorm && (typeof window === "undefined" || !hasFilters(window.location.search)));
+
+  const title = ssrMatches && ssr?.title ? ssr.title : s.title;
+  const description = ssrMatches && ssr?.description ? ssr.description : s.description;
+  const noindex = !protectedPages.has(currentNorm) && (ssrMatches ? !!ssr?.noindex : !!s.noindex);
+  const nofollow = ssrMatches ? !!ssr?.nofollow : !!s.nofollow;
+  const fullCanonical = ssrMatches && ssr?.canonical ? ssr.canonical : canonicalUrl(s.path);
 
   if (typeof document !== "undefined") {
-    // 1. Dynamic Title (default on /, otherwise suffix with | The Momentum India)
-    document.title = s.title;
+    document.title = title;
+    const image = ssrMatches && ssr?.image ? ssr.image : new URL(s.image, SITE_ORIGIN).href;
+    document.querySelector('meta[name="title"]')?.setAttribute("content", title);
+    document.querySelector('meta[property="og:type"]')?.setAttribute("content", ssrMatches && ssr?.type ? ssr.type : s.type);
+    for (const tag of document.querySelectorAll('meta[property="og:image"],meta[name="twitter:image"]')) tag.setAttribute("content", image);
+    const schema = ssrMatches && ssr?.jsonld ? ssr.jsonld : pageSchema(s);
+    const previous = document.head.querySelector('script[type="application/ld+json"]');
+    if ((resolved && !ssrMatches) || previous?.getAttribute("data-page") !== currentNorm) {
+      document.head.querySelectorAll('script[type="application/ld+json"]').forEach(el => el.remove());
+      for (const node of schema) {
+        const el = document.createElement("script");
+        el.type = "application/ld+json";
+        el.dataset.page = currentNorm;
+        if(node["@type"]==="SportsEvent") el.dataset.event="true";
+        el.textContent = JSON.stringify(node);
+        document.head.appendChild(el);
+      }
+    }
 
-    // 2. Canonical URL (locked to https://themomentumindia.com, never window.location.origin)
-    const fullCanonical = canonicalUrl(s.path);
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (!robotsMeta) {
+      robotsMeta = document.createElement("meta");
+      robotsMeta.setAttribute("name", "robots");
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute("content", robotsValue(noindex, nofollow));
+
     let canonLink = document.querySelector('link[rel="canonical"]');
     if (!canonLink) {
       canonLink = document.createElement("link");
@@ -651,41 +1230,32 @@ export function updateClientSeo(rawPath?: string): Seo {
     }
     canonLink.setAttribute("href", fullCanonical);
 
-    // 3. Open Graph & Twitter URL (never window.location.origin)
     const ogUrlTag = document.querySelector('meta[property="og:url"]');
-    if (ogUrlTag) {
-      ogUrlTag.setAttribute("content", fullCanonical);
-    }
+    if (ogUrlTag) ogUrlTag.setAttribute("content", fullCanonical);
     const twUrlTag = document.querySelector('meta[name="twitter:url"]');
-    if (twUrlTag) {
-      twUrlTag.setAttribute("content", fullCanonical);
-    }
+    if (twUrlTag) twUrlTag.setAttribute("content", fullCanonical);
 
-    // 4. Meta Description & Social Titles
     const descTag = document.querySelector('meta[name="description"]');
-    if (descTag) descTag.setAttribute("content", s.description);
-
+    if (descTag) descTag.setAttribute("content", description);
+    const shareTitle = shareTitleFor(title);
     const ogTitleTag = document.querySelector('meta[property="og:title"]');
-    if (ogTitleTag) ogTitleTag.setAttribute("content", s.title);
-
+    if (ogTitleTag) ogTitleTag.setAttribute("content", shareTitle);
     const twTitleTag = document.querySelector('meta[name="twitter:title"]');
-    if (twTitleTag) twTitleTag.setAttribute("content", s.title);
-
+    if (twTitleTag) twTitleTag.setAttribute("content", shareTitle);
     const ogDescTag = document.querySelector('meta[property="og:description"]');
-    if (ogDescTag) ogDescTag.setAttribute("content", s.description);
-
+    if (ogDescTag) ogDescTag.setAttribute("content", description);
     const twDescTag = document.querySelector('meta[name="twitter:description"]');
-    if (twDescTag) twDescTag.setAttribute("content", s.description);
+    if (twDescTag) twDescTag.setAttribute("content", description);
   }
 
-  return s;
+  return { ...s, title, description, noindex };
 }
 
 // Client-side automatic route change listener (browser only)
 if (typeof window !== "undefined") {
   const onLocationChange = () => {
     try {
-      updateClientSeo(window.location.pathname);
+      updateClientSeo(`${window.location.pathname}${window.location.search}`);
     } catch {}
   };
 

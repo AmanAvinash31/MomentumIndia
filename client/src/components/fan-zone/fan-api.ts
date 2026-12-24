@@ -28,6 +28,7 @@
  */
 import { useEffect, useState } from "react";
 import { apiRequest } from "@/lib/queryClient";
+import { todayIst } from "@shared/time-ist";
 
 /* ------------------------------------------------------------------ */
 /* types                                                               */
@@ -90,6 +91,10 @@ export interface PredictVerdict {
 export interface LeaderboardRow {
   name: string;
   points: number;
+  /** v1.4.184 §13: true only for illustrative rows. Every row the
+   * server returns today is real, so this is false — and the UI
+   * labels any row where it is true as Demo. */
+  demo_data?: boolean;
 }
 
 /* ------------------------------------------------------------------ */
@@ -368,7 +373,8 @@ export async function fetchLeaderboard(): Promise<LeaderboardRow[] | null> {
   try {
     const res = await fetch("/api/fan/leaderboard", { cache: "no-store" });
     if (!res.ok) return null;
-    return (await res.json()) as LeaderboardRow[];
+    const data = await res.json();
+    return Array.isArray(data) ? (data as LeaderboardRow[]) : null;
   } catch {
     return null;
   }
@@ -458,12 +464,6 @@ export function loadXp(): number {
   } catch {
     return 0;
   }
-}
-
-function todayIst(): string {
-  return new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }))
-    .toISOString()
-    .slice(0, 10);
 }
 
 /** Award XP once per game per day. Returns the new total (unchanged if already awarded today). */

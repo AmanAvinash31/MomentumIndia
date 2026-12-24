@@ -13,12 +13,16 @@ export type { LucideIcon } from "lucide-react/dist/lucide-react";
 import Accessibility from "lucide-react/dist/esm/icons/accessibility.js";
 import AlertCircle from "lucide-react/dist/esm/icons/alert-circle.js";
 import Archive from "lucide-react/dist/esm/icons/archive.js";
+import ArrowDown from "lucide-react/dist/esm/icons/arrow-down.js";
 import ArrowLeft from "lucide-react/dist/esm/icons/arrow-left.js";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.js";
+import ArrowUpDown from "lucide-react/dist/esm/icons/arrow-up-down.js";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.js";
 import Award from "lucide-react/dist/esm/icons/award.js";
 import BarChart3 from "lucide-react/dist/esm/icons/bar-chart-3.js";
 import Bell from "lucide-react/dist/esm/icons/bell.js";
 import Bike from "lucide-react/dist/esm/icons/bike.js";
+import BookmarkCheck from "lucide-react/dist/esm/icons/bookmark-check.js";
 import BookOpen from "lucide-react/dist/esm/icons/book-open.js";
 import Bot from "lucide-react/dist/esm/icons/bot.js";
 import Brain from "lucide-react/dist/esm/icons/brain.js";
@@ -36,8 +40,12 @@ import ChevronLeft from "lucide-react/dist/esm/icons/chevron-left.js";
 import ChevronRight from "lucide-react/dist/esm/icons/chevron-right.js";
 import ChevronUp from "lucide-react/dist/esm/icons/chevron-up.js";
 import Circle from "lucide-react/dist/esm/icons/circle.js";
+import CircleHelp from "lucide-react/dist/esm/icons/circle-help.js";
+import CircleAlert from "lucide-react/dist/esm/icons/circle-alert.js";
 import Clock from "lucide-react/dist/esm/icons/clock.js";
 import Clock3 from "lucide-react/dist/esm/icons/clock-3.js";
+import CloudOff from "lucide-react/dist/esm/icons/cloud-off.js";
+import Crosshair from "lucide-react/dist/esm/icons/crosshair.js";
 import Crown from "lucide-react/dist/esm/icons/crown.js";
 import Database from "lucide-react/dist/esm/icons/database.js";
 import Dot from "lucide-react/dist/esm/icons/dot.js";
@@ -57,6 +65,7 @@ import Handshake from "lucide-react/dist/esm/icons/handshake.js";
 import HeartHandshake from "lucide-react/dist/esm/icons/heart-handshake.js";
 import HelpCircle from "lucide-react/dist/esm/icons/help-circle.js";
 import Home from "lucide-react/dist/esm/icons/home.js";
+import IndianRupee from "lucide-react/dist/esm/icons/indian-rupee.js";
 import Info from "lucide-react/dist/esm/icons/info.js";
 import Landmark from "lucide-react/dist/esm/icons/landmark.js";
 import Layers from "lucide-react/dist/esm/icons/layers.js";
@@ -64,6 +73,7 @@ import LayoutGrid from "lucide-react/dist/esm/icons/layout-grid.js";
 import Lightbulb from "lucide-react/dist/esm/icons/lightbulb.js";
 import Link2 from "lucide-react/dist/esm/icons/link-2.js";
 import List from "lucide-react/dist/esm/icons/list.js";
+import ListOrdered from "lucide-react/dist/esm/icons/list-ordered.js";
 import Loader2 from "lucide-react/dist/esm/icons/loader-2.js";
 import Lock from "lucide-react/dist/esm/icons/lock.js";
 import LogOut from "lucide-react/dist/esm/icons/log-out.js";
@@ -107,11 +117,13 @@ import Trophy from "lucide-react/dist/esm/icons/trophy.js";
 import Tv from "lucide-react/dist/esm/icons/tv.js";
 import User from "lucide-react/dist/esm/icons/user.js";
 import Users from "lucide-react/dist/esm/icons/users.js";
+import UserSearch from "lucide-react/dist/esm/icons/user-search.js";
 import Utensils from "lucide-react/dist/esm/icons/utensils.js";
 import Volume2 from "lucide-react/dist/esm/icons/volume-2.js";
 import VolumeX from "lucide-react/dist/esm/icons/volume-x.js";
 import Wallet from "lucide-react/dist/esm/icons/wallet.js";
 import Waves from "lucide-react/dist/esm/icons/waves.js";
+import Wrench from "lucide-react/dist/esm/icons/wrench.js";
 import X from "lucide-react/dist/esm/icons/x.js";
 import XCircle from "lucide-react/dist/esm/icons/x-circle.js";
 import Zap from "lucide-react/dist/esm/icons/zap.js";
@@ -120,12 +132,16 @@ export {
   Accessibility,
   AlertCircle,
   Archive,
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
+  ArrowUpDown,
+  ArrowUpRight,
   Award,
   BarChart3,
   Bell,
   Bike,
+  BookmarkCheck,
   BookOpen,
   Bot,
   Brain,
@@ -143,8 +159,12 @@ export {
   ChevronRight,
   ChevronUp,
   Circle,
+  CircleHelp,
+  CircleAlert,
   Clock,
   Clock3,
+  CloudOff,
+  Crosshair,
   Crown,
   Database,
   Dot,
@@ -164,6 +184,7 @@ export {
   HeartHandshake,
   HelpCircle,
   Home,
+  IndianRupee,
   Info,
   Landmark,
   Layers,
@@ -171,6 +192,7 @@ export {
   Lightbulb,
   Link2,
   List,
+  ListOrdered,
   Loader2,
   Lock,
   LogOut,
@@ -214,11 +236,13 @@ export {
   Tv,
   User,
   Users,
+  UserSearch,
   Utensils,
   Volume2,
   VolumeX,
   Wallet,
   Waves,
+  Wrench,
   X,
   XCircle,
   Zap,

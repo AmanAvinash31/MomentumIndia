@@ -22,6 +22,9 @@
  *   out of the top 8 (the route stays, reachable from the Next Major
  *   page). The bottom tab bar itself (Home / Results / News / Search /
  *   More) still contains neither Events nor Legacy.
+ * - v1.4.197 (Aman, 9 Dec 2026, "Remove 1,2,3"): the Top Destinations
+ *   grid is gone from the mobile drawer; the drawer menu keeps the
+ *   order (Legacy first) and the pill is unchanged.
  */
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
@@ -63,7 +66,9 @@ describe("v1.4.41 menus, reordered v1.4.80: Legacy, Events, News, Vision2030, Ne
     // (v1.4.74 adds an is-active className after the testid.)
     expect(nav).toContain('<Link href="/legacy" data-testid="nav-legacy"');
     expect(nav).toContain('<Link href="/events" data-testid="nav-events"');
-    expect(nav).toContain('<Link href="/news" data-testid="nav-news"');
+    // v1.4.194: News is a dropdown now — the /news link lives inside
+    // it (nav-news-latest), and nav-news is on the summary.
+    expect(nav).toContain('<Link href="/news" data-testid="nav-news-latest"');
     expect(nav).toContain('<Link href="/next-major" data-testid="nav-next-major"');
   });
 
@@ -90,40 +95,39 @@ describe("v1.4.41 menus, reordered v1.4.80: Legacy, Events, News, Vision2030, Ne
     expect(tsx).not.toContain("Events · Legacy · News · Vision2030 · Fun");
   });
 
-  it("leaves the mobile tab bar untouched; the Top Destinations grid is genuinely 8, led by Legacy with Events second, Next Major third and Fan Zone fourth", () => {
-    const mobile = read("client/src/components/mobile-nav.tsx");
-    // Bottom tab bar: Home, Results, News, Search, More — neither Events
-    // nor Legacy appears in it. Scope the check to the tab bar (before the
-    // More sheet), because the sheet's grid now lists Legacy first.
-    const tabBar = section(mobile, 'aria-label="Mobile Bottom Navigation"', "{/* \"More\" Bottom Sheet Dialog */}");
-    expect(tabBar).toContain('data-testid="tab-home"');
-    expect(tabBar).toContain('data-testid="tab-results"');
-    expect(tabBar).toContain('data-testid="tab-news"');
-    expect(tabBar).not.toContain('href="/legacy"');
-    expect(tabBar).not.toContain('href="/events"');
-    // TOP_8_DESTINATIONS (v1.4.82): 8 entries — the six menu items in
-    // Aman's menu order (Legacy, Events, News, Vision2030, Next Major,
-    // Fan Zone), then Match Centre and Schedule. Domestic Leagues and
-    // Where to Watch drop out (routes stay, linked from /explore,
-    // /guide and /agent); /road-to-la-2028 stays out (redirected to
-    // /next-major in v1.4.102).
-    const grid = section(mobile, "TOP_8_DESTINATIONS", "];");
-    const hrefs = [...grid.matchAll(/href: "([^"]+)"/g)].map(m => m[1]);
-    expect(hrefs).toHaveLength(8);
-    expect(hrefs[0]).toBe("/legacy");
-    expect(hrefs[1]).toBe("/events");
-    expect(hrefs[2]).toBe("/news");
-    expect(hrefs[3]).toBe("/india-sports-vision-2030");
-    expect(hrefs[4]).toBe("/next-major");
-    expect(hrefs[5]).toBe("/fan-zone");
-    expect(hrefs[6]).toBe("/match-centre");
-    expect(hrefs[7]).toBe("/schedule");
-    expect(grid).not.toContain('"/road-to-la-2028"');
-    expect(grid).not.toContain('"/leagues"');
-    expect(grid).not.toContain('"/watch"');
-    // /fan-zone has one home (the top 8), not the accordion.
+  it("v1.4.197 removes the Top Destinations grid; the mobile menu keeps Legacy first (v1.4.203: tab-bar panel)", () => {
+    const mobile = read("client/src/components/tab-bar.tsx") + read("client/src/lib/tab-bar-203.ts");
+    // v1.4.203: the floating tab bar (Home / Events / News / Search /
+    // Menu) replaces the v1.4.196 pill + drawer — Live and More stay
+    // gone, Match Centre and Fun move into the menu panel. Legacy
+    // still has no tab; it leads the panel's six rows.
+    const lib = read("client/src/lib/tab-bar-203.ts");
+    const tabItems = section(lib, "export const TAB_ITEMS", "export interface MenuItem");
+    for (const t of ["tab-home", "tab-events", "tab-news", "tab-search", "tab-menu"]) {
+      expect(tabItems).toContain(`testid: "${t}"`);
+    }
+    expect(tabItems).not.toContain('testid: "tab-match-centre"');
+    expect(tabItems).not.toContain('testid: "tab-fun"');
+    expect(tabItems).not.toContain('href: "/legacy"');
+    expect(mobile).toContain("data-testid={item.testid}");
+    expect(mobile).not.toContain('data-testid="tab-live"');
+    expect(mobile).not.toContain('data-testid="tab-more"');
+    // v1.4.197 (Aman, "Remove 1,2,3"): the Top 8 grid is gone from
+    // the drawer — no TOP_8_DESTINATIONS literal, no "Top Destinations"
+    // heading, no top8-* testids, no expandable tiles.
+    expect(mobile).not.toContain("TOP_8_DESTINATIONS");
+    expect(mobile).not.toContain("Top Destinations");
+    expect(mobile).not.toContain("ExpandableTile");
+    expect(mobile).not.toContain("top8-");
+    expect(mobile).not.toContain("nextMajorOpen");
+    // The tab-bar panel is the only menu list left: Legacy first,
+    // then Events, News, Vision2030, Next Major, Fun (Match Centre
+    // in the secondary grid). /fan-zone has exactly one home in the
+    // mobile nav (the panel's Fun row); the grid is gone. Legacy
+    // keeps its panel entry.
     expect(mobile.match(/href: "\/fan-zone"/g)).toHaveLength(1);
-    expect(grid).toContain('title: "Events 2026–27"');
-    expect(grid).not.toContain('title: "Events 2026"');
+    expect(mobile).toContain('testid: "tabmenu-legacy"');
+    expect(mobile).toContain('testid: "tabmenu-next-major"');
+    expect(mobile).toContain('testid: "tabmenu-fun"');
   });
 });

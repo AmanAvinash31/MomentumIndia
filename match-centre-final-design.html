@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Match Centre – Momentum India</title>
+<meta name="claude:search" content="Momentum India’s Match Centre: a dark glass sports dashboard with a scrolling desk wire, a radial trend web of this week’s athletes, teams and moments, a filterable board of results and fixtures with saved items, medal tables, a six-day schedule, a Desk signals panel, followed sports, a ⌘K search palette, and AI widgets that answer questions from the board’s data. Similar to a live-scores hub.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--page:#050711;--glass:rgba(17,24,46,.62);--line:rgba(188,205,255,.14);--text:#F5F7FF;--soft:#BEC7DF;--muted:#8591AF;--blue:#6D9CFF;--vio:#A78BFA;--cyan:#3FD8E8;--green:#42D99E;--amb:#FFB454;--inv:#050711;--g1:rgba(109,156,255,.2);--g2:rgba(167,139,250,.15)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--page:#EEF2FB;--glass:rgba(255,255,255,.74);--line:rgba(29,42,81,.12);--text:#10162A;--soft:#39445E;--muted:#5F6B87;--blue:#2F63D8;--vio:#6D4BD8;--cyan:#0A8FA3;--green:#0B8A5F;--amb:#B86A00;--inv:#fff;--g1:rgba(47,99,216,.14);--g2:rgba(109,75,216,.1)}}
+:root[data-theme="light"]{--page:#EEF2FB;--glass:rgba(255,255,255,.74);--line:rgba(29,42,81,.12);--text:#10162A;--soft:#39445E;--muted:#5F6B87;--blue:#2F63D8;--vio:#6D4BD8;--cyan:#0A8FA3;--green:#0B8A5F;--amb:#B86A00;--inv:#fff;--g1:rgba(47,99,216,.14);--g2:rgba(109,75,216,.1)}
+:root[data-theme="dark"]{--page:#050711;--glass:rgba(17,24,46,.62);--line:rgba(188,205,255,.14);--text:#F5F7FF;--soft:#BEC7DF;--muted:#8591AF;--blue:#6D9CFF;--vio:#A78BFA;--cyan:#3FD8E8;--green:#42D99E;--amb:#FFB454;--inv:#050711;--g1:rgba(109,156,255,.2);--g2:rgba(167,139,250,.15)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--page);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(900px 600px at 8% -5%,var(--g1),transparent 70%),radial-gradient(800px 560px at 95% 5%,var(--g2),transparent 70%),var(--page);color:var(--text);font:400 15px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--page);z-index:90}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+h1,h2,h3,.sg{font-family:"Space Grotesk",Manrope,sans-serif}.mono{font-family:"Space Mono",monospace}
+.w{max-width:1280px;margin:0 auto;padding:0 clamp(14px,2.5vw,30px)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+/* wire */
+.wire{display:flex;align-items:center;gap:12px;height:38px;border-bottom:1px solid var(--line);font-size:13px}
+.wl{flex:none;display:flex;align-items:center;gap:7px;font-weight:700;color:var(--soft);padding-left:2px}
+.wl i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.ww{overflow:hidden;flex:1}.wt{display:flex;gap:34px;width:max-content;animation:mq 70s linear infinite}.ww:hover .wt{animation-play-state:paused}
+.wt span{white-space:nowrap;color:var(--soft)}.wt b{color:var(--text);margin-right:6px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.wt{animation:none}.ww{overflow-x:auto}}
+.top{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px "Space Grotesk",sans-serif;flex:none}
+.brand i{width:36px;height:36px;border-radius:12px;background:conic-gradient(from 210deg,var(--blue),var(--vio),var(--cyan),var(--blue));display:grid;place-items:center;font-style:normal;color:#fff}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav a{padding:8px 11px;border-radius:10px;color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap}nav a:hover{color:var(--text)}
+nav a[aria-current]{background:var(--text);color:var(--inv)}
+.thm{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--glass)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:18px;padding:22px 0 8px}
+@media(max-width:960px){.hero{grid-template-columns:1fr}}
+.hi{padding:clamp(20px,3vw,32px)}
+h1{font-size:clamp(36px,5.6vw,62px);line-height:1;letter-spacing:-.03em;font-weight:700}h1 span{background:linear-gradient(100deg,var(--blue),var(--vio),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brief{margin:18px 0;display:grid;gap:9px}
+.brief p{padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(127,150,210,.07);font-size:14px;color:var(--soft)}.brief b{color:var(--text)}
+.asof{font-size:12px;color:var(--muted)}
+.ask{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 14px;background:rgba(127,150,210,.07);margin-top:16px}
+.ask:focus-within{border-color:var(--vio)}.ask span{color:var(--vio)}
+.ask input{flex:1;min-width:0;background:none;border:0;padding:8px 4px;font-size:15px}.ask input:focus{outline:0}
+.btn{border:0;border-radius:12px;padding:9px 16px;font-weight:700;font-size:13.5px;background:var(--text);color:var(--inv)}.btn:disabled{opacity:.45;cursor:default}
+.sgs{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.pill{border:1px solid var(--line);background:rgba(127,150,210,.07);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--soft)}
+.pill:hover{border-color:var(--vio);color:var(--text)}.pill[aria-pressed=true]{background:var(--text);color:var(--inv);border-color:var(--text)}.pill:disabled{opacity:.5;cursor:default}
+.ans{margin-top:12px;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:rgba(127,150,210,.07);font-size:14.5px;line-height:1.6;white-space:pre-wrap}.ans::before{content:"✦ ";color:var(--vio);font-weight:700}.ans[hidden]{display:none}
+.note{font-size:12.5px;color:var(--muted);margin-top:9px}
+/* lens */
+.lens{padding:clamp(18px,3vw,28px)}
+.lh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;color:var(--soft)}.badge.on{color:var(--amb);border-color:var(--amb)}.badge.ok{color:var(--green)}
+.lens h2{font-size:22px;margin:8px 0 0}.lens .sub{font-size:13px;color:var(--muted)}
+.pl{padding:14px 0 2px}.pl+.pl{border-top:1px solid var(--line);margin-top:10px;padding-top:14px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pn{font:700 clamp(24px,3.6vw,36px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em}.ps{font-size:12.5px;color:var(--muted);margin-top:3px}
+.sc{font:700 clamp(38px,5.4vw,56px)/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}.lead .sc{color:var(--amb)}
+.pips{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin-top:11px}.pips s{height:9px;border-radius:3px;background:var(--line);transition:background .25s}
+.pips s.on{background:var(--text)}.lead .pips s.on{background:var(--amb)}
+.axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
+.wi{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.wi h3{font-size:14.5px;margin-bottom:8px}
+.wit{font-size:13.5px;color:var(--soft);margin-top:9px;min-height:42px}.wit b{color:var(--text)}
+.lf{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+.cd{display:flex;gap:6px}.cd div{text-align:center;min-width:54px;border:1px solid var(--line);border-radius:11px;padding:5px}
+.cd b{display:block;font:700 24px/1.1 "Space Mono",monospace}.cd span{font-size:11px;color:var(--muted)}
+.cdt{font-size:13.5px;color:var(--soft);flex:1;min-width:200px}
+/* trend */
+.tr{margin-top:18px;padding:clamp(18px,3vw,28px)}
+.trh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:end}.trh h2{font-size:28px;letter-spacing:-.02em}.trh p{font-size:13.5px;color:var(--muted);max-width:56ch}
+.trg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;margin-top:14px;align-items:center}
+@media(max-width:900px){.trg{grid-template-columns:1fr}}
+svg.web{width:100%;height:auto;max-height:560px;display:block}
+.web .rg{fill:none;stroke:var(--line);stroke-dasharray:3 5}.web .th{stroke:var(--line);stroke-width:1}.web .th.hi{stroke:var(--vio);stroke-width:1.6}
+.nd{cursor:pointer}.nd circle{stroke:var(--page);stroke-width:2;transition:transform .15s;transform-box:fill-box;transform-origin:center}.nd:hover circle,.nd:focus circle,.nd.sel circle{transform:scale(1.18)}.nd.sel circle{stroke:var(--text)}
+.nd text{font:600 11px Manrope,sans-serif;fill:var(--soft);pointer-events:none}.nd:focus{outline:0}
+.core text{text-anchor:middle;fill:var(--text)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:4px;justify-content:center}.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.rk{list-style:none;display:grid;gap:4px}
+.rk button{width:100%;display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;text-align:left;border:1px solid transparent;background:none;border-radius:12px;padding:8px 10px}
+.rk button:hover,.rk button[aria-pressed=true]{background:rgba(127,150,210,.1);border-color:var(--line)}
+.rk .n{font:700 12px "Space Mono",monospace;color:var(--muted)}.rk .l{font-weight:700;font-size:14px}.rk .l small{display:block;font-weight:500;color:var(--muted);font-size:12px}.rk .d{font:700 12px "Space Mono",monospace;color:var(--green)}
+.tp{margin-top:12px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(127,150,210,.07)}.tp h3{font-size:17px}.tp p{font-size:13.5px;color:var(--soft);margin:4px 0 10px}
+/* board */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px;align-items:start;margin-top:18px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}}
+.dp{padding:clamp(16px,2.6vw,24px);margin-bottom:18px}
+.dp h2{font-size:24px;letter-spacing:-.02em}.dp .s{font-size:13px;color:var(--muted);margin-bottom:12px}
+.tb{display:flex;flex-wrap:wrap;gap:7px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tools input,.tools select{background:rgba(127,150,210,.07);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13.5px;min-width:0}.tools input{flex:1;min-width:150px}
+.tools select option{color:#10162A}
+.ak{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--vio);border-radius:12px;padding:8px 12px;font-size:13.5px;margin-bottom:10px}.ak[hidden]{display:none}
+.ak button{background:none;border:0;color:var(--vio);font-weight:700}
+.ev{position:relative;padding:15px 16px;border:1px solid var(--line);border-radius:16px;margin-bottom:9px;background:rgba(127,150,210,.05)}
+.ev .m{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12.5px;color:var(--muted)}.ev .sp{color:var(--cyan);font-weight:800}
+.ev .t{font:700 18px/1.3 "Space Grotesk",sans-serif;margin:5px 38px 2px 0}.ev .t em{font-style:normal;color:var(--amb)}
+.ev .e{font-size:12.5px;color:var(--muted)}.ev p{font-size:14px;color:var(--soft);margin-top:4px}
+.star{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:none;font-size:16px;color:var(--muted)}.star[aria-pressed=true]{color:var(--amb);border-color:var(--amb)}
+.imp{letter-spacing:2px;color:var(--amb);font-size:11px}
+.empty{padding:20px 4px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:6px}.tbl caption{text-align:left;font-weight:700;padding:10px 0 6px}
+.tbl th,.tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}.tbl th:nth-child(2),.tbl td:nth-child(2){text-align:left}.tbl th{font-size:12px;color:var(--muted);font-weight:700}
+.tbl tr.in td{color:var(--amb);font-weight:800}.tbl td:first-child,.tbl th:first-child{text-align:left;width:34px}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pc{padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(127,150,210,.05)}.pc .n{font:700 38px/1 "Space Grotesk",sans-serif;color:var(--cyan)}.pc .n small{font:600 12px Manrope,sans-serif;color:var(--muted);margin-left:5px}
+.pc b{display:block;margin:7px 0 2px;font-size:14px}.pc span{font-size:12.5px;color:var(--muted)}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.rg p{padding:13px 14px;border:1px solid var(--line);border-radius:14px;font-size:14px;background:rgba(127,150,210,.05)}
+.rail{position:sticky;top:12px}@media(max-width:980px){.rail{position:static}}
+.rp{padding:6px 18px 14px;margin-bottom:16px}.rp h2{font-size:18px;margin:14px 0 10px}
+.tl{list-style:none;border-left:2px solid var(--line);margin-left:5px}.tl>li{position:relative;padding:0 0 11px 15px;font-size:13.5px;line-height:1.45}
+.tl>li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--page);border:2px solid var(--muted)}.tl>li.td::before{background:var(--amb);border-color:var(--amb)}
+.tl b{display:block}.tl .td>b{color:var(--amb)}.tl ul{list-style:none}.tl ul li{padding:1px 0;color:var(--muted);font-size:13px}
+.st{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:14px;line-height:1.4}.st:last-child{border:0}.st:hover{color:var(--cyan)}.st small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:2px}
+.foot{margin:10px 0 40px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 22px}
+.srchb{flex:none;display:flex;gap:9px;align-items:center;border:1px solid var(--line);background:var(--glass);border-radius:12px;height:38px;padding:0 12px;color:var(--muted);font-size:13px}.srchb kbd{font:700 11px "Space Mono",monospace;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+@media(max-width:700px){.srchb span,.srchb kbd{display:none}}
+.pal{position:fixed;inset:0;z-index:100;background:rgba(5,7,17,.62);backdrop-filter:blur(6px);display:grid;place-items:start center;padding:calc(12vh + env(safe-area-inset-top,0px)) 14px 14px}.pal[hidden]{display:none}
+.pbx{width:min(560px,100%);overflow:hidden}.pbx input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:16px}.pbx input:focus{outline:0}
+.pbx ul{list-style:none;max-height:50vh;overflow:auto;padding:6px}.pbx li button{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;background:none;border:0;border-radius:10px;padding:10px 12px;font-size:14px}
+.pbx li button.on,.pbx li button:hover{background:rgba(127,150,210,.16)}.pbx li small{color:var(--muted);font-size:12px;flex:none}.pbx .hint{padding:8px 18px 12px;font-size:12px;color:var(--muted)}
+.ev.fol{border-left:3px solid var(--vio)}
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sig{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(127,150,210,.05)}.sig b{display:block;font:700 22px "Space Grotesk",sans-serif}.sig span{font-size:12px;color:var(--muted)}
+/* 2026 AI polish */
+:root{--edge:color-mix(in srgb,var(--text) 24%,transparent);--vg:color-mix(in srgb,var(--vio) 22%,transparent)}
+.glass{position:relative;isolation:isolate;border-radius:24px;box-shadow:0 18px 50px -28px rgba(0,0,0,.55),inset 0 1px 0 color-mix(in srgb,var(--text) 10%,transparent)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--vio) 20%,transparent),transparent 62%)}
+.glass:hover::before{opacity:1}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:-1;background:linear-gradient(150deg,var(--edge),transparent 38%,color-mix(in srgb,var(--vio) 38%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.btn{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff;border-radius:14px;box-shadow:0 8px 22px -8px color-mix(in srgb,var(--vio) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,filter .15s,box-shadow .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.1)}.btn:active:not(:disabled){transform:scale(.97)}
+.pill{background:color-mix(in srgb,var(--text) 5%,transparent);transition:transform .15s,border-color .15s,box-shadow .15s,background .15s}
+.pill:hover:not(:disabled){transform:translateY(-1px);border-color:var(--vio);box-shadow:0 6px 18px -8px var(--vio)}
+.pill[aria-pressed=true]{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff;border-color:transparent;box-shadow:0 6px 18px -8px var(--vio)}
+.sgb::before,#sumB::before{content:"\2726";color:var(--vio);margin-right:6px}
+#tabs{display:inline-flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;padding:4px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--text) 5%,transparent)}
+#tabs .pill{border:0;background:none;border-radius:12px;box-shadow:none;white-space:nowrap}
+#tabs .pill[aria-pressed=true]{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff;box-shadow:0 6px 16px -8px var(--vio)}
+#wib{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#wib .pill{border-radius:14px;padding:11px 8px;text-align:center}
+nav a[aria-current]{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff}
+.thm,.srchb{transition:border-color .15s,box-shadow .15s}.thm:hover,.srchb:hover{border-color:var(--vio);box-shadow:0 6px 18px -8px var(--vio)}
+.ask{border:1px solid transparent;border-radius:18px;background:linear-gradient(var(--page),var(--page)) padding-box,linear-gradient(120deg,var(--blue),var(--vio),var(--cyan)) border-box;transition:box-shadow .25s}
+.ask:focus-within{box-shadow:0 0 0 4px var(--vg),0 14px 40px -12px color-mix(in srgb,var(--vio) 60%,transparent)}
+.ask span{display:inline-block;font-size:18px;animation:tw 3.2s ease-in-out infinite}@keyframes tw{50%{transform:scale(1.25) rotate(18deg);opacity:.65}}
+.ans{border:1px solid transparent;border-radius:16px;background:linear-gradient(var(--page),var(--page)) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--vio) 65%,transparent),var(--line) 50%,color-mix(in srgb,var(--cyan) 55%,transparent)) border-box;box-shadow:0 12px 34px -20px var(--vio)}
+.ans.think{animation:pu 1.3s ease-in-out infinite}@keyframes pu{50%{opacity:.5}}
+.tools input:focus,.tools select:focus{outline:0;border-color:var(--vio);box-shadow:0 0 0 3px var(--vg)}
+.ev{border-radius:18px;transition:transform .2s,border-color .2s,box-shadow .2s}.ev:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--vio) 45%,var(--line));box-shadow:0 16px 34px -20px rgba(0,0,0,.6)}
+.star{transition:transform .15s,box-shadow .15s}.star:hover{transform:scale(1.08)}.star[aria-pressed=true]{box-shadow:0 0 14px -4px var(--amb)}
+.badge{background:color-mix(in srgb,var(--text) 6%,transparent)}.badge.on::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:pl 2s infinite}
+.wl i{animation:pl 2s infinite}@keyframes pl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 55%,transparent)}70%,100%{box-shadow:0 0 0 8px transparent}}
+.pips s.on{background:linear-gradient(90deg,var(--blue),var(--vio))}.lead .pips s.on{background:linear-gradient(90deg,var(--amb),#FF7A45);box-shadow:0 0 12px -3px var(--amb)}
+.lead .sc{background:linear-gradient(135deg,var(--amb),#FF7A45);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nd:hover circle,.nd:focus circle,.nd.sel circle{filter:drop-shadow(0 0 10px var(--vio))}
+.dp h2::before{content:"";display:inline-block;width:7px;height:22px;border-radius:4px;margin-right:10px;vertical-align:-3px;background:linear-gradient(var(--blue),var(--vio))}
+.pbx{box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px var(--line)}.pbx li button.on{background:linear-gradient(90deg,var(--vg),transparent)}
+.pc,.rg p,.sig{border-radius:18px}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+/* design copied from the uploaded Trend Web build */
+:root,:root[data-theme="dark"]{--page:#050711;--glass:rgba(17,24,46,.56);--line:rgba(188,205,255,.13);--line2:rgba(205,218,255,.24);--text:#F5F7FF;--soft:#BEC7DF;--muted:#7E89A7;--blue:#6D9CFF;--vio:#A17CFF;--cyan:#4BE4DF;--coral:#FF8060;--amb:#FFBF58;--green:#42D99E;--red:#FF5C70;--shadow:0 30px 90px rgba(0,0,0,.45);--inv:#050711;--mono:"Space Mono",monospace}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--page:#EEF2FB;--glass:rgba(255,255,255,.66);--line:rgba(29,42,81,.1);--line2:rgba(29,42,81,.2);--text:#10162A;--soft:#39445E;--muted:#67728D;--blue:#3A6FE4;--vio:#6F4AE0;--cyan:#008D8A;--coral:#D2492D;--amb:#A76700;--green:#07764F;--red:#C82E46;--shadow:0 30px 80px rgba(43,58,99,.15);--inv:#fff}}
+:root[data-theme="light"]{--page:#EEF2FB;--glass:rgba(255,255,255,.66);--line:rgba(29,42,81,.1);--line2:rgba(29,42,81,.2);--text:#10162A;--soft:#39445E;--muted:#67728D;--blue:#3A6FE4;--vio:#6F4AE0;--cyan:#008D8A;--coral:#D2492D;--amb:#A76700;--green:#07764F;--red:#C82E46;--shadow:0 30px 80px rgba(43,58,99,.15);--inv:#fff}
+body::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;background-image:linear-gradient(rgba(180,200,255,.033) 1px,transparent 1px),linear-gradient(90deg,rgba(180,200,255,.033) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(#000 0%,rgba(0,0,0,.7) 55%,transparent 100%)}
+.glass{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)),var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.11),var(--shadow);backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%);border-radius:24px}
+.glass::before{opacity:1;transition:none;background:linear-gradient(130deg,rgba(255,255,255,.1),transparent 35%)}.glass::after{display:none}
+.hi,.lens{border-radius:28px}
+.dp h2::before{display:none}
+h1{max-width:9ch;font-size:clamp(40px,4.2vw,60px);line-height:.92;letter-spacing:-.06em}
+h1 span{background:linear-gradient(100deg,var(--blue),var(--cyan) 58%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wire{height:42px;margin-top:7px;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)),var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.11),var(--shadow)}
+.wl{align-self:stretch;padding:0 15px;margin-right:14px;color:#fff;background:linear-gradient(120deg,var(--red),var(--coral));font:700 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}.wl i{background:#fff}
+.brand i{width:42px;height:42px;border-radius:14px;font:700 17px/1 "Space Grotesk",sans-serif;background:radial-gradient(circle at 28% 20%,rgba(255,255,255,.5),transparent 32%),conic-gradient(from 210deg,var(--blue),var(--vio),var(--cyan),var(--blue))}
+.btn,.btn-s{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 15px;border-radius:12px;font-size:12.5px;font-weight:800}
+.btn{border:1px solid rgba(255,255,255,.2);color:#fff;background:linear-gradient(120deg,var(--blue),var(--vio));box-shadow:0 14px 34px rgba(109,156,255,.28);filter:none}.btn:hover:not(:disabled){transform:none;filter:none}.btn:active:not(:disabled){transform:none}
+.btn-s{border:1px solid var(--line2);color:var(--soft);background:rgba(255,255,255,.05)}
+.hrow{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 14px}
+.pill{min-height:32px;display:inline-flex;align-items:center;gap:7px;padding:0 11px;border:1px solid var(--line2);border-radius:9px;color:var(--soft);background:rgba(255,255,255,.045);font-size:11px;font-weight:800;box-shadow:none;transform:none}
+.pill:hover:not(:disabled){color:var(--text);border-color:var(--amb);box-shadow:none;transform:none}
+.pill[aria-pressed=true]{color:#06281C;background:var(--green);border-color:transparent;box-shadow:none}.pill[aria-pressed=true]:hover:not(:disabled){color:#06281C;border-color:transparent}
+#wib .pill{justify-content:center;min-height:38px}
+#tabs{display:flex;gap:5px;padding:4px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.035);overflow:auto;scrollbar-width:none;max-width:100%}
+#tabs .pill{flex:none;min-height:34px;padding:0 12px;border:0;border-radius:9px;color:var(--muted);background:transparent;font-size:12px}
+#tabs .pill:hover:not(:disabled){color:var(--text);border-color:transparent}
+#tabs .pill[aria-pressed=true],#tabs .pill[aria-pressed=true]:hover:not(:disabled){color:#fff;background:linear-gradient(120deg,var(--blue),var(--vio))}
+nav a[aria-current]{background:linear-gradient(120deg,var(--blue),var(--vio));color:#fff}
+.srchb{height:40px;gap:10px;padding:0 10px 0 13px;border:1px solid var(--line2);border-radius:12px;color:var(--muted);background:rgba(255,255,255,.05);font-size:12.5px;font-weight:700}.srchb:hover{color:var(--text);border-color:var(--blue);box-shadow:none}
+.srchb kbd{padding:3px 6px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font:700 9px var(--mono)}
+.thm{width:40px;height:40px;border:1px solid var(--line2);border-radius:12px;color:var(--soft);background:rgba(255,255,255,.05);font-size:12.5px;font-weight:800}.thm:hover{color:var(--text);border-color:var(--blue);box-shadow:none}
+.badge{min-height:26px;padding:0 9px;gap:7px;border:1px solid var(--line);border-radius:999px;color:var(--soft);background:rgba(255,255,255,.045);font:700 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.badge.ok{color:var(--green);border-color:rgba(66,217,158,.26);background:rgba(66,217,158,.07)}.badge.on{color:var(--amb);border-color:rgba(255,191,88,.3);background:rgba(255,191,88,.08)}.badge.on::before{display:none}
+.ev{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.036);transition:border-color .2s,background .2s;transform:none;box-shadow:none}.ev:hover{transform:none;box-shadow:none;border-color:var(--line2);background:rgba(255,255,255,.055)}.ev.fol{border-left:3px solid var(--amb)}
+.ev .m .sp{display:inline-flex;align-items:center;color:var(--amb);font:700 9.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase}.sm{padding:4px 5px;border-radius:6px;background:rgba(255,191,88,.12);margin-right:7px}
+.sig{min-height:74px;padding:12px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.045)}.sig b{font:700 24px/.95 "Space Grotesk",sans-serif;letter-spacing:-.04em}.sig span{display:block;margin-top:7px;color:var(--muted);font:700 8.5px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+#board{scroll-margin-top:150px}
+.su{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:95;margin:14px 0 13px}
+.us{min-height:124px;display:flex;align-items:center;gap:16px;padding:12px 15px;border-radius:26px;overflow:hidden}
+.ut{width:128px;flex:none;padding-left:4px}.ut span{display:block;color:var(--muted);font:700 9px var(--mono);letter-spacing:.13em;text-transform:uppercase}.ut strong{display:block;margin-top:6px;font:700 15px/1.1 "Space Grotesk",sans-serif}.uh{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+.obs{display:flex;align-items:center;gap:14px;flex:1;padding:6px 4px 26px;overflow-x:auto;scrollbar-width:none}.obs::-webkit-scrollbar{display:none}
+.ow{position:relative;flex:none}
+.sob{--a:109,156,255;--b:161,124,255;position:relative;width:76px;height:76px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;color:#fff;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.55),transparent 23%),radial-gradient(circle at 62% 75%,rgba(var(--b),.74),transparent 60%),linear-gradient(145deg,rgba(var(--a),.7),rgba(var(--b),.38));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 12px 32px rgba(0,0,0,.25);backdrop-filter:blur(14px) saturate(150%);transition:transform .25s,box-shadow .25s}
+.sob:hover{transform:translateY(-6px) scale(1.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 18px 42px rgba(var(--a),.24)}
+.sob[aria-pressed="true"]{transform:translateY(-7px) scale(1.11);box-shadow:0 0 0 3px rgba(255,255,255,.24),0 18px 44px rgba(var(--a),.34)}
+.oc{font:700 16px/1 "Space Grotesk",sans-serif;letter-spacing:-.05em;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.ocn{position:absolute;right:1px;top:1px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px;border:1px solid rgba(255,255,255,.26);border-radius:999px;color:#fff;background:rgba(8,11,24,.5);font:700 9px var(--mono);backdrop-filter:blur(8px)}
+.om{position:absolute;left:0;top:2px;display:flex;gap:3px}.om i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 2px rgba(8,11,24,.6)}.om i.lv{background:var(--red)}.om i.fr{background:var(--cyan)}
+.on-{position:absolute;left:50%;bottom:-23px;transform:translateX(-50%);color:var(--soft);font-size:10.5px;font-weight:800;white-space:nowrap}.sob[aria-pressed="true"]+.on-{color:var(--text)}
+.of{position:absolute;right:-3px;bottom:17px;width:22px;height:22px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:50%;color:var(--muted);background:rgba(8,11,24,.75);font-size:10px;backdrop-filter:blur(8px)}.of:hover{color:var(--text);border-color:var(--amb)}.of[aria-pressed="true"]{color:#2A1A00;background:var(--amb);border-color:transparent}
+.sob[data-key="volleyball"]{--a:255,128,96;--b:255,191,88}.sob[data-key="shooting"]{--a:255,92,112;--b:161,124,255}.sob[data-key="football"]{--a:66,217,158;--b:75,228,223}.sob[data-key="rowing"]{--a:75,228,223;--b:109,156,255}.sob[data-key="cricket"]{--a:255,191,88;--b:255,128,96}.sob[data-key="badminton"]{--a:75,228,223;--b:66,217,158}.sob[data-key="table-tennis"]{--a:66,217,158;--b:161,124,255}.sob[data-key="wrestling"]{--a:255,92,112;--b:255,128,96}
+/* sport galaxy + smart row */
+.obs{padding:10px 8px 28px 10px}
+.rn{position:absolute;inset:-5px;border-radius:50%;pointer-events:none;background:conic-gradient(var(--green) calc(var(--p)*1%),var(--line) 0);-webkit-mask:radial-gradient(circle closest-side,transparent 88%,#000 90%);mask:radial-gradient(circle closest-side,transparent 88%,#000 90%)}
+.sob.empty{opacity:.5;filter:saturate(.45)}.sob.empty:hover{opacity:.9}
+.sob[data-key="tennis"]{--a:255,191,88;--b:66,217,158}.sob[data-key="hockey"]{--a:109,156,255;--b:75,228,223}.sob[data-key="basketball"]{--a:255,128,96;--b:255,92,112}.sob[data-key="kabaddi"]{--a:161,124,255;--b:255,92,112}.sob[data-key="athletics"]{--a:255,191,88;--b:255,128,96}.sob[data-key="boxing"]{--a:255,92,112;--b:161,124,255}
+.gx{position:fixed;inset:0;z-index:110;overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) clamp(14px,3vw,34px) calc(40px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--page) 90%,transparent);backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%)}.gx[hidden]{display:none}
+.gxh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;max-width:1100px;margin:0 auto}.gxh h2{font-size:34px;letter-spacing:-.04em}.gxh p{font-size:13px;color:var(--muted);margin-top:4px;max-width:60ch}
+.gxt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:1100px;margin:18px auto 0}
+.gxt input{flex:1;min-width:180px;height:42px;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:12px;padding:0 14px;font-size:14px}.gxt input:focus{outline:0;border-color:var(--blue)}
+#gxf{display:flex;gap:7px;flex-wrap:wrap}
+.gxb{display:flex;flex-wrap:wrap;gap:24px 26px;justify-content:center;align-items:center;max-width:1100px;margin:36px auto 0;padding:10px}
+.gx .sob{width:var(--d);height:var(--d)}.gx .oc{font-size:calc(var(--d)*.22)}.gx .ow{margin-bottom:26px}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="wire" aria-label="Desk wire"><span class="wl"><i></i>Desk wire</span><div class="ww"><div class="wt" id="wt"></div></div></div>
+<header class="top"><a class="brand" href="#"><i>M</i>Momentum India</a>
+<nav aria-label="Main"><a href="#">Legacy</a><a href="#">Events</a><a href="#">News</a><a href="#">Vision2030</a><a href="#">Next Major</a><a href="#">Fun</a><a href="#" aria-current="page">Match Centre</a></nav>
+<button class="srchb" id="srchb" type="button" aria-label="Search and commands">⌕ <span>Search</span> <kbd>⌘K</kbd></button><button class="thm" id="thm" aria-label="Toggle theme">◐</button></header>
+
+<section class="hero">
+  <div class="glass hi">
+    <h1>What happened. <span>What is next.</span></h1>
+    <div class="brief">
+      <p><b>Biggest story.</b> Gukesh’s 68-move win in Game 11 cut Sindarov’s lead to 6–5.</p>
+      <p><b>Next up.</b> Game 12, Tue 8 Dec, 10:00 pm SGT. Sindarov needs 1.5 points, Gukesh needs 2.5 to win outright.</p>
+      <p><b>India.</b> 15 rowing medals in Pune, all 30 senior wrestling golds in Polokwane, and a World Cup Final silver in Rome.</p>
+    </div>
+    <div class="hrow"><a class="btn" href="#board">Open the board →</a><button class="btn-s" id="askHero" type="button">✦ Ask the board</button></div>
+    <p class="asof">Board snapshot: Tue 8 Dec 2026, 8:00 pm SGT. <span id="nRes"></span></p>
+    <form class="ask" id="f"><span>✦</span><input id="q" maxlength="200" placeholder="Ask the board…" aria-label="Ask the board" disabled><button class="btn" id="go" disabled>Ask</button></form>
+    <div class="sgs" id="sgs"></div>
+    <div class="ans" id="ans" hidden role="status"></div>
+    <p class="note" id="aiN">Connecting the assistant…</p>
+  </div>
+
+  <section class="glass lens" aria-label="World Chess Championship">
+    <div class="lh"><span class="badge on" id="lst">Game 12 · Tue 8 Dec, 10:00 pm SGT</span><span class="badge">First to 7.5</span></div>
+    <h2>World Chess Championship</h2><p class="sub">Geneva. Game 11 verified on Chess.com. Confidence: reported.</p>
+    <div class="pl lead"><div class="ph"><div><div class="pn">Javokhir Sindarov</div><div class="ps">Challenger, leading</div></div><div class="sc" id="s1">6</div></div><div class="pips" id="p1" role="img" aria-label="Sindarov’s points"></div></div>
+    <div class="pl"><div class="ph"><div><div class="pn">Gukesh Dommaraju</div><div class="ps">Champion, White in Game 12</div></div><div class="sc" id="s2">5</div></div><div class="pips" id="p2" role="img" aria-label="Gukesh’s points"></div>
+      <div class="axis"><span>0</span><span>Each block is half a point</span><span>7.5</span></div></div>
+    <div class="wi"><h3>What if Game 12 ends…</h3><div class="tb" id="wib"><button class="pill" data-r="g" aria-pressed="false">Gukesh wins</button><button class="pill" data-r="d" aria-pressed="false">Draw</button><button class="pill" data-r="s" aria-pressed="false">Sindarov wins</button></div>
+      <p class="wit" id="wit">Pick a result to recalculate what each player needs from the last two games.</p></div>
+    <div class="lf"><div class="cd" id="cd"><div><b id="h">00</b><span>hrs</span></div><div><b id="m">00</b><span>min</span></div><div><b id="s">00</b><span>sec</span></div></div><p class="cdt" id="cdt">Time to Game 12</p></div>
+  </section>
+</section>
+
+<section class="glass tr" id="trends">
+  <div class="trh"><div><h2>Trend web</h2><p>What the Desk’s coverage is circling this week. Bigger nodes trend harder. Pick one to see why and filter the board.</p></div><span class="badge">Trend scores are Desk estimates</span></div>
+  <div class="trg">
+    <div><svg class="web" id="web" viewBox="-300 -300 600 600" role="group" aria-label="Trend web"></svg><div class="leg" id="leg"></div></div>
+    <div><ol class="rk" id="rk"></ol><div class="tp" id="tp" hidden></div></div>
+  </div>
+</section>
+
+<section class="su"><div class="us glass"><div class="ut"><span>Navigate</span><strong>Sport field</strong><span class="uh">Followed first, then live and new. The ring shows the day’s progress. Tap ALL for every sport.</span></div><div class="obs" id="obs"></div></div></section>
+<div class="layout" id="board">
+<main>
+  <section class="glass dp">
+    <h2>Board</h2><p class="s">Results and fixtures verified by the Momentum India Desk.</p>
+    <div class="tb" id="tabs"></div>
+    <div class="tools"><input id="srch" type="search" placeholder="Search athletes, teams, events" aria-label="Search the board"><select id="sport" aria-label="Sport"></select><select id="sort" aria-label="Sort"><option value="time">Newest first</option><option value="imp">Most important</option></select><button class="pill" id="sumB" disabled>✦ Summarise view</button></div>
+    <div class="ak" id="ak" hidden><span>Filtered by trend: <b id="akN"></b></span><button id="akX">Clear</button></div>
+    <div class="ans" id="sumA" hidden role="status"></div>
+    <div id="list" style="margin-top:10px"></div>
+  </section>
+  <section class="glass dp"><h2>Standings and medals</h2><p class="s">Medal tables and final positions on the board. Indian rows are highlighted.</p><div id="stH"></div></section>
+  <section class="glass dp"><h2>Final placings</h2><p class="s">Only verified finishing positions appear here. No league table has been published, so none is shown.</p><div class="pg" id="pg"></div></section>
+  <section class="glass dp"><h2>Record book</h2><p class="s">Milestones from the current reporting window.</p><div class="rg" id="rg"></div></section>
+</main>
+<aside class="rail">
+  <section class="glass rp"><h2>Next six days</h2><ol class="tl" id="tl"></ol><p class="note" style="margin:0 0 6px">Times appear only where published. No broadcast details have been announced.</p></section>
+  <section class="glass rp"><h2>Top stories</h2><div id="sto"></div></section>
+  <section class="glass rp"><h2>Desk signals</h2><div class="sigs" id="sig" style="padding-bottom:4px"></div></section>
+</aside>
+</div>
+<div class="gx" id="gx" hidden role="dialog" aria-modal="true" aria-label="All sports"><div class="gxh"><div><h2>All sports</h2><p id="gxs"></p></div><button class="btn-s" id="gxc" type="button">✕ Close</button></div><div class="gxt"><input id="gxq" placeholder="Find a sport" aria-label="Find a sport" autocomplete="off"><div id="gxf"></div><button class="btn" id="gxa" type="button">Show everything</button></div><div class="gxb" id="gxb"></div></div>
+<div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Search and commands"><div class="glass pbx"><input id="pin" placeholder="Search athletes, teams, sports or commands…" autocomplete="off" aria-label="Search"><ul id="pres"></ul><p class="hint">↑ ↓ to move, Enter to open, Esc to close</p></div></div>
+<div class="foot"><span>Sample-board counts, not live-wire totals.</span><span>“Live” means being played right now.</span><span>AI answers use only this board’s data and can still be wrong.</span></div>
+</div>
+
+<script>
+const SP={chess:"Chess",volleyball:"Volleyball",shooting:"Shooting",football:"Football",rowing:"Rowing",cricket:"Cricket",badminton:"Badminton","table-tennis":"Table tennis",wrestling:"Wrestling",tennis:"Tennis",hockey:"Hockey",basketball:"Basketball",kabaddi:"Kabaddi",athletics:"Athletics",boxing:"Boxing"};
+const EV=[
+{id:"chess-g12",k:"f",s:"chess",day:"Tue 8 Dec",t:"Gukesh vs Sindarov",e:"World Chess Championship, Game 12, Geneva",d:"Sindarov leads 6–5. He needs 1.5 points from three games; Gukesh needs 2.5, or 2.0 to force a 7–7 rapid playoff.",i:5,in:1,at:"2026-12-08T22:00:00+08:00",w:"10:00 pm SGT"},
+{id:"pvl-d9",k:"f",s:"volleyball",day:"Tue 8 Dec",t:"Prime Volleyball League, Day 9",e:"Season 5, Ahmedabad",d:"Kolkata arrive on the back of their first win of the season.",i:3,in:1,at:null,w:"Time not published"},
+{id:"ifl-dempo",k:"f",s:"football",day:"Tue 8 Dec",t:"Dempo vs Rajasthan United",e:"Indian Football League, Matchweek 7",d:"",i:3,in:1,at:"2026-12-08T18:30:00+08:00",w:"4:00 pm IST"},
+{id:"ifl-gokulam",k:"f",s:"football",day:"Tue 8 Dec",t:"Gokulam Kerala vs Real Kashmir",e:"Indian Football League, Matchweek 7",d:"",i:3,in:1,at:"2026-12-08T21:00:00+08:00",w:"6:30 pm IST"},
+{id:"chess-g11",k:"r",s:"chess",day:"Tue 8 Dec",t:"Gukesh <em>1–0</em> Sindarov",e:"World Chess Championship, Game 11, Geneva",d:"Gukesh wins in 68 moves, the longest game of the match and his first win of it. Sindarov leads 6–5 with three games left.",i:5,in:1},
+{id:"pvl-kol",k:"r",s:"volleyball",day:"Tue 8 Dec",t:"Kolkata Thunderbolts <em>3–0</em> Delhi Toofans",e:"Prime Volleyball League, Season 5, Day 8, Ahmedabad",d:"15–11, 15–11, 15–11. Kolkata’s first win of the season. Ashwal Rai named most valuable player.",i:3,in:1},
+{id:"pvl-che",k:"r",s:"volleyball",day:"Tue 8 Dec",t:"Chennai Blitz <em>3–2</em> Mumbai Meteors",e:"Prime Volleyball League, Season 5, Day 8, Ahmedabad",d:"15–12, 14–16, 15–12, 12–15, 15–12 in a five-set thriller. Jerome Vinith named most valuable player.",i:3,in:1},
+{id:"issf-pistol",k:"r",s:"shooting",day:"Tue 8 Dec",t:"Simranpreet Kaur Brar: <em>silver, 35 hits</em>",e:"ISSF World Cup Final, women’s 25m pistol, Rome",d:"Xiao Jiaruixuan gold with 41, Doreen Vennekamp bronze with 32. Esha Singh sixth on 20 after three shoot-offs against Simranpreet.",i:4,in:1},
+{id:"ifl-chanmari",k:"r",s:"football",day:"Tue 8 Dec",t:"Chanmari FC <em>3–2</em> Nagaland United",e:"Indian Football League, Matchweek 7, Chumoukedima",d:"Chanmari come from behind to stun the league leaders in a five-goal Hornbill Clash. Denilson player of the match.",i:4,in:1},
+{id:"rowing-pune",k:"r",s:"rowing",day:"Tue 8 Dec",t:"India: <em>15 medals</em>",e:"Asian U19 & U23 Rowing Championships, Pune",d:"2 gold, 7 silver, 6 bronze, fifth overall. Both golds came in the U23 men’s eight and the U23 men’s lightweight quadruple sculls.",i:4,in:1},
+{id:"smat-final",k:"r",s:"cricket",day:"Mon 7 Dec",t:"Baroda <em>154/3</em> beat Andhra 150",e:"Syed Mushtaq Ali Trophy, final",d:"Won by 7 wickets. Rasikh Salam Dar 67 not out off 36 balls. Baroda’s third title, first since 2013–14.",i:5,in:1},
+{id:"guwahati-w",k:"r",s:"badminton",day:"Mon 7 Dec",t:"Isharani Baruah <em>21–15, 21–12</em> Tanvi Sharma",e:"Guwahati Masters, women’s singles final",d:"Isharani’s maiden Super 100 title, in Tanvi’s second successive final.",i:3,in:1},
+{id:"guwahati-m",k:"r",s:"badminton",day:"Mon 7 Dec",t:"Arnaud Merklé <em>21–13, 21–19</em> Rounak Chouhan",e:"Guwahati Masters, men’s singles final",d:"Rounak loses the men’s final to France’s Merklé.",i:2,in:1},
+{id:"ittf-sweden",k:"r",s:"table-tennis",day:"Mon 7 Dec",t:"India <em>8–7</em> Sweden",e:"ITTF Mixed Team World Cup, 13th–14th playoff, Chengdu",d:"India finish 13th of 20 teams, closing the campaign with a second 8–7 win in a day.",i:3,in:1},
+{id:"cwg-wrestling",k:"r",s:"wrestling",day:"Mon 7 Dec",t:"India: <em>30 golds</em>, 59 medals",e:"Commonwealth Wrestling Championships, Polokwane",d:"India win all 30 senior golds: 30 gold, 27 silver, 2 bronze.",i:5,in:1}];
+const TR=[
+["gukesh","Gukesh Dommaraju","athlete",98,"+41%","World Championship comeback, a 68-move win and the Game 12 title permutations.",["chess-g11","chess-g12"]],
+["chess","Chess title race","event",96,"+38%","Game 12, the 7.5-point threshold and the possibility of rapid tiebreaks.",["chess-g12","chess-g11"]],
+["sindarov","Javokhir Sindarov","athlete",89,"+34%","The challenger leads 6–5 and needs 1.5 points from the remaining three games.",["chess-g11","chess-g12"]],
+["w30","30 wrestling golds","moment",88,"+33%","India swept every senior gold at the Commonwealth Wrestling Championships.",["cwg-wrestling"]],
+["baroda","Baroda","team",86,"+31%","Third Syed Mushtaq Ali Trophy title and the first since 2013–14.",["smat-final"]],
+["simran","Simranpreet Kaur Brar","athlete",84,"+29%","World Cup Final silver in the women’s 25m pistol, with 35 hits in Rome.",["issf-pistol"]],
+["row","India’s 15 rowing medals","moment",82,"+28%","Two gold, seven silver and six bronze at the Asian U19 and U23 Championships.",["rowing-pune"]],
+["kol","Kolkata Thunderbolts","team",79,"+27%","A straight-sets win over Delhi delivered Kolkata’s first victory of the season.",["pvl-kol","pvl-d9"]],
+["chan","Chanmari FC","team",76,"+24%","A comeback 3–2 victory over league leaders Nagaland United.",["ifl-chanmari"]],
+["pvl","Prime Volleyball League","sport",74,"+23%","Two Day 8 results and the Day 9 schedule drive this week’s volleyball coverage.",["pvl-kol","pvl-che","pvl-d9"]],
+["ish","Isharani Baruah","athlete",72,"+22%","A maiden Super 100 title after beating Tanvi Sharma in straight games.",["guwahati-w"]],
+["che","Chennai Blitz","team",70,"+21%","A five-set Prime Volleyball League win over Mumbai Meteors.",["pvl-che","pvl-d9"]],
+["shoot","Shooting","sport",69,"+20%","An Indian silver and two finalists at the ISSF World Cup Final in Rome.",["issf-pistol"]],
+["tt","India 8–7 Sweden","moment",64,"+17%","A one-point placement win sealed 13th position at the Mixed Team World Cup.",["ittf-sweden"]]];
+const KC={athlete:"var(--blue)",team:"var(--green)",event:"var(--vio)",moment:"var(--amb)",sport:"var(--cyan)"};
+const ST=[["Asian Rowing Championships: medal table",["G","S","B"],[["1","Japan",9,6,4],["2","China",7,5,8],["3","Uzbekistan",4,3,2],["5","India",2,7,6]]],
+["Commonwealth Wrestling: medal table",["G","S","B"],[["1","India",30,27,2],["2","South Africa",1,2,9],["3","Canada",1,1,6]]],
+["ITTF Mixed Team World Cup: final positions",["W","L"],[["1","China","—","—"],["12","Chinese Taipei","—","—"],["13","India",2,0],["14","Sweden","—","—"]]]];
+const PL=[["13","of 20","ITTF Mixed Team World Cup","India, Chengdu. Beat Sweden 8–7 in the 13th–14th playoff."],["5","of 17","Asian Rowing Championships","India, Pune. 15 medals: 2 gold, 7 silver, 6 bronze."],["1","champions","Syed Mushtaq Ali Trophy","Baroda beat Andhra by 7 wickets. Third title, first since 2013–14."],["30","golds","Commonwealth Wrestling","India, Polokwane. All 30 senior golds, 59 medals overall."]];
+const DAYS=[["Tue 8 Dec","Today",["Chess: Game 12, 10:00 pm SGT, Geneva","Prime Volleyball League, Day 9","Football: Dempo v Rajasthan United, Gokulam Kerala v Real Kashmir","ISF U18 Gymnasiade closes in Rio (final tally awaited)"]],["Wed 9 Dec","Tomorrow",["BWF World Tour Finals begin in Hangzhou: Sindhu v Chen Yufei, Lakshya v Vitidsarn","India women v South Africa, 1st Test begins, Gqeberha","ISL: Odisha v Goa, Mohun Bagan v Bengaluru"]],["Thu 10 Dec","",["Chess: Game 13, if needed","BWF Finals group stage"]],["Fri 11 Dec","",["Chess: Game 14, if needed","BWF Finals group stage"]],["Sat 12 Dec","",["BWF Finals semi-finals","Chess tiebreaks if the match is 7–7"]],["Sun 13 Dec","",["BWF World Tour Finals: finals"]]];
+const STO=[["Gukesh strikes back: beats Sindarov in Game 11 to cut World Championship gap to 6–5","Chess","gukesh-beats-sindarov-world-chess-championship-game-11-2026"],["Simranpreet takes silver in Rome as Xiao wins the 25m pistol final; Esha sixth","Shooting","simranpreet-silver-esha-sixth-25m-pistol-final-rome-2026"],["Kolkata claim first win of the season as Chennai edge Mumbai in five sets","Volleyball","pvl-season-5-day-8-kolkata-chennai-wins-2026"],["Chanmari stun league leaders Nagaland United 3-2 in the Hornbill Clash","Football","chanmari-beat-nagaland-united-3-2-hornbill-clash-2026"],["India finish Asian Rowing Championships with 15 medals in Pune","Rowing","india-15-medals-asian-rowing-championships-pune-2026"]];
+const REC=["Neeru Dhanda set an Asian Games record of 28 in the women’s trap at Aichi-Nagoya 2026, the first Indian woman to win an individual Asian Games shotgun gold. She also took mixed trap team gold with Kynan Chenai on a record 34.","Gukesh’s Game 11 win took 68 moves, the longest game of the World Championship so far and his first classical win over Sindarov.","Baroda’s Syed Mushtaq Ali Trophy title is their third and their first since 2013–14.","India won all 30 senior golds at the Commonwealth Wrestling Championships in Polokwane, 59 medals overall.","Rishabh Pant has scored Test centuries in all four SENA countries: South Africa, England, New Zealand and Australia.","Simranpreet Kaur Brar reached the Rome final as defending champion, having won the 25m pistol title at last year’s World Cup Final in Doha."];
+const $=id=>document.getElementById(id),strip=s=>s.replace(/<[^>]+>/g,""),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let tab="all",trend=null,saved=new Set(),follow=new Set();
+const CODES={all:"ALL",chess:"CH",volleyball:"VB",shooting:"SH",football:"FB",rowing:"RW",cricket:"CR",badminton:"BD","table-tennis":"TT",wrestling:"WR",tennis:"TN",hockey:"HK",basketball:"BK",kabaddi:"KB",athletics:"AT",boxing:"BX"};
+try{saved=new Set(JSON.parse(localStorage.getItem("mc-saved")||"[]"))}catch(e){}
+try{follow=new Set(JSON.parse(localStorage.getItem("mc-follow")||"[]"))}catch(e){}
+const persist=()=>{try{localStorage.setItem("mc-saved",JSON.stringify([...saved]));localStorage.setItem("mc-follow",JSON.stringify([...follow]))}catch(e){}};
+/* wire + counts */
+const wi=EV.filter(e=>e.k==="r").map(e=>`<span><b>${SP[e.s]}</b>${strip(e.t)}</span>`).join("");$("wt").innerHTML=wi+wi;
+$("nRes").textContent=`${EV.filter(e=>e.k==="r").length} results, ${EV.filter(e=>e.k==="f").length} fixtures, ${new Set(EV.map(e=>e.s)).size} sports.`;
+/* chess */
+const pips=(id,v)=>{$(id).innerHTML=Array.from({length:15},(_,i)=>`<s class="${i<v*2?"on":""}"></s>`).join("")};
+const setSc=(a,b)=>{$("s1").textContent=a;$("s2").textContent=b;pips("p1",a);pips("p2",b)};
+const need=sc=>{const x=7.5-sc;return x>2?`can’t win outright and needs ${7-sc} to tie at 7–7`:`needs ${x} from the last two games`};
+$("wib").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;let s=6,g=5;if(b.dataset.r==="g")g++;if(b.dataset.r==="d"){s+=.5;g+=.5}if(b.dataset.r==="s")s++;
+ document.querySelectorAll("#wib button").forEach(x=>x.setAttribute("aria-pressed",x===b));setSc(s,g);
+ $("wit").innerHTML=`Score would be <b>Sindarov ${s}, Gukesh ${g}</b>. Sindarov ${need(s)}. Gukesh ${need(g)}. A 7–7 tie after Game 14 means a rapid playoff.`});
+setSc(6,5);
+const T=new Date("2026-12-08T22:00:00+08:00").getTime();
+function tick(){const d=T-Date.now();if(d<=0){$("cd").hidden=true;$("cdt").textContent="Game 12 started Tue 8 Dec, 10:00 pm SGT. Its result isn’t on this board yet.";$("lst").textContent="Game 12 · awaiting result";return}
+ const p=v=>String(v).padStart(2,"0");$("h").textContent=p(Math.floor(d/36e5));$("m").textContent=p(Math.floor(d%36e5/6e4));$("s").textContent=p(Math.floor(d%6e4/1e3))}
+tick();setInterval(tick,1000);
+/* trend web */
+const sorted=[...TR].sort((a,b)=>b[3]-a[3]),rings=[[0,3,95],[3,8,170],[8,14,245]];let svg=`<g class="rg">`+rings.map(r=>`<circle class="rg" r="${r[2]}"/>`).join("")+`</g>`,th="",nd="";
+rings.forEach(([a,b,R],ri)=>{const n=b-a;sorted.slice(a,b).forEach((t,i)=>{const ang=i/n*Math.PI*2+ri*.6-Math.PI/2,x=Math.cos(ang)*R,y=Math.sin(ang)*R,r=7+t[3]/100*12;
+ th+=`<line class="th" data-id="${t[0]}" x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
+ nd+=`<g class="nd" data-id="${t[0]}" tabindex="0" role="button" aria-label="${esc(t[1])}, score ${t[3]}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${KC[t[2]]}"/>${t[3]>=82?`<text x="${(x+(x<0?-r-5:r+5)).toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${x<0?"end":"start"}">${esc(t[1])}</text>`:""}</g>`})});
+$("web").innerHTML=svg+th+nd+`<g class="core"><circle r="46" fill="var(--glass)" stroke="var(--line)"/><text y="-2" style="font:700 14px 'Space Grotesk',sans-serif">This week</text><text y="14" style="font:500 11px Manrope,sans-serif;fill:var(--muted)">${TR.length} topics</text></g>`;
+$("leg").innerHTML=Object.entries(KC).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join("");
+$("rk").innerHTML=sorted.slice(0,7).map((t,i)=>`<li><button data-id="${t[0]}" aria-pressed="false"><span class="n">${i+1}</span><span class="l">${esc(t[1])}<small>${t[2]}</small></span><span class="d">${t[4]}</span></button></li>`).join("");
+function pick(id){const t=TR.find(x=>x[0]===id);if(!t)return;
+ document.querySelectorAll(".nd").forEach(n=>n.classList.toggle("sel",n.dataset.id===id));document.querySelectorAll(".th").forEach(n=>n.classList.toggle("hi",n.dataset.id===id));document.querySelectorAll("#rk button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
+ $("tp").hidden=false;$("tp").innerHTML=`<span class="badge">${t[2]}</span> <span class="badge ok">${t[4]} this week</span><h3 style="margin-top:8px">${esc(t[1])}</h3><p>${esc(t[5])}</p><button class="btn" id="tf">Filter the board</button>`;
+ $("tf").onclick=()=>{trend=t;tab="all";render();$("board").scrollIntoView()}}
+$("web").addEventListener("click",e=>{const n=e.target.closest(".nd");if(n)pick(n.dataset.id)});
+$("web").addEventListener("keydown",e=>{const n=e.target.closest(".nd");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(n.dataset.id)}});
+$("rk").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(b.dataset.id)});
+/* board */
+const TABS=[["all","All"],["you","For you"],["f","Fixtures"],["r","Results"],["saved","Saved"]];
+$("sport").innerHTML=`<option value="all">All sports</option>`+Object.keys(SP).map(k=>`<option value="${k}">${SP[k]}</option>`).join("");
+function status(e){if(e.k==="r")return`<span class="badge ok">Final</span>`;if(!e.at)return`<span class="badge">Time unpublished</span>`;return Date.now()>new Date(e.at).getTime()?`<span class="badge on">Awaiting result</span>`:`<span class="badge on">Upcoming</span>`}
+function filtered(){const q=$("srch").value.trim().toLowerCase();let l=EV.filter(e=>(tab==="all"||(tab==="saved"?saved.has(e.id):tab==="you"?follow.has(e.s):e.k===tab))&&($("sport").value==="all"||e.s===$("sport").value)&&(!trend||trend[6].includes(e.id))&&(!q||(strip(e.t)+e.e+e.d+SP[e.s]).toLowerCase().includes(q)));
+ if($("sort").value==="imp")l=[...l].sort((a,b)=>b.i-a.i);return l}
+function render(){renderRail();renderOrbs();document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===tab));
+ $("tabs").innerHTML=TABS.map(([k,l])=>`<button class="pill" data-k="${k}" aria-pressed="${k===tab}">${l}${k==="saved"?" ("+saved.size+")":""}</button>`).join("");
+ $("ak").hidden=!trend;if(trend)$("akN").textContent=trend[1];$("sumA").hidden=true;
+ const l=filtered();$("list").innerHTML=l.map(e=>`<article class="ev${follow.has(e.s)?" fol":""}"><div class="m"><span class="sp"><span class="sm">${CODES[e.s]}</span>${SP[e.s]}</span>${status(e)}<span>${e.day}${e.w?", "+e.w:""}</span><span class="imp" title="Importance ${e.i} of 5">${"★".repeat(e.i)}</span></div><div class="t">${e.t}</div><div class="e">${e.e}</div>${e.d?`<p>${e.d}</p>`:""}<button class="star" data-id="${e.id}" aria-pressed="${saved.has(e.id)}" aria-label="Save ${esc(strip(e.t))}">${saved.has(e.id)?"★":"☆"}</button></article>`).join("")||`<p class="empty">${tab==="saved"?"Nothing saved yet. Tap ☆ on any card.":tab==="you"?"Tap ☆ on a sport in the Sport field to build this feed.":"Nothing matches these filters."}</p>`}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){tab=b.dataset.k;render()}});
+["srch","sport","sort"].forEach(i=>$(i).addEventListener("input",render));
+$("akX").onclick=()=>{trend=null;render()};
+$("list").addEventListener("click",e=>{const b=e.target.closest(".star");if(!b)return;const id=b.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);persist();render()});
+$("stH").innerHTML=ST.map(([t,c,r])=>`<table class="tbl"><caption>${t}</caption><thead><tr><th>#</th><th>Team</th>${c.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.map(x=>`<tr class="${x[1]==="India"?"in":""}">${x.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`).join("");
+$("pg").innerHTML=PL.map(p=>`<div class="pc"><div class="n">${p[0]}<small>${p[1]}</small></div><b>${p[2]}</b><span>${p[3]}</span></div>`).join("");
+$("rg").innerHTML=REC.map(r=>`<p>${r}</p>`).join("");
+$("tl").innerHTML=DAYS.map(d=>`<li class="${d[1]?"td":""}"><b>${d[0]}${d[1]?", "+d[1]:""}</b><ul>${d[2].map(i=>`<li>${esc(i)}</li>`).join("")}</ul></li>`).join("");
+$("sto").innerHTML=STO.map(s=>`<a class="st" href="https://themomentumindia.com/news/${s[2]}" target="_blank" rel="noopener">${s[0]}<small>Today, ${s[1]}</small></a>`).join("");
+$("thm").onclick=()=>{const r=document.documentElement,d=r.dataset.theme||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark");r.dataset.theme=d==="dark"?"light":"dark"};
+render();
+document.addEventListener("pointermove",e=>{const g=e.target.closest&&e.target.closest(".glass");if(g){const r=g.getBoundingClientRect();g.style.setProperty("--mx",(e.clientX-r.left)+"px");g.style.setProperty("--my",(e.clientY-r.top)+"px")}});
+/* sport field (orbs) */
+function renderOrbsOld(){const cur=$("sport").value;
+ $("obs").innerHTML=["all",...Object.keys(SP)].map(k=>{const label=k==="all"?"All sports":SP[k],l=EV.filter(e=>k==="all"||e.s===k),live=l.some(e=>e.k==="f"&&e.at&&Math.abs(Date.now()-new Date(e.at).getTime())<108e5),fresh=l.some(e=>e.k==="r"&&e.day==="Tue 8 Dec"),today=l.filter(e=>e.day==="Tue 8 Dec").length;
+  return `<div class="ow"><button class="sob" type="button" data-key="${k}" aria-pressed="${k===cur}" aria-label="Show ${label}, ${l.length} items"><span class="oc">${CODES[k]}</span><span class="ocn">${l.length}</span><span class="om">${live?'<i class="lv" title="Live or starting soon"></i>':""}${fresh?'<i class="fr" title="New result"></i>':""}</span></button><span class="on-">${label}${today?` · ${today} today`:""}</span>${k==="all"?"":`<button class="of" type="button" data-follow="${k}" aria-pressed="${follow.has(k)}" aria-label="Follow ${label}">${follow.has(k)?"★":"☆"}</button>`}</div>`}).join("")}
+$("obs").addEventListener("click",e=>{const f=e.target.closest("[data-follow]");if(f){const k=f.dataset.follow;follow.has(k)?follow.delete(k):follow.add(k);persist();render();return}const b=e.target.closest(".sob");if(b){const k=b.dataset.key;if(k==="all")openGx();else{$("sport").value=$("sport").value===k?"all":k;trend=null;render()}}});
+$("askHero").onclick=()=>{const q=$("q");q.scrollIntoView({block:"center"});q.focus()};
+/* galaxy + smart ordering */
+const CAT={cricket:"Team",football:"Team",hockey:"Team",basketball:"Team",volleyball:"Team",kabaddi:"Team",tennis:"Racket",badminton:"Racket","table-tennis":"Racket",chess:"Individual",shooting:"Individual",rowing:"Individual",athletics:"Individual",wrestling:"Combat",boxing:"Combat"};let gcat="All";
+function sInfo(k){const l=EV.filter(e=>e.s===k),t=l.filter(e=>e.day==="Tue 8 Dec");return{n:l.length,t:t.length,d:t.filter(e=>e.k==="r").length,live:l.some(e=>e.k==="f"&&e.at&&Math.abs(Date.now()-new Date(e.at).getTime())<108e5),fresh:l.some(e=>e.k==="r"&&e.day==="Tue 8 Dec")}}
+function orb(k,sz){const all=k==="all",i=all?null:sInfo(k),label=all?"All sports":SP[k],n=all?EV.length:i.n,p=i&&i.t?Math.round(i.d/i.t*100):0;
+ return `<div class="ow"${sz?` style="--d:${sz}px"`:""}>${p?`<i class="rn" style="--p:${p}" title="${i.d} of ${i.t} done today"></i>`:""}<button class="sob${n?"":" empty"}" type="button" data-key="${k}" aria-pressed="${k===$("sport").value}" aria-label="${all?"Open all sports":`Show ${label}, ${n} items`}"><span class="oc">${CODES[k]}</span>${n?`<span class="ocn">${n}</span>`:""}${i?`<span class="om">${i.live?'<i class="lv" title="Live or starting soon"></i>':""}${i.fresh?'<i class="fr" title="New result"></i>':""}</span>`:""}</button><span class="on-">${label}${all?` · ${Object.keys(SP).length}`:i.t?` · ${i.t} today`:n?"":" · none yet"}</span>${all?"":`<button class="of" type="button" data-follow="${k}" aria-pressed="${follow.has(k)}" aria-label="Follow ${label}">${follow.has(k)?"★":"☆"}</button>`}</div>`}
+function renderOrbs(){const rank=k=>{const i=sInfo(k);return(follow.has(k)?1e3:0)+(i.live?500:0)+(i.fresh?100:0)+i.n};
+ const ks=Object.keys(SP).filter(k=>sInfo(k).n).sort((a,b)=>rank(b)-rank(a)||SP[a].localeCompare(SP[b]));
+ $("obs").innerHTML=orb("all")+ks.map(k=>orb(k)).join("")}
+function drawGx(){const q=$("gxq").value.trim().toLowerCase(),ks=Object.keys(SP).filter(k=>(gcat==="All"||CAT[k]===gcat)&&(!q||SP[k].toLowerCase().includes(q))).sort((a,b)=>sInfo(b).n-sInfo(a).n||SP[a].localeCompare(SP[b])),mx=Math.max(...ks.map(k=>sInfo(k).n),1);
+ $("gxb").innerHTML=ks.map(k=>orb(k,56+Math.round(sInfo(k).n/mx*64))).join("")||`<p class="empty">No sport matches.</p>`;
+ $("gxs").textContent=`${Object.keys(SP).length} sports. ${Object.keys(SP).filter(k=>sInfo(k).n).length} have items on the board. Bubble size shows how much is on it, and dimmed bubbles have nothing yet.`;
+ $("gxf").innerHTML=["All","Team","Racket","Individual","Combat"].map(c=>`<button class="pill" data-c="${c}" aria-pressed="${c===gcat}">${c}</button>`).join("")}
+function openGx(){gcat="All";$("gxq").value="";drawGx();$("gx").hidden=false;document.body.style.overflow="hidden";$("gxq").focus()}
+function closeGx(){$("gx").hidden=true;document.body.style.overflow=""}
+$("gxc").onclick=closeGx;$("gxq").addEventListener("input",drawGx);
+$("gxa").onclick=()=>{$("sport").value="all";trend=null;tab="all";render();closeGx();$("board").scrollIntoView()};
+$("gxf").addEventListener("click",e=>{const b=e.target.closest("button");if(b){gcat=b.dataset.c;drawGx()}});
+$("gxb").addEventListener("click",e=>{const f=e.target.closest("[data-follow]");if(f){const k=f.dataset.follow;follow.has(k)?follow.delete(k):follow.add(k);persist();render();drawGx();return}const b=e.target.closest(".sob");if(b){$("sport").value=b.dataset.key;trend=null;tab="all";render();closeGx();$("board").scrollIntoView()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("gx").hidden)closeGx()});
+renderOrbs();
+/* following + signals */
+function renderRail(){
+ 
+ 
+ const aw=EV.filter(e=>e.k==="f"&&e.at&&Date.now()>new Date(e.at).getTime()).length,nt=EV.filter(e=>e.k==="f"&&!e.at).length;
+ $("sig").innerHTML=[[EV.filter(e=>e.k==="r").length,"Verified results"],[aw,"Fixtures awaiting result"],[0,"Held for review"],[nt,"Times unpublished"],[saved.size,"Saved by you"],[follow.size,"Sports followed"]].map(([n,l])=>`<div class="sig"><b>${n}</b><span>${l}</span></div>`).join("")+`<p class="note" style="grid-column:1/-1;margin:2px 0 0">Board snapshot Tue 8 Dec, 8:00 pm SGT. Counts come from this sample board.</p>`}
+
+/* command palette */
+const goB=()=>$("board").scrollIntoView();let pi=0,pl=[];
+function palItems(q){q=q.trim().toLowerCase();const all=[
+ ...[["Toggle theme",()=>$("thm").click()],["Show my For you feed",()=>{tab="you";render();goB()}],["Show saved",()=>{tab="saved";render();goB()}],["Show fixtures",()=>{tab="f";render();goB()}],["Show results",()=>{tab="r";render();goB()}],["Ask the assistant",()=>$("q").focus()]].map(([l,f])=>({k:"Command",l,f})),
+ ...Object.keys(SP).map(k=>({k:"Sport",l:SP[k],f:()=>{$("sport").value=k;$("srch").value="";trend=null;tab="all";render();goB()}})),
+ ...TR.map(t=>({k:"Trend",l:t[1],f:()=>{pick(t[0]);$("trends").scrollIntoView()}})),
+ ...EV.map(e=>({k:e.k==="r"?"Result":"Fixture",l:strip(e.t),f:()=>{$("srch").value=strip(e.t);$("sport").value="all";trend=null;tab="all";render();goB()}}))];
+ return(q?all.filter(i=>(i.l+" "+i.k).toLowerCase().includes(q)):all.slice(0,9)).slice(0,9)}
+function drawPal(){pl=palItems($("pin").value);pi=Math.min(pi,Math.max(0,pl.length-1));$("pres").innerHTML=pl.map((i,n)=>`<li><button type="button" data-n="${n}" class="${n===pi?"on":""}"><span>${esc(i.l)}</span><small>${i.k}</small></button></li>`).join("")||`<li class="empty" style="padding:12px">No matches.</li>`}
+function openPal(){$("pal").hidden=false;$("pin").value="";pi=0;drawPal();$("pin").focus()}
+function closePal(){$("pal").hidden=true}
+function runPal(n){const i=pl[n];if(i){closePal();i.f()}}
+$("srchb").onclick=openPal;$("pin").addEventListener("input",()=>{pi=0;drawPal()});
+$("pin").addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefault();pi=Math.min(pi+1,pl.length-1);drawPal()}else if(e.key==="ArrowUp"){e.preventDefault();pi=Math.max(pi-1,0);drawPal()}else if(e.key==="Enter"){e.preventDefault();runPal(pi)}});
+$("pres").addEventListener("click",e=>{const b=e.target.closest("button");if(b)runPal(+b.dataset.n)});
+$("pal").addEventListener("click",e=>{if(e.target===$("pal"))closePal()});
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("pal").hidden?openPal():closePal()}else if(e.key==="Escape"&&!$("pal").hidden)closePal()});
+/* AI */
+const DATA=JSON.stringify({snapshot:"Tue 8 Dec 2026, 8:00 pm SGT",chess:"First to 7.5. Sindarov leads 6–5 after Game 11. Sindarov needs 1.5, Gukesh needs 2.5 to win outright or 2.0 to tie 7–7 and force a rapid playoff. Games 13 and 14 follow if needed.",events:EV.map(e=>({sport:SP[e.s],type:e.k==="r"?"result":"fixture",day:e.day,time:e.w||"",title:strip(e.t),event:e.e,detail:e.d})),trends:TR.map(t=>({topic:t[1],why:t[5]})),placings:PL.map(p=>p.join(" ")),week:DAYS.map(d=>({day:d[0],items:d[2]})),records:REC});
+const RULES="You are the Match Centre assistant for Momentum India. Answer using only the DATA below. If the data doesn’t say, reply that it isn’t published on this board. Never invent scores, times or broadcasters. Don’t predict outcomes as facts. Plain text, no markdown, under 90 words.";
+let S=null,busy=false;const ctl=()=>[...document.querySelectorAll(".sgb"),$("go"),$("sumB"),$("q")];
+async function ask(q,out){if(!S||busy)return;busy=true;ctl().forEach(b=>b.disabled=true);out.hidden=false;out.classList.add("think");out.textContent="Thinking…";
+ try{const r=await S(RULES+"\nDATA:"+DATA+"\nQUESTION:"+q,{onText:({text})=>{out.textContent=text},cache:false,modelTier:"quick"});out.textContent=r.text}
+ catch(e){out.textContent=e&&e.code==="rate_limited"?"Too many questions at once. Try again in a minute.":e&&e.code==="not_granted"?"AI answers are switched off for this page.":"Couldn’t get an answer. Try again."}
+ out.classList.remove("think");busy=false;ctl().forEach(b=>b.disabled=false)}
+$("sgs").innerHTML=["What matters in tonight’s chess game?","Which Indian athletes won medals?","Plan my watching this week","Who won what on Tuesday?"].map(s=>`<button class="pill sgb" type="button" disabled>${s}</button>`).join("");
+$("sgs").addEventListener("click",e=>{const b=e.target.closest(".sgb");if(b){$("q").value=b.textContent;ask(b.textContent,$("ans"))}});
+$("f").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.trim();if(q)ask(q,$("ans"))});
+$("sumB").addEventListener("click",()=>{const l=filtered().map(e=>strip(e.t)+" ("+e.e+")").join("; ");ask(l?`Summarise these board items in three short sentences, biggest story first: ${l}`:"Say there is nothing in this view to summarise.",$("sumA"))});
+(async()=>{try{S=await claude.use("sample")}catch(e){S=null}
+ if(S){ctl().forEach(b=>b.disabled=false);$("aiN").textContent="Answers come from this board’s data only, and can still contain mistakes."}
+ else{$("aiN").textContent="The assistant is available when this page is opened in claude.ai.";$("sumB").hidden=true;$("q").placeholder="Assistant unavailable here"}})();
+</script>
+</body>
+</html>

@@ -29,7 +29,7 @@ describe("v1.4.72 — /hall-of-fame is gone and redirects to /athletes", () => {
     const map = new Map(LEGACY);
     expect(map.get("/hall-of-fame")).toBe("/athletes");
     expect(map.get("/hall")).toBe("/athletes");
-    expect(LEGACY).toHaveLength(55); // v1.4.102: +1 for the /road-to-la-2028 → /next-major redirect. v1.4.124: +1 for /athletes/ankush-panghal → /athletes/ankush.
+    expect(LEGACY).toHaveLength(61); // /medals removal: +6 (/medals + its five sub-pages → /legacy). v1.4.102: +1 for the /road-to-la-2028 → /next-major redirect. v1.4.124: +1 for /athletes/ankush-panghal → /athletes/ankush.
   });
 
   it("each target is a live route in App.tsx", () => {
@@ -45,11 +45,11 @@ describe("v1.4.72 — /hall-of-fame is gone and redirects to /athletes", () => {
     expect(read("client/src/pages/explore.tsx")).not.toContain("/api/hall-of-fame");
   });
 
-  it("seoFor 404s the page and the sitemap drops it (307 entries)", () => {
+  it("seoFor 404s the page and the sitemap drops it (371 entries)", () => {
     expect(seoFor("/hall-of-fame").status).toBe(404);
     const paths = sitemapEntries().map((e) => e.path);
     expect(paths).not.toContain("/hall-of-fame");
-    expect(sitemapEntries()).toHaveLength(307); // v1.4.169: +16 for the new Desk article URLs (ids 159–174) → 307. // v1.4.108: +1 for the new Priyansh Arya article URL → 283. v1.4.77: the 267 pin was already stale on the v1.4.76 base (270, verified by a baseline vitest run); v1.4.77 adds the 4 new article URLs → 274. v1.4.78: +1 for the new /guide page (added to the seo P map; articles and people counts unchanged). v1.4.79: menu reorder, no sitemap change. v1.4.80: menu reorder, no sitemap change. v1.4.81: +1 for the new Hockey Centenary Series article URL → 276. v1.4.83: +1 for the new Test day-4 Wellington article URL → 277. v1.4.87: +1 for the new Jamshed Alam SMAT article URL → 278.; v1.4.94: +3 Desk stories (Women's ACT Thailand 7-0, National squash champions, India A lose to Pakistan Shaheens) → 281. v1.4.102: −2 for the removed /road-to-la-2028 and /about/credits page entries → 279. v1.4.103: +2 Desk stories (Wellington Test draw, Syed Modi preview) → 281. v1.4.107: +1 for the new ITTF U19 boys bronze article URL → 282. v1.4.109: +3 preview articles (2nd Test, World Tour Finals, KIYG) → 286. v1.4.110: +1 for the new India U19 Women vs England preview article URL → 287. v1.4.114: +1 for the new Vaibhav Sooryavanshi 204 article URL → 288. v1.4.120: +1 for the new P. T. Usha IOA article URL → 289. v1.4.158: +2 for the Games 2026 story pages (/games/asian-games/aichi-nagoya-2026, /games/commonwealth-games/glasgow-2026) → 291.
+    expect(sitemapEntries()).toHaveLength(400) // v4.0.11: +29 baked; // /medals removal: −4 medals sitemap entries → 371. v1.4.190: +43 Desk article URLs (6–8 Dec) → 354. // v1.4.196: +20 Desk article URLs (9 Dec) → 374. // v1.4.202: +1 Desk article URL (11 Dec) → 375. v1.4.188: +2 for /about/privacy and /about/terms (G) → 311. v1.4.185: +2 for /athletes/compare (§3.1) and /about/corrections (B10) → 309. v1.4.169: +16 for the new Desk article URLs (ids 159–174) → 307. // v1.4.108: +1 for the new Priyansh Arya article URL → 283. v1.4.77: the 267 pin was already stale on the v1.4.76 base (270, verified by a baseline vitest run); v1.4.77 adds the 4 new article URLs → 274. v1.4.78: +1 for the new /guide page (added to the seo P map; articles and people counts unchanged). v1.4.79: menu reorder, no sitemap change. v1.4.80: menu reorder, no sitemap change. v1.4.81: +1 for the new Hockey Centenary Series article URL → 276. v1.4.83: +1 for the new Test day-4 Wellington article URL → 277. v1.4.87: +1 for the new Jamshed Alam SMAT article URL → 278.; v1.4.94: +3 Desk stories (Women's ACT Thailand 7-0, National squash champions, India A lose to Pakistan Shaheens) → 281. v1.4.102: −2 for the removed /road-to-la-2028 and /about/credits page entries → 279. v1.4.103: +2 Desk stories (Wellington Test draw, Syed Modi preview) → 281. v1.4.107: +1 for the new ITTF U19 boys bronze article URL → 282. v1.4.109: +3 preview articles (2nd Test, World Tour Finals, KIYG) → 286. v1.4.110: +1 for the new India U19 Women vs England preview article URL → 287. v1.4.114: +1 for the new Vaibhav Sooryavanshi 204 article URL → 288. v1.4.120: +1 for the new P. T. Usha IOA article URL → 289. v1.4.158: +2 for the Games 2026 story pages (/games/asian-games/aichi-nagoya-2026, /games/commonwealth-games/glasgow-2026) → 291.
     expect(paths).toContain("/athletes");
   });
 
@@ -86,10 +86,8 @@ describe("v1.4.72 — dead components and exports are gone, neighbours stay", ()
     expect(src).toContain("export function Leagues()");
   });
 
-  it("charts.tsx: DailyChart is gone; the other charts stay", () => {
-    const src = read("client/src/components/charts.tsx");
-    expect(src).not.toContain("export function DailyChart()");
-    expect(src).toContain("BarChart");
+  it("charts.tsx is deleted outright (DailyChart and the other charts with it)", () => {
+    expect(fs.existsSync(path.join(ROOT, "client/src/components/charts.tsx"))).toBe(false);
   });
 
   it("nation.tsx, plus.tsx, rise.tsx: the home bands are gone; the pages stay", () => {
@@ -228,6 +226,9 @@ describe("v1.4.72 — dead API routes are gone from the server source", () => {
   });
 
   it("routes.ts: stats, claims/stats, the articles base list, the three v1 redirects and the three follow-manage routes are gone; their neighbours stay", () => {
+    // v1.4.185 B3: routes.ts is a thin orchestrator now — the dead routes
+    // must still be absent from it, and the neighbours must still exist,
+    // in the module each moved to (desk / misc / public).
     const src = read("server/routes.ts");
     expect(src).not.toContain('app.get("/api/stats"');
     expect(src).not.toContain('"/api/claims/stats"');
@@ -240,12 +241,13 @@ describe("v1.4.72 — dead API routes are gone from the server source", () => {
     expect(src).not.toContain('app.put("/api/follow/:email/prefs"');
     // Neighbours stay: token issuance, the slug article route, v1/stream,
     // the v1/live alias, POST /api/follow and the subscribe manage routes.
-    expect(src).toContain('app.get("/api/articles/:slug"');
-    expect(src).toContain('app.get("/api/v1/stream"');
-    expect(src).toContain('app.get("/api/v1/live/:games"');
-    expect(src).toContain('app.post("/api/follow"');
-    expect(src).toContain('app.get("/api/subscribe/:email"');
-    expect(src).toContain("generateManageToken");
+    expect(read("server/routes-desk.ts")).toContain('app.get("/api/articles/:slug"');
+    expect(read("server/routes-misc.ts")).toContain('app.get("/api/v1/stream"');
+    expect(read("server/routes-misc.ts")).toContain('app.get("/api/v1/live/:games"');
+    const pub = read("server/routes-public.ts");
+    expect(pub).toContain('app.post("/api/follow"');
+    expect(pub).toContain('app.get("/api/subscribe/:email"');
+    expect(pub).toContain("generateManageToken");
   });
 });
 
@@ -318,9 +320,10 @@ describe("v1.4.72 — removed API routes answer 404 over HTTP", () => {
   });
 
   it("the removed dynamic + provider routes 404", async () => {
+    // v1.4.188 (D): /api/schedule is live again (new fixtures-backed
+    // endpoint in server/routes-schedule.ts) — it is NOT in this list.
     for (const p of [
       "/api/games/active",
-      "/api/schedule",
       "/api/watch/channels",
       "/api/hall-of-fame",
       "/api/calendar",
@@ -332,6 +335,11 @@ describe("v1.4.72 — removed API routes answer 404 over HTTP", () => {
       const res = await request(app).get(p);
       expect(res.status, p).toBe(404);
     }
+  });
+
+  it("/api/schedule is live again since v1.4.188 (D) — not a removed route", async () => {
+    const res = await request(app).get("/api/schedule");
+    expect(res.status).toBe(200);
   });
 
   it("the removed agent, misc and follow-manage routes 404", async () => {

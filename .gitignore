@@ -1,1 +1,19 @@
 node_modules
+
+# v1.4.185 §1.1 (preparatory only — nothing purged here): the live
+# database, the news archive and secrets must not be committed going
+# forward. These entries only stop FUTURE commits: data.db,
+# live_news_archive.json and any .env already in history stay tracked
+# until the purge sequence in PATCH_NOTES §185.1.1 is run (Aman) and
+# the files are removed from the index with `git rm --cached`.
+data.db
+data.db-shm
+data.db-wal
+live_news_archive.json
+.env
+.env.*
+
+# Local and Cloudflare build artifacts
+dist/
+.wrangler/
+.dev.vars*

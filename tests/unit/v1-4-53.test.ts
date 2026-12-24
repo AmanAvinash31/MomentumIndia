@@ -6,7 +6,7 @@ import {
   getManageSecret,
   MANAGE_TOKEN_TTL_MS,
 } from "../../server/manage-token";
-import { maybeSendManageEmail } from "../../server/routes";
+import { maybeSendManageEmail } from "../../server/routes-public"; // v1.4.185 B3: moved out of routes.ts into routes-public.ts.
 
 const EMAIL = "fan.athlete+olympics@example.com";
 

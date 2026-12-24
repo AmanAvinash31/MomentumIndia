@@ -3,7 +3,7 @@
  * read from the site's own medal data (TALLYALL: India 204 gold +
  * 266 silver + 394 bronze = 864); the Commonwealth total is the
  * site's published 602 (215 gold + 207 silver + 180 bronze, as on
- * /medals and the homepage). The comparison is done on those values,
+ * /legacy and the homepage). The comparison is done on those values,
  * not on a hardcoded answer.
  */
 import { useState } from "react";
@@ -12,7 +12,7 @@ import { awardXp, submitGame, useFanIdentity } from "./fan-api";
 import { cn } from "@/lib/utils";
 
 // Site's published Commonwealth Games split (215/207/180 = 602),
-// as stated on /medals ("India's 602 medals…") and the homepage.
+// as stated on /legacy ("India's 602 medals…") and the homepage.
 const CWG_SPLIT = { g: 215, s: 207, b: 180 };
 const CWG_TOTAL = CWG_SPLIT.g + CWG_SPLIT.s + CWG_SPLIT.b; // 602
 
@@ -37,7 +37,7 @@ export function HigherOrLower({ onXp }: { onXp: (xp: number) => void }) {
     <div data-testid="game-higher-lower">
       <p className="font-display text-lg font-semibold">Higher or Lower — medal counts</p>
       <p className="mt-3">
-        India&rsquo;s Asian Games tally is <b>{asianTotal.toLocaleString("en-IN")}</b>. Is the
+        India&rsquo;s Asian Games tally is <b>{(Number(asianTotal ?? 0) || 0).toLocaleString("en-IN")}</b>. Is the
         Commonwealth Games tally higher or lower?
       </p>
       <div className="mt-4 flex gap-2">
@@ -71,8 +71,8 @@ export function HigherOrLower({ onXp }: { onXp: (xp: number) => void }) {
         {picked === null
           ? "Pick one."
           : correct
-            ? `Correct — ${CWG_TOTAL.toLocaleString("en-IN")} is lower than ${asianTotal.toLocaleString("en-IN")}. The Asian Games is India’s biggest tally of the three.`
-            : `Lower — the Commonwealth tally is ${CWG_TOTAL.toLocaleString("en-IN")}, against ${asianTotal.toLocaleString("en-IN")} at the Asian Games.`}
+            ? `Correct — ${(Number(CWG_TOTAL ?? 0) || 0).toLocaleString("en-IN")} is lower than ${(Number(asianTotal ?? 0) || 0).toLocaleString("en-IN")}. The Asian Games is India’s biggest tally of the three.`
+            : `Lower — the Commonwealth tally is ${(Number(CWG_TOTAL ?? 0) || 0).toLocaleString("en-IN")}, against ${(Number(asianTotal ?? 0) || 0).toLocaleString("en-IN")} at the Asian Games.`}
       </p>
     </div>
   );

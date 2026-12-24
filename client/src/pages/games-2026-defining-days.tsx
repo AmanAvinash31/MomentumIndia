@@ -41,7 +41,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import { Link } from "wouter";
 import "./games-2026-defining-days.css";
 import { GamesMomentsSlideshow, type MomentSlide } from "../components/games-moments-slideshow";
-import { observeOnce } from "../lib/motion";
+import { observeOnce, useInViewOnce } from "../lib/motion";
 import {
   AICHI,
   GLASGOW,
@@ -76,6 +76,126 @@ function firstSentence(text: string): string {
 /** Display name for an athlete, disambiguating same-name athletes. */
 function displayName(a: MedalAthlete): string {
   return a.tag ? `${a.name} (${a.tag})` : a.name;
+}
+
+/* v1.4.189 — lazy deep visualisations (review): the constellation SVG,
+ * the trend table and the gender donut render only once scrolled into
+ * view. The static summary fallback is always rendered — a crawler or
+ * a no-JS visitor reads the same numbers the chart shows. useInViewOnce
+ * falls back to in-view when IntersectionObserver is unavailable, so
+ * the content always renders in its final state. */
+function LazyViz({ fallback, children, label }: { fallback: ReactNode; children: ReactNode; label: string }) {
+  const [ref, inView] = useInViewOnce<HTMLDivElement>(0.05);
+  return (
+    <div ref={ref} data-testid={`lazy-viz-${label}`}>
+      {inView ? children : fallback}
+    </div>
+  );
+}
+
+/* v1.4.189 — in-page chapter rail (review): anchor nav for the eight
+ * chapters, sticky on desktop with a scroll-spy active state, a
+ * dropdown on mobile. The Medal table chapter exists only for Aichi
+ * (Glasgow carries no nations table — the data says so). */
+const CHAPTERS = [
+  { id: "overview", label: "Overview" },
+  { id: "ring", label: "Defining days" },
+  { id: "constellation", label: "Sports" },
+  { id: "gender", label: "Gender split" },
+  { id: "records", label: "Records" },
+  { id: "table", label: "Medal table" },
+  { id: "near", label: "Near misses" },
+  { id: "who", label: "Athlete explorer" },
+];
+
+function ChapterRail({ hasMedalTable }: { hasMedalTable: boolean }) {
+  const chapters = CHAPTERS.filter((c) => c.id !== "table" || hasMedalTable);
+  const [active, setActive] = useState(chapters[0].id);
+  // v1.4.189 — while a rail/dropdown jump is in flight, the scroll-spy
+  // must not fight it: sections swept past mid-scroll would otherwise
+  // steal `active` from the chapter the visitor chose.
+  const navScrolling = useRef(false);
+  const navTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  // A manual wheel/touch scroll cancels a pending re-assert, so the
+  // rail never yanks the page back from under the visitor.
+  useEffect(() => {
+    const cancel = () => {
+      navTimers.current.forEach(clearTimeout);
+      navTimers.current = [];
+      navScrolling.current = false;
+    };
+    window.addEventListener("wheel", cancel, { passive: true });
+    window.addEventListener("touchmove", cancel, { passive: true });
+    return () => {
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchmove", cancel);
+      cancel();
+    };
+  }, []);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (navScrolling.current) return;
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(e.target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -65% 0px" },
+    );
+    chapters.forEach((c) => {
+      const el = document.getElementById(c.id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasMedalTable]);
+  const go = (id: string) => {
+    // v1.4.189 — land exactly on the chapter. The smooth scroll first,
+    // then instant re-asserts, because the lazy visualisations above
+    // the target mount as they enter the viewport and push the target
+    // down mid-scroll — a single scrollIntoView undershoots (on Aichi
+    // it stopped at the medal table instead of the near misses), and
+    // the mounts can still be settling after the first correction.
+    // The 130px offset clears the sticky site header (67px) + the
+    // sticky chapter rail (52px). A re-assert that finds nothing moved
+    // is invisible; a manual scroll cancels the pending ones.
+    const land = (behavior: ScrollBehavior) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 130, behavior });
+    };
+    navTimers.current.forEach(clearTimeout);
+    navTimers.current = [];
+    navScrolling.current = true;
+    land("smooth");
+    setActive(id);
+    for (const delay of [700, 1200]) {
+      navTimers.current.push(
+        setTimeout(() => {
+          land("instant");
+          setActive(id);
+          if (delay === 1200) navScrolling.current = false;
+        }, delay),
+      );
+    }
+  };
+  return (
+    <nav className="chapter-rail" aria-label="Page chapters" data-testid="chapter-rail">
+      <div className="wrap chapter-rail-in">
+        <div className="chapter-rail-links">
+          {chapters.map((c) => (
+            <a key={c.id} href={`#${c.id}`} aria-current={active === c.id ? "true" : undefined} className={active === c.id ? "on" : ""} onClick={(e) => { e.preventDefault(); go(c.id); }}>{c.label}</a>
+          ))}
+        </div>
+        <label className="chapter-rail-select">
+          <select aria-label="Jump to a chapter" value={active} onChange={(e) => go(e.target.value)}>
+            {chapters.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+          </select>
+        </label>
+      </div>
+    </nav>
+  );
 }
 
 /** Identity key for an athlete (people, not name-strings). */
@@ -765,7 +885,7 @@ function DefiningDaysPage({ data }: { data: EditionDefiningDays }) {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 4v15M6 13l6 6 6-6" /></svg>
             </a>
           </div>
-          <div className="dd-overview">
+          <div className="dd-overview" id="overview">
             <h2>Games Overview</h2>
             <div className="dd-ov-row">
               <span className="dd-ov-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg></span>
@@ -803,6 +923,9 @@ function DefiningDaysPage({ data }: { data: EditionDefiningDays }) {
         <p className="dd-hero-caption">{data.heroCaption}</p>
       </section>
       <main>
+        {/* v1.4.189 — chapter rail (review), sticky on desktop, dropdown
+            on mobile. Sits between the hero and the slideshow. */}
+        <ChapterRail hasMedalTable={!!data.medalTable} />
         {/* v1.4.175 — Winning moments slideshow, first in <main>, before the ring. */}
         <GamesMomentsSlideshow slides={moments} total={data.total} />
         <section
@@ -971,6 +1094,14 @@ function DefiningDaysPage({ data }: { data: EditionDefiningDays }) {
             with every athlete.
           </p>
           <div className="cons">
+            <LazyViz
+              label="constellation"
+              fallback={
+                <p className="n2">
+                  {sortedSports.slice(0, 3).map((sp) => `${sp.name} (${sp.g + sp.s + sp.b})`).join(", ")} together contributed {topThreeTotal} of India’s {data.total} medals.
+                </p>
+              }
+            >
             <svg id="sv" viewBox="0 0 760 760" role="group" aria-label="Sports constellation">
               {nodes.map((o, k) => {
                 const { x, y } = nodePos(k);
@@ -1027,6 +1158,7 @@ function DefiningDaysPage({ data }: { data: EditionDefiningDays }) {
                 );
               })}
             </svg>
+            </LazyViz>
             <div className="ci" id="ci">
               {topThree ? (
                 <>
@@ -1143,6 +1275,14 @@ function DefiningDaysPage({ data }: { data: EditionDefiningDays }) {
             Every sport’s gold, silver, bronze and total medals in 2026, with the change against{" "}
             {data.prevFull}. Tap a column to sort, or tap a sport to open it in the constellation.
           </p>
+          <LazyViz
+            label="trend"
+            fallback={
+              <p className="n2">
+                India won {data.total} medals ({data.gold} gold, {data.silver} silver, {data.bronze} bronze) at {data.page === "aichi" ? "Aichi-Nagoya" : "Glasgow"}, against {data.prevTotals[0] + data.prevTotals[1] + data.prevTotals[2]} at {data.prevFull}.
+              </p>
+            }
+          >
           <div className="tw">
             <table className="tt">
               <thead>
@@ -1212,6 +1352,7 @@ function DefiningDaysPage({ data }: { data: EditionDefiningDays }) {
             onPage={setTrendPage}
             label="Trend table pages"
           />
+          </LazyViz>
           <p className="n2">
             A dash means the {data.prevFull} gold, silver or bronze split for that sport is not
             in the recap’s source; its total still compares. {data.prevFull} totals follow the
@@ -1230,7 +1371,16 @@ function DefiningDaysPage({ data }: { data: EditionDefiningDays }) {
               ? "India’s medals split almost perfectly in two, and the women won the most golds."
               : "The women won the most golds — 8 of India’s 13 — while the men won the most medals."}
           </p>
-          <GenderDonut split={split} total={data.total} />
+          <LazyViz
+            label="gender"
+            fallback={
+              <p className="n2">
+                {split.filter(([, g, s, b]) => g + s + b > 0).map(([label, g, s, b]) => `${label}: ${g + s + b} medals (${g} gold, ${s} silver, ${b} bronze)`).join(" · ")}
+              </p>
+            }
+          >
+            <GenderDonut split={split} total={data.total} />
+          </LazyViz>
           <div className="gt">
             {split
               .filter(([, g, s, b]) => g + s + b > 0)
@@ -1617,6 +1767,14 @@ function DefiningDaysPage({ data }: { data: EditionDefiningDays }) {
       <div className="pagefoot">
         <div className="wrap footerline">
           <b>MOMENTUM INDIA · THE SPORTING STORY, IN FULL.</b>
+          {/* v1.4.189 — Glasgow is a completed archive (review): the
+              Games-page side of the fix — the homepage note is H1-held
+              and untouched. Links the page to its medal-history home. */}
+          {data.page === "glasgow" ? (
+            <span>
+              Completed archive — <Link href="/legacy">India’s medal legacy</Link>
+            </span>
+          ) : null}
           <span>{data.sources}</span>
           {data.paraSources ? <span>{data.paraSources}</span> : null}
         </div>

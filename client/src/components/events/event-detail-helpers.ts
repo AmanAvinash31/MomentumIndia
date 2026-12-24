@@ -13,7 +13,7 @@
  * own note — rather than overturning that import decision. Everything
  * else in this module reads runtime fields only.
  */
-import { addDaysIso, hasFixedStartDate, isTentative, liveStatus } from "@shared/events-directory";
+import { addDaysIso, eventPlaceLabel, hasFixedStartDate, isTentative, liveStatus } from "@shared/events-directory";
 import { eventDateLine, formatEventDateBadge } from "./events-directory";
 import type { AgentResult } from "./event-results";
 import type { DirectoryPageEvent, SportingEvent } from "./events-types";
@@ -279,12 +279,22 @@ export function placeLabel(
   country?: string | null,
   emptyLabel = "City not published",
 ): string {
-  const place = [city, state].filter(
-    (p): p is string => !!p && p !== "Multiple",
-  );
-  if (place.length === 0) return emptyLabel;
-  if (country && country !== "Multiple") place.push(country);
-  return place.join(", ");
+  // v4.0.6: single derivation in @shared/events-directory, shared
+  // with the hub/directory EvCard so placeholders ("Multiple"/"TBC")
+  // can never leak on one surface and not another.
+  return eventPlaceLabel(city, state, country, emptyLabel);
+}
+
+/**
+ * Hero chips beside the status chip (v4.0.7): a profile chip that
+ * repeats the status word (v-291's researched chips lead with
+ * "Ongoing", beside the page's own Ongoing status chip) renders
+ * once — the status chip is the one that stays. Exact duplicates
+ * within the chip list collapse too; order is otherwise preserved
+ * and no chip text is altered.
+ */
+export function dedupeHeroChips(statusChip: string, chips: string[]): string[] {
+  return [...new Set(chips)].filter((c) => c !== statusChip);
 }
 
 /* ------------------------------------------------------------------ */
@@ -348,6 +358,74 @@ export function countdownChip(ev: EventRecordLike, today: string): CountdownChip
   if (n <= 0) return { label: "Starts today", kind: "countdown" };
   if (n === 1) return { label: "1 day to go", kind: "countdown" };
   return { label: `${n} days to go`, kind: "countdown" };
+}
+
+export interface LiveCountdownState {
+  kind: "upcoming" | "ongoing" | "completed" | "tba" | "cancelled";
+  days: number;
+  hours: number;
+  minutes: number;
+  liveDay: number;
+  label: string;
+}
+
+export function liveCountdownState(ev: EventRecordLike, today: string, nowMs: number = Date.now()): LiveCountdownState {
+  const status = liveStatus(ev as never, today);
+  if (status === "cancelled" || status === "postponed") {
+    return {
+      kind: "cancelled",
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      liveDay: 0,
+      label: status === "postponed" ? "Postponed" : "Cancelled",
+    };
+  }
+  if (status === "completed") {
+    return {
+      kind: "completed",
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      liveDay: 0,
+      label: `Ended ${formatEventDateBadge(ev.end_date ?? ev.start_date ?? "")}`,
+    };
+  }
+  if (status === "ongoing" && ev.start_date) {
+    const liveDay = Math.max(1, daysBetween(ev.start_date, today) + 1);
+    return {
+      kind: "ongoing",
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      liveDay,
+      label: `Day ${liveDay} Live`,
+    };
+  }
+  if (status === "upcoming" && ev.start_date && /^\d{4}-\d{2}-\d{2}$/.test(ev.start_date)) {
+    const targetMs = Date.parse(`${ev.start_date}T00:00:00+05:30`);
+    const diffMs = Math.max(0, targetMs - nowMs);
+    const totalMins = Math.floor(diffMs / 60_000);
+    const days = Math.floor(totalMins / (24 * 60));
+    const hours = Math.floor((totalMins % (24 * 60)) / 60);
+    const minutes = totalMins % 60;
+    return {
+      kind: "upcoming",
+      days,
+      hours,
+      minutes,
+      liveDay: 0,
+      label: days > 0 ? `${days}d · ${String(hours).padStart(2, "0")}h · ${String(minutes).padStart(2, "0")}m` : `${hours}h · ${minutes}m`,
+    };
+  }
+  return {
+    kind: "tba",
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    liveDay: 0,
+    label: "Dates TBA",
+  };
 }
 
 export function statusLabel(ev: EventRecordLike, dirRow: DirectoryPageEvent | null | undefined, today: string): string {
@@ -492,26 +570,6 @@ export function buildTimeline(
     if (!r.date_ist) continue;
     entries.push({ date: r.date_ist, title: formatEventDateBadge(r.date_ist), sub: r.headline, kind: "result" });
   }
-  // Thin-case placeholders, upcoming/ongoing only, and only where the
-  // data really is missing (v-340: no registration dates, no venue).
-  if (status === "upcoming" || status === "ongoing") {
-    if (!extra?.registrationOpensIso && !deadline) {
-      entries.push({
-        date: "",
-        title: "Registration",
-        sub: "Opening and deadline dates have not been announced.",
-        kind: "missing",
-      });
-    }
-    if (!ev.venue) {
-      entries.push({
-        date: "",
-        title: "Venue",
-        sub: "Start and finish details have not been announced.",
-        kind: "missing",
-      });
-    }
-  }
 
   // Kinds + the "days left" badge: dated entries sort chronologically;
   // past ones are done, the first one today-or-later is next (orange),
@@ -563,7 +621,7 @@ export function goodToKnowBullets(ev: EventRecordLike): string[] {
     out.push(`A ${ev.national_or_international_significance}.`);
   }
   if (ev.expected_participants) {
-    out.push(`${Number(ev.expected_participants).toLocaleString("en-IN")} participants expected.`);
+    out.push(`${Number((Number(ev.expected_participants) ?? 0) || 0).toLocaleString("en-IN")} participants expected.`);
   }
   const extra = VERIFIED_EVENT_EXTRAS[ev.event_id];
   if (extra?.dateConfirmedSource) {
@@ -660,7 +718,27 @@ export function keyFactsRows(
   rows.push({ label: "Date status", value: dateStatusLabel(ev) });
   rows.push({ label: "Venue", value: ev.venue });
   rows.push({ label: "Address", value: ev.venue_address });
+  rows.push({ label: "District", value: (ev as { district?: string | null }).district ?? null });
   rows.push({ label: "City", value: placeLabel(ev.city, ev.state_or_union_territory, ev.country, "") || null });
+  const tierRaw = (ev as { city_tier?: string | null }).city_tier;
+  if (tierRaw) {
+    const tierMap: Record<string, string> = {
+      tier_1: "Tier 1 Metro",
+      tier_2: "Tier 2 City",
+      tier_3: "Tier 3 Town",
+      rural: "Rural / Hill",
+    };
+    rows.push({ label: "City tier", value: tierMap[tierRaw] ?? tierRaw });
+  }
+  rows.push({ label: "Prize pool", value: (ev as { prize_pool?: string | null }).prize_pool ?? null });
+  rows.push({ label: "Entry fee", value: ev.price_or_registration_fee });
+  const regDeadline = dirRow?.effective_registration_deadline ?? ev.registration_deadline;
+  if (regDeadline) rows.push({ label: "Reg. deadline", value: formatEventDateBadge(regDeadline) });
+  rows.push({
+    label: "Eligibility",
+    value: (ev as { eligibility?: string | null }).eligibility ||
+      ([ev.gender_category, ev.age_category].filter(Boolean).join(" · ") || null),
+  });
   rows.push({ label: "Organiser", value: ev.organizer });
   rows.push({ label: "Federation", value: ev.governing_federation });
   const edition = eventEdition(ev);
@@ -668,7 +746,7 @@ export function keyFactsRows(
   rows.push({
     label: "Expected field",
     value: ev.expected_participants
-      ? `${Number(ev.expected_participants).toLocaleString("en-IN")} participants`
+      ? `${Number((Number(ev.expected_participants) ?? 0) || 0).toLocaleString("en-IN")} participants`
       : null,
   });
   rows.push({

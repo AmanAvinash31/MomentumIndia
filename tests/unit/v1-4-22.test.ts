@@ -102,7 +102,10 @@ describe("card frame aspects", () => {
 describe("the fix is wired into the rendered surfaces", () => {
   it("news.tsx Desk cards use the orientation-aware frame, not a bare 16/9", () => {
     const src = read("client/src/pages/news.tsx");
-    expect(src).toContain("newsCardAspectClass(img)");
+    // v1.4.189: the newsroom lead card still uses the orientation-aware
+    // frame — the call takes the desk-images lookup now, not a bare `img`.
+    expect(src).toContain("newsCardAspectClass(");
+    expect(src).toContain("newsCardAspectClass(deskImages.get(leadStory.slug)");
     // The article hero keeps its own 16/9 frame (left alone per brief).
     expect(src).toContain('className="aspect-[16/9] overflow-hidden rounded-lg"');
   });
